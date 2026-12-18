@@ -17,6 +17,7 @@ Needs Python with the `playwright` package, and Chrome or Chromium:
 Run:  python3 checks/look_check.py        (or give another folder to check as the first argument)
 Set CHROME_ARGS=--no-sandbox where the browser asks for it.
 Set AXE to the path of axe-core's axe.min.js (npm install axe-core) to run that accessibility checker on every page as well.
+Set PAGES to the addresses of the pages that changed (required). The check stops itself after five minutes. Run it once for a change.
 Set SWEEP=1 to look for a line that begins with a mark of punctuation at every width from 320 to 720 pixels (a few minutes).
 
 Since 17 November 2026, for the design of decision sheet 15 (frame v0.6, sections 7 to 9), it also: runs every page with the site's script off,
@@ -272,7 +273,8 @@ PAPER_ANIMATIONS = """() => document.getAnimations().map(a => { const t = a.effe
 WORDS = """() => ['header', 'main', 'footer'].map(s => { const e = document.querySelector(s); if (!e) return ''; const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT), out = []; let n; while ((n = w.nextNode())) out.push(n.nodeValue); return out.join(' ').replace(/\\s+/g, ' ').trim(); })"""
 EXTRA_WORDS = """() => ({
   tabs: [...document.querySelectorAll('[data-tab] h3')].map(h => h.textContent.replace(/\\s+/g, ' ').trim()).join(' '),
-  switches: document.querySelectorAll('.util, .mnav').length })"""
+  switches: document.querySelectorAll('.util, .mnav').length,
+  opener: [...document.querySelectorAll('.fold-all')].map(b => b.textContent).join(' ') })"""
 STILL = """() => {
   const bad = [];
   for (const el of document.querySelectorAll('*')) {
@@ -445,7 +447,7 @@ async def look(base, addresses):
                 await measure(page, address, f'at {width} with the script off and every disclosure open', width in LINE_WIDTHS)
                 if width == 1280:
                     off = await page.evaluate(WORDS); on, extra = words_on[address]
-                    allowed = [collections.Counter(), collections.Counter(extra['tabs'].split()), collections.Counter()]
+                    allowed = [collections.Counter(), collections.Counter((extra['tabs'] + ' ' + extra['opener']).split()), collections.Counter()]
                     allowed[0].update({w_: extra['switches'] for w_ in ('Light', 'Dark', 'Device')})
                     for part, o_, n_, ok_ in zip(('header', 'main', 'footer'), off, on, allowed):
                         co, cn = collections.Counter(o_.split()), collections.Counter(n_.split())
@@ -558,8 +560,9 @@ async def look(base, addresses):
             ctx, page = await fresh(browser, viewport={'width': width, 'height': 800}, color_scheme='light')
             for address in addresses:
                 await page.goto(base + address, wait_until='networkidle')
-                if width < 700 and await page.locator('details.mnav > summary').count(): await page.locator('details.mnav > summary').click()
-                group = page.locator('.mnav .theme' if width < 700 else '.util .theme')
+                menu = await page.locator('details.mnav > summary').is_visible()   # the header shows the Menu button up to 1,359 pixels (the December 2026 design)
+                if menu: await page.locator('details.mnav > summary').click()
+                group = page.locator('.mnav .theme' if menu else '.util .theme')
                 if not await group.count(): found.append(f'{address} at {width}: no theme buttons'); continue
                 for value, want in (('dark', 'dark'), ('light', 'light'), ('', None)):
                     await group.locator(f'button[data-theme="{value}"]').click()
@@ -629,11 +632,25 @@ async def look(base, addresses):
     return found, runs, layouts, stats
 
 
+LIMIT = min(5.0, float(os.environ.get('LOOK_MINUTES', 5)))   # minutes: the check stops itself here, and the limit can be lowered, not raised (the founder, 18 December 2026, after a run of an hour)
+ONLY = os.environ.get('PAGES', '').split()                    # the pages to check, by address, such as "/plans/ /guide/"
+
+
+def stop():
+    print(f'STOPPED: the look check reached its limit of {LIMIT:g} minutes. It did not finish, so this is not a pass. Do not run it again for this change; name fewer pages in PAGES next time.', flush=True)
+    os._exit(2)
+
+
 def main():
+    if not ONLY: sys.exit('look check not run: name the pages that changed in PAGES, such as PAGES="/plans/ /guide/".')
+    timer = threading.Timer(LIMIT * 60, stop); timer.daemon = True; timer.start()
     assert (PUB / 'index.html').is_file(), f'no index.html in {PUB}'
     if AXE and not pathlib.Path(AXE).is_file():
         sys.exit(f'look check not run: AXE is set to "{AXE}", and no file is there. Give the path of axe-core\'s axe.min.js, or leave AXE unset.')
     addresses = sorted('/' + q.relative_to(PUB).as_posix().removesuffix('index.html') for q in PUB.rglob('*.html'))
+    missing = [a for a in ONLY if a not in addresses]
+    if missing: sys.exit(f'look check not run: no such page: {" ".join(missing)}')
+    addresses = ONLY
     socketserver.TCPServer.allow_reuse_address = True
     with socketserver.TCPServer(('127.0.0.1', 0), Handler) as server:
         threading.Thread(target=server.serve_forever, daemon=True).start()

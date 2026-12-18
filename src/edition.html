@@ -43,47 +43,28 @@ release: {{ed:key}}
 {{release:begin}}
 </div>
 </section>
-{{if:one}}
-<section class="sec tray">
+<section class="sec tray" id="documents">
 <div class="wrap">
-<div class="sec-head">
-<h2>Documents in Record 1</h2>
+{{if:one}}<details class="fold" open data-fold><summary><h2>Documents in Record 1</h2></summary>
 <p>Most instruments come in a county text and a city edition.</p>
-</div>
 {{release:instruments}}
-</div>
+</details>
+<details class="fold" open data-fold><summary><h2>Documents in Record 2</h2></summary>
+{{release:guide}}
+</details>
+{{end}}{{if:two}}
+{{each:kind}}
+<details class="fold" open data-fold id="{{part}}"><summary><h2>{{kind}}</h2></summary>
+{{note}}{{release:kind_{{part}}}}
+</details>
+{{end:kind}}
+<details class="fold" open data-fold id="both"><summary><h2>For both kinds of project</h2></summary>
+{{release:kind_both}}
+</details>
+{{end}}</div>
 </section>
 
 <section class="sec">
-<div class="wrap">
-<div class="sec-head">
-<h2>Documents in Record 2</h2>
-</div>
-{{release:guide}}
-</div>
-</section>
-{{end}}{{if:two}}
-{{each:kind}}
-<section class="sec{{tray}}" id="{{part}}">
-<div class="wrap">
-<div class="sec-head">
-<h2>{{kind}}</h2>
-{{note}}</div>
-{{release:kind_{{part}}}}
-</div>
-</section>
-{{end:kind}}
-
-<section class="sec tray" id="both">
-<div class="wrap">
-<div class="sec-head">
-<h2>For both kinds of project</h2>
-</div>
-{{release:kind_both}}
-</div>
-</section>
-{{end}}
-<section class="sec{{if:one}} tray{{end}}">
 <div class="wrap">
 <div class="sec-head">
 <h2>Navigation and license files</h2>

@@ -506,6 +506,21 @@ main .rels dd{max-width:none}
 .full[open]>summary::after{transform:rotate(-135deg);margin-bottom:-.3rem}
 .full>summary:hover{background:var(--ink);color:var(--bg)}
 .full>:not(summary){margin-top:1.8rem}
+/* A section that opens and closes under its own heading */
+.fold{border-top:2px solid var(--rule)}
+.fold:last-of-type{border-bottom:2px solid var(--rule)}
+.fold>summary{display:flex;align-items:center;justify-content:space-between;gap:1.2rem;min-height:3.4rem;padding:.8rem .2rem;cursor:pointer;list-style:none;font-weight:700}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::after{content:"";flex:none;width:.6rem;height:.6rem;margin:0 .4rem .25rem 0;border-right:3px solid currentColor;border-bottom:3px solid currentColor;transform:rotate(45deg)}
+.fold[open]>summary::after{transform:rotate(-135deg);margin-bottom:-.3rem}
+main .fold>summary :is(h2,h3,h4,h5){margin:0;padding:0;border:0;font-size:1.375rem;line-height:1.25;max-width:none}
+main .fold>summary :is(h3,h4,h5){font-size:1.1875rem}
+.fold>summary:hover :is(h2,h3,h4,h5,strong){color:var(--link)}
+.fold[open]{padding-bottom:1.8rem}
+.fold .fold{margin-left:.9rem}
+.folds{margin-top:1.6rem}.band .lead+.read{margin-top:1rem}
+.fold-all{margin:0 0 1.2rem}
+.fold-all button{min-height:2.75rem;padding:.5rem 1.1rem;border:2px solid var(--ink);background:none;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
 @media (max-width:1359px){
 .nav,.util{display:none}
 .mnav{display:block}
@@ -594,7 +609,7 @@ main .names>li{font-size:1.0625rem}
 }
 @media print{
 .band,.undone,.note3,.say-it,.open,.readers3>div,.big>li{background:none!important;color:var(--ink)!important;--link:var(--ink)!important;padding:1rem 0!important;min-height:0!important}
-.open .petals,.covers,.flmap,.full>summary::after{display:none!important}
+.open .petals,.covers,.flmap,.full>summary::after,.fold>summary::after,.fold-all{display:none!important}
 .g3,.two,.asks,.could,.undone,.note3,.one-state,.with-map,.asking,.top-docs,.who-we-are{display:block}
 .g3>li,.sheet,.pane{border:1px solid var(--rule);break-inside:avoid;margin-bottom:.8rem}
 .pane .shape,.one-state .shape{height:6rem}

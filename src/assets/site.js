@@ -37,6 +37,34 @@
     /* Disclosures: each page writes them open, so that paper and a reader without this script have every word; with it they start closed. */
     each(document.querySelectorAll('details[data-fold]'), function (d) { d.removeAttribute('open'); });
 
+    /* A link to a place inside a closed section opens that section. */
+    function reveal(t, go) {
+      var d = t, hit = false;
+      while (d) { if (d.tagName === 'DETAILS' && !d.open) { d.setAttribute('open', ''); hit = true; } d = d.parentElement; }
+      if (hit && go) t.scrollIntoView();
+    }
+    function target() { reveal(document.querySelector('main :target'), true); }
+    target();
+    window.addEventListener('load', target);
+    window.addEventListener('hashchange', target);
+    document.addEventListener('click', function (ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+      if (a && a.hash.length > 1 && a.href.split('#').shift() === document.URL.split('#').shift()) reveal(document.getElementById(a.hash.slice(1)), false);
+    });
+
+    /* One button opens or closes every section, on a page with four or more. */
+    var folds = document.querySelectorAll('main .fold');
+    if (folds.length > 3) {
+      var all = el('div', { 'class': 'fold-all' }), b = el('button', { type: 'button' }, 'Open every section');
+      b.addEventListener('click', function () {
+        var open = b.textContent === 'Open every section';
+        each(folds, function (d) { if (open) d.setAttribute('open', ''); else d.removeAttribute('open'); });
+        b.textContent = open ? 'Close every section' : 'Open every section';
+      });
+      all.appendChild(b);
+      folds.item(0).parentNode.insertBefore(all, folds.item(0));
+    }
+
     /* The color theme switch: in the header and in the phone menu. */
     var groups = [];
     function paint() {
