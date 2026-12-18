@@ -1,0 +1,282 @@
+{
+ "places": {
+  "florida": {
+   "name": "Florida",
+   "decides": "They usually do if it needs a rezoning, public land or a tax break.",
+   "hold": " Stricter ones have to wait (see below).",
+   "power": "The state Public Service Commission sets rates for private power companies. City utilities and co-ops set their own.",
+   "board": "commissioners",
+   "law": "Florida Statutes, sections 125.66 and 163.3225. Cities follow similar rules.",
+   "steps": [
+    {
+     "t": "A notice goes out",
+     "d": "For most ordinances, at least 10 days before the meeting. It says when, where, and where you can read the text."
+    },
+    {
+     "t": "The public is heard",
+     "d": "Changing what a zoning category allows takes two hearings. At least one is after 5 p.m. on a weekday, unless the board votes to change that."
+    },
+    {
+     "t": "An agreement takes two more",
+     "d": "If the county wants a development agreement, it holds at least two hearings. Affected property owners get a letter before the first."
+    }
+   ],
+   "cant": [
+    {
+     "t": "Demand extras",
+     "a": "Most likely not.",
+     "d": "What it requires has to answer harm the project causes, and the county has to prove it."
+    },
+    {
+     "t": "Set the project's wages",
+     "a": "No,",
+     "d": "except as a condition of a direct tax break or subsidy."
+    },
+    {
+     "t": "Make stricter rules right now",
+     "a": "Not before 1 October 2027.",
+     "d": "State law put a hold on them after the 2024 hurricanes. A later hurricane can extend it."
+    }
+   ]
+  },
+  "georgia": {
+   "name": "Georgia",
+   "decides": "They usually do if it needs a rezoning or public land. The development authority usually decides tax breaks.",
+   "hold": "",
+   "power": "The state Public Service Commission sets Georgia Power's rates. City utilities and co-ops set their own.",
+   "board": "commissioners",
+   "law": "Official Code of Georgia, sections 36-66-4, 36-66-5, 36-71-6 and 36-9-2.",
+   "steps": [
+    {
+     "t": "A notice runs in the newspaper",
+     "d": "For a rezoning or a change to the zoning rules, 15 to 45 days before the hearing."
+    },
+    {
+     "t": "A public hearing",
+     "d": "The county runs it under its own written procedures. Ask the county for them."
+    },
+    {
+     "t": "Fees and public land",
+     "d": "An impact fee takes two hearings, at least two weeks apart. A decision to lease county land goes in the minutes."
+    }
+   ],
+   "cant": [
+    {
+     "t": "Demand extras",
+     "a": "Most likely not.",
+     "d": "What it requires has to answer harm the project causes, in rough proportion."
+    },
+    {
+     "t": "Set the project's wages",
+     "a": "No.",
+     "d": "Not in its rules, its agreements or its leases."
+    },
+    {
+     "t": "Require its own water permit",
+     "a": "Most likely not,",
+     "d": "for withdrawals big enough to need the state's."
+    }
+   ]
+  },
+  "south-carolina": {
+   "name": "South Carolina",
+   "decides": "They usually do if it needs a rezoning, public land or a tax break.",
+   "hold": "",
+   "power": "The state Public Service Commission sets rates for private power companies. City utilities, co-ops and Santee Cooper set their own.",
+   "board": "council members",
+   "law": "South Carolina Code, sections 4-9-120, 4-9-130, 5-7-270 and 6-29-760.",
+   "steps": [
+    {
+     "t": "The planning commission goes first",
+     "d": "It reviews a zoning ordinance before the county council does."
+    },
+    {
+     "t": "A public hearing",
+     "d": "For a zoning change, with at least 15 days' published notice."
+    },
+    {
+     "t": "Council reads it three times",
+     "d": "At three public meetings, with at least seven days between the last two. A city council reads it twice."
+    }
+   ],
+   "cant": [
+    {
+     "t": "Demand extras",
+     "a": "Most likely not.",
+     "d": "What it requires has to answer harm the project causes, in rough proportion."
+    },
+    {
+     "t": "Set the project's wages",
+     "a": "No,",
+     "d": "except, most likely, pay rates in its own land leases. In a tax break agreement, it isn't settled. It can't require benefits, most likely not even there."
+    },
+    {
+     "t": "Require its own water permit",
+     "a": "Not settled.",
+     "d": "We found no state law that rules it out."
+    }
+   ]
+  }
+ },
+ "kinds": {
+  "automated-manufacturing": {
+   "noun": "A factory",
+   "rules": "A factory meets the county's own code. We haven't written model standards for factories.",
+   "big": "1.7M",
+   "bigText": "gallons of water a day, at the top of one battery plant's projection. Factories vary widely. Ask about this one.",
+   "facts": [
+    {
+     "t": "Jobs",
+     "d": "Median pay in U.S. manufacturing was $51,670 a year in 2024, against $49,500 for all workers. More automation can mean fewer jobs."
+    },
+    {
+     "t": "Tax base",
+     "d": "The building and its machinery join the tax roll, unless a tax break applies."
+    },
+    {
+     "t": "Chemicals and fire",
+     "d": "A plant may hold fuels, solvents, gases and acids."
+    },
+    {
+     "t": "Traffic",
+     "d": "Trucks all day, and a wave of cars at every shift change."
+    }
+   ],
+   "ask": [
+    {
+     "t": "What will it make, and how automated is it?",
+     "d": "The application and the operator's plans show this."
+    },
+    {
+     "t": "How much water, from where, and what goes down the drain?",
+     "d": "The process design and the utility's review show this."
+    },
+    {
+     "t": "What chemicals will it hold, and how much?",
+     "d": "Its chemical inventory and fire permits show this."
+    }
+   ],
+   "get": [
+    {
+     "t": "A share of what it makes",
+     "d": "Parts for nonprofit and public programs, if the plant makes parts to others' designs."
+    },
+    {
+     "t": "A child care center",
+     "d": "Rent-free space for an existing nonprofit provider."
+    },
+    {
+     "t": "Local hiring and apprenticeships",
+     "d": "Openings advertised here first."
+    }
+   ],
+   "all": "See all 42 ideas for factories"
+  },
+  "data-centers": {
+   "noun": "A data center",
+   "rules": "Its water, its sound, its generators, and how far it sits from homes.",
+   "big": "243M",
+   "bigText": "gallons of water at one Virginia data center building in 2023. Most used no more than a large office building, about 6.7 million. Ask which one this is.",
+   "facts": [
+    {
+     "t": "Jobs",
+     "d": "About 50 full-time workers at a typical one, half of them contractors. Building it can take about 1,500."
+    },
+    {
+     "t": "Tax base",
+     "d": "The building and its equipment join the tax roll, unless a tax break applies. In five Virginia localities, data centers brought in from under 1% to 31% of local revenue."
+    },
+    {
+     "t": "Sound",
+     "d": "A constant hum. Where Virginia neighbors complained, it was an estimated 40 to 59 decibels, usually below the local limit."
+    },
+    {
+     "t": "Where these numbers come from",
+     "d": "A 2024 study by Virginia's legislative auditor. Northern Virginia is the world's largest data center market. Yours may differ."
+    }
+   ],
+   "ask": [
+    {
+     "t": "How much water, from where, and what happens in a drought?",
+     "d": "Our model standards cover this."
+    },
+    {
+     "t": "How loud at the nearest home, day and night?",
+     "d": "Our model standards cover this."
+    },
+    {
+     "t": "Who decides if my power bill goes up?",
+     "d": null
+    }
+   ],
+   "get": [
+    {
+     "t": "A share of the computing",
+     "d": "Computing time, or money in its place."
+    },
+    {
+     "t": "Backup power at community facilities",
+     "d": "With communications, for use in an outage."
+    },
+    {
+     "t": "Retired computers",
+     "d": "A named institution gets the first chance to buy them, at salvage value or less, once wiped."
+    }
+   ],
+   "all": "See all 24 ideas for data centers"
+  },
+  "logistics": {
+   "noun": "A warehouse",
+   "rules": "How far it sits from homes, how loud and bright it can be, and where the trucks go.",
+   "big": "137",
+   "bigText": "truck trips a day for a 100,000 square foot fulfillment center. A plain warehouse that size: about 19. These are averages from elsewhere, so ask which one this is.",
+   "facts": [
+    {
+     "t": "Jobs",
+     "d": "Average pay in U.S. warehousing was $53,680 a year in May 2025, against $69,770 for all jobs."
+    },
+    {
+     "t": "Tax base",
+     "d": "The building and its equipment join the tax roll, unless a tax break applies."
+    },
+    {
+     "t": "Noise and light",
+     "d": "Loading, yard trucks and refrigeration can run all night."
+    },
+    {
+     "t": "Diesel exhaust",
+     "d": "The World Health Organization's cancer agency says it causes cancer. How much reaches homes depends on the site."
+    }
+   ],
+   "ask": [
+    {
+     "t": "How many trucks, at what hours, on which roads?",
+     "d": "A traffic study answers this."
+    },
+    {
+     "t": "How loud and how bright at the nearest home?",
+     "d": "A sound study and a lighting plan answer this."
+    },
+    {
+     "t": "Will it bring in more than it costs the county?",
+     "d": "A fiscal study answers this."
+    }
+   ],
+   "get": [
+    {
+     "t": "Emergency storage for food banks",
+     "d": "Space and loading bays in a declared emergency."
+    },
+    {
+     "t": "Local hiring and apprenticeships",
+     "d": "Openings advertised here first."
+    },
+    {
+     "t": "A yearly community payment",
+     "d": "Spent on purposes the agreement names."
+    }
+   ],
+   "all": "See all 36 ideas for warehouses"
+  }
+ }
+}

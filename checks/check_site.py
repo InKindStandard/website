@@ -33,6 +33,11 @@ ALSO = {'https://github.com/InKindStandard/website',                     # and t
         'https://inkindstandard.org/funding/',                          # the funding statement's own address, in its license line,
         'https://independentsector.org/resource/charting-impact/',      # the two sources How In-Kind Standard Works v0.12 links,
         'https://ssir.org/articles/entry/making_founder_successions_work',
+        # the public bodies' own pages behind the data center briefings (18 December 2026): the study the figures come from, and who sets electric rates in each state
+        'https://jlarc.virginia.gov/landing-2024-data-centers-in-virginia.asp', 'https://jlarc.virginia.gov/pdfs/reports/Rpt598-2.pdf',
+        'https://www.floridapsc.com/pscfiles/website-files/PDF/Publications/Consumer/Brochure/When_to_Call_the_PSC.pdf', 'https://psc.ga.gov/faqs/',
+        'https://ors.sc.gov/consumers/how-rate-case-process-works/who-involved-and-what-are-their-roles',
+        'https://ors.sc.gov/regulated-utilities/electric-natural-gas/electric/sc-public-service-authority-santee-cooper',
         'https://creativecommons.org/licenses/by/4.0/'}                  # and the license the license line names
 # The license line for the site's own text, word for word (the founder's decision in the nonprofit project, step 60, choice 3 A;
 # the wording as that project gave it in the shared log on 12 November 2026). The link's words carry four places where a line may
@@ -209,7 +214,7 @@ ROOM = 1.05   # decision sheet 16, S2, option A (approved by the founder on 18 N
 # On 17 December 2026 the founder approved the frame for Release 2026.5 with its word limits (decision sheet 18, Y1 A). Each ceiling on all words is the page's measured words of that day, rounded
 # up to ten (decision sheet 5, A), for his approval with the pages. Model documents was approved at 320 words of its own; its two tables, with twelve DOIs and the names of nine choices,
 # need 435, which is put to him with the pages.
-APPROVED = {'index.html': (640, 1600), 'materials/index.html': (800, 900), 'contact/index.html': (170, 240),
+APPROVED = {'index.html': (640, 700), 'about/index.html': (640, 1600), 'funders/index.html': (1000, 1050), 'materials/index.html': (800, 900), 'contact/index.html': (170, 240),
             'privacy/index.html': (600, 610), 'accessibility/index.html': (390, 420), '404.html': (40, 60),
             'funding/index.html': (35, None), 'how-it-works/full/index.html': (35, None), 'policies/index.html': (130, None), 'when-we-publish/index.html': (10, None),
             'policies/code-of-conduct/index.html': (35, None),
@@ -224,6 +229,10 @@ APPROVED = {'index.html': (640, 1600), 'materials/index.html': (800, 900), 'cont
             'records/index.html': (260, 300), 'press/index.html': (220, 220), 'updates/index.html': (420, 430), 'guide/index.html': (1040, 1060),
             'working-toward/index.html': (840, 850), 'complaints/index.html': (60, 110)}
 APPROVED.update(PLACE_BUDGET)
+# The briefings (18 December 2026): one page for each reader, state and kind of project, all made from src/briefs/ by briefs.py, with one budget.
+BRIEF_READERS = ('community-groups', 'officials', 'residents', 'staff'); BRIEF_KINDS = ('automated-manufacturing', 'data-centers', 'logistics')
+BRIEFS = [f'briefings/{w_}/{p_}/{k_}/index.html' for w_ in BRIEF_READERS for _, p_ in PLACES for k_ in BRIEF_KINDS]
+for x_ in BRIEFS: BUDGET[x_], CEILING[x_] = APPROVED[x_] = (720, 760)
 
 # The limits of the pages drawn anew in December 2026 are set to the pages the founder approved as pictures on 17 December 2026; his reset of that day withdrew the earlier ones.
 # The ceilings of Stage 1 are each page's measured words of 18 November 2026, rounded up to ten (decision sheet 5, A); the founder approved them with the pages (decision sheet 16, S2 A, 18 November 2026).
@@ -265,11 +274,11 @@ def printed_address_(href_, rel_):
 # Addresses are read from the site's root; the Screen is another site's page.
 # The whole menu since the founder's request of 18 November 2026, 16:03 ("I want this to look complete").
 # Since the design approved on 17 December 2026 the header has two lists: five links on a wide page, and the whole menu behind the Menu button.
-NAVS = [('Main', [('materials/', 'Model documents'), ('could-receive/', 'What communities could receive'), ('records/', 'Public records'), ('how-it-works/', 'How we work'), ('sponsors/', 'For sponsors')]),
-        ('Main, at phone width', [('materials/', 'Model documents'), ('could-receive/', 'What communities could receive'), ('records/', 'Public records'), ('how-it-works/', 'How we work'), ('sponsors/', 'For sponsors'), ('governance/', 'Governance'), ('plans/', 'What comes next'), ('press/', 'Press'), ('contact/', 'Contact')])]
+NAVS = [('Main', [('about/', 'About us')]),   # one link in the header since the layout approved on 18 December 2026
+        ('Main, at phone width', [('about/', 'About us'), ('materials/', 'Model documents'), ('could-receive/', 'What communities could receive'), ('records/', 'Public records'), ('how-it-works/', 'How we work'), ('funders/', 'For funders'), ('governance/', 'Governance'), ('plans/', 'What comes next'), ('press/', 'Press'), ('contact/', 'Contact')])]
 FOOT = [('The work', [('materials/', 'Model documents'), ('could-receive/', 'What communities could receive'), ('records/', 'Public records')]),
         ('The project', [('how-it-works/', 'How we work'), ('governance/', 'Governance'), ('plans/', 'What comes next'), ('funding/', 'Who pays for the work'), ('updates/', 'Updates and corrections')]),
-        ('This site', [('sponsors/', 'For sponsors and funders'), ('press/', 'Press and citation'), ('contact/', 'Contact'), ('privacy/', 'Privacy statement'), ('accessibility/', 'Accessibility statement')])]
+        ('This site', [('funders/', 'For funders'), ('press/', 'Press and citation'), ('contact/', 'Contact'), ('privacy/', 'Privacy statement'), ('accessibility/', 'Accessibility statement')])]
 RELEASE_PAGE = 320   # every release page's budget (320 since every set links to its guides' section 2, 18 December 2026; before that decision sheet 2, E4 A gave 220; the page's own words are 268 since run 19, N4, so 270, approved on decision sheet 16, S2 A, 18 November 2026)
 # The logo's mark, the browser icon and the two full-colour files, held as approved (logo kit v2.3; decision sheet 15, X6 A, 17 November 2026). A new mark, icon or file
 # also needs its checksum here, with the founder's approval (RUNBOOK.md, section 6). The mark is src/logo.inc after its note, as the build takes it.
@@ -321,7 +330,7 @@ def sums_of(path):
 ASK = [r'\bdonat(?:e|es|ed|ing|ion|ions)\b', r'\bgive to\b', r'\bsupport us\b', r'\bsupport (?:the|our) (?:project|work)\b', r'\bmake a gift\b',
        r'\bcontribute to (?:the|our) (?:project|work)\b', r'\bsponsor us\b', r'\bbecome a (?:donor|sponsor|member)\b', r'\bfund (?:us|our work|the project)\b']
 # The asset files, by name: every file in src/assets/ is published, so nothing else may be there (run 7, N1).
-ASSETS = {'site.css', 'read.css', 'site.js', 'favicon.ico', 'logo.svg', 'logo-on-cream.svg', 'fonts/AtkinsonHyperlegibleNext-wght.woff2', 'fonts/AtkinsonHyperlegibleNext-Italic-wght.woff2', 'fonts/OFL-AtkinsonHyperlegibleNext.txt',
+ASSETS = {'site.css', 'read.css', 'brief.css', 'site.js', 'favicon.ico', 'logo.svg', 'logo-on-cream.svg', 'fonts/AtkinsonHyperlegibleNext-wght.woff2', 'fonts/AtkinsonHyperlegibleNext-Italic-wght.woff2', 'fonts/OFL-AtkinsonHyperlegibleNext.txt',
           'fonts/AtkinsonHyperlegibleMono-wght.woff',
           'fonts/OFL-AtkinsonHyperlegible.txt', 'fonts/OFL-AtkinsonHyperlegibleMono.txt'}
 
@@ -445,7 +454,7 @@ if PUB == ROOT / 'docs':
     with tempfile.TemporaryDirectory() as tmp_:
         s_ = pathlib.Path(tmp_) / 'site'; (s_ / 'docs').mkdir(parents=True)
         shutil.copytree(ROOT / 'docs' / 'files', s_ / 'docs' / 'files')   # the build reads the hosted Plain Language Guide (the eight steps on Materials), so a clean copy needs the hosted files
-        shutil.copy2(ROOT / 'build.py', s_ / 'build.py'); shutil.copytree(ROOT / 'src', s_ / 'src', ignore=shutil.ignore_patterns('desktop.ini'))
+        shutil.copy2(ROOT / 'build.py', s_ / 'build.py'); shutil.copy2(ROOT / 'briefs.py', s_ / 'briefs.py'); shutil.copytree(ROOT / 'src', s_ / 'src', ignore=shutil.ignore_patterns('desktop.ini'))
         (s_ / 'docs' / 'CNAME').write_text('inkindstandard.org\n', encoding='utf-8'); (s_ / 'docs' / 'files' / 'kept.txt').write_text('a hosted file\n', encoding='utf-8')
         (s_ / 'docs' / 'stray.txt').write_text('not part of the site\n', encoding='utf-8')
         r_ = subprocess.run([sys.executable, '-B', str(s_ / 'build.py')], capture_output=True, text=True)
@@ -668,7 +677,7 @@ for p in pages:
     # The name and the surname, in the HTML as written and in the text as shown (entities resolved, tags and line breaks set aside).
     own_text_ = re.sub(r'\s+', ' ', ''.join(pg_own.all_text))
     names[rel] = (own_html.count(NAME), own_text_.count(NAME), len(re.findall(rf'\b{SURNAME}\b', own_html)), len(re.findall(rf'\b{SURNAME}\b', own_text_)))
-    if own_text_.count(BYLINE) != (1 if rel == 'index.html' else 0): bad(f'{rel}: the byline belongs once on the site, in the home page\'s section "Who prepares this work", and nowhere else')
+    if own_text_.count(BYLINE) != (1 if rel == 'about/index.html' else 0): bad(f'{rel}: the byline belongs once on the site, in the About page\'s section "Who prepares this work", and nowhere else')
     # An address in the HTML, its entities resolved (run 13, P8), or in what the page shows, where a tag such as <wbr> can split one (run 14, P3).
     for e in sorted(other_addresses(html.unescape(t) + '\n' + heard_)): bad(f'{rel}: another email address {e}')
     if re.search(r'\(\d{3}\)\s?\d{3}[-.\s]\d{4}|\b\d{3}[-.\s]\d{3}[-.\s]\d{4}\b', heard_): bad(f'{rel}: something that looks like a telephone number')
@@ -711,18 +720,18 @@ for rel, block in shared.get('footer', {}).items():
     foot_ = [(re.sub(r'<[^>]+>', '', h_), [(re.sub(r'index\.html$', '', a_), html.unescape(re.sub(r'<[^>]+>', '', w_))) for a_, w_ in re.findall(r'<li><a href="([^"]*)">(.*?)</a></li>', ul_)])
              for h_, ul_ in re.findall(r'<p class="fh">(.*?)</p><ul>(.*?)</ul>', block, flags=re.S)]
     if foot_ != FOOT: bad(f'{rel}: the footer\'s lists of links are {foot_}; the frame sets {FOOT}')
-    if '<a href="#who">Who prepares this work</a>' not in block: bad(f'{rel}: the footer\'s link "Who prepares this work" does not lead to the home page\'s section #who')
+    if '<a href="about/#who">Who prepares this work</a>' not in block: bad(f'{rel}: the footer\'s link "Who prepares this work" does not lead to the home page\'s section #who')
 # The byline is the first line of the home page's section "Who prepares this work", where every page's link lands (E2 B).
-if not re.search(r'<h2 id="who">Who prepares this work</h2>\s*<div>\s*<p class="byline">' + re.escape(unbroken(BYLINE)) + r'</p>', (PUB / 'index.html').read_text(encoding='utf-8') if (PUB / 'index.html').is_file() else ''):
-    bad('index.html: the byline is not the first line of the section "Who prepares this work"')
+if not re.search(r'<h2 id="who">Who prepares this work</h2>\s*<div>\s*<p class="byline">' + re.escape(unbroken(BYLINE)) + r'</p>', (PUB / 'about' / 'index.html').read_text(encoding='utf-8') if (PUB / 'about' / 'index.html').is_file() else ''):
+    bad('about/index.html: the byline is not the first line of the section "Who prepares this work"')
 for i_, what_ in enumerate(('the name in the HTML', 'the name as shown', 'the surname in the HTML', 'the surname as shown')):
     if sum(v[i_] for v in names.values()):   # the founder's word of 18 November 2026, 16:26: his name is not in the byline; it is in the nonprofit project's pages the site hosts
         bad(f'{what_} is in the site\'s own words: {({k: v[i_] for k, v in names.items() if v[i_]})}')
 if PRIVACY_SAYS_TWO_STEP and TWO_STEP not in texts.get('privacy/index.html', ''): bad('privacy: PRIVACY_SAYS_TWO_STEP is True, so the page must carry the TWO_STEP sentence word for word')
 # Each edition is named by its public title on its own page (section 6), and Home and Model documents link to each edition's page.
-for rel in ('index.html', 'materials/index.html'):
+for rel in ('about/index.html', 'materials/index.html'):
     h_ = (PUB / rel).read_text(encoding='utf-8') if (PUB / rel).is_file() else ''
-    if rel == 'index.html' and max(len(PLACES), len(KINDS)) > 6:   # past six of either, Home links each place's page, which lists its sets
+    if rel == 'about/index.html' and max(len(PLACES), len(KINDS)) > 6:   # past six of either, Home links each place's page, which lists its sets
         for s_, p_ in PLACES:
             if f'could-receive/{p_}/' not in h_: bad(f'{rel}: no link to {s_}')
         continue
@@ -738,14 +747,14 @@ shown_ = {n_.rsplit('/', 1)[0] for names_ in RELEASED_PAGES.values() for n_ in n
 for d_ in sorted({f_.parent for f_ in (ROOT / 'src' / 'released').rglob('*') if f_.is_file() and f_.name != 'desktop.ini'}) if (ROOT / 'src' / 'released').is_dir() else []:   # at any depth (run 8, Note 6)
     if d_.relative_to(ROOT / 'src' / 'released').as_posix() not in shown_: bad(f'src/released/{d_.relative_to(ROOT / "src" / "released").as_posix()}: no page shows it, so it would be published unchecked; move the older folder out of src/released/ (RUNBOOK.md, section 5)')
 # The home page states what the project is and its known gaps in the nonprofit project's released words.
-home_text = texts.get('index.html', '')
+home_text = texts.get('about/index.html', '')   # the words that say who prepares the work, moved to the About page on 18 December 2026
 RECORDS_SO_FAR = ' Its public records so far cover data centers in Florida.'   # left out of Home: no state or kind of project leads on a shared page, and this gap is said once, on Public records (the founder, 17 December 2026)
 # The nonprofit project's sentence names the places itself. Once there is another place, it needs that project's new version before anything is published.
 if len(PLACES) <= 6 and not all(s_ in WORKS_WHAT for s_, _ in PLACES): bad(f'the nonprofit project\'s released sentence on what the project is does not name every place: {[s_ for s_, _ in PLACES if s_ not in WORKS_WHAT]}')
 if not WORKS_WHAT.endswith(RECORDS_SO_FAR): bad('the released words on what the project is no longer end as Home\'s cut expects')
 for need in [WORKS_WHAT.removesuffix(RECORDS_SO_FAR), WORKS_WHO + ' ' + NOT_A, AI_SITE_FULL, PAYS] + HOME_GAPS:
     if need not in home_text: bad(f'index.html: not word for word as released: "{need[:50]}"')
-for rel_ in ('index.html', 'governance/index.html', 'sponsors/index.html', 'how-it-works/index.html'):   # the four pages of the site's own that say who reviews the work; the funding page carries the statement's
+for rel_ in ('index.html', 'about/index.html', 'governance/index.html', 'sponsors/index.html', 'how-it-works/index.html'):   # the four pages of the site's own that say who reviews the work; the funding page carries the statement's
     if REVIEW not in texts.get(rel_, ''): bad(f'{rel_}: the sentence on who decides the work is not there word for word')
 if NOTICES['review']['sentence'] != REVIEW: bad('src/notices.json: its words are not the ones the founder approved, as this check holds them')
 for rel_, t_ in texts_own.items():
@@ -757,13 +766,13 @@ contact_text = texts.get('contact/index.html', '')
 if f'"{COMPLAINTS_GAP}"' not in contact_text: bad('contact: the released known gap on complaints about the project\'s own work is not there word for word, in quotation marks')
 # The home page's section "Who prepares this work" links to the funding page (decision sheet 4, H1 A), and every page's menu is the
 # frame's, in its order, with only the pages that are live.
-home_html_ = (PUB / 'index.html').read_text(encoding='utf-8') if (PUB / 'index.html').is_file() else ''
+home_html_ = (PUB / 'about' / 'index.html').read_text(encoding='utf-8') if (PUB / 'about' / 'index.html').is_file() else ''
 who_m_ = re.search(r'<h2 id="who">Who prepares this work</h2>(.*?)</section>', home_html_, flags=re.S); who_html_ = who_m_.group(1) if who_m_ else ''   # the section only
-if not re.search(r'<a href="funding/(?:index\.html)?"(?: data-url="[^"]*")?>', who_html_): bad('index.html: the section "Who prepares this work" does not link to the funding page')
+if not re.search(r'<a href="\.\./funding/(?:index\.html)?"(?: data-url="[^"]*")?>', who_html_): bad('index.html: the section "Who prepares this work" does not link to the funding page')
 # The Screen is named by its title, word for word, in a link to its address (frame v0.6, section 5, row 5: the ledger's row). Its opening line, which the data center project gave
 # for the link (note of 11 November 2026, point 3), is not on the home page in v0.6; the frame places the Screen's own words in section 2 (see the open choices on decision sheet 16).
 screen = json_of((ROOT / 'src' / 'screen.json'))
-home_page = (PUB / 'index.html').read_text(encoding='utf-8') if (PUB / 'index.html').is_file() else ''
+home_page = (PUB / 'about' / 'index.html').read_text(encoding='utf-8') if (PUB / 'about' / 'index.html').is_file() else ''
 plans_page = (PUB / 'plans' / 'index.html').read_text(encoding='utf-8') if (PUB / 'plans' / 'index.html').is_file() else ''   # where the work stands, since December 2026
 if f'<a href="{screen["address"]}">{html.escape(screen["title"])}</a>' not in plans_page: bad('plans/index.html: the Screen is not named by its title, word for word, in a link to its address')
 # Words marked as another project's are not counted against a budget, so each run of them must really be another project's: found, word for word, in what that project released, in
@@ -847,8 +856,10 @@ for base_ in (PUB / 'could-receive', PUB / 'materials' / EDITIONS[0][0].split('/
 # are; the founder chose those words on 18 November 2026, 08:46 (decision sheet 16, S3 C), and at 09:41 that the line name the test, as run 24 asked,
 # with the Screen's own name for it, "the In-Kind test" (S6 A). A change of these words needs his answer.
 # No state and no kind of project is the default (the founder, 17 December 2026): on a shared page each is named as often as the others, within one, document names and the Public records line left out.
-EVEN = ('index.html', 'could-receive/index.html', 'records/index.html', 'materials/index.html', 'sponsors/index.html', 'plans/index.html', 'how-it-works/index.html')
-EVEN_OUT = (screen['title'], 'The County Record and the Screen cover data centers in Florida only, so far.', 'Published: data centers in Florida.', 'Other states and kinds of project are added as complete sets.')
+EVEN = ('index.html', 'about/index.html', 'funders/index.html', 'could-receive/index.html', 'records/index.html', 'materials/index.html', 'sponsors/index.html', 'plans/index.html', 'how-it-works/index.html')
+EVEN_OUT = (screen['title'], 'The County Record and the Screen cover data centers in Florida only, so far.', 'Published: data centers in Florida.', 'Other states and kinds of project are added as complete sets.',
+            'Public records of what counties have done cover data centers in Florida so far.', 'Review of the Florida data center documents, and nonprofit and tax advice.')   # the funders' page: what exists and what the budget pays for, so far one state's and one kind's
+PLAIN_ = {'automated manufacturing': ('a factory', 'factories'), 'logistics': ('a warehouse', 'warehouses')}   # the plain names the home page, the briefings and the funders' page use
 for rel_ in EVEN:
     m_ = re.search(r'<main\b.*?</main>', (PUB / rel_).read_text(encoding='utf-8'), flags=re.S)
     b_ = re.sub(r'<div class="sheet">.*?</div>|<div class="covers"[^>]*>.*?</div>\n</div>', ' ', m_.group(0).replace('&shy;', ''), flags=re.S)   # a document's own title and text
@@ -858,11 +869,11 @@ for rel_ in EVEN:
     for x_ in EVEN_OUT: t_ = t_.replace(x_, ' ')
     t_ = re.sub(r'County records are published for data centers in Florida ?\.', ' ', t_).lower()
     for what_, names_ in (('state', [s_.lower() for s_, _ in PLACES]), ('kind of project', [n_.lower().removesuffix('s') if n_.endswith('ers') else n_.lower() for n_, _, _ in KINDS])):
-        n_ = {x_: t_.count(x_) for x_ in names_}
+        n_ = {x_: t_.count(x_) + sum(t_.count(w_) for w_ in PLAIN_.get(x_, ())) for x_ in names_}
         if max(n_.values()) - min(n_.values()) > 1: bad(f'{rel_}: one {what_} is named more than another: {n_}')
-HOME_H1 = 'See what a community could receive from a large project'
+HOME_H1 = 'About the project'
 h1s_ = re.findall(r'<h1\b[^>]*>(.*?)</h1>', home_page, flags=re.S)
-if [squash_(re.sub(r'<[^>]+>', '', x_)) for x_ in h1s_] != [HOME_H1]: bad(f'index.html: the headline is {[squash_(re.sub(chr(60) + "[^>]+>", "", x_)) for x_ in h1s_]!r}; it reads "{HOME_H1}" (the design the founder approved on 17 December 2026)')
+if [squash_(re.sub(r'<[^>]+>', '', x_)) for x_ in h1s_] != [HOME_H1]: bad(f'index.html: the headline is {[squash_(re.sub(chr(60) + "[^>]+>", "", x_)) for x_ in h1s_]!r}; it reads "{HOME_H1}" (the layout the founder approved on 18 December 2026)')
 # The four figures on the page for sponsors each carry a link to where they come from.
 sponsors_page = (PUB / 'sponsors' / 'index.html').read_text(encoding='utf-8') if (PUB / 'sponsors' / 'index.html').is_file() else ''
 figs_ = re.findall(r'<li><b>(\d+)</b><a href="[^"]+"[^>]*>([^<]+)</a></li>', sponsors_page)
@@ -1099,7 +1110,8 @@ def text_pairs(t):
     return tokens(t, *P)
 def page_pairs(t):
     """The December 2026 design: words on a brand color, on the navy, on white paper. Measured at 4.5 to 1, WCAG 2.2 AA; the rest of the site keeps 7."""
-    P = [(f'a{n}-ink', f'a{n}') for n in (1, 2, 3, 4)] + [('st-ink', 'st'), ('deep-ink', 'deep'), ('page-ink', 'page'), ('hl-ink', 'hl'), ('hl-ink', 'gold-hover'), ('ink', 'pane'), ('bg', 'ink'), ('mast-ink', 'mast')]
+    P = [(f'a{n}-ink', f'a{n}') for n in (1, 2, 3, 4)] + [('st-ink', 'st'), ('deep-ink', 'deep'), ('page-ink', 'page'), ('hl-ink', 'hl'), ('hl-ink', 'gold-hover'), ('ink', 'pane'), ('bg', 'ink'), ('mast-ink', 'mast'),
+        ('hl', 'deep'), ('c3', 'deep'), ('c4', 'deep'), ('deep', 'deep-ink')]   # the colored words of the home page's sentence, and a choice that is pressed (18 December 2026)
     return tokens(t, *P)
 def mark_pairs(t):
     P = [('ctl', bg) for bg in ('bg', 'card', 'tray')] + [('focus-base', bg) for bg in ('bg', 'card', 'tray', 'tint')]
@@ -1118,7 +1130,7 @@ for tname_, t_ in THEME.items():
             c_ = ratio(fa_, fb_); lowest[floor_] = min(lowest[floor_], c_)
             if c_ < floor_: bad(f'{tname_}: {a_} on {b_} is {c_:.2f} to 1, under {floor_:g}')
 # Every name the two style sheets use is one the sheet gives; a name that is not given would show no color at all.
-for f_ in ('site.css', 'read.css'):
+for f_ in ('site.css', 'read.css', 'brief.css'):
     for n_ in sorted(set(re.findall(r'var\(--([\w-]+)', (ROOT / 'src' / 'assets' / f_).read_text(encoding='utf-8'))) - set(THEME['light']) - {'i', 'p', 'gut'}): bad(f'{f_} uses --{n_}, which no set names')
 # Every named #RRGGBB color is measured in some pair, or is listed here as a line that only separates; a new color cannot be added and used unchecked.
 DECOR = {f'c{n}' for n in range(1, 9)} | {'m-paused', 'm-ban', 'm-pending', 'm-none', 'm-pat', 'deep-line', 'rule', 'rule2', 'accent', 'focus-base', 'btn-line', 'tab-on'}   # the star's petals carry no meaning, and the map's colors are told apart by pattern and counted in the list beside it; accent and focus-base are measured as text and mark above; the rest only separate or underline
@@ -1306,7 +1318,7 @@ for rel_id, z in zlists.items():
     if not lead_ or not words_in(lead_.group(1)).startswith(f'Release {num_} of "{title_}", published on {day_}.'): bad(f'materials/{rel_id}: its opening line does not name its own release and date')
     for href_ in re.findall(r'href="([^"]*files/[^"]*)"', h_):
         if f'files/{rel_id}/' not in href_: bad(f'materials/{rel_id}: a link to another release\'s files: {href_}')
-if '<a class="btn" href="#states">Find your state</a>' not in home_html_ or not re.search(r'<a href="materials/(?:index\.html)?"(?: data-url="[^"]*")?>Open the model documents</a>', home_html_): bad('index.html: its button does not lead to the states, or the panel for counties and cities does not lead to Model documents')
+if not re.search(r'<a class="btn gold" href="\.\./materials/(?:index\.html)?"(?: data-url="[^"]*")?>Open the model documents</a>', home_html_): bad('about/index.html: its button does not lead to Model documents')
 # Every page but the home page and the not-found page is linked from another page.
 linked_pages = set()
 for q in pages:

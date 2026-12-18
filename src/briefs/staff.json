@@ -1,0 +1,86 @@
+{
+ "places": {
+  "florida": {
+   "name": "Florida",
+   "agree": "A development agreement, used only for impacts your study measures.",
+   "wait": [
+    "Check the hold",
+    "Rules stricter than today's are on hold until at least 1 October 2027. Settle that with your attorney before any notice."
+   ],
+   "adopt": "The set includes forms for the business impact estimate and a hearing calendar."
+  },
+  "georgia": {
+   "name": "Georgia",
+   "agree": "An agreement under the impact fee law, used only for impacts your study measures. Payments reach only facilities you've adopted an impact fee for.",
+   "wait": [
+    "Plan the notice",
+    "For a zoning change, newspaper notice runs 15 to 45 days before the hearing."
+   ],
+   "adopt": "The set includes a hearing calendar."
+  },
+  "south-carolina": {
+   "name": "South Carolina",
+   "agree": "An agreement used only for impacts your study measures. Whether you can make one with no impact fee in place is open.",
+   "wait": [
+    "Start with the planning commission",
+    "It reviews a zoning ordinance first. Then a hearing, and three readings by a county council, two by a city's."
+   ],
+   "adopt": "The set includes a hearing calendar."
+  }
+ },
+ "kinds": {
+  "automated-manufacturing": {
+   "many": "factories"
+  },
+  "data-centers": {
+   "many": "data centers"
+  },
+  "logistics": {
+   "many": "warehouses"
+  }
+ },
+ "questions": {
+  "florida": {
+   "automated-manufacturing": [
+    25,
+    20
+   ],
+   "data-centers": [
+    74,
+    52
+   ],
+   "logistics": [
+    50,
+    44
+   ]
+  },
+  "georgia": {
+   "automated-manufacturing": [
+    13,
+    9
+   ],
+   "data-centers": [
+    65,
+    59
+   ],
+   "logistics": [
+    54,
+    44
+   ]
+  },
+  "south-carolina": {
+   "automated-manufacturing": [
+    14,
+    8
+   ],
+   "data-centers": [
+    64,
+    58
+   ],
+   "logistics": [
+    68,
+    59
+   ]
+  }
+ }
+}

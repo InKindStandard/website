@@ -1,0 +1,117 @@
+{
+ "places": {
+  "florida": {
+   "name": "Florida",
+   "good": "A Florida not-for-profit corporation in good standing.",
+   "law": [
+    {
+     "t": "Incorporate before you sign",
+     "d": "Sign for a corporation you know doesn't exist yet, and you can be personally liable (s. 617.0204, Florida Statutes)."
+    },
+    {
+     "t": "Watch the lawyer-fee clause",
+     "d": "A clause that pays only your lawyer may be made to run both ways, so you could owe theirs (s. 57.105(7))."
+    },
+    {
+     "t": "If the project is sold",
+     "d": "Whether it binds a buyer who hasn't taken it on in writing isn't settled. It may not."
+    }
+   ]
+  },
+  "georgia": {
+   "name": "Georgia",
+   "good": "A Georgia nonprofit corporation the state hasn't dissolved.",
+   "law": [
+    {
+     "t": "Incorporate before you sign",
+     "d": "Sign for a corporation you know doesn't exist yet, and you're personally liable (O.C.G.A. § 14-3-204)."
+    },
+    {
+     "t": "Watch the lawyer-fee clause",
+     "d": "We found no state law that makes a one-way clause run both ways. What you sign is likely what you get."
+    },
+    {
+     "t": "If the project is sold",
+     "d": "Whether it binds a buyer who hasn't taken it on in writing isn't settled. It may not."
+    }
+   ]
+  },
+  "south-carolina": {
+   "name": "South Carolina",
+   "good": "A South Carolina nonprofit corporation the state hasn't dissolved.",
+   "law": [
+    {
+     "t": "Incorporate before you sign",
+     "d": "Sign for a corporation you know doesn't exist yet, and you're generally personally liable (S.C. Code § 33-31-204)."
+    },
+    {
+     "t": "Watch the lawyer-fee clause",
+     "d": "We found no state law that makes a one-way clause run both ways. What you sign is likely what you get."
+    },
+    {
+     "t": "If the project is sold",
+     "d": "Whether it binds a buyer who hasn't taken it on in writing isn't settled. It may not."
+    }
+   ]
+  }
+ },
+ "kinds": {
+  "automated-manufacturing": {
+   "noun": "a factory",
+   "host": "In our model, an existing nonprofit or public program receives the share of parts.",
+   "many": "factories",
+   "get": [
+    {
+     "t": "A share of what it makes",
+     "d": "Parts for nonprofit and public programs, if the plant makes parts to others' designs."
+    },
+    {
+     "t": "A child care center",
+     "d": "Rent-free space for an existing nonprofit provider."
+    },
+    {
+     "t": "Local hiring and apprenticeships",
+     "d": "Openings advertised here first."
+    }
+   ]
+  },
+  "data-centers": {
+   "noun": "a data center",
+   "host": "In our model, an existing one, like a college, runs the share of computing. Most groups can't.",
+   "many": "data centers",
+   "get": [
+    {
+     "t": "A share of the computing",
+     "d": "Computing time, or money in its place."
+    },
+    {
+     "t": "Backup power at community facilities",
+     "d": "With communications, for use in an outage."
+    },
+    {
+     "t": "Retired computers",
+     "d": "A named institution gets the first chance to buy them, at salvage value or less, once wiped."
+    }
+   ]
+  },
+  "logistics": {
+   "noun": "a warehouse",
+   "host": "In our model, an existing one, like a food bank, runs the share of storage. Most groups can't.",
+   "many": "warehouses",
+   "get": [
+    {
+     "t": "Emergency storage for food banks",
+     "d": "Space and loading bays in a declared emergency."
+    },
+    {
+     "t": "Local hiring and apprenticeships",
+     "d": "Openings advertised here first."
+    },
+    {
+     "t": "A yearly community payment",
+     "d": "Held for the community, spent on purposes the agreement names."
+    }
+   ]
+  }
+ }
+}

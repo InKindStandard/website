@@ -12,6 +12,7 @@ Known gaps: no county or city has adopted the model documents, no lawyer has rev
 |---|---|
 | `docs/` | The published site: plain HTML and CSS, a script, the fonts, and the files of each release the site hosts. GitHub Pages publishes this folder. |
 | `src/` | Each page's text, the one header and footer, the style sheet, the script, the logo, the fonts, and the lists the release pages are made from. |
+| `briefs.py` | Makes the briefings, one for each reader, state and kind of project, from `src/briefs/`. |
 | `build.py` | Joins the pages to the header and footer and writes `docs/`. It needs Python 3.10 or later and nothing else. |
 | `checks/` | The checks every change must pass before it is published. |
 | `tools/` | Helpers: two make a release's lists of documents, one saves the Screen's words, one writes the pages as plain text for anyone reviewing the words. |

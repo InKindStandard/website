@@ -15,6 +15,7 @@ The pages are written to a temporary folder first and put in place only when eve
 so an error in one page leaves docs/ as it was.
 """
 import filecmp, hashlib, html, json, pathlib, re, shutil, sys, tempfile, urllib.parse
+import briefs
 def _stopped(kind, value, tb, _here=str(pathlib.Path(__file__).resolve())):   # the file's path, kept: Python 3.13 removes __file__ before the hook runs
     """When the build refuses or breaks, say why in one plain line, not a traceback (the build check of candidate 4, C4-22)."""
     import traceback, os.path
@@ -90,11 +91,11 @@ def zenodo_list(name):
     return z
 # The menu, in the frame's order (frame v0.6, section 4). A page is listed here only once it is live. "@screen" is the Screen's own page,
 # at the address in src/screen.json ("Public records" in the menu). The reader links stand above the menu, and the footer has three lists.
-NAV = [('materials/', 'Model documents'), ('could-receive/', 'What communities could receive'), ('records/', 'Public records'), ('how-it-works/', 'How we work'), ('sponsors/', 'For sponsors')]   # the approved design of 17 December 2026; the rest of the menu is in the footer and in the phone menu. Before it: frame v0.6, section 4; the whole menu since the founder's request of 18 November 2026, 16:03
-READERS = [('governance/', 'Governance'), ('plans/', 'What comes next'), ('press/', 'Press'), ('contact/', 'Contact')]
+NAV = [('about/', 'About us')]   # everything about the project sits behind one link (the layout the founder approved on 18 December 2026); the rest is in the footer and the phone menu. Before it: the approved design of 17 December 2026; the rest of the menu is in the footer and in the phone menu. Before it: frame v0.6, section 4; the whole menu since the founder's request of 18 November 2026, 16:03
+READERS = [('materials/', 'Model documents'), ('could-receive/', 'What communities could receive'), ('records/', 'Public records'), ('how-it-works/', 'How we work'), ('funders/', 'For funders'), ('governance/', 'Governance'), ('plans/', 'What comes next'), ('press/', 'Press'), ('contact/', 'Contact')]
 FOOT = {'The work': [('materials/', 'Model documents'), ('could-receive/', 'What communities could receive'), ('records/', 'Public records')],
         'The project': [('how-it-works/', 'How we work'), ('governance/', 'Governance'), ('plans/', 'What comes next'), ('funding/', 'Who pays for the work'), ('updates/', 'Updates and corrections')],
-        'This site': [('sponsors/', 'For sponsors and funders'), ('press/', 'Press and citation'), ('contact/', 'Contact'), ('privacy/', 'Privacy statement'), ('accessibility/', 'Accessibility statement')]}
+        'This site': [('funders/', 'For funders'), ('press/', 'Press and citation'), ('contact/', 'Contact'), ('privacy/', 'Privacy statement'), ('accessibility/', 'Accessibility statement')]}
 KEYS = {'title', 'tab', 'path', 'description', 'updated', 'budget', 'ceiling', 'release', 'nav', 'theirs'}
 KEPT = {'files', 'CNAME'}
 # The byline appears once on the site: the first line of the home page's section "Who prepares this work", placed there
@@ -326,6 +327,7 @@ def place_word():
 
 def in_words(what, how):
     """The sentences that name every place, kind or set, or count them: by name up to six, by number after that. {{places:and}}, {{places:or}}, {{places:n}}, {{places:counted}}, and so on."""
+    if what == 'sets' and how == 'documents': return str(documents())
     if what == 'sets':
         return number(len(EDITIONS)) if how == 'n' else number(len(EDITIONS)).capitalize()
     if what == 'samples':
@@ -340,6 +342,7 @@ def in_words(what, how):
         if how == 'N': return number(n).capitalize()
         if how == 'one-or': return 'a large project' if many else listed((k['one'] for k in KINDS), 'or')
         return f'{n} kinds of project' if many else listed(k['many'] if how == 'many' else lower(k['name']) for k in KINDS)
+    if how == 'figure': return str(len(STATES))
     if how in ('one', 'One'): return place_word()[:-1] if how == 'one' else place_word()[:-1].capitalize()
     n, many, word = len(STATES), len(STATES) > CARDS, place_word()
     if how == 'n': return f'{number(n)} {word}'
@@ -496,6 +499,11 @@ def releases_list(root, index):
     return '<dl class="rels">' + ''.join(f'<dt>{a}</dt><dd>{b}</dd>' for a, b in days) + '</dl>'
 
 
+def documents():
+    """How many documents the current release holds: a county's text and its city edition count once."""
+    return sum(versions_in(k) for k, _, _ in EDITIONS)
+
+
 def big_numbers(root, index):
     """The same for every state and kind: what exists, in four figures, each with its source."""
     n = sum(versions_in(k) for k, _, _ in EDITIONS)
@@ -620,7 +628,12 @@ def county_map(root, index, slug):
             + '<div class="by-status">' + ''.join(f'<p><b>{t}:</b> {listed(sorted(c.removesuffix(" County") for c, s in st["counties"] if s == k))}.</p>' for k, t in STATUS_NAMES if by[k]) + '</div>')
 
 
-MAKERS = {'star': lambda r, i: star('petals'), 'star8': lambda r, i: star('petals', colored=True), 'state-cards': state_cards, 'state-lists': lambda r, i: state_doors(r, i, 'See the list'),
+def usa(root, index):
+    """The map of the states on the home page: the places covered and the next three."""
+    return (SRC / 'usa.inc').read_text(encoding='utf-8').split('-->\n', 1)[1].strip()
+
+
+MAKERS = {'usa': usa, 'picker': lambda r, i: briefs.picker(STATES), 'star': lambda r, i: star('petals'), 'star8': lambda r, i: star('petals', colored=True), 'state-cards': state_cards, 'state-lists': lambda r, i: state_doors(r, i, 'See the list'),
           'state-pages': lambda r, i: state_doors(r, i, 'Open the page'), 'share-cards': share_cards, 'places': places, 'samples': samples, 'pick-table': pick_table, 'set-table': set_table,
           'releases-list': releases_list, 'big-numbers': big_numbers, 'kind-rows': kind_rows, 'next': next_in_line, 'guide-kinds': guide_kinds, 'guide-states': guide_states, 'ledger-screen': ledger_screen,
           'editions-records': editions_records, 'releases': releases_table,
@@ -1054,9 +1067,9 @@ def render(meta, body, layout, local):
         kept = released(meta['theirs'].split())
         body = body.replace('{{theirs}}', STAND_IN)
     if '{{byline}}' in body:
-        assert path == '' and body.count('{{byline}}') == 1, f'{path!r}: the byline is placed once, on the home page only'
+        assert path == 'about/' and body.count('{{byline}}') == 1, f'{path!r}: the byline is placed once, on the About page only'
         body = body.replace('{{byline}}', unbroken(BYLINE))
-    body = reader_links(body, local)
+    body = reader_links(body.replace('{{root}}', root).replace('{{index}}', index), local)
     title = filled(meta['title'])
     fill = {
         'body': body,
@@ -1077,6 +1090,8 @@ def render(meta, body, layout, local):
     if path.startswith('read/'):   # the reader pages' own style sheet, after the site's
         out = out.replace('assets/site.css">', 'assets/site.css">\n<link rel="stylesheet" href="' + root + 'assets/read.css">', 1)
     out = print_addresses(out, path)
+    if path in ('', 'funders/') or path.startswith('briefings/'):   # these pages' own style sheet, after the site's
+        out = out.replace('assets/site.css">', 'assets/site.css">\n<link rel="stylesheet" href="' + root + 'assets/brief.css">', 1)
     if kept:
         assert out.count(STAND_IN) == 1, f'{path}: the released text is not placed once'
         out = out.replace(STAND_IN, kept)
@@ -1146,7 +1161,7 @@ def build(dest, local=False):
             target = new / path if path.endswith('.html') else new / path / 'index.html'
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(render(meta, body, layout, local), encoding='utf-8', newline='\n')
-        for made_pages in [place_pages(), edition_pages()] + [reader_pages(rel, local) for rel in HOSTED]:
+        for made_pages in [briefs.pages(release_json, STATES, CURRENT), place_pages(), edition_pages()] + [reader_pages(rel, local) for rel in HOSTED]:
             for meta, body in made_pages:
                 path = meta['path']
                 assert path not in seen, f'two pages at {path!r}'
