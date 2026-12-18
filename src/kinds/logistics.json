@@ -1,0 +1,29 @@
+{
+ "name": "Logistics",
+ "one": "a logistics facility",
+ "many": "logistics facilities",
+ "icon": "<path d=\"M2 6h12v11H2zM14 10h4.5L22 13.5V17h-8z\"/><circle cx=\"6.5\" cy=\"18.5\" r=\"2\"/><circle cx=\"17.5\" cy=\"18.5\" r=\"2\"/>",
+ "set": "logistics-manufacturing",
+ "part": "logistics",
+ "guide_suffix": ", Logistics",
+ "holds_in_words": "Standards, agreements and leases",
+ "edition_note": "",
+ "share": {
+  "name": "A share of storage and deliveries",
+  "line": "Space, delivery runs and loads, held in reserve each year for public and nonprofit recipients: food and other essential goods."
+ },
+ "documents": [
+  "Standards Ordinance",
+  "Procedure and Records Kit",
+  "Incentive Conditions Agreement",
+  "Development Agreement",
+  "Ground Lease",
+  "Community Benefits Agreement",
+  "Impact Study Outline",
+  "Plain Language Guide"
+ ],
+ "guide": [
+  "Distribution and delivery centers, cold storage, truck terminals and hazardous materials warehouses. Standards place a large facility in one of three tiers by floor area, and cover its distance from homes, its lighting and sound, its truck access, and restroom access for drivers.",
+  "There is no model impact fee ordinance. The floor-area figures are placeholders, and a few terms wait on a lawyer's advice. On public land, the lease may take rent in kind for emergency services and, if the county or city chooses, a yearly share of the storage for public and nonprofit recipients, but not on airport land. An agreement on incentives is included."
+ ]
+}

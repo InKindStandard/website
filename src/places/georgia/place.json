@@ -1,0 +1,16 @@
+{
+ "name": "Georgia",
+ "type": "state",
+ "words": {
+  "governments": "counties and cities"
+ },
+ "updated": "18 December 2026",
+ "description": "What a large project in Georgia could provide to communities, item by item, and where state law allows it, leaves it open or bars it.",
+ "guide_answers": [
+  "No state statute was found that says. The model documents put it on the county or city by their own terms.",
+  "An agreement under the impact fee law; Georgia has no development agreement act. In the data center set, its payments toward public facilities reach only categories with an adopted impact fee, and are credited against that fee",
+  "No such limit found",
+  "No, not even as a condition of an incentive"
+ ],
+ "law_line": "Georgia bars counties and cities from setting wage or benefit terms in their own rules, agreements, leases and incentives; a private agreement may carry them."
+}

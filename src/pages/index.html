@@ -1,7 +1,7 @@
 ---
 title: In-Kind Standard
 path:
-description: See what a community could receive from a large project: free records and model documents for counties and cities in Florida, Georgia and South Carolina.
+description: See what a community could receive from a large project: free records and model documents for counties and cities in {{places:and}}.
 updated: 18 December 2026
 budget: 640
 ceiling: 1600
@@ -10,25 +10,25 @@ ceiling: 1600
 {{make:star8}}
 <div>
 <h1>See what a community could receive from a large project</h1>
-<p>Free records and model documents for counties and cities in Florida, Georgia and South Carolina.</p>
-<a class="btn" href="#states">Find your state</a>
+<p>Free records and model documents for counties and cities in {{places:and}}.</p>
+<a class="btn" href="#states">Find your {{places:one}}</a>
 </div>
 </section>
 
 <section class="readers3" aria-label="Where to start">
-<div><h2>Residents</h2><p>Find your state, and see what a community there could receive.</p><a href="#states">Choose your state</a></div>
+<div><h2>Residents</h2><p>Find your {{places:one}}, and see what a community there could receive.</p><a href="#states">Choose your {{places:one}}</a></div>
 <div><h2>Counties and cities</h2><p>Take the text, fill the blanks and change the rest. It is free.</p><a href="materials/{{index}}">Open the model documents</a></div>
 <div><h2>Sponsors</h2><p>See who decides, who pays and what is still missing.</p><a href="sponsors/{{index}}">Review the project</a></div>
 </section>
 
 <section class="band cream" id="states">
-<h2>Choose your state</h2>
+<h2>Choose your {{places:one}}</h2>
 {{make:state-cards}}
 </section>
 
 <section class="band">
 <h2>What a community could receive: a share of what the project makes</h2>
-<p class="lead">One example for each kind of project. The model text is written in all three states.</p>
+<p class="lead">One example for each kind of project. The model text is written in all {{places:n}}.</p>
 {{make:share-cards}}
 <p class="after">None is promised. It takes an agreement that both sides sign, such as a private one between a developer and a community group. No study has set any amounts.</p>
 </section>
@@ -40,7 +40,7 @@ ceiling: 1600
 
 <section class="band dark real">
 <div class="top">
-<div><h2>This is the real text. The gold parts are yours to settle.</h2><p>One sample from each state, and from each kind of project.</p></div>
+<div><h2>This is the real text. The gold parts are yours to settle.</h2><p>{{samples:line}}</p></div>
 <a class="btn gold" href="materials/{{index}}">Open the model documents</a>
 </div>
 {{make:samples}}
@@ -50,9 +50,9 @@ ceiling: 1600
 <div>
 <h2>What's new</h2>
 <ul class="rows">
-<li><span class="when">{{published:2026.5/florida-data-centers}}</span><a href="materials/{{index}}">Release 2026.5</a><p>Six sets of model documents, for counties and cities in three states.</p></li>
-<li><span class="when">{{published:2026.5/florida-data-centers}}</span><a href="policies/{{index}}">Seven policies</a><p>How the project handles gifts, conflicts of interest, privacy and more. Drafts, published in full.</p></li>
-<li><span class="when">{{published:2026.5/florida-data-centers}}</span><a href="when-we-publish/{{index}}">When we publish</a><p>The dates of the project's regular publications, given in advance.</p></li>
+<li><span class="when">{{current:day}}</span><a href="materials/{{index}}">Release 2026.5</a><p>{{sets:N}} sets of model documents, for counties and cities in {{places:n}}.</p></li>
+<li><span class="when">{{current:day}}</span><a href="policies/{{index}}">Seven policies</a><p>How the project handles gifts, conflicts of interest, privacy and more. Drafts, published in full.</p></li>
+<li><span class="when">{{current:day}}</span><a href="when-we-publish/{{index}}">When we publish</a><p>The dates of the project's regular publications, given in advance.</p></li>
 </ul>
 </div>
 <div id="gaps">

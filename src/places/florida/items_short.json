@@ -1,0 +1,104 @@
+[
+ {
+  "screen_name": "Emergency power for county facilities",
+  "name": "Emergency power for county facilities",
+  "line": "Lights, cooling and radios at emergency facilities the county's study names, if the grid goes down for days.",
+  "places": "c"
+ },
+ {
+  "screen_name": "Dark fiber to schools, colleges and clinics",
+  "name": "Dark fiber to schools, colleges and clinics",
+  "line": "For a school, college or clinic near the route. Not internet service to homes.",
+  "places": "p"
+ },
+ {
+  "screen_name": "Civic Compute Allocation",
+  "name": "Civic Compute Allocation",
+  "line": "Computing time, hosted by an institution that already runs computing.",
+  "places": "pl"
+ },
+ {
+  "screen_name": "Right to take recovered heat",
+  "name": "Recovered heat",
+  "line": "Little on day one. It could help if a heat user moves in close by.",
+  "places": "p"
+ },
+ {
+  "screen_name": "Waste heat for a community greenhouse",
+  "name": "Heat for a community greenhouse",
+  "line": "Locally grown produce or seedlings, and possibly jobs or training.",
+  "places": "p"
+ },
+ {
+  "screen_name": "Descendant access to a burial ground on the site",
+  "name": "Access to a burial ground on the site",
+  "line": "For relatives, at set hours or at other times with notice.",
+  "places": "p"
+ },
+ {
+  "screen_name": "Public access to a historic resource on the site",
+  "name": "Visits to a historic place on the site",
+  "line": "Set days to see a historic building, site or landscape.",
+  "places": "p"
+ },
+ {
+  "screen_name": "Shade trees beyond the tree code",
+  "name": "Shade trees beyond the tree code",
+  "line": "Shadier, cooler schoolyards and community grounds.",
+  "places": "p"
+ },
+ {
+  "screen_name": "Invasive plant control on neighboring public conservation land",
+  "name": "Invasive plant control on public conservation land",
+  "line": "More of a neighboring preserve treated each year.",
+  "places": "p"
+ },
+ {
+  "screen_name": "Habitat restoration beyond required mitigation",
+  "name": "Habitat restoration beyond required mitigation",
+  "line": "Damaged wetlands or woods restored, then protected.",
+  "places": "p"
+ },
+ {
+  "screen_name": "Backup power and communications at schools and community facilities",
+  "name": "Backup power at schools and community facilities",
+  "line": "Power for critical needs, for a set time during an outage.",
+  "places": "p"
+ },
+ {
+  "screen_name": "Efficiency and storm hardening of public buildings",
+  "name": "Stronger public buildings",
+  "line": "A school or other public building better protected from storms, and cheaper to run.",
+  "places": "p"
+ },
+ {
+  "screen_name": "Site, power and data line for public environmental sensors",
+  "name": "A site for public environmental sensors",
+  "line": "Rain, flood, weather or air readings open to the public.",
+  "places": "p"
+ },
+ {
+  "screen_name": "Harvested stormwater for irrigation",
+  "name": "Stormwater for irrigation",
+  "line": "A school field or park watered from the project's pond.",
+  "places": "pb"
+ },
+ {
+  "screen_name": "Fire break and burn-crew access next to a preserve",
+  "name": "Fire breaks beside a preserve",
+  "line": "Burns stay on schedule, which lowers the risk of a large wildfire nearby.",
+  "places": "p"
+ },
+ {
+  "screen_name": "Conservation easement beyond required buffers",
+  "name": "Land conserved beyond required buffers",
+  "line": "Woods, wetlands or fields near the site kept undeveloped.",
+  "places": "p"
+ },
+ {
+  "screen_name": "Free space and connections for a nonprofit internet exchange",
+  "name": "Space for a nonprofit internet exchange",
+  "line": "Local traffic can stay local, which can lower networks' costs.",
+  "places": "p"
+ }
+]

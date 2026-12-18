@@ -33,12 +33,36 @@ CURRENT = '2026.5'   # the release the pages show as current; a new release chan
 # release and its own key, "2026.5/florida-data-centers": its files are in docs/files/2026.5/florida-data-centers/, its data in src/releases/2026.5/. Release 2026.4 has none and keeps its
 # name and every address. The order is the frame's (17 December 2026, section 3): states, then kinds of project, each in alphabetical order, so that no state or kind is put first.
 EDITIONED = ['2026.5']   # every release with editions that this site hosts; a new one is added here and stays here, so that the older ones keep their pages when CURRENT moves on
-ALL_EDITIONS = [(f'{r}/{s.lower().replace(" ", "-")}-{k}', s, name) for r in EDITIONED for s in ('Florida', 'Georgia', 'South Carolina')
-            for k, name in (('logistics-manufacturing', 'automated manufacturing and logistics'), ('data-centers', 'data centers'))]
+
+
+def data_of(*parts):
+    """One of the data files under src/."""
+    return json.loads(SRC.joinpath(*parts).read_text(encoding='utf-8'))
+
+
+# Every place and every kind of project the site knows, from files alone (the founder's approval of 18 December 2026): a folder in src/places/ for each place, a file in src/kinds/ for each kind.
+# Adding one adds files and changes no code. A place or kind is shown only once the current release holds a set for it. Always in alphabetical order by name.
+ALL_PLACES = sorted(((d.name, data_of('places', d.name, 'place.json')) for d in (SRC / 'places').iterdir() if d.is_dir()), key=lambda x: x[1]['name'])
+ALL_KINDS = sorted(({'key': f.stem, **data_of('kinds', f.name)} for f in (SRC / 'kinds').glob('*.json') if f.stem != 'documents'), key=lambda k: k['name'])
+
+
+def lower(name):
+    return name[0].lower() + name[1:]
+
+
+def listed(names, word='and'):
+    names = list(names)
+    return names[0] if len(names) == 1 else ', '.join(names[:-1]) + f' {word} {names[-1]}'
+
+
+SETS = {}   # each set of documents and the kinds of project it serves: some kinds share one
+for k_ in ALL_KINDS: SETS.setdefault(k_['set'], []).append(k_)
+ALL_EDITIONS = [(f'{r}/{key}-{s}', p['name'], listed(lower(k['name']) for k in ks)) for r in EDITIONED for key, p in ALL_PLACES for s, ks in SETS.items()
+                if (SRC / 'releases' / r / f'{key}-{s}.json').is_file()]
 EDITIONS = [x for x in ALL_EDITIONS if x[0].startswith(CURRENT + '/')]   # the current release's
 EDITION = {key: (state, kinds) for key, state, kinds in ALL_EDITIONS}
 HOSTED = ['2026.4'] + [key for key, _, _ in ALL_EDITIONS]   # every release or edition whose files this site hosts, each with a page and reading pages
-REL = r'\d{4}\.\d+(?:/[a-z-]+)?'   # how a release, or an edition of one, is named in a placeholder or an address
+REL = r'\d{4}\.\d+(?:/[a-z0-9-]+)?'   # how a release, or an edition of one, is named in a placeholder or an address
 
 
 def release_name(rel):
@@ -181,18 +205,15 @@ def versioned(data):
     return [d for d in data['instruments'] + data['guide'] if d['version']]
 
 
-def guide_name(rel, kind=''):
+def guide_name(rel, kind=None):
     """The file of an edition's Plain Language Guide; where the edition has one for each kind of project, the kind's."""
-    want = 'Plain Language Guide' + {'': '', 'logistics': ', Logistics', 'manufacturing': ', Automated Manufacturing'}[kind]
+    want = 'Plain Language Guide' + (kind['guide_suffix'] if kind else '')
     return next(d['files'][0]['file'] for d in release_json(rel)['guide'] if d['name'] == want)
 
 
-def guide_links(root, index):
-    """The three states' full guides for one kind of project."""
-    def make(kind):
-        ed = 'data-centers' if not kind else 'logistics-manufacturing'
-        return ' · '.join(f'<a href="{root}files/{k}/guide/{guide_name(k, kind)}">{s}<span class="vh">: {dict(manufacturing="automated manufacturing", logistics="logistics").get(kind, "data centers")}</span></a>' for k, s, _ in EDITIONS if k.endswith(ed))
-    return make
+def guide_links(root, index, kind):
+    """Every place's full guide for one kind of project."""
+    return ' · '.join(f'<a href="{root}files/{k}/guide/{guide_name(k, kind)}">{s}<span class="vh">: {lower(kind["name"])}</span></a>' for k, s in ((set_key(s, kind), s) for s, _ in STATES) if k)
 
 
 def versions_in(rel):
@@ -205,42 +226,11 @@ def edition_link(root, index, key, text, anchor='', more=''):
     return f'<a href="{root}materials/{key}/{index}{anchor}">{html.escape(text)}' + (f'<span class="vh">{html.escape(more)}</span>' if more else '') + '</a>'
 
 
-def home_release(root, index):
-    """The release card in the opening: the six editions by state, from the saved data."""
-    e = html.escape
-    early = sorted(earlier_json(), key=lambda r: r['published'])
-    rows = []
-    for state in dict.fromkeys(s for _, s, _ in EDITIONS):
-        links = ' · '.join(edition_link(root, index, k, name[0].upper() + name[1:], more=f', {state}') for k, s, name in EDITIONS if s == state)
-        rows.append(f'<dt>{state}</dt><dd>{links}</dd>')
-    earlier = ', '.join(f'{e(r["release"])} ({day_short(r["published"])})' for r in early)
-    return ('<article class="release rise" aria-labelledby="rel-title">\n'
-            f'<div class="release-top"><span class="pill p-pub">Published</span><span class="mono muted">Release {CURRENT} · {current_day()}</span></div>\n'
-            '<div class="release-body">\n'
-            '<h2 id="rel-title" class="h3">Six sets of model documents, for counties and cities</h2>\n<dl class="facts">\n'
-            + '\n'.join(rows) + f'\n<dt>Earlier</dt><dd>{earlier}</dd>\n</dl>\n'
-            '<p class="small muted">Not legal advice. <span class="theirs">No county or city has adopted the model documents, and no lawyer has reviewed them.</span></p>\n'
-            f'<div class="actions"><a class="btn" href="{root}materials/{index}">Open Release {CURRENT}</a>'
-            f'<a class="btn btn-2" href="{root}guide/{index}">Plain Language Guide</a></div>\n</div>\n</article>')
-
-
 def current_day():
     """The day the current release was published: the same for its six editions."""
     days = {published(k) for k, _, _ in EDITIONS}
     assert len(days) == 1, f'Release {CURRENT}: its editions have different dates'
     return days.pop()
-
-
-def editions_table(root, index):
-    """Three states by three kinds of project, each cell a link. Logistics and automated manufacturing share an edition, so two cells of a row lead to one page, each at its own heading."""
-    rows = []
-    for state in dict.fromkeys(s for _, s, _ in EDITIONS):
-        lm, dc = (next(k for k, s, n in EDITIONS if s == state and n.startswith(x)) for x in ('automated', 'data'))
-        rows.append(f'<tr><td><span class="what">{state}</span></td>'
-                    f'<td>{edition_link(root, index, lm, f"Automated manufacturing, {state}", "#manufacturing")}<span class="note">Agreements and leases; no standards ordinance</span></td>'
-                    f'<td>{edition_link(root, index, dc, f"Data centers, {state}")}</td><td>{edition_link(root, index, lm, f"Logistics, {state}", "#logistics")}</td></tr>')
-    return ('<div class="scroll"><table class="ledger"><thead><tr><th scope="col">State</th><th scope="col">Automated manufacturing</th><th scope="col">Data centers</th><th scope="col">Logistics</th></tr></thead>'
-            f'<tbody>{"".join(rows)}</tbody></table></div>')
 
 
 def editions_records(root, index):
@@ -310,25 +300,6 @@ def item_card(it, page=False):
             + (f'<div class="meta">{"".join(meta)}</div>' if meta else '') + '</article>')
 
 
-def home_items(root, index):
-    return '\n'.join(['<div class="items">'] + [item_card(it) for it in saved_screen()['items']] + ['</div>'])
-
-
-def home_numbers(root, index):
-    early = earlier_json()
-    days = sorted([r['published'] for r in early] + [published_iso(EDITIONS[0][0])])
-
-    def fig(n, label, small, href):
-        return (f'<div class="num"><span class="fig" data-count="{n}"><span class="fig-n" aria-hidden="true">{n}</span><span class="vh">{n}</span></span>'
-                f'<p><a href="{href}">{label}</a></p><small>{small}</small></div>')
-    return '<div class="nums-grid">\n' + '\n'.join([
-        fig(len(early) + 1, 'releases published', f'{day_short(days[0])} to {current_day()}', f'{root}materials/{index}#releases'),
-        fig(sum(versions_in(k) for k, _, _ in EDITIONS), f'documents in Release {CURRENT}, in six editions', current_day(), f'{root}materials/{index}#editions'),
-        fig(len({s for _, s, _ in EDITIONS}), 'states: Florida, Georgia and South Carolina', f'Release {CURRENT}, {current_day()}', f'{root}materials/{index}#editions'),
-        fig(3, 'kinds of project: automated manufacturing, data centers and logistics', f'Release {CURRENT}, {current_day()}', f'{root}guide/{index}'),
-    ]) + '\n</div>'
-
-
 def published_iso(release):
     zen = zenodo_list(release)
     days = {r['published'] for r in zen['records'].values()}
@@ -366,7 +337,7 @@ def md_blocks(lines):
 def guide_steps(root, index):
     """The eight steps of the Plain Language Guide's section 2, in the Guide's own words (frame v0.6, section 6.2): step 1 open,
     each other step behind the browser's own disclosure control, so that it works without scripts."""
-    rel = f'{CURRENT}/florida-data-centers'
+    rel = next(f'{CURRENT}/{k}-{p["steps"]}' for k, p in ALL_PLACES if p.get('steps'))
     g = (PUB / 'files' / rel / 'guide' / guide_name(rel)).read_text(encoding='utf-8')
     sec = g[g.index('## 2. The instruments, in the order a county would use them'):g.index('### The two methodology tests')]
     parts = re.split(r'(?m)^### ', sec)[1:]
@@ -396,27 +367,12 @@ def guide_steps(root, index):
 NUMWORD = {1: 'One', 2: 'Two', 3: 'Three', 4: 'Four', 5: 'Five', 6: 'Six', 7: 'Seven', 8: 'Eight', 9: 'Nine'}
 
 
-def home_items_heading(root, index):
-    s = saved_screen()
-    return f'<h3>{NUMWORD[len(s["items"])]} of the {sum(len(i) for _, i in cr_allowed())} items allowed on the public record</h3>'
-
-
 PASSING = ('Works', 'Works with a condition', 'Fits provisionally')   # the Screen's labels for an item that passes its test (in its source, "Passes" and "Passes with proviso"); Home's line on its cards says all of them pass
 
 
-def home_items_note(root, index):
-    """The project says that it chose the cards, that all of them pass the In-Kind test, and that they are examples, not a ranking (run 19, M1; run 22; run 24;
-    decision sheet 16, S3 C and S6 A). "The In-Kind test" is the Screen's own name for the test its labels report."""
-    items = saved_screen()['items']
-    other = [i['name'] for i in items if i['verdict'] not in PASSING]
-    if other:
-        sys.exit(f'src/screen_saved.json: Home says that all its items pass the In-Kind test, and "{other[0]}" does not; the line in build.py (home_items_note) changes only with the founder\'s answer (decision sheet 16, S3)')
-    return f'<p>This project chose these {NUMWORD[len(items)].lower()}, all of which pass the In-Kind test, as examples, not a ranking.</p>'
-
-
 def state_items(key, settled):
-    """One state's options, from src/state_items.json: those its law allows in at least one place, or those whose every place is still an open question."""
-    s = json.loads((SRC / 'state_items.json').read_text(encoding='utf-8'))['states'][key]; e = html.escape
+    """One place's options, from its items.json: those its law allows in at least one place, or those whose every place is still an open question."""
+    s = data_of('places', key, 'items.json'); e = html.escape
     rows = [i for i in s['items'] if bool(i['allowed']) == settled]
     heads = ['Item'] + (['Allowed through'] if settled else []) + ['Not settled', 'Barred by law as']
     cells = lambda i: ''.join(f'<td class="theirs">{e(i[k]) or "&#8203;"}</td>' for k in (('allowed',) if settled else ()) + ('open', 'barred'))
@@ -428,13 +384,6 @@ def home_labels(root, index):
     """The Screen's own lines on what passing its test means, with a link to its explanation of the labels (run 19, S1; frame v0.6, section 6.1)."""
     s = saved_screen(); lg = s['legend']; e = html.escape
     return f'<p class="labels theirs">{e(lg["passing"])} <a href="{e(s["source"]["page"])}#{lg["anchor"]}">{e(lg["heading"])}</a></p>'
-
-
-def home_law_line(root, index):
-    """The count, which is this page's own, and then the State-law label and its line as the Screen words them (run 19, S2)."""
-    s = saved_screen(); lg = s['legend']['state_law']; e = html.escape
-    return (f'<p class="law">{s["counts"]["state_law_does_not_allow"]} of the {s["counts"]["items"]} items are labeled '
-            f'<span class="vd no theirs">{e(lg["label"])}</span> <span class="theirs">{e(lg["line"])}</span></p>')
 
 
 def releases_heading(root, index):
@@ -462,11 +411,6 @@ def ledger_screen(root, index):
     return f'<span class="theirs">{html.escape(ver)}</span>'
 
 
-def home_all_link(root, index):
-    """Home's link to the page with every item (frame v0.6, section 5, row 2). The number is the Screen's count, not typed."""
-    return f'<a class="btn btn-2" href="{root}could-receive/{index}">All {sum(len(i) for _, i in cr_allowed())} allowed items</a>'
-
-
 # The page What communities could receive (frame v0.6, sections 4 and 6.1; decision sheet 17, T4): the Screen's words as saved by tools/save_screen_words.py
 # under the key "page" of src/screen_saved.json, in the Screen's own order. The check holds every quoted word to that copy.
 def cr_page():
@@ -480,29 +424,11 @@ def cr_caution(root, index):
     return f'<p class="muted read theirs">{html.escape(cr_page()["caution"])}</p>'
 
 
-def cr_standards(root, index):
-    """The standards every project must meet, by their names, as the Screen opens its list of them; the full text of each is on the Screen and in the model documents."""
-    s = saved_screen(); st = cr_page()['standards']; e = html.escape
-    first, rest = st['lead'].split('. ', 1)
-    if first + '.' != s['county_line']:
-        sys.exit('src/screen_saved.json: the standards\' paragraph no longer opens with the county line')
-    return (f'<p class="eyebrow theirs">{e(st["summary"])}</p><h2 class="theirs">{e(first)}.</h2><p class="lead theirs">{e(rest)}</p>'
-            '<ul>' + ''.join(f'<li class="theirs">{e(n)}</li>' for n in st['names']) + '</ul>'
-            f'<p class="theirs">{e(st["numbers"])}</p><p class="muted theirs">{e(st["evidence"])}</p>'
-            f'<p><a href="{e(s["source"]["page"])}">Each standard in full, on the public record</a></p>')
-
-
 def cr_allowed():
     """The items the page shows: those that pass the In-Kind test, in the Screen's group of drafted items and in its other items allowed (the founder's request of
     18 November 2026, 16:03: the page shows what is allowed; what was set aside, what fails and what State law does not allow are left to the Screen)."""
     g = cr_page()['groups']
     return [(g[0]['title'], [i for i in g[0]['items'] if i['verdict'] in PASSING]), ('Other items allowed', [i for i in g[2]['items'] if i['verdict'] in PASSING])]
-
-
-def cr_jump(root, index):
-    e = html.escape
-    links = [(f'#g{n}', t, len(i)) for n, (t, i) in enumerate(cr_allowed(), 1)]
-    return '<ul>' + ''.join(f'<li><a href="{h}"><span class="theirs">{e(t)}</span> ({c})</a></li>' for h, t, c in links) + '</ul>'
 
 
 def cr_groups(root, index):
@@ -515,17 +441,6 @@ def cr_groups(root, index):
     return '\n'.join(out)
 
 
-def cr_law(root, index):
-    L = cr_page()['law']; e = html.escape
-    out = [f'<h2 class="theirs">{e(L["title"])}</h2><p class="read theirs">{e(L["intro"])}</p><p class="read theirs">{e(L["describes"])}</p>']   # the record's count line counts across its project types, so it is left out (run 26, Should fix 8)
-    out.append('<div class="card">')   # one card for both groups, so that the short one does not stand as a tall empty box beside the long one
-    for g, cls in zip(L['groups'], ('no', 'na')):
-        out.append(f'<h3><span class="vd {cls} theirs">{e(g["title"])}</span> ({g["count"]})</h3><p class="muted theirs">{e(g["note"])}</p><ul>'
-                   + ''.join(f'<li><p class="theirs"><strong>{e(i["name"])}</strong></p>' + (f'<p class="theirs">{e(i["would"])}</p>' if i['would'] else '') + '</li>' for i in g['items'])
-                   + '</ul>')
-    return '\n'.join(out + ['</div>', f'<p><a href="{e(saved_screen()["source"]["page"])}">The details of each, on the public record</a></p>'])
-
-
 def cr_not(root, index):
     s = saved_screen(); n = cr_page()['not_this']; e = html.escape
     d = cr_page()['descriptions']
@@ -535,12 +450,50 @@ def cr_not(root, index):
 
 # The design of December 2026 (the founder's approval of 17 December 2026): the pieces its pages share. No state and no kind of project leads: states, then kinds, each in alphabetical order.
 PETAL = 'M62.27 -163.35L0 -320.97L-62.27 -163.35L-8.65 -27.64L0 -46.18L8.65 -27.64Z'   # one petal of the mark, as in the brand kit
-KINDS = [('Automated manufacturing', 'FACTORY', '#manufacturing'), ('Data centers', 'CHIP', ''), ('Logistics', 'TRUCK', '#logistics')]
-STATES = [(s, s.lower().replace(' ', '-')) for s in dict.fromkeys(s for _, s, _ in EDITIONS)]
+STATES = [(p['name'], key) for key, p in ALL_PLACES if any(s == p['name'] for _, s, _ in EDITIONS)]   # the places the current release covers
+KINDS = [k for k in ALL_KINDS if any(e.endswith('-' + k['set']) for e, _, _ in EDITIONS)]
+PLACE = dict(ALL_PLACES)
+CARDS, TILES = 6, 20   # how many places are shown as cards, and then as small tiles; above that, a list by name (the founder's approval of 18 December 2026)
+SMALL = ('no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine')
 
 
-def shapes():
-    return json.loads((SRC / 'shapes.json').read_text(encoding='utf-8'))
+def number(n):
+    return SMALL[n] if n < len(SMALL) else str(n)
+
+
+def place_word():
+    return 'states' if all(PLACE[k]['type'] == 'state' for _, k in STATES) else 'places'
+
+
+def in_words(what, how):
+    """The sentences that name every place, kind or set, or count them: by name up to six, by number after that. {{places:and}}, {{places:or}}, {{places:n}}, {{places:counted}}, and so on."""
+    if what == 'sets':
+        return number(len(EDITIONS)) if how == 'n' else number(len(EDITIONS)).capitalize()
+    if what == 'samples':
+        return f'One sample from each {place_word()[:-1]}, and from each kind of project.' if len(STATES) == len(KINDS) == 3 else f'Three samples. Each release shows the next three {place_word()}, in alphabetical order.'
+    if what == 'kinds' and how == 'shared':   # which kinds share a set of documents, and whether they do in every place
+        share = [ks for ks in SETS.values() if len(ks) > 1 and all(k in KINDS for k in ks)]
+        everywhere = lambda ks: f' in each {place_word()[:-1]}' if all(set_key(s, ks[0]) for s, _ in STATES) else ''
+        return ' '.join(f'{ks[0]["name"]} and {listed(lower(k["name"]) for k in ks[1:])} share one set{everywhere(ks)}.' for ks in share)
+    if what == 'kinds':
+        n, many = len(KINDS), len(KINDS) > CARDS
+        if how == 'n': return number(n)
+        if how == 'N': return number(n).capitalize()
+        if how == 'one-or': return 'a large project' if many else listed((k['one'] for k in KINDS), 'or')
+        return f'{n} kinds of project' if many else listed(k['many'] if how == 'many' else lower(k['name']) for k in KINDS)
+    if how in ('one', 'One'): return place_word()[:-1] if how == 'one' else place_word()[:-1].capitalize()
+    n, many, word = len(STATES), len(STATES) > CARDS, place_word()
+    if how == 'n': return f'{number(n)} {word}'
+    if how in ('and', 'or'): return (f'{n} {word}' if how == 'and' else f'any of {n} {word}') if many else listed((s for s, _ in STATES), how)
+    return f'{number(n)} {word}' + ('' if many else f': {listed(s for s, _ in STATES)}' if how == 'counted' else f' ({listed(s for s, _ in STATES)})')
+
+
+def filled(text):
+    return re.sub(r'\{\{(places|kinds|sets|samples):([\w-]+)\}\}', lambda m: in_words(m.group(1), m.group(2)), text)
+
+
+def outline(slug):
+    return data_of('places', slug, 'outline.json')
 
 
 def star(cls, colored=False):
@@ -549,42 +502,85 @@ def star(cls, colored=False):
         f'<path{f""" class="c{i + 1}" """.rstrip() if colored else ""} d="{PETAL}" transform="rotate({i * 45})"/>' for i in range(8)) + '</svg>'
 
 
-def state_shape(slug):
-    s = shapes()['states'][slug]
+def state_shape(slug, small=False):
+    s = outline(slug)
+    if small:
+        box = ' '.join(str(round(float(n) / TILE_STEP, 1)) for n in s['box'].split())
+        return f'<svg class="shape" viewBox="{box}" aria-hidden="true" focusable="false"><path d="{"".join(light(p) for p in s["paths"])}"/></svg>'
     return f'<svg class="shape" viewBox="{s["box"]}" aria-hidden="true" focusable="false"><path d="{"".join(s["paths"])}"/></svg>'
 
 
+TILE_STEP = 8   # a small tile's map is drawn on a grid of eighths, about a pixel at that size
+
+
+def light(path):
+    """A county's outline for a small tile, on the coarse grid and in short steps from corner to corner. Neighbors share corners, so they still meet. Keeps a page of many places quick to load."""
+    out = []
+    for ring in re.findall(r'M([^MZ]*)Z', path):
+        at = [tuple(round(float(n) / TILE_STEP) for n in c.split(',')) for c in ring.split('L')]
+        at = [c for i, c in enumerate(at) if i == 0 or c != at[i - 1]]
+        if at[-1] == at[0]: at = at[:-1]
+        if len(at) > 2: out.append(f'M{at[0][0]},{at[0][1]}l' + ' '.join(f'{x - a},{y - c}' for (a, c), (x, y) in zip(at, at[1:])).replace(' -', '-').replace(',-', '-') + 'z')
+    return ''.join(out)
+
+
 def set_key(state, kind):
-    want = 'data' if kind == 'Data centers' else 'automated'
-    return next(k for k, s, n in EDITIONS if s == state and n.startswith(want))
+    """The set a place has for a kind of project, or nothing where it has none yet."""
+    key = next(k for s, k in STATES if s == state)
+    return next((e for e, s, _ in EDITIONS if s == state and e == f'{CURRENT}/{key}-{kind["set"]}'), None)
 
 
-def set_link(root, index, state, kind, anchor, text=None, cls=''):
-    """A link to one state's set for one kind of project. Automated manufacturing and logistics share a set, each at its own heading."""
-    say = text or kind
-    more = f', {state}' if not text else f': {kind}, {state}'
-    return f'<a{f""" class="{cls}" """.rstrip() if cls else ""} href="{root}materials/{set_key(state, kind)}/{index}{anchor}">{say}<span class="vh">{more}</span></a>'
+def kinds_in(state):
+    return [k for k in KINDS if set_key(state, k)]
+
+
+def part_of(kind):
+    return '#' + kind['part'] if kind['part'] else ''
+
+
+def set_link(root, index, state, kind, text=None):
+    """A link to one place's set for one kind of project. Kinds that share a set are each at their own heading."""
+    more = f', {state}' if not text else f': {kind["name"]}, {state}'
+    return f'<a href="{root}materials/{set_key(state, kind)}/{index}{part_of(kind)}">{text or kind["name"]}<span class="vh">{more}</span></a>'
+
+
+def place_list(root, index):
+    return '<ul class="names">' + ''.join(f'<li><a href="{root}could-receive/{slug}/{index}">{state}</a></li>' for state, slug in STATES) + '</ul>'
+
+
+def place_tiles(root, index, say):
+    return '<div class="g3 tiles">' + '\n'.join(
+        f'<a class="pane tile" href="{root}could-receive/{slug}/{index}">{state_shape(slug, small=True)}<b>{state}</b><span>{say(state)}</span></a>' for state, slug in STATES) + '</div>'
+
+
+def count_of_kinds(state):
+    n = len(kinds_in(state))
+    return f'{n} kind{"" if n == 1 else "s"} of project'
 
 
 def state_cards(root, index):
-    return '<div class="g3">' + '\n'.join(
-        f'<div class="pane">{state_shape(slug)}<h3>{state}</h3>' + ''.join(set_link(root, index, state, k, a) for k, _, a in KINDS)
+    """Every place at one size, in alphabetical order: cards up to six, small tiles up to twenty, then a list by name."""
+    if len(STATES) > TILES: return place_list(root, index)
+    if len(STATES) > CARDS or len(KINDS) > CARDS: return place_tiles(root, index, count_of_kinds)
+    return f'<div class="g3{" by2" if len(STATES) == 4 else ""}">' + '\n'.join(
+        f'<div class="pane">{state_shape(slug)}<h3>{state}</h3>' + ''.join(set_link(root, index, state, k) for k in kinds_in(state))
         + f'<a class="last" href="{root}could-receive/{slug}/{index}">What a community could receive<span class="vh"> in {state}</span></a></div>' for state, slug in STATES) + '</div>'
 
 
 def state_doors(root, index, word):
-    return '<div class="g3 doors">' + '\n'.join(
+    if len(STATES) > TILES: return place_list(root, index)
+    if len(STATES) > CARDS: return place_tiles(root, index, lambda s: word)
+    return f'<div class="g3{" by2" if len(STATES) == 4 else ""} doors">' + '\n'.join(
         f'<a class="pane" href="{root}could-receive/{slug}/{index}">{state_shape(slug)}<b>{state}</b><span>{word}</span></a>' for state, slug in STATES) + '</div>'
 
 
-SHARES = [('A share of the plant\'s capacity', 'Held in reserve each year for public and nonprofit recipients: food, other essential goods, or parts for their own programs.'),
-          ('A share of the computing', 'For residents, schools, libraries, researchers, nonprofits and small businesses, hosted by an institution that already runs computing. Or money in its place.'),
-          ('A share of storage and deliveries', 'Space, delivery runs and loads, held in reserve each year for public and nonprofit recipients: food and other essential goods.')]
-
-
 def share_cards(root, index):
-    """One example for each kind of project. The model text for each is in all three states' sets (the note to the Core of 17 December 2026)."""
-    return '<ul class="g3 share">' + '\n'.join(f'<li>{icon(ic)}<em>{k}</em><h3>{a}</h3><p>{b}</p></li>' for (k, ic, _), (a, b) in zip(KINDS, SHARES)) + '</ul>'
+    """One example for each kind of project, from the kind's own file. The model text for each is in every place's set (the note to the Core of 17 December 2026)."""
+    return '<ul class="g3 share">' + '\n'.join(f'<li>{kind_icon(k)}<em>{k["name"]}</em><h3>{k["share"]["name"]}</h3><p>{k["share"]["line"]}</p></li>' for k in KINDS if k.get('share')) + '</ul>'
+
+
+def kind_icon(kind):
+    return f'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">{kind["icon"]}</svg>'
 
 
 PLACES = [('STD', 'Standards', 'Rules every project must meet. Never traded for anything.'), ('ITEM', 'Fee or agreement', 'Pays for an impact that the county\'s own study measures.'),
@@ -595,18 +591,10 @@ def places(root, index):
     return '<ul class="places">' + '\n'.join(f'<li><span>{icon(k)}</span><h3>{a}</h3><p>{b}</p></li>' for k, a, b in PLACES) + '</ul>'
 
 
-# One passage from each state and each kind of project, cut from the hosted files word for word: the file, its heading, its first words and its last.
-SAMPLES = [('Model Data Center Standards Ordinance, Florida', 'florida-data-centers/instruments/Model_Data_Center_Standards_Ordinance_v3_16_clean.txt', 'Sec. 10(a) Testing hours.',
-            'Except during an Emergency, no standby or emergency generator, turbine, or engine at a Covered Facility shall be operated,', 'excluding holidays on which County offices are closed.'),
-           ('Model Ground Lease, Logistics Edition, Georgia', 'georgia-logistics-manufacturing/instruments/Model_Ground_Lease_Logistics_Edition_Georgia_v0_16.md', 'Section 4.7A Standing Share.',
-            'Where the Board elects it in the minimum lease terms of the solicitation, the Tenant shall deliver,', 'states, on its terms.'),
-           ('Model Community Benefits Agreement, Manufacturing Edition, South Carolina', 'south-carolina-logistics-manufacturing/instruments/Model_Community_Benefits_Agreement_Manufacturing_Edition_South_Carolina_v0_13.md', 'Section 7.4 Training equipment.',
-            'Not later than [__] months after vertical construction of the first building of the Project commences, the Developer shall deliver to', 'for [__] years.')]
-
-
 def samples(root, index):
+    """Three passages of the model documents (src/samples.json), cut from the hosted files word for word. Each release takes the next three places in alphabetical order."""
     out = []
-    for title, file, head, first, last in SAMPLES:
+    for title, file, head, first, last in ((s['title'], s['file'], s['heading'], s['first'], s['last']) for s in data_of('samples.json')):
         t = (PUB_FILES / CURRENT / file).read_text(encoding='utf-8')
         assert t.count(first) == 1, f'{file}: the sample\'s first words are there {t.count(first)} times'
         i = t.index(first); j = t.index(last, i) + len(last)
@@ -617,37 +605,30 @@ def samples(root, index):
 
 
 def pick_table(root, index):
-    """Three states by three kinds of project, each cell a link."""
-    def cell(state, kind, anchor):
-        n = versions_in(set_key(state, kind))
-        return f'<td>{set_link(root, index, state, kind, anchor)}<span>{n} documents{"" if kind == "Data centers" else ", one set for both"}</span></td>'
-    return ('<table class="pick"><thead><tr><th scope="col">State</th>' + ''.join(f'<th scope="col">{k}</th>' for k, _, _ in KINDS) + '</tr></thead><tbody>'
-            + '\n'.join(f'<tr><th scope="row">{state_shape(slug)}{state}</th>' + ''.join(cell(state, k, a) for k, _, a in KINDS) + '</tr>' for state, slug in STATES) + '</tbody></table>')
-
-
-# What each set holds, by kind of project: checked against every set's own list when the page is made.
-IN_SET = [('Standards Ordinance', 'Rules every project of a given size must meet', 'Standards Ordinance', 0, 1, 1),
-          ('Procedure and Records Kit', 'The forms staff use', 'Procedure and Records Kit', 0, 1, 1),
-          ('Impact Fee Ordinance', 'A fee only for what a study supports', 'Impact Fee Ordinance', 0, 1, 0),
-          ('Incentive Conditions Agreement', 'Conditions on an incentive a county has already decided to grant', 'Incentive Conditions', 1, 0, 1),
-          ('Development Agreement', 'Between county and developer, for mitigation only', 'Development Agreement', 1, 1, 1),
-          ('Ground Lease', 'For land the county or city owns', 'Ground Lease', 1, 1, 1),
-          ('Community Benefits Agreement', 'Private. No county or city is a party', 'Community Benefits Agreement', 1, 1, 1),
-          ('Impact Study Outline', 'What the study measures, and how', 'Outline', 1, 1, 1),
-          ('Plain Language Guide', 'What each document does, without the legal wording', 'Plain Language Guide', 1, 1, 1)]
+    """Places by kinds of project, each cell a link; a place with no set for a kind says so. Past six of either, the places alone: each place's page lists its kinds."""
+    if max(len(STATES), len(KINDS)) > CARDS: return state_cards(root, index)
+    def cell(state, kind):
+        key = set_key(state, kind)
+        if not key: return '<td>Not yet</td>'
+        shared = len(SETS[kind['set']])
+        return f'<td>{set_link(root, index, state, kind)}<span>{versions_in(key)} documents{"" if shared == 1 else ", one set for both" if shared == 2 else f", one set for {number(shared)} kinds"}</span></td>'
+    return (f'<table class="pick"><thead><tr><th scope="col">{place_word()[:-1].capitalize()}</th>' + ''.join(f'<th scope="col">{k["name"]}</th>' for k in KINDS) + '</tr></thead><tbody>'
+            + '\n'.join(f'<tr><th scope="row">{state_shape(slug)}{state}</th>' + ''.join(cell(state, k) for k in KINDS) + '</tr>' for state, slug in STATES) + '</tbody></table>')
 
 
 def set_table(root, index):
-    """Stops if a set's own list does not hold what the table says it holds, or holds what the table says it does not."""
-    for key, _, name in EDITIONS:
+    """What each set holds, by kind of project (src/kinds/). Stops if a set's own list does not hold what the table says it holds, or holds what the table says it does not."""
+    docs = data_of('kinds', 'documents.json')
+    for key, state, _ in EDITIONS:
         have = ' | '.join(d['name'] for d in versioned(release_json(key)))
-        dc = name == 'data centers'
-        for a, _, word, am, d_, lo in IN_SET:
-            want = bool(d_) if dc else bool(am or lo)
-            assert (word in have) == want, f'{key}: the table of what is in each set says {a!r} is {"in" if want else "not in"} it'
+        served = next(ks for s, ks in SETS.items() if key.endswith('-' + s))
+        for d in docs:
+            want = any(d['name'] in k['documents'] for k in served)
+            assert (d['word'] in have) == want, f'{key}: the table of what is in each set says {d["name"]!r} is {"in" if want else "not in"} it'
+    if len(KINDS) > CARDS: sys.exit(f'{len(KINDS)} kinds of project: the table of what is in each set holds {CARDS}; draw its next form first (Plans/Any_Place_2026-12-18)')
     yes = star('yes') + '<span class="vh">Yes</span>'
-    rows = ''.join(f'<tr><th scope="row">{a.replace("Development", "Develop&shy;ment")}<span>{d}</span></th>' + ''.join(f'<td>{yes if v else "None"}</td>' for v in vs) + '</tr>' for a, d, _, *vs in IN_SET)
-    return ('<table class="inset"><thead><tr><th scope="col">Document</th>' + ''.join(f'<th scope="col">{k.replace("Automated manufacturing", "Auto&shy;mated manu&shy;facturing")}</th>' for k, _, _ in KINDS)
+    rows = ''.join(f'<tr><th scope="row">{d["name"].replace("Development", "Develop&shy;ment")}<span>{d["line"]}</span></th>' + ''.join(f'<td>{yes if d["name"] in k["documents"] else "None"}</td>' for k in KINDS) + '</tr>' for d in docs)
+    return ('<table class="inset"><thead><tr><th scope="col">Document</th>' + ''.join(f'<th scope="col">{k["name"].replace("Automated manufacturing", "Auto&shy;mated manu&shy;facturing")}</th>' for k in KINDS)
             + f'</tr></thead><tbody>{rows}</tbody></table>')
 
 
@@ -659,18 +640,43 @@ def releases_list(root, index):
 def big_numbers(root, index):
     """The same for every state and kind: what exists, in four figures, each with its source."""
     n = sum(versions_in(k) for k, _, _ in EDITIONS)
-    figs = [(n, f'documents in Release {CURRENT}, published {current_day()}', f'materials/{index}'), (len(STATES), 'states: Florida, Georgia and South Carolina', f'materials/{index}'),
-            (len(KINDS), 'kinds of project: automated manufacturing, data centers and logistics', f'materials/{index}'), (0, 'gifts, grants or fees received so far', f'funding/{index}')]
+    figs = [(n, f'documents in Release {CURRENT}, published {current_day()}', f'materials/{index}'), (len(STATES), in_words('places', 'counted').split(' ', 1)[1], f'materials/{index}'),
+            (len(KINDS), 'kinds of project' + ('' if len(KINDS) > CARDS else ': ' + in_words('kinds', 'and')), f'materials/{index}'), (0, 'gifts, grants or fees received so far', f'funding/{index}')]
     return '<ul class="big">' + ''.join(f'<li><b>{n}</b><a href="{root}{h}">{t}</a></li>' for n, t, h in figs) + '</ul>'
 
 
 def kind_cards(root, index, state):
+    """One place's sets, a card for each kind of project it has one for. Past six kinds, small cards; past twenty, a list."""
+    mine = kinds_in(state)
+    if len(mine) > TILES: return '<ul class="names">' + ''.join(f'<li>{set_link(root, index, state, k)}</li>' for k in mine) + '</ul>'
     def line(kind):
         n = versions_in(set_key(state, kind))
-        other = {'Automated manufacturing': 'logistics', 'Logistics': 'automated manufacturing'}.get(kind)
-        what = 'Agreements and leases' if kind == 'Automated manufacturing' else 'Standards, agreements and leases'
-        return f'{what}, in a set of {n} documents{f" shared with {other}" if other else ""}.'
-    return '<ul class="g3 kinds">' + '\n'.join(f'<li>{icon(ic)}<h3>{k}</h3><p>{line(k)}</p>{set_link(root, index, state, k, a, "Open the set")}</li>' for k, ic, a in KINDS) + '</ul>'
+        others = [lower(k['name']) for k in SETS[kind['set']] if k is not kind]
+        return f'{kind["holds_in_words"]}, in a set of {n} documents{f" shared with {listed(others)}" if others else ""}.'
+    small = len(mine) > CARDS
+    return f'<ul class="g3 kinds{" small" if small else ""}">' + '\n'.join(f'<li>{kind_icon(k)}<h3>{k["name"]}</h3>' + ('' if small else f'<p>{line(k)}</p>') + f'{set_link(root, index, state, k, "Open the set")}</li>' for k in mine) + '</ul>'
+
+
+def kind_rows(root, index):
+    """Where the work stands: a row for each kind of project with published model documents."""
+    return '\n'.join(f'<tr><td><span class="pill p-pub">Published</span></td><td><span class="what"><a href="{root}materials/{index}">Model documents for {lower(k["name"])}</a></span>'
+                     f'<span class="note">{in_words("places", "and")} · Release {CURRENT}</span></td><td>{current_day()}</td></tr>' for k in KINDS)
+
+
+def guide_kinds(root, index):
+    """The guide's card for each kind of project, from the kind's own file."""
+    return '\n'.join('<div class="card">\n<span class="pill p-pub">Published</span>\n' + f'<h3>{k["name"]}</h3>\n' + ''.join(f'<p class="muted">{x}</p>\n' for x in k['guide'])
+                     + f'<p class="small">Full guides: {guide_links(root, index, k)}</p>\n</div>' for k in KINDS)
+
+
+def guide_states(root, index):
+    """Where the places differ: a column for each, or, past three, a row for each under its question."""
+    asks = data_of('places', 'guide_questions.json'); get = lambda slug, i: PLACE[slug]['guide_answers'][i]
+    if len(STATES) <= 3:
+        return ('<table class="ledger">\n<thead><tr><th scope="col">Question</th>' + ''.join(f'<th scope="col">{s}</th>' for s, _ in STATES) + '</tr></thead>\n<tbody>\n'
+                + '\n'.join(f'<tr><td class="what">{q}</td>' + ''.join(f'<td>{get(slug, i)}</td>' for _, slug in STATES) + '</tr>' for i, q in enumerate(asks)) + '\n</tbody>\n</table>')
+    return ('<table class="ledger">\n<thead><tr><th scope="col">Question</th><th scope="col">Place</th><th scope="col">Answer</th></tr></thead>\n<tbody>\n'
+            + '\n'.join(f'<tr><td class="what">{q}</td><td>{s}</td><td>{get(slug, i)}</td></tr>' for i, q in enumerate(asks) for s, slug in STATES) + '\n</tbody>\n</table>')
 
 
 PLACE_OF = {'A private agreement': ('p4', 'Private agreement'), 'A lease of public land': ('p3', 'Public land lease'), 'Mitigation': ('p2', 'Mitigation'),
@@ -682,8 +688,8 @@ def place_tags(pairs):
 
 
 def allowed_list(root, index, slug):
-    """One state's items allowed in at least one place, each with the places, from src/state_items.json."""
-    s = json.loads((SRC / 'state_items.json').read_text(encoding='utf-8'))['states'][slug]
+    """One state's items allowed in at least one place, each with the places, from its items.json."""
+    s = data_of('places', slug, 'items.json')
     rows = [i for i in s['items'] if i['allowed']]
     def tags(i):
         return place_tags([PLACE_OF[p[0].upper() + p[1:]] for p in i['allowed'].split('; ')])
@@ -691,46 +697,30 @@ def allowed_list(root, index, slug):
 
 
 def allowed_count(slug):
-    s = json.loads((SRC / 'state_items.json').read_text(encoding='utf-8'))['states'][slug]
+    s = data_of('places', slug, 'items.json')
     return sum(bool(i['allowed']) for i in s['items']), len(s['items'])
 
 
-# Florida's items in short, in the Screen's order: its name for each, this site's own short name and line, and where it goes. The full card of each is under them, in the Screen's words.
-FL_SHORT = [('Emergency power for county facilities', 'Emergency power for county facilities', "Lights, cooling and radios at emergency facilities the county's study names, if the grid goes down for days.", 'c'),
-            ('Dark fiber to schools, colleges and clinics', 'Dark fiber to schools, colleges and clinics', 'For a school, college or clinic near the route. Not internet service to homes.', 'p'),
-            ('Civic Compute Allocation', 'Civic Compute Allocation', 'Computing time, hosted by an institution that already runs computing.', 'pl'),
-            ('Right to take recovered heat', 'Recovered heat', 'Little on day one. It could help if a heat user moves in close by.', 'p'),
-            ('Waste heat for a community greenhouse', 'Heat for a community greenhouse', 'Locally grown produce or seedlings, and possibly jobs or training.', 'p'),
-            ('Descendant access to a burial ground on the site', 'Access to a burial ground on the site', 'For relatives, at set hours or at other times with notice.', 'p'),
-            ('Public access to a historic resource on the site', 'Visits to a historic place on the site', 'Set days to see a historic building, site or landscape.', 'p'),
-            ('Shade trees beyond the tree code', 'Shade trees beyond the tree code', 'Shadier, cooler schoolyards and community grounds.', 'p'),
-            ('Invasive plant control on neighboring public conservation land', 'Invasive plant control on public conservation land', 'More of a neighboring preserve treated each year.', 'p'),
-            ('Habitat restoration beyond required mitigation', 'Habitat restoration beyond required mitigation', 'Damaged wetlands or woods restored, then protected.', 'p'),
-            ('Backup power and communications at schools and community facilities', 'Backup power at schools and community facilities', 'Power for critical needs, for a set time during an outage.', 'p'),
-            ('Efficiency and storm hardening of public buildings', 'Stronger public buildings', 'A school or other public building better protected from storms, and cheaper to run.', 'p'),
-            ('Site, power and data line for public environmental sensors', 'A site for public environmental sensors', 'Rain, flood, weather or air readings open to the public.', 'p'),
-            ('Harvested stormwater for irrigation', 'Stormwater for irrigation', "A school field or park watered from the project's pond.", 'pb'),
-            ('Fire break and burn-crew access next to a preserve', 'Fire breaks beside a preserve', 'Burns stay on schedule, which lowers the risk of a large wildfire nearby.', 'p'),
-            ('Conservation easement beyond required buffers', 'Land conserved beyond required buffers', 'Woods, wetlands or fields near the site kept undeveloped.', 'p'),
-            ('Free space and connections for a nonprofit internet exchange', 'Space for a nonprofit internet exchange', "Local traffic can stay local, which can lower networks' costs.", 'p')]
 FL_PLACE = {'p': ('p4', 'Private agreement'), 'c': ('p2', 'County fee or agreement'), 'l': ('p3', 'Public land lease'), 'b': ('p2', 'County purchase, for a county site')}
 
 
-def florida_list(root, index):
+def screen_list(root, index, slug):
+    """The items of a place whose record is the Screen, in short, in the Screen's order (items_short.json): this site's own short name and line, and where each goes. The full card of each is under them, in the Screen's words."""
+    short = data_of('places', slug, 'items_short.json')
     names = [i['name'] for _, g in cr_allowed() for i in g]
-    assert [x[0] for x in FL_SHORT] == names, f'build.py: FL_SHORT does not name the Screen\'s allowed items in its order: {names}'
-    return '<ul class="could">' + '\n'.join(f'<li><h3>{html.escape(n)}</h3><p>{html.escape(d)}</p>{place_tags([FL_PLACE[x] for x in k])}</li>' for _, n, d, k in FL_SHORT) + '</ul>'
+    assert [x['screen_name'] for x in short] == names, f'src/places/{slug}/items_short.json does not name the Screen\'s allowed items in its order: {names}'
+    return '<ul class="could">' + '\n'.join(f'<li><h3>{html.escape(x["name"])}</h3><p>{html.escape(x["line"])}</p>{place_tags([FL_PLACE[c] for c in x["places"]])}</li>' for x in short) + '</ul>'
 
 
 STATUS_NAMES = [('paused', 'Paused'), ('ban', 'Bans data centers'), ('pending', 'Vote pending'), ('none', 'No pause or ban found'), ('unchecked', 'Not yet checked')]
 
 
-def florida_map(root, index):
-    """Each Florida county by its status on data centers, as the Screen had it on the day read (src/shapes.json): told apart by pattern as well as color."""
-    d = shapes(); st = d['florida_status']; paths = d['states']['florida']['paths']
-    assert len(paths) == len(st['counties']) == 67
+def county_map(root, index, slug):
+    """Each county of a place by its status on one kind of project, as the Screen had it on the day read (county_status.json): told apart by pattern as well as color."""
+    d = outline(slug); st = data_of('places', slug, 'county_status.json'); paths = d['paths']; name = PLACE[slug]['name']; kind = next(lower(k['name']) for k in ALL_KINDS if k['key'] == st['kind'])
+    assert len(paths) == len(st['counties']), f'src/places/{slug}: {len(paths)} outlines and {len(st["counties"])} counties'
     ver = re.search(r'(Version \d+ \w+ \d{4})', saved_screen()['version_line']).group(1)
-    assert ver == st['screen_version'], f'src/shapes.json holds the map of {st["screen_version"]}, and the saved words are of {ver}; run tools/save_screen_map.py'
+    assert ver == st['screen_version'], f'src/places/{slug}/county_status.json holds the map of {st["screen_version"]}, and the saved words are of {ver}; run tools/save_screen_map.py'
     by = {k: [p for p, (_, s) in zip(paths, st['counties']) if s == k] for k, _ in STATUS_NAMES}
     pats = ('<defs><pattern id="pt-paused" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V8" stroke-width="2"/></pattern>'
             '<pattern id="pt-pending" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.3"/></pattern>'
@@ -740,21 +730,21 @@ def florida_map(root, index):
     body = ''.join(f'<path class="s-{k}" d="{"".join(by[k])}"/>' + over(k, f'<path d="{"".join(by[k])}"/>') for k, _ in STATUS_NAMES)
     box = '<rect width="26" height="26"/>'
     legend = '<ul class="legend">' + ''.join(f'<li><svg viewBox="0 0 26 26" aria-hidden="true" focusable="false">{box.replace("<rect", f"""<rect class="s-{k}" """.rstrip())}{over(k, box)}</svg><b>{len(by[k])}</b> {t}</li>' for k, t in STATUS_NAMES) + '</ul>'
-    return (f'<div><h2>What each Florida county has done on data centers</h2><p>Unincorporated areas only. County status as of {st["status_as_of"]}.</p>{legend}'
+    return (f'<div><h2>What each {name} county has done on {kind}</h2><p>Unincorporated areas only. County status as of {st["status_as_of"]}.</p>{legend}'
             f'<p><a href="{screen_words()["address"]}">Look up a county</a></p></div>'
-            f'<svg class="flmap" viewBox="{d["states"]["florida"]["box"]}" role="img" aria-label="Map of Florida\'s 67 counties by status; the counts are in the list beside it.">{pats}{body}</svg>')
+            f'<svg class="flmap" viewBox="{d["box"]}" role="img" aria-label="Map of {name}\'s {len(paths)} counties by status; the counts are in the list beside it.">{pats}{body}</svg>')
 
 
-MAKERS = {'star': lambda r, i: star('petals'), 'star8': lambda r, i: star('petals', colored=True), 'state-cards': state_cards, 'state-lists': lambda r, i: state_doors(r, i, 'See the list'), 'state-pages': lambda r, i: state_doors(r, i, 'Open the page'),
-          'share-cards': share_cards, 'places': places, 'samples': samples, 'pick-table': pick_table, 'set-table': set_table, 'releases-list': releases_list, 'big-numbers': big_numbers,
-          'florida-list': florida_list, 'florida-map': florida_map, **{f'shape-{k}': (lambda r, i, k=k: state_shape(k)) for _, k in STATES}, **{f'kinds-{k}': (lambda r, i, s=s: kind_cards(r, i, s)) for s, k in STATES},
-          **{f'list-{k}': (lambda r, i, k=k: allowed_list(r, i, k)) for k in ('georgia', 'south-carolina')}, **{f'count-{k}': (lambda r, i, k=k: str(allowed_count(k)[0])) for k in ('georgia', 'south-carolina')},
-          **{f'unsettled-{k}': (lambda r, i, k=k: str(allowed_count(k)[1] - allowed_count(k)[0])) for k in ('georgia', 'south-carolina')},
-          **{f'checked-{k}': (lambda r, i, k=k: json.loads((SRC / 'state_items.json').read_text(encoding='utf-8'))['states'][k]['checked']) for k in ('georgia', 'south-carolina')}, **{f'items-{k}-{w}': (lambda r, i, k=k, w=w: state_items(k, w == 'allowed')) for k in ('georgia', 'south-carolina') for w in ('allowed', 'open')}, 'ledger-screen': ledger_screen, 'home-release': home_release, 'editions-table': editions_table, 'editions-records': editions_records, 'guides-data-centers': lambda r, i: guide_links(r, i)(''), 'guides-logistics': lambda r, i: guide_links(r, i)('logistics'), 'guides-manufacturing': lambda r, i: guide_links(r, i)('manufacturing'), 'home-homes': home_homes, 'home-diagram': home_diagram,
-          'home-items': home_items, 'home-numbers': home_numbers, 'guide-steps': guide_steps,
-          'releases': releases_table,
-          'home-items-heading': home_items_heading, 'home-law-line': home_law_line, 'home-items-note': home_items_note, 'home-labels': home_labels, 'releases-heading': releases_heading,
-          'home-all-link': home_all_link, 'cr-caution': cr_caution, 'cr-standards': cr_standards, 'cr-jump': cr_jump, 'cr-groups': cr_groups, 'cr-law': cr_law, 'cr-not': cr_not}
+MAKERS = {'star': lambda r, i: star('petals'), 'star8': lambda r, i: star('petals', colored=True), 'state-cards': state_cards, 'state-lists': lambda r, i: state_doors(r, i, 'See the list'),
+          'state-pages': lambda r, i: state_doors(r, i, 'Open the page'), 'share-cards': share_cards, 'places': places, 'samples': samples, 'pick-table': pick_table, 'set-table': set_table,
+          'releases-list': releases_list, 'big-numbers': big_numbers, 'kind-rows': kind_rows, 'guide-kinds': guide_kinds, 'guide-states': guide_states, 'ledger-screen': ledger_screen,
+          'editions-records': editions_records, 'home-homes': home_homes, 'home-diagram': home_diagram, 'guide-steps': guide_steps, 'releases': releases_table, 'home-labels': home_labels,
+          'releases-heading': releases_heading, 'cr-caution': cr_caution, 'cr-groups': cr_groups, 'cr-not': cr_not}
+# What a place's page is made of; each takes the place's key.
+PLACE_MAKERS = {'shape': lambda r, i, k: state_shape(k), 'kinds': lambda r, i, k: kind_cards(r, i, PLACE[k]['name']), 'list': allowed_list, 'screen-list': screen_list, 'map': county_map,
+                'count': lambda r, i, k: str(allowed_count(k)[0]), 'unsettled': lambda r, i, k: str(allowed_count(k)[1] - allowed_count(k)[0]),
+                'screen-count': lambda r, i, k: str(sum(len(g) for _, g in cr_allowed())), 'checked': lambda r, i, k: data_of('places', k, 'items.json')['checked'],
+                'items-allowed': lambda r, i, k: state_items(k, True), 'items-open': lambda r, i, k: state_items(k, False)}
 
 
 def link_href(target, root, index):
@@ -838,7 +828,7 @@ def release_blocks(rel, root):
         return re.sub(r'\{(\d)\}', lambda m: (lambda f: f'<a href="{root}files/{rel}/{f["record"]}/{e(f["file"])}">{e(f["name"])}</a>')(b['files'][int(m.group(1))]), e(b['text']))
     begin = '\n'.join(['<ol class="theirs">'] + [f'<li>{step(b)}</li>' for b in data['begin']] + ['</ol>'])
     kinds = {}   # an edition for two kinds of project lists its documents by kind, each kind's two records in turn
-    for kind in ('manufacturing', 'logistics', 'both'):
+    for kind in [k['part'] for k in ALL_KINDS if k['part']] + ['both']:
         kinds[f'kind_{kind}'] = '\n'.join(f'<p class="eyebrow">{RECORD_NAME[r]}</p>\n' + docs([d for d in data[r] if d.get('kind') == kind], r)
                                           for r in ('instruments', 'guide') if any(d.get('kind') == kind for d in data[r]))
     fixes = NOTICES['corrections'].get(rel, {})
@@ -1057,7 +1047,7 @@ def released(names):
 STAND_IN = '\x00released text\x00'   # stands in for another project's released text while the page's own links are given their addresses
 
 
-LABELED = ('Florida', 'Georgia', 'South Carolina', 'What we offer', 'What we never do', 'Data centers', 'Logistics and manufacturing', 'When', 'Next', 'Allowed through', 'Not settled', 'Barred by law as')
+LABELED = tuple(p['name'] for _, p in ALL_PLACES) + ('Place', 'Answer', 'What we offer', 'What we never do', 'Data centers', 'Logistics and manufacturing', 'When', 'Next', 'Allowed through', 'Not settled', 'Barred by law as')
 
 
 def column_labels(page):
@@ -1118,6 +1108,8 @@ def render(meta, body, layout, local):
     body = re.sub(r'\{\{published:(' + REL + r')\}\}', lambda m: published(m.group(1)), body)
     body = re.sub(r'\{\{zenodoread:(' + REL + r')\}\}', lambda m: zenodo_read(m.group(1)), body)
     body = body.replace('{{funding:version}}', funding_version()).replace('{{works:version}}', funding_version('how-in-kind-standard-works.html'))
+    body = re.sub(r'\{\{place:([\w-]+):([\w-]+)\}\}', lambda m: PLACE_MAKERS[m.group(1)](root, index, m.group(2)), body)
+    body = filled(body).replace('{{current:day}}', current_day())
     body = re.sub(r'\{\{make:([\w-]+)\}\}', lambda m: MAKERS[m.group(1)](root, index), body)
     body = re.sub(r'\{\{icon:(\w+)\}\}', lambda m: icon(m.group(1)), body)
     body = body.replace('{{page:updated}}', meta['updated'])   # a page whose own words give its date, such as the complaints log
@@ -1133,12 +1125,12 @@ def render(meta, body, layout, local):
         assert path == '' and body.count('{{byline}}') == 1, f'{path!r}: the byline is placed once, on the home page only'
         body = body.replace('{{byline}}', unbroken(BYLINE))
     body = reader_links(body, local)
-    title = meta['title']
+    title = filled(meta['title'])
     fill = {
         'body': body,
         'mark': mark_svg(),
-        'title_tag': e(title if not path else f'{meta.get("tab", title)} · In-Kind Standard'),
-        'description': e(meta['description'], quote=True),
+        'title_tag': e(title if not path else f'{filled(meta.get("tab", title))} · In-Kind Standard'),
+        'description': e(filled(meta['description']), quote=True),
         'footline': unbroken(STATUS),
         'readers': readers, 'nav': desk, 'navphone': '<ul>' + phone + '</ul>', 'foot_lists': foot_lists(root, index),
         'updated': meta['updated'],
@@ -1167,11 +1159,40 @@ def edition_pages():
     for key, state, kinds in ALL_EDITIONS:
         meta, body = read_page(page)
         data = release_json(key); fill = {'state': state, 'kinds': kinds, 'kinds_cap': kinds[0].upper() + kinds[1:], 'key': key, 'title': html.escape(data['title'])}
-        two = 'logistics' in key
-        body = re.sub(r'\{\{if:(two|one|steps)\}\}(.*?)\{\{end\}\}', lambda m: m.group(2) if {'two': two, 'one': not two, 'steps': key.endswith('florida-data-centers')}[m.group(1)] else '', body, flags=re.S)
+        ks = next(v for s, v in SETS.items() if key.endswith('-' + s)); two = len(ks) > 1
+        steps = any(p.get('steps') and key == f'{CURRENT}/{k}-{p["steps"]}' for k, p in ALL_PLACES)
+        body = re.sub(r'\{\{if:(two|one|steps)\}\}(.*?)\{\{end\}\}', lambda m: m.group(2) if {'two': two, 'one': not two, 'steps': steps}[m.group(1)] else '', body, flags=re.S)
+        body = re.sub(r'\{\{each:kind\}\}\n(.*?)\{\{end:kind\}\}\n', lambda m: '\n'.join(
+            m.group(1).replace('{{tray}}', '' if n % 2 else ' tray').replace('{{part}}', k['part']).replace('{{kind}}', k['name']).replace('{{note}}', f'<p>{k["edition_note"]}</p>\n' if k['edition_note'] else '')
+            for n, k in enumerate(ks)), body, flags=re.S)
         for k, v in fill.items():
             body = body.replace('{{ed:' + k + '}}', v); meta = {a: b.replace('{{ed:' + k + '}}', html.unescape(v)) for a, b in meta.items()}
         yield meta, body
+
+
+def place_pages():
+    """The page of each place the current release covers, from one text (src/place.html) and the place's own files. A part shows only where its file exists."""
+    for state, slug in STATES:
+        meta, body = read_page(SRC / 'place.html')
+        p = PLACE[slug]; here = SRC / 'places' / slug; screen = p.get('items_from') == 'screen'
+        has = {'screen': screen, 'items': (here / 'items.json').is_file(), 'map': (here / 'county_status.json').is_file(), 'law': bool(p.get('law_line'))}
+        has['none'] = not has['screen'] and not has['items']
+        for _ in range(2):   # one part can sit inside another
+            body = re.sub(r'\{\{has:(\w+)\}\}\n(.*?)\{\{end:\1\}\}\n', lambda m: m.group(2) if has[m.group(1)] else '', body, flags=re.S)
+        if '{{set-links}}' in body:
+            body = body.replace('{{set-links}}', listed(f'for <a href="../../materials/{CURRENT}/{slug}-{s}/{{{{index}}}}">{listed(lower(k["name"]) for k in ks)}</a>' for s, ks in sorted(SETS.items())
+                                                        if f'{CURRENT}/{slug}-{s}' in EDITION))
+            body = body.replace('{{see-also}}', see_also(slug))
+        fill = {'name': p['name'], 'key': slug, 'governments': p['words']['governments'], 'law_line': p.get('law_line', ''), 'description': p['description'], 'updated': p['updated']}
+        for k, v in fill.items():
+            body = body.replace('{{p:' + k + '}}', v); meta = {a: x.replace('{{p:' + k + '}}', v) for a, x in meta.items()}
+        yield meta, body
+
+
+def see_also(slug):
+    others = [(s, k) for s, k in STATES if k != slug]
+    if len(STATES) > CARDS: return 'See also <a href="../{{index}}">every other place</a>.'
+    return 'See also ' + listed(f'<a href="../{k}/{{{{index}}}}">{s}</a>' for s, k in others) + '.' if others else ''
 
 
 def build(dest, local=False):
@@ -1195,7 +1216,7 @@ def build(dest, local=False):
             target = new / path if path.endswith('.html') else new / path / 'index.html'
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(render(meta, body, layout, local), encoding='utf-8', newline='\n')
-        for made_pages in [edition_pages()] + [reader_pages(rel, local) for rel in HOSTED]:
+        for made_pages in [place_pages(), edition_pages()] + [reader_pages(rel, local) for rel in HOSTED]:
             for meta, body in made_pages:
                 path = meta['path']
                 assert path not in seen, f'two pages at {path!r}'

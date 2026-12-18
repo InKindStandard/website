@@ -1,0 +1,27 @@
+{
+ "name": "Automated manufacturing",
+ "one": "an automated manufacturing plant",
+ "many": "manufacturing plants",
+ "icon": "<path d=\"M3 21V9l6 4V9l6 4V4h5v17zM7 17h2M12 17h2M17 17h1\"/>",
+ "set": "logistics-manufacturing",
+ "part": "manufacturing",
+ "guide_suffix": ", Automated Manufacturing",
+ "holds_in_words": "Agreements and leases",
+ "edition_note": "Most instruments come in a county text and a city edition. There is no standards ordinance: the local land development code applies.",
+ "share": {
+  "name": "A share of the plant's capacity",
+  "line": "Held in reserve each year for public and nonprofit recipients: food, other essential goods, or parts for their own programs."
+ },
+ "documents": [
+  "Incentive Conditions Agreement",
+  "Development Agreement",
+  "Ground Lease",
+  "Community Benefits Agreement",
+  "Impact Study Outline",
+  "Plain Language Guide"
+ ],
+ "guide": [
+  "Any plant that makes or assembles goods, however automated. This set adds no standards: the county's or city's own code is the rule every plant meets. The study weighs eighteen kinds of impact, three of them only for a plant on the water.",
+  "On public land, the lease may take rent in kind for emergency services, such as a staging lot, and, if the county or city chooses, a yearly share of the plant's capacity for public and nonprofit recipients, but not on airport land. An agreement on incentives asks for notice before automation ends jobs."
+ ]
+}

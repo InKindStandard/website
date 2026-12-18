@@ -1,0 +1,258 @@
+{
+ "source": "Made from section 3 of each state's In-Kind Availability Register, version 0.4 (20 November 2026 for Georgia, 19 November 2026 for South Carolina): each option in the register's own words, and the homes by its status codes. \"allowed\" is A or C (capital only), \"open\" is O, \"barred\" is B; N, \"not this home\", is left out, as in the register it is no legal block.",
+ "checked": "19 November 2026",
+ "items": [
+  {
+   "id": "SC-01",
+   "item": "A share of the facility's computing, or money in its place, for a host institution that already runs computing",
+   "allowed": "A private agreement",
+   "open": "A lease of public land; a condition on a tax incentive",
+   "barred": ""
+  },
+  {
+   "id": "SC-02",
+   "item": "The county's own share of the facility's computing, as rent in kind on county land on top of full cash rent",
+   "allowed": "A lease of public land",
+   "open": "",
+   "barred": ""
+  },
+  {
+   "id": "SC-03",
+   "item": "Spare conduit the county buys at incremental cost while the developer trenches",
+   "allowed": "A lease of public land; mitigation",
+   "open": "",
+   "barred": ""
+  },
+  {
+   "id": "SC-04",
+   "item": "Dark fiber or conduit given by the developer to a public body, school, college, library or clinic",
+   "allowed": "A lease of public land",
+   "open": "A private agreement; a condition on a tax incentive",
+   "barred": ""
+  },
+  {
+   "id": "SC-05",
+   "item": "The county licenses public conduit or fiber to a user that is not public",
+   "allowed": "",
+   "open": "A lease of public land",
+   "barred": ""
+  },
+  {
+   "id": "SC-06",
+   "item": "Fiber licensed by a residential developer to a nonprofit or to residents",
+   "allowed": "A private agreement",
+   "open": "A lease of public land; a condition on a tax incentive",
+   "barred": ""
+  },
+  {
+   "id": "SC-07",
+   "item": "A contribution in kind from a cable, video or telecommunications provider",
+   "allowed": "A private agreement",
+   "open": "A lease of public land; a standard; a condition on a tax incentive",
+   "barred": ""
+  },
+  {
+   "id": "SC-08a",
+   "item": "Emergency power equipment and capability at county emergency facilities",
+   "allowed": "A lease of public land; mitigation",
+   "open": "A standard; a condition on a tax incentive",
+   "barred": ""
+  },
+  {
+   "id": "SC-08b",
+   "item": "Backup power at community facilities that are not public",
+   "allowed": "A private agreement",
+   "open": "A lease of public land; a condition on a tax incentive",
+   "barred": ""
+  },
+  {
+   "id": "SC-09",
+   "item": "A recurring share of power for public buildings or a public utility",
+   "allowed": "",
+   "open": "A private agreement; a lease of public land; a condition on a tax incentive",
+   "barred": ""
+  },
+  {
+   "id": "SC-10",
+   "item": "A connection for recovered heat, and the right to take the heat",
+   "allowed": "",
+   "open": "A private agreement; a lease of public land; a standard (not settled here, and probably barred without the state council's approval); a condition on a tax incentive",
+   "barred": ""
+  },
+  {
+   "id": "SC-11",
+   "item": "Waste heat delivered to a community greenhouse",
+   "allowed": "",
+   "open": "A private agreement; a lease of public land; a condition on a tax incentive",
+   "barred": ""
+  },
+  {
+   "id": "SC-12",
+   "item": "A share of an autonomous fleet's ride capacity",
+   "allowed": "",
+   "open": "A private agreement; a lease of public land; a condition on a tax incentive",
+   "barred": ""
+  },
+  {
+   "id": "SC-13",
+   "item": "Charging infrastructure or a mobility hub conveyed to a transit agency",
+   "allowed": "",
+   "open": "A private agreement; a lease of public land; mitigation; a condition on a tax incentive",
+   "barred": ""
+  },
+  {
+   "id": "SC-14",
+   "item": "Standby evacuation capacity from an autonomous fleet",
+   "allowed": "",
+   "open": "A private agreement; a lease of public land; a condition on a tax incentive",
+   "barred": ""
+  },
+  {
+   "id": "SC-15",
+   "item": "A recurring share of treated water delivered by the facility",
+   "allowed": "",
+   "open": "A private agreement; a lease of public land; mitigation; a condition on a tax incentive",
+   "barred": ""
+  },
+  {
+   "id": "SC-16",
+   "item": "Capacity in a public plant, or reclaimed-water mains, paid for or built by the developer",
+   "allowed": "A lease of public land; mitigation",
+   "open": "A standard; a condition on a tax incentive",
+   "barred": ""
+  },
+  {
+   "id": "SC-17",
+   "item": "Seed bank cold storage inside the facility",
+   "allowed": "A private agreement; a lease of public land",
+   "open": "A condition on a tax incentive",
+   "barred": ""
+  },
+  {
+   "id": "SC-18",
+   "item": "A community seed library",
+   "allowed": "A private agreement; a lease of public land",
+   "open": "A condition on a tax incentive",
+   "barred": ""
+  },
+  {
+   "id": "SC-19",
+   "item": "A germination or propagation room",
+   "allowed": "A private agreement; a lease of public land",
+   "open": "A condition on a tax incentive",
+   "barred": ""
+  },
+  {
+   "id": "SC-20a",
+   "item": "Community space set aside in the project, with no rent term",
+   "allowed": "A private agreement",
+   "open": "A lease of public land; a condition on a tax incentive",
+   "barred": ""
+  },
+  {
+   "id": "SC-20b",
+   "item": "Below-market rent for child care, nonprofits and makers",
+   "allowed": "A private agreement",
+   "open": "A lease of public land; a condition on a tax incentive",
+   "barred": "A standard"
+  },
+  {
+   "id": "SC-21a",
+   "item": "Affordable units for rent at restricted rents",
+   "allowed": "A private agreement",
+   "open": "A lease of public land; mitigation; a condition on a tax incentive",
+   "barred": "A standard"
+  },
+  {
+   "id": "SC-21b",
+   "item": "Affordable units for sale at restricted prices",
+   "allowed": "A private agreement",
+   "open": "A lease of public land; mitigation; a standard; a condition on a tax incentive",
+   "barred": ""
+  },
+  {
+   "id": "SC-22",
+   "item": "A building or other public works the tenant builds for a public body as rent",
+   "allowed": "A lease of public land",
+   "open": "",
+   "barred": ""
+  },
+  {
+   "id": "SC-23",
+   "item": "Fire apparatus and other capital facilities delivered in kind in an impact fee category",
+   "allowed": "Mitigation",
+   "open": "A standard",
+   "barred": ""
+  },
+  {
+   "id": "SC-24",
+   "item": "Training equipment and curriculum materials, and a yearly payment for instruction that uses the computing, to a public postsecondary institution",
+   "allowed": "",
+   "open": "A private agreement; a lease of public land; a condition on a tax incentive",
+   "barred": ""
+  },
+  {
+   "id": "SC-25",
+   "item": "A first offer of the site, if the facility is abandoned, to the host institution or another institution the private agreement names",
+   "allowed": "A private agreement",
+   "open": "",
+   "barred": ""
+  },
+  {
+   "id": "SC-26",
+   "item": "Preferred colocation with a cabinet reservation at a set price; a first right to buy retired computing equipment",
+   "allowed": "A private agreement; a lease of public land",
+   "open": "A condition on a tax incentive",
+   "barred": ""
+  },
+  {
+   "id": "SC-27",
+   "item": "A wage floor for the facility's workers",
+   "allowed": "A private agreement; a lease of public land",
+   "open": "A condition on a tax incentive",
+   "barred": "A standard"
+  },
+  {
+   "id": "SC-28",
+   "item": "Health insurance for the facility's workers",
+   "allowed": "A private agreement",
+   "open": "",
+   "barred": "A lease of public land; a standard; a condition on a tax incentive"
+  },
+  {
+   "id": "SC-29",
+   "item": "Severance for workers whose jobs are automated",
+   "allowed": "A private agreement",
+   "open": "",
+   "barred": "A lease of public land; a standard; a condition on a tax incentive"
+  },
+  {
+   "id": "SC-30",
+   "item": "Paid retraining and a first right to new roles",
+   "allowed": "A private agreement",
+   "open": "A lease of public land; a standard; a condition on a tax incentive",
+   "barred": ""
+  },
+  {
+   "id": "SC-31",
+   "item": "Paid sick and family leave",
+   "allowed": "A private agreement",
+   "open": "",
+   "barred": "A lease of public land; a standard; a condition on a tax incentive"
+  },
+  {
+   "id": "SC-32",
+   "item": "Retirement contributions",
+   "allowed": "A private agreement",
+   "open": "",
+   "barred": "A lease of public land; a standard; a condition on a tax incentive"
+  },
+  {
+   "id": "SC-33",
+   "item": "Hiring from hard-hit neighborhoods on construction, public or private",
+   "allowed": "A private agreement",
+   "open": "A lease of public land; a standard; a condition on a tax incentive",
+   "barred": ""
+  }
+ ]
+}

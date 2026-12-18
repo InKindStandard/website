@@ -1,0 +1,29 @@
+{
+ "name": "Data centers",
+ "one": "a large data center",
+ "many": "data centers",
+ "icon": "<rect x=\"6\" y=\"6\" width=\"12\" height=\"12\"/><rect x=\"9.5\" y=\"9.5\" width=\"5\" height=\"5\"/><path d=\"M9 6V3M15 6V3M9 21v-3M15 21v-3M6 9H3M6 15H3M21 9h-3M21 15h-3\"/>",
+ "set": "data-centers",
+ "part": "",
+ "guide_suffix": "",
+ "holds_in_words": "Standards, agreements and leases",
+ "edition_note": "",
+ "share": {
+  "name": "A share of the computing",
+  "line": "For residents, schools, libraries, researchers, nonprofits and small businesses, hosted by an institution that already runs computing. Or money in its place."
+ },
+ "documents": [
+  "Standards Ordinance",
+  "Procedure and Records Kit",
+  "Impact Fee Ordinance",
+  "Development Agreement",
+  "Ground Lease",
+  "Community Benefits Agreement",
+  "Impact Study Outline",
+  "Plain Language Guide"
+ ],
+ "guide": [
+  "Standards in three tiers by size, covering water, sound, generators and more; the forms staff use; an outline for the impact study; an agreement for mitigation only; emergency power at public facilities, if chosen; and a lease of public land.",
+  "Only this set has a model impact fee ordinance. In the private agreement, the community organization chooses whether the developer's computing share comes as money, the default, or as computing time."
+ ]
+}

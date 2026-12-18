@@ -1,0 +1,16 @@
+{
+ "name": "South Carolina",
+ "type": "state",
+ "words": {
+  "governments": "counties and cities"
+ },
+ "updated": "18 December 2026",
+ "description": "What a large project in South Carolina could provide to communities, item by item, and where state law allows it, leaves it open or bars it.",
+ "guide_answers": [
+  "No state statute was found that says. The model documents put it on the county or city by their own terms.",
+  "An agreement made instead of impact fees; whether a county with no impact fee may make one is open. On a site with 25 or more acres of highland (most likely land above the high water mark), it may also be made a development agreement",
+  "No such limit found",
+  "Wage rates in a contract it is a party to; not benefits"
+ ],
+ "law_line": "South Carolina bars counties and cities from requiring wage rates or employee benefits of a private employer. A private agreement may carry them, and a lease of public land may set wage rates."
+}

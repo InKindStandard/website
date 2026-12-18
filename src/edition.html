@@ -63,24 +63,16 @@ release: {{ed:key}}
 </div>
 </section>
 {{end}}{{if:two}}
-<section class="sec tray" id="manufacturing">
+{{each:kind}}
+<section class="sec{{tray}}" id="{{part}}">
 <div class="wrap">
 <div class="sec-head">
-<h2>Automated manufacturing</h2>
-<p>Most instruments come in a county text and a city edition. There is no standards ordinance: the local land development code applies.</p>
-</div>
-{{release:kind_manufacturing}}
-</div>
-</section>
-
-<section class="sec" id="logistics">
-<div class="wrap">
-<div class="sec-head">
-<h2>Logistics</h2>
-</div>
-{{release:kind_logistics}}
+<h2>{{kind}}</h2>
+{{note}}</div>
+{{release:kind_{{part}}}}
 </div>
 </section>
+{{end:kind}}
 
 <section class="sec tray" id="both">
 <div class="wrap">

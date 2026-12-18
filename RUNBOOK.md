@@ -48,6 +48,10 @@ When a new release is deposited at Zenodo:
 6. Change `CURRENT` in `build.py`, and, in `src/pages/` and the check's rules, every mention of the old release that is no longer true: `grep -rn "2026\.5" src/pages build.py checks` lists them. Build, check, and read the built pages as text (`python3 tools/pages_as_text.py`).
 7. If a correction note is posted on a record at Zenodo, put it in `src/notices.json`, word for word, and the page shows it. That file also holds the review sentence.
 
+### Add a place or a kind of project
+
+A place is a folder in `src/places/`, a kind is a file in `src/kinds/`, and each shows once the release holds a set for it. `tools/try_new_place.py` explains each file and tries made-up ones in a temporary copy.
+
 ## 5. A new version of the organization's texts
 
 Some pages show the organization's own texts, such as its funding statement, released as HTML in a dated folder with a `SHA256SUMS.txt` file and a README. The site shows them unchanged:

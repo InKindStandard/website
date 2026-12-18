@@ -1,0 +1,251 @@
+{
+ "source": "Made from section 3 of each state's In-Kind Availability Register, version 0.4 (20 November 2026 for Georgia, 19 November 2026 for South Carolina): each option in the register's own words, and the homes by its status codes. \"allowed\" is A or C (capital only), \"open\" is O, \"barred\" is B; N, \"not this home\", is left out, as in the register it is no legal block.",
+ "checked": "20 November 2026",
+ "items": [
+  {
+   "id": "GA-01",
+   "item": "A share of the facility's computing, or money in its place, for a host institution that already runs computing",
+   "allowed": "A private agreement",
+   "open": "A lease of public land; a condition on a tax incentive",
+   "barred": "A standard"
+  },
+  {
+   "id": "GA-02",
+   "item": "The county's own share of the facility's computing, taken as rent in kind on county land on top of cash rent",
+   "allowed": "",
+   "open": "A lease of public land",
+   "barred": ""
+  },
+  {
+   "id": "GA-03",
+   "item": "Spare conduit laid when the developer trenches and bought by the county at incremental cost",
+   "allowed": "",
+   "open": "Mitigation; a standard",
+   "barred": ""
+  },
+  {
+   "id": "GA-04",
+   "item": "Dark fiber or conduit from the developer to a public body, school, college, library or clinic",
+   "allowed": "",
+   "open": "A private agreement; a lease of public land; mitigation; a condition on a tax incentive",
+   "barred": "A standard"
+  },
+  {
+   "id": "GA-05",
+   "item": "The county licensing its own conduit or fiber to a user that is not public",
+   "allowed": "",
+   "open": "A lease of public land",
+   "barred": ""
+  },
+  {
+   "id": "GA-06",
+   "item": "Fiber licensed to a nonprofit or to residents, by a residential developer or by the county from its own fiber",
+   "allowed": "A private agreement",
+   "open": "A lease of public land; a condition on a tax incentive",
+   "barred": "A standard"
+  },
+  {
+   "id": "GA-07",
+   "item": "An in-kind contribution from a small wireless applicant, a telephone company or a cable or video provider",
+   "allowed": "A private agreement",
+   "open": "A lease of public land; a condition on a tax incentive",
+   "barred": "A standard"
+  },
+  {
+   "id": "GA-08",
+   "item": "Emergency power capability at county emergency facilities, or backup power at community facilities",
+   "allowed": "A private agreement",
+   "open": "A lease of public land; mitigation; a condition on a tax incentive",
+   "barred": "A standard"
+  },
+  {
+   "id": "GA-09",
+   "item": "A recurring share of power for public buildings or a public utility",
+   "allowed": "",
+   "open": "A private agreement; a lease of public land; a condition on a tax incentive",
+   "barred": "A standard"
+  },
+  {
+   "id": "GA-10",
+   "item": "Recovered heat: a connection point at the facility, and the right to take the heat",
+   "allowed": "",
+   "open": "A private agreement; a lease of public land; a standard; a condition on a tax incentive",
+   "barred": ""
+  },
+  {
+   "id": "GA-11",
+   "item": "Waste heat from the facility for a community greenhouse",
+   "allowed": "",
+   "open": "A private agreement; a lease of public land; a condition on a tax incentive",
+   "barred": "A standard"
+  },
+  {
+   "id": "GA-12",
+   "item": "A share of autonomous vehicle ride capacity for public or community use",
+   "allowed": "",
+   "open": "A private agreement; a lease of public land; a condition on a tax incentive",
+   "barred": "A standard"
+  },
+  {
+   "id": "GA-13",
+   "item": "Charging infrastructure or a mobility hub built by the developer and conveyed to a transit agency",
+   "allowed": "",
+   "open": "A private agreement; a lease of public land; a condition on a tax incentive",
+   "barred": "Mitigation; a standard"
+  },
+  {
+   "id": "GA-14",
+   "item": "Standby evacuation capacity from an autonomous fleet for county emergency management",
+   "allowed": "",
+   "open": "A private agreement; a lease of public land; mitigation; a condition on a tax incentive",
+   "barred": "A standard"
+  },
+  {
+   "id": "GA-15",
+   "item": "A recurring share of treated water for public use",
+   "allowed": "",
+   "open": "A private agreement; a lease of public land; a condition on a tax incentive",
+   "barred": "Mitigation; a standard"
+  },
+  {
+   "id": "GA-16",
+   "item": "Capacity in a public water or waste-water plant, or reclaimed-water mains, contributed once by the developer",
+   "allowed": "Mitigation (a one-time contribution only)",
+   "open": "A lease of public land; a condition on a tax incentive",
+   "barred": "A standard"
+  },
+  {
+   "id": "GA-17",
+   "item": "Cold storage for a seed bank inside the facility",
+   "allowed": "A private agreement",
+   "open": "A lease of public land; a condition on a tax incentive",
+   "barred": "A standard"
+  },
+  {
+   "id": "GA-18",
+   "item": "A community seed library supported by the developer",
+   "allowed": "",
+   "open": "A private agreement; a lease of public land; a condition on a tax incentive",
+   "barred": "A standard"
+  },
+  {
+   "id": "GA-19",
+   "item": "A germination or propagation room inside the facility",
+   "allowed": "A private agreement",
+   "open": "A lease of public land; a condition on a tax incentive",
+   "barred": "A standard"
+  },
+  {
+   "id": "GA-20",
+   "item": "Community space, and below-market rent for child care, nonprofits and makers",
+   "allowed": "A private agreement",
+   "open": "A lease of public land; a condition on a tax incentive",
+   "barred": "A standard"
+  },
+  {
+   "id": "GA-21a",
+   "item": "Affordable rental units with rents set by rule or agreement",
+   "allowed": "A private agreement",
+   "open": "A lease of public land; mitigation; a condition on a tax incentive",
+   "barred": "A standard"
+  },
+  {
+   "id": "GA-21b",
+   "item": "Affordable units for sale at a set price, or units conveyed to a public body",
+   "allowed": "A private agreement",
+   "open": "A lease of public land; mitigation; a standard; a condition on a tax incentive",
+   "barred": ""
+  },
+  {
+   "id": "GA-22",
+   "item": "A building or other public works the tenant builds for a public body as rent on public land",
+   "allowed": "",
+   "open": "A lease of public land",
+   "barred": ""
+  },
+  {
+   "id": "GA-23a",
+   "item": "A public safety building or other capital facility in a fee category, built or funded by the developer and accepted by the county",
+   "allowed": "Mitigation (a one-time contribution only)",
+   "open": "",
+   "barred": "A standard"
+  },
+  {
+   "id": "GA-23b",
+   "item": "Fire apparatus or other equipment delivered in kind in a fee category",
+   "allowed": "",
+   "open": "Mitigation",
+   "barred": "A standard"
+  },
+  {
+   "id": "GA-24",
+   "item": "Training equipment and curriculum materials delivered to a public college, or a yearly payment to a public postsecondary institution for instruction that uses the computing",
+   "allowed": "A private agreement",
+   "open": "A lease of public land; a condition on a tax incentive",
+   "barred": "A standard"
+  },
+  {
+   "id": "GA-25",
+   "item": "A first offer of the site, if the facility is abandoned, to the host institution or another institution the private agreement names",
+   "allowed": "A private agreement",
+   "open": "",
+   "barred": ""
+  },
+  {
+   "id": "GA-26",
+   "item": "Preferred colocation and a cabinet reservation at a set price, or a first right to buy retired computing equipment",
+   "allowed": "A private agreement",
+   "open": "A lease of public land; a standard; a condition on a tax incentive",
+   "barred": ""
+  },
+  {
+   "id": "GA-27",
+   "item": "A wage floor for the facility's workers",
+   "allowed": "A private agreement",
+   "open": "",
+   "barred": "A lease of public land; mitigation; a standard; a condition on a tax incentive"
+  },
+  {
+   "id": "GA-28",
+   "item": "Health insurance for the facility's workers",
+   "allowed": "A private agreement",
+   "open": "",
+   "barred": "A lease of public land; mitigation; a standard; a condition on a tax incentive"
+  },
+  {
+   "id": "GA-29",
+   "item": "Severance for workers whose jobs are automated",
+   "allowed": "A private agreement",
+   "open": "",
+   "barred": "A lease of public land; mitigation; a standard; a condition on a tax incentive"
+  },
+  {
+   "id": "GA-30",
+   "item": "Paid retraining and a first right to new roles",
+   "allowed": "A private agreement",
+   "open": "",
+   "barred": "A lease of public land; mitigation; a standard; a condition on a tax incentive"
+  },
+  {
+   "id": "GA-31",
+   "item": "Paid sick and family leave",
+   "allowed": "A private agreement",
+   "open": "",
+   "barred": "A lease of public land; mitigation; a standard; a condition on a tax incentive"
+  },
+  {
+   "id": "GA-32",
+   "item": "Retirement contributions for the facility's workers",
+   "allowed": "A private agreement",
+   "open": "",
+   "barred": "A lease of public land; mitigation; a standard; a condition on a tax incentive"
+  },
+  {
+   "id": "GA-33",
+   "item": "Hiring from hard-hit neighborhoods on construction, public or private",
+   "allowed": "A private agreement",
+   "open": "A lease of public land; a standard; a condition on a tax incentive",
+   "barred": ""
+  }
+ ]
+}
