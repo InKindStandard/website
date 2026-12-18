@@ -573,6 +573,16 @@ def kind_cards(root, index, state):
     return f'<ul class="g3 kinds{" small" if small else ""}">' + '\n'.join(f'<li>{kind_icon(k)}<h3>{k["name"]}</h3>' + ('' if small else f'<p>{line(k)}</p>') + f'{set_link(root, index, state, k, "Open the set")}</li>' for k in mine) + '</ul>'
 
 
+def next_in_line(root, index):
+    """The next few places and kinds of project (src/next.json). The build stops when one of them is already published, so the list is changed as each set goes out."""
+    d = data_of('next.json'); e = html.escape
+    gone = {p['name'] for _, p in ALL_PLACES} & set(d['places']) | {k['name'] for k in ALL_KINDS} & {k['name'] for k in d['kinds']}
+    assert not gone, f'src/next.json: already published, so no longer next: {sorted(gone)}'
+    assert d['places'] == sorted(d['places']) and [k['name'] for k in d['kinds']] == sorted(k['name'] for k in d['kinds']), 'src/next.json: not in alphabetical order'
+    return ('<div class="grid-2">\n<div class="card">\n<h3>States</h3>\n<ul class="rows">' + ''.join(f'<li>{e(p)}</li>' for p in d['places']) + '</ul>\n</div>\n'
+            '<div class="card">\n<h3>Kinds of project</h3>\n<ul class="rows">' + ''.join(f'<li>{e(k["name"])}<p>{e(k["line"])}</p></li>' for k in d['kinds']) + '</ul>\n</div>\n</div>')
+
+
 def kind_rows(root, index):
     """Where the work stands: a row for each kind of project with published model documents."""
     return '\n'.join(f'<tr><td><span class="pill p-pub">Published</span></td><td><span class="what"><a href="{root}materials/{index}">Model documents for {lower(k["name"])}</a></span>'
@@ -659,7 +669,7 @@ def county_map(root, index, slug):
 
 MAKERS = {'star': lambda r, i: star('petals'), 'star8': lambda r, i: star('petals', colored=True), 'state-cards': state_cards, 'state-lists': lambda r, i: state_doors(r, i, 'See the list'),
           'state-pages': lambda r, i: state_doors(r, i, 'Open the page'), 'share-cards': share_cards, 'places': places, 'samples': samples, 'pick-table': pick_table, 'set-table': set_table,
-          'releases-list': releases_list, 'big-numbers': big_numbers, 'kind-rows': kind_rows, 'guide-kinds': guide_kinds, 'guide-states': guide_states, 'ledger-screen': ledger_screen,
+          'releases-list': releases_list, 'big-numbers': big_numbers, 'kind-rows': kind_rows, 'next': next_in_line, 'guide-kinds': guide_kinds, 'guide-states': guide_states, 'ledger-screen': ledger_screen,
           'editions-records': editions_records, 'guide-steps': guide_steps, 'releases': releases_table,
           'releases-heading': releases_heading}
 # What a place's page is made of; each takes the place's key.

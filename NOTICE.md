@@ -9,7 +9,7 @@ This repository holds work under several licenses. Each file stays under the lic
 | What | Where | License |
 |---|---|---|
 | The site's code: the build script, the checks, the tools, the style sheet, the script and the icons | `build.py`, `checks/`, `tools/`, `src/assets/site.css`, `src/assets/site.js`, `src/icons.json` | CC0 1.0, in `LICENSE` (Creative Commons' legal code, word for word) |
-| The site's own text | `src/pages/`, `src/edition.html`, `src/place.html`, `src/layout.html`, `src/kinds/`, `src/items/`, `src/samples.json` and the pages built from them in `docs/`; `README.md`, `RUNBOOK.md` and `NOTICE.md` | CC BY 4.0, https://creativecommons.org/licenses/by/4.0/ |
+| The site's own text | `src/pages/`, `src/edition.html`, `src/place.html`, `src/layout.html`, `src/kinds/`, `src/items/`, `src/next.json`, `src/samples.json` and the pages built from them in `docs/`; `README.md`, `RUNBOOK.md` and `NOTICE.md` | CC BY 4.0, https://creativecommons.org/licenses/by/4.0/ |
 | Each hosted release's and edition's Record 1 | `docs/files/`, each folder named `instruments` | CC0 1.0, as its license file, `LICENSE_RECORD_1_CC0.txt`, says |
 | Each hosted release's and edition's Record 2 | `docs/files/`, each folder named `guide` | CC BY 4.0, as its license file, `LICENSE_RECORD_2_CCBY.txt`, says; to credit it, use the attribution in that file |
 | The organization's texts shown on the site | `src/released/` and `src/sources/nonprofit/` | CC BY 4.0, as each text's own license line says |

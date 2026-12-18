@@ -1,0 +1,8 @@
+{
+ "places": ["California", "Ohio", "Texas"],
+ "kinds": [
+  {"name": "Automated agriculture", "line": "Greenhouses and indoor farms"},
+  {"name": "Energy", "line": "Such as solar and battery storage"},
+  {"name": "Water and wastewater", "line": "Treatment plants and reclaimed water"}
+ ]
+}
