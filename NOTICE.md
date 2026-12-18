@@ -16,6 +16,6 @@ This repository holds work under several licenses. Each file stays under the lic
 | Atkinson Hyperlegible and Atkinson Hyperlegible Mono, the typefaces | `src/assets/fonts/` and its copy in `docs/` | SIL Open Font License, Version 1.1; copyright 2020 Braille Institute of America, Inc. (Atkinson Hyperlegible) and 2020-2024 The Atkinson Hyperlegible Mono Project Authors (Atkinson Hyperlegible Mono). Each license is beside its fonts |
 | The name In-Kind Standard and its logo | `src/logo.inc`, the two logo files in `src/assets/`, the browser icon, and every page | Not licensed |
 
-Words the pages and `checks/check_site.py` quote from others, and the lists made from a release's own files and Zenodo's records (`src/releases/`), and the Screen's words (`src/screen.json` and `src/screen_saved.json`), and the notices and the review sentence (`src/notices.json`), stay under their owners' terms.
+Words the pages and `checks/check_site.py` quote from others, and the lists made from a release's own files and Zenodo's records (`src/releases/`), and the Screen's words (`src/screen.json` and `src/screen_saved.json`), the notices (`src/notices.json`) and two states' items (`src/state_items.json`), stay under their owners' terms.
 
 Updated 17 December 2026.
