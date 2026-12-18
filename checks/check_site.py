@@ -159,7 +159,7 @@ for k_, (b_, c_) in PLACE_BUDGET.items(): BUDGET[k_], CEILING[k_] = b_, c_
 EDITION = {k_: (s_, n_) for k_, s_, n_ in EDITIONS}
 HOSTED_ = ['2026.4'] + [k_ for k_, _, _ in EDITIONS]
 NOTICES = json.loads((ROOT / 'src' / 'notices.json').read_text(encoding='utf-8'))
-for k_ in EDITION: BUDGET[f'materials/{k_}/index.html'], RELEASE_OF[f'materials/{k_}/index.html'] = 270, k_
+for k_ in EDITION: BUDGET[f'materials/{k_}/index.html'], RELEASE_OF[f'materials/{k_}/index.html'] = 320, k_
 # Reader pages (the founder's request of 24 November 2026: "nothing should send the visitor to an unformatted Markdown page"): each hosted .md or .txt file of a
 # release has a page at read/<release>/<record>/<name>/ that shows the file's text. The text is the release's, so it is held to the file word for word (reader_text_)
 # and then set aside, like another project's released pages, before the page's own words are checked. READER_PAGE is the budget and ceiling of each one's own words,
@@ -222,7 +222,7 @@ APPROVED = {'index.html': (640, 1600), 'materials/index.html': (800, 900), 'cont
             'could-receive/index.html': (420, 480),
             'how-it-works/index.html': (1030, 1400), 'governance/index.html': (565, 590), 'plans/index.html': (930, 1000), 'sponsors/index.html': (1150, 1250),
             'records/index.html': (260, 300), 'press/index.html': (220, 220), 'updates/index.html': (420, 430), 'guide/index.html': (1040, 1060),
-            'working-toward/index.html': (840, 850), 'materials/2026.5/florida-data-centers/steps/index.html': (120, 2740), 'complaints/index.html': (60, 110)}
+            'working-toward/index.html': (840, 850), 'complaints/index.html': (60, 110)}
 APPROVED.update(PLACE_BUDGET)
 
 # The limits of the pages drawn anew in December 2026 are set to the pages the founder approved as pictures on 17 December 2026; his reset of that day withdrew the earlier ones.
@@ -819,6 +819,23 @@ for _, p_ in PLACES:
     if heads_ != sorted(heads_) or len(heads_) != 3: bad(f'could-receive/{p_}/index.html: the kinds of project shown are {heads_}')
     shape_ = [re.findall(r'<(h3|ul|details|table|svg|div|section)\b', s_) for s_ in sets_k]
     if any(x_ != shape_[0] for x_ in shape_): bad(f'could-receive/{p_}/index.html: the kinds of project do not have the same parts: {shape_}')
+# No place is shown in another way than the others: a page that one place has, every place has, with the same parts in the same order and the same headings. What one set alone holds (its annotated copies) is listed after everything else, in a fold.
+def place_parts_(rel_):
+    h_ = (PUB / rel_).read_text(encoding='utf-8'); h_ = h_[h_.index('<main'):h_.index('</main')]
+    h_ = re.sub(r'<details class="full" open data-fold>\s*<summary>Annotated copies</summary>.*?</details>', '', h_, flags=re.S)
+    parts_ = re.findall(r'<(section|h1|h2|h3|h4|details|table|svg|figure|ol)\b', h_)
+    return parts_, [squash_(re.sub(r'<[^>]+>', '', x_)) for x_ in re.findall(r'<h2\b[^>]*>(.*?)</h2>', h_, flags=re.S)]
+slugs_ = [p_ for _, p_ in PLACES]
+for base_ in (PUB / 'could-receive', PUB / 'materials' / EDITIONS[0][0].split('/')[0], PUB / 'records'):
+    groups_ = {}
+    for q_ in base_.rglob('index.html'):
+        rel_ = q_.relative_to(PUB).as_posix(); hit_ = next((s_ for s_ in slugs_ if re.search(rf'/{s_}(?=[-/])', '/' + rel_)), None)
+        if hit_: groups_.setdefault(rel_.replace(hit_, '*', 1), {})[hit_] = place_parts_(rel_)
+    for name_, by_ in groups_.items():
+        if set(by_) != set(slugs_): bad(f'{name_}: only {sorted(by_)} have this page; a page for one place is made for every place')
+        first_ = by_[min(by_)]
+        for s_, x_ in by_.items():
+            if x_ != first_: bad(f'{name_}: {s_} does not have the same parts and headings as {min(by_)}')
 # Run 19, M1 (Neutrality Test, gate 3, for items built on the 3.18 template): the headline says what the page shows; the page says that it does not weigh the benefits against costs, and that the
 # project chose the three cards as examples, not as a ranking. Run 22 (gate 3 passed) asked that it also say that all three pass the test, and where the model documents' standards
 # are; the founder chose those words on 18 November 2026, 08:46 (decision sheet 16, S3 C), and at 09:41 that the line name the test, as run 24 asked,

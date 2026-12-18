@@ -275,63 +275,6 @@ def published_iso(release):
     return days.pop()
 
 
-def md_inline(s):
-    """Bold is the only inline markup in the Guide's steps; anything else stops the build."""
-    s = html.escape(s, quote=False)
-    assert not re.search(r'[`_<>\\]|\*(?!\*)', s.replace('**', '')), f'markup the build does not carry: {s[:60]!r}'
-    return re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', s)
-
-
-def md_blocks(lines):
-    """Paragraphs and bullet lists, as the Guide writes them."""
-    out, para, items = [], [], []
-
-    def flush():
-        nonlocal para, items
-        if para: out.append('<p>' + md_inline(' '.join(para)) + '</p>'); para = []
-        if items: out.append('<ul>' + ''.join(f'<li>{md_inline(i)}</li>' for i in items) + '</ul>'); items = []
-    for l in lines:
-        if not l.strip(): flush()
-        elif l.startswith('- '):
-            if para: flush()
-            items.append(l[2:].strip())
-        else:
-            if items: flush()
-            para.append(l.strip())
-    flush()
-    return ''.join(out)
-
-
-def guide_steps(root, index):
-    """The eight steps of the Plain Language Guide's section 2, in the Guide's own words (frame v0.6, section 6.2): step 1 open,
-    each other step behind the browser's own disclosure control, so that it works without scripts."""
-    rel = next(f'{CURRENT}/{k}-{p["steps"]}' for k, p in ALL_PLACES if p.get('steps'))
-    g = (PUB / 'files' / rel / 'guide' / guide_name(rel)).read_text(encoding='utf-8')
-    sec = g[g.index('## 2. The instruments, in the order a county would use them'):g.index('### The two methodology tests')]
-    parts = re.split(r'(?m)^### ', sec)[1:]
-    steps = [p for p in parts if p.startswith('Step ')]
-    track = [p for p in parts if p.startswith('Outside the county')]
-    assert len(steps) == 8 and len(track) == 1, (len(steps), len(track))
-    out = ['<ol class="stepper theirs">']
-    for n, p in enumerate(steps, 1):
-        head, _, body = p.partition('\n')
-        title = re.sub(r'^Step \d+\. ', '', head.strip())
-        assert title != head.strip(), f'step {n}: its heading does not begin "Step {n}."'
-        opt = ' class="opt"' if title.startswith('Optional') else ''
-        text = md_blocks(body.split('\n'))
-        if n == 1:
-            out.append(f'<li{opt}><div class="stepcard"><h3>{html.escape(title)}</h3><div class="body">{text}</div></div></li>')
-        else:
-            out.append(f'<li{opt}><details open data-fold><summary>{html.escape(title)}</summary><div class="body">{text}</div></details></li>')
-    out.append('</ol>')
-    thead, _, tbody = track[0].partition('\n')
-    first = [l for l in tbody.split('\n') if l.strip()][0]
-    note = file_note(rel, 'guide', guide_name(rel))
-    out.append(f'<div class="card community"><h3 class="theirs">{html.escape(thead.strip())}</h3><p class="muted"><span class="theirs">{html.escape(first)}</span> '
-               f'<a href="{root}files/{rel}/guide/{guide_name(rel)}">Read it in the Plain Language Guide</a> <span class="nb">{html.escape(note)}</span></p></div>')
-    return '\n'.join(out)
-
-
 NUMWORD = {1: 'One', 2: 'Two', 3: 'Three', 4: 'Four', 5: 'Five', 6: 'Six', 7: 'Seven', 8: 'Eight', 9: 'Nine'}
 
 
@@ -610,7 +553,8 @@ PLACE_OF = {'A private agreement': ('p4', 'Private agreement'), 'A lease of publ
 
 
 def place_tags(pairs):
-    return '<p class="where-to">' + ''.join(f'<span class="{c}">{t}</span>' for c, t in pairs) + '</p>'
+    """Where an item goes; a place where the state's law leaves it open carries a note."""
+    return '<p class="where-to">' + ''.join(f'<span class="{c}">{t}{" <i>(law not settled)</i>" if o else ""}</span>' for c, t, o in pairs) + '</p>'
 
 
 FIRST = 6   # how many of a kind's items show before its list unfolds: the same for every kind
@@ -636,10 +580,11 @@ def set_names(key):
     return 'the set for ' + listed(lower(k['name']) for k in ks)
 
 
-def carried_list(key):
-    """The items the released documents carry for one kind of project (src/items/). tools/items_in_documents.py checks each against every place's documents."""
-    rows = data_of('items', f'{key}.json')
-    return f'{kind_head(key)}\n<p class="read">{len(rows)} items. The text is in {set_names(key)}.</p>\n' + item_list([(x['name'], x['line'], [CARRIED[c] for c in x['places']]) for x in rows])
+def carried_list(key, slug):
+    """The items the released documents carry for one kind of project (src/items/). tools/items_in_documents.py checks each against every place's documents, and tools/law_open.py checks each mark "law not settled" against the place's Open Legal Questions."""
+    rows = data_of('items', f'{key}.json'); marks = data_of('items', 'law_open.json')[slug]
+    is_open = lambda name, c: any(m['route'] == c and key in m.get('kinds', [key]) for m in marks.get(name, []))
+    return f'{kind_head(key)}\n<p class="read">{len(rows)} items. The text is in {set_names(key)}.</p>\n' + item_list([(x['name'], x['line'], [(*CARRIED[c], is_open(x['name'], c)) for c in x['places']]) for x in rows])
 
 
 STATUS_NAMES = [('paused', 'Paused'), ('ban', 'Bans data centers'), ('pending', 'Action pending'), ('none', 'No pause or ban found')]   # the counties looked up; any other county is drawn plain and not counted
@@ -670,10 +615,10 @@ def county_map(root, index, slug):
 MAKERS = {'star': lambda r, i: star('petals'), 'star8': lambda r, i: star('petals', colored=True), 'state-cards': state_cards, 'state-lists': lambda r, i: state_doors(r, i, 'See the list'),
           'state-pages': lambda r, i: state_doors(r, i, 'Open the page'), 'share-cards': share_cards, 'places': places, 'samples': samples, 'pick-table': pick_table, 'set-table': set_table,
           'releases-list': releases_list, 'big-numbers': big_numbers, 'kind-rows': kind_rows, 'next': next_in_line, 'guide-kinds': guide_kinds, 'guide-states': guide_states, 'ledger-screen': ledger_screen,
-          'editions-records': editions_records, 'guide-steps': guide_steps, 'releases': releases_table,
+          'editions-records': editions_records, 'releases': releases_table,
           'releases-heading': releases_heading}
 # What a place's page is made of; each takes the place's key.
-PLACE_MAKERS = {'items-mfg': lambda r, i, k: carried_list('automated-manufacturing'), 'items-log': lambda r, i, k: carried_list('logistics'), 'items-dc': lambda r, i, k: carried_list('data-centers'), 'shape': lambda r, i, k: state_shape(k), 'kinds': lambda r, i, k: kind_cards(r, i, PLACE[k]['name']), 'map': county_map}
+PLACE_MAKERS = {'items-mfg': lambda r, i, k: carried_list('automated-manufacturing', k), 'items-log': lambda r, i, k: carried_list('logistics', k), 'items-dc': lambda r, i, k: carried_list('data-centers', k), 'shape': lambda r, i, k: state_shape(k), 'kinds': lambda r, i, k: kind_cards(r, i, PLACE[k]['name']), 'map': county_map}
 
 
 def link_href(target, root, index):
@@ -708,6 +653,9 @@ def read_page(p):
     return meta, body.strip()
 
 
+ORDER = '2-the-instruments-in-the-order-a-county-would-use-them'   # the section of every set's Plain Language Guide that gives the steps
+
+
 def release_blocks(rel, root):
     """The parts of a release page that come from the release's own files (src/releases/<release>.json)."""
     data = json.loads((SRC / 'releases' / f'{rel}.json').read_text(encoding='utf-8'))
@@ -722,7 +670,7 @@ def release_blocks(rel, root):
         return (f'<a href="{root}files/{rel}/{record}/{e(name)}">{e(text)}<span class="vh">: {e(doc)}</span></a> '
                 f'<span class="meta">({fmt}, {kb} KB)</span>')
 
-    items_of = data['instruments'] + data['guide']
+    items_of = data['instruments'] + data['guide']; noted = []
 
     def docs(items, record):
         if not items: return ''
@@ -731,7 +679,10 @@ def release_blocks(rel, root):
             r = d.get('record', record)
             v = d['version']
             ver = f' <span class="ver">{"" if v.startswith("Release") else "version "}{e(v)}</span>' if v else ''
-            copies = ''.join(f'<li>{link(r, f["file"], f["label"], f.get("name", d["name"]))}</li>' for f in d['files'])
+            # Where a set keeps a clean and an annotated copy of a text, the card names its county and city texts as every other set's does, and the annotated copies are listed together at the end of the page.
+            split = rel in EDITION and any('_annotated.' in f['file'] for f in d['files'])
+            if split: noted.extend((r, f, d) for f in d['files'] if '_annotated.' in f['file'])
+            copies = ''.join(f'<li>{link(r, f["file"], re.sub(r"^Clean copy$", "Open the file", f["label"]).removesuffix(", clean copy") if split else f["label"], f.get("name", d["name"]))}</li>' for f in d['files'] if not split or '_annotated.' not in f['file'])
             about = f'<p>{e(d["about"])}</p>' if d['about'] else ''
             if re.match(r'The same\b', d['about']) or 'for the same readers' in d['about']:   # it leans on the logistics document's description, which its source lists first: both are shown, in that order
                 first = [x for x in items_of if x['name'] == d['name'].replace('Automated Manufacturing', 'Logistics') and x is not d]
@@ -760,10 +711,17 @@ def release_blocks(rel, root):
     for kind in [k['part'] for k in ALL_KINDS if k['part']] + ['both']:
         kinds[f'kind_{kind}'] = '\n'.join(f'<p class="eyebrow">{RECORD_NAME[r]}</p>\n' + docs([d for d in data[r] if d.get('kind') == kind], r)
                                           for r in ('instruments', 'guide') if any(d.get('kind') == kind for d in data[r]))
+    lists = {k: docs(data[k], 'guide' if k == 'guide' else 'instruments') for k in ('instruments', 'guide', 'shared')}
+    if noted:
+        seen = list({f['file']: (r, f, d) for r, f, d in noted}.values())
+        lists['shared'] += ('\n<details class="full" open data-fold>\n<summary>Annotated copies</summary>\n<p class="read">The same texts with the drafters\' notes in place. Only this set has them as separate files.</p>\n<ul class="copies theirs">'
+                            + ''.join(f'<li>{link(r, f["file"], d["name"] + ((": " + f["label"].removesuffix(", annotated copy").lower()) if "," in f["label"] else ""), "annotated copy")}</li>' for r, f, d in seen) + '</ul>\n</details>')
+    guides = [(d, f) for d in data['guide'] if d['name'].startswith('Plain Language Guide') for f in d['files']]
+    order = listed(f'<a href="{root}files/{rel}/guide/{e(f["file"])}#{ORDER}">{e(d["name"])}</a>' for d, f in guides)
     fixes = NOTICES['corrections'].get(rel, {})
     return {**kinds, 'corrections': '\n'.join(f'<p class="notice theirs">{e(fixes[k], quote=False)}</p>' for k in ('instruments', 'guide') if k in fixes),
-            'records': records, 'begin': begin, 'instruments': docs(data['instruments'], 'instruments'),
-            'guide': docs(data['guide'], 'guide'), 'shared': docs(data['shared'], 'instruments'),
+            'records': records, 'begin': begin, 'instruments': lists['instruments'],
+            'guide': lists['guide'], 'shared': lists['shared'], 'order': order,
             # The release's sentence begins "Known gaps:"; the label says whose they are, and the rest is word for word.
             'gaps': f'<p class="notice"><strong>The release\'s own known gaps:</strong> <span class="theirs">{e(data["gaps"].removeprefix("Known gaps: "))}</span></p>'}
 
@@ -792,8 +750,8 @@ def reader_links(body, local):
     """Points every link to a hosted .md or .txt file at that file's reader page. A link with the download attribute
     written before its address (the reader page's own button) is left as it is."""
     index = 'index.html' if local else ''
-    return re.sub(r'(?<!download )href="((?:\.\./)*|/)files/(' + REL + r')/(instruments|guide)/([^"/]+\.(?:md|txt))"',
-                  lambda m: f'href="{m.group(1)}{reader_path(m.group(2), m.group(3), html.unescape(m.group(4)))}{index}"', body)
+    return re.sub(r'(?<!download )href="((?:\.\./)*|/)files/(' + REL + r')/(instruments|guide)/([^"/#]+\.(?:md|txt))(#[^"]*)?"',
+                  lambda m: f'href="{m.group(1)}{reader_path(m.group(2), m.group(3), html.unescape(m.group(4)))}{index}{m.group(5) or ""}"', body)
 
 
 def doc_inline(s):
@@ -1089,8 +1047,7 @@ def edition_pages():
         meta, body = read_page(page)
         data = release_json(key); fill = {'state': state, 'kinds': kinds, 'kinds_cap': kinds[0].upper() + kinds[1:], 'key': key, 'title': html.escape(data['title'])}
         ks = next(v for s, v in SETS.items() if key.endswith('-' + s)); two = len(ks) > 1
-        steps = any(p.get('steps') and key == f'{CURRENT}/{k}-{p["steps"]}' for k, p in ALL_PLACES)
-        body = re.sub(r'\{\{if:(two|one|steps)\}\}(.*?)\{\{end\}\}', lambda m: m.group(2) if {'two': two, 'one': not two, 'steps': steps}[m.group(1)] else '', body, flags=re.S)
+        body = re.sub(r'\{\{if:(two|one)\}\}(.*?)\{\{end\}\}', lambda m: m.group(2) if {'two': two, 'one': not two}[m.group(1)] else '', body, flags=re.S)
         body = re.sub(r'\{\{each:kind\}\}\n(.*?)\{\{end:kind\}\}\n', lambda m: '\n'.join(
             m.group(1).replace('{{tray}}', '' if n % 2 else ' tray').replace('{{part}}', k['part']).replace('{{kind}}', k['name']).replace('{{note}}', f'<p>{k["edition_note"]}</p>\n' if k['edition_note'] else '')
             for n, k in enumerate(ks)), body, flags=re.S)

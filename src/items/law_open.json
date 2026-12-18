@@ -1,0 +1,601 @@
+{
+ "florida": {
+  "A share of the plant's capacity": [
+   {
+    "route": "l",
+    "questions": [
+     "lm:L42"
+    ]
+   }
+  ],
+  "A share of the storage space": [
+   {
+    "route": "l",
+    "questions": [
+     "lm:L42"
+    ]
+   }
+  ],
+  "A share of the computing": [
+   {
+    "route": "l",
+    "questions": [
+     "dc:21",
+     "dc:22"
+    ]
+   }
+  ],
+  "Help when automation ends jobs": [
+   {
+    "route": "p",
+    "questions": [
+     "dc:53"
+    ]
+   }
+  ],
+  "Chargers for a nonprofit or school fleet": [
+   {
+    "route": "p",
+    "questions": [
+     "lm:L27"
+    ]
+   }
+  ],
+  "Retired equipment": [
+   {
+    "route": "p",
+    "kinds": [
+     "automated-manufacturing"
+    ],
+    "questions": [
+     "mf:P18"
+    ]
+   }
+  ],
+  "A site for public environmental sensors": [
+   {
+    "route": "p",
+    "kinds": [
+     "automated-manufacturing"
+    ],
+    "questions": [
+     "mf:P16"
+    ]
+   }
+  ],
+  "Truck parking": [
+   {
+    "route": "m",
+    "questions": [
+     "lm:L16"
+    ]
+   }
+  ],
+  "Emergency power for signals and lift stations": [
+   {
+    "route": "m",
+    "questions": [
+     "lm:L16"
+    ]
+   }
+  ],
+  "A staging area for emergency supplies": [
+   {
+    "route": "l",
+    "questions": [
+     "dc:22"
+    ]
+   }
+  ],
+  "Year-round storage for emergency supplies": [
+   {
+    "route": "l",
+    "questions": [
+     "dc:22"
+    ]
+   }
+  ],
+  "Storage for vehicles removed after a storm": [
+   {
+    "route": "l",
+    "questions": [
+     "dc:22"
+    ]
+   }
+  ],
+  "A site for storm debris": [
+   {
+    "route": "l",
+    "questions": [
+     "mf:P11"
+    ]
+   }
+  ],
+  "Berths for rescue boats": [
+   {
+    "route": "l",
+    "questions": [
+     "dc:22"
+    ]
+   }
+  ],
+  "Priority on fuel, generators and pumps": [
+   {
+    "route": "l",
+    "questions": [
+     "dc:22"
+    ]
+   }
+  ],
+  "A public building as rent": [
+   {
+    "route": "l",
+    "questions": [
+     "dc:22",
+     "dc:11"
+    ]
+   }
+  ],
+  "Equipment and training for first responders": [
+   {
+    "route": "m",
+    "questions": [
+     "lm:L38"
+    ],
+    "quote": "which counsel point S-10(b) asks of other Agreement payments"
+   }
+  ],
+  "Dark fiber to schools, colleges and clinics": [
+   {
+    "route": "p",
+    "questions": [
+     "dc:67"
+    ]
+   }
+  ],
+  "Priority on supplies in an emergency": [
+   {
+    "route": "l",
+    "questions": [
+     "dc:22"
+    ]
+   }
+  ],
+  "Public access to the water": [
+   {
+    "route": "m",
+    "questions": [
+     "mf:P7"
+    ]
+   }
+  ]
+ },
+ "georgia": {
+  "A share of the plant's capacity": [
+   {
+    "route": "l",
+    "questions": [
+     "lm:GL-11"
+    ]
+   }
+  ],
+  "A share of the storage space": [
+   {
+    "route": "l",
+    "questions": [
+     "lm:GL-11"
+    ]
+   }
+  ],
+  "A share of the computing": [
+   {
+    "route": "l",
+    "questions": [
+     "dc:7"
+    ]
+   }
+  ],
+  "Help when automation ends jobs": [
+   {
+    "route": "p",
+    "questions": [
+     "dc:55"
+    ]
+   }
+  ],
+  "An automation training lab": [
+   {
+    "route": "p",
+    "questions": [
+     "mf:GM-4"
+    ]
+   }
+  ],
+  "Training equipment for a college": [
+   {
+    "route": "p",
+    "questions": [
+     "mf:GM-4"
+    ]
+   }
+  ],
+  "College seats after an automation change": [
+   {
+    "route": "p",
+    "questions": [
+     "mf:GM-4"
+    ]
+   }
+  ],
+  "Dark fiber to schools, colleges and clinics": [
+   {
+    "route": "p",
+    "questions": [
+     "dc:12"
+    ]
+   }
+  ],
+  "Recovered heat": [
+   {
+    "route": "p",
+    "questions": [
+     "dc:12"
+    ]
+   }
+  ],
+  "First offer of an abandoned site": [
+   {
+    "route": "p",
+    "questions": [
+     "lm:GL-15"
+    ]
+   }
+  ],
+  "Retired equipment": [
+   {
+    "route": "p",
+    "kinds": [
+     "automated-manufacturing"
+    ],
+    "questions": [
+     "fl-mf:P18"
+    ]
+   }
+  ],
+  "A site for public environmental sensors": [
+   {
+    "route": "p",
+    "kinds": [
+     "automated-manufacturing"
+    ],
+    "questions": [
+     "mf:GM-6"
+    ]
+   }
+  ],
+  "Air filters and sound insulation": [
+   {
+    "route": "m",
+    "questions": [
+     "lm:GL-18",
+     "lm:GL-2"
+    ]
+   }
+  ],
+  "Truck parking": [
+   {
+    "route": "m",
+    "questions": [
+     "lm:GL-18",
+     "lm:GL-2"
+    ]
+   }
+  ],
+  "Equipment and training for first responders": [
+   {
+    "route": "m",
+    "questions": [
+     "lm:GL-34",
+     "lm:GL-18",
+     "lm:GL-2"
+    ]
+   }
+  ],
+  "Spare conduit": [
+   {
+    "route": "m",
+    "questions": [
+     "lm:GL-18",
+     "lm:GL-2"
+    ]
+   }
+  ],
+  "Emergency power for signals and lift stations": [
+   {
+    "route": "m",
+    "questions": [
+     "lm:GL-18",
+     "lm:GL-2"
+    ]
+   }
+  ],
+  "Public access to the water": [
+   {
+    "route": "m",
+    "questions": [
+     "lm:GL-2"
+    ]
+   }
+  ],
+  "Shoreline protection on public land": [
+   {
+    "route": "m",
+    "questions": [
+     "lm:GL-2"
+    ]
+   }
+  ],
+  "Emergency power for county facilities": [
+   {
+    "route": "m",
+    "questions": [
+     "dc:19",
+     "dc:20"
+    ]
+   }
+  ],
+  "A staging area for emergency supplies": [
+   {
+    "route": "l",
+    "questions": [
+     "lm:GL-8"
+    ]
+   }
+  ],
+  "A site for storm debris": [
+   {
+    "route": "l",
+    "questions": [
+     "lm:GL-8"
+    ]
+   }
+  ],
+  "Berths for rescue boats": [
+   {
+    "route": "l",
+    "questions": [
+     "lm:GL-8"
+    ]
+   }
+  ],
+  "Priority on supplies in an emergency": [
+   {
+    "route": "l",
+    "questions": [
+     "lm:GL-8"
+    ]
+   }
+  ],
+  "Year-round storage for emergency supplies": [
+   {
+    "route": "l",
+    "questions": [
+     "lm:GL-8"
+    ]
+   }
+  ],
+  "Storage for vehicles removed after a storm": [
+   {
+    "route": "l",
+    "questions": [
+     "lm:GL-8"
+    ]
+   }
+  ],
+  "Priority on fuel, generators and pumps": [
+   {
+    "route": "l",
+    "questions": [
+     "lm:GL-8"
+    ]
+   }
+  ],
+  "A public building as rent": [
+   {
+    "route": "l",
+    "questions": [
+     "dc:4",
+     "dc:7"
+    ]
+   }
+  ]
+ },
+ "south-carolina": {
+  "A share of the plant's capacity": [
+   {
+    "route": "l",
+    "questions": [
+     "lm:SL-51"
+    ]
+   }
+  ],
+  "A share of the storage space": [
+   {
+    "route": "l",
+    "questions": [
+     "lm:SL-51"
+    ]
+   }
+  ],
+  "A share of the computing": [
+   {
+    "route": "l",
+    "questions": [
+     "dc:3"
+    ]
+   }
+  ],
+  "Help when automation ends jobs": [
+   {
+    "route": "p",
+    "questions": [
+     "dc:54"
+    ]
+   }
+  ],
+  "Dark fiber to schools, colleges and clinics": [
+   {
+    "route": "p",
+    "questions": [
+     "dc:9"
+    ]
+   }
+  ],
+  "Recovered heat": [
+   {
+    "route": "p",
+    "questions": [
+     "dc:7"
+    ]
+   }
+  ],
+  "Retired equipment": [
+   {
+    "route": "p",
+    "kinds": [
+     "automated-manufacturing"
+    ],
+    "questions": [
+     "fl-mf:P18"
+    ]
+   }
+  ],
+  "A site for public environmental sensors": [
+   {
+    "route": "p",
+    "kinds": [
+     "automated-manufacturing"
+    ],
+    "questions": [
+     "dc:7",
+     "lm:SL-54"
+    ]
+   },
+   {
+    "route": "p",
+    "kinds": [
+     "data-centers",
+     "logistics"
+    ],
+    "questions": [
+     "lm:SL-54"
+    ]
+   }
+  ],
+  "Air filters and sound insulation": [
+   {
+    "route": "m",
+    "questions": [
+     "lm:SL-12",
+     "lm:SL-1"
+    ]
+   }
+  ],
+  "Truck parking": [
+   {
+    "route": "m",
+    "questions": [
+     "lm:SL-12",
+     "lm:SL-1"
+    ]
+   }
+  ],
+  "Equipment and training for first responders": [
+   {
+    "route": "m",
+    "questions": [
+     "lm:SL-12",
+     "lm:SL-1"
+    ]
+   }
+  ],
+  "Spare conduit": [
+   {
+    "route": "m",
+    "questions": [
+     "lm:SL-12",
+     "lm:SL-1"
+    ]
+   }
+  ],
+  "Emergency power for signals and lift stations": [
+   {
+    "route": "m",
+    "questions": [
+     "lm:SL-12",
+     "lm:SL-1"
+    ]
+   }
+  ],
+  "Public access to the water": [
+   {
+    "route": "m",
+    "questions": [
+     "lm:SL-12",
+     "lm:SL-1"
+    ]
+   }
+  ],
+  "Shoreline protection on public land": [
+   {
+    "route": "m",
+    "questions": [
+     "lm:SL-12",
+     "lm:SL-1"
+    ]
+   }
+  ],
+  "Emergency power for county facilities": [
+   {
+    "route": "m",
+    "questions": [
+     "dc:18",
+     "dc:19"
+    ]
+   }
+  ],
+  "Berths for rescue boats": [
+   {
+    "route": "l",
+    "questions": [
+     "lm:SL-10"
+    ]
+   }
+  ],
+  "A public building as rent": [
+   {
+    "route": "l",
+    "questions": [
+     "lm:SL-46"
+    ]
+   }
+  ],
+  "Stormwater for irrigation": [
+   {
+    "route": "p",
+    "questions": [
+     "dc:7"
+    ]
+   }
+  ],
+  "College seats after an automation change": [
+   {
+    "route": "p",
+    "questions": [
+     "mf:SM-4"
+    ],
+    "quote": "Open that a college may be paid for instruction under a contract for services"
+   }
+  ]
+ }
+}

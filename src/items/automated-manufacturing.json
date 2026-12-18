@@ -277,7 +277,7 @@
  },
  {
   "name": "Land conserved beyond required buffers",
-  "line": "Under a permanent easement a land trust holds.",
+  "line": "Under a conservation easement a land trust holds.",
   "places": "p",
   "in": [
    [
@@ -342,8 +342,8 @@
   ]
  },
  {
-  "name": "Stronger public buildings",
-  "line": "A school or other public building better protected from storms.",
+  "name": "Stronger school and community buildings",
+  "line": "Such as a school's, college's or nonprofit's, better protected from storms.",
   "places": "p",
   "in": [
    [
@@ -354,7 +354,7 @@
  },
  {
   "name": "Stormwater for irrigation",
-  "line": "A school field or park watered from the project's pond.",
+  "line": "A school's or nonprofit's field watered from the project's pond.",
   "places": "p",
   "in": [
    [
