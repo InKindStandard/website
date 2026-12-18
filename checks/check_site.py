@@ -154,7 +154,7 @@ EDITIONS = [(f'2026.5/{p_}-{k_}', s_, n_[0] if len(n_) == 1 else ', '.join(n_[:-
 PLACES = [(s_, p_) for s_, p_ in EVERY_PLACE if any(e_ == s_ for _, e_, _ in EDITIONS)]
 KINDS = [x_ for x_ in EVERY_KIND if any(k_.endswith('-' + x_[1]) for k_, _, _ in EDITIONS)]
 # A place's page has one of two lengths: the full cards of a place whose record is the Screen, or this site's own list.
-PLACE_BUDGET = {f'could-receive/{p_}/index.html': (900, 3100) if own_json_(ROOT / 'src' / 'places' / p_ / 'place.json').get('items_from') == 'screen' else (600, 2100) for _, p_ in PLACES}
+PLACE_BUDGET = {f'could-receive/{p_}/index.html': (900, 3100) for _, p_ in PLACES}
 for k_, (b_, c_) in PLACE_BUDGET.items(): BUDGET[k_], CEILING[k_] = b_, c_
 EDITION = {k_: (s_, n_) for k_, s_, n_ in EDITIONS}
 HOSTED_ = ['2026.4'] + [k_ for k_, _, _ in EDITIONS]
@@ -221,7 +221,7 @@ APPROVED = {'index.html': (640, 1600), 'materials/index.html': (800, 900), 'cont
             'policies/records-and-privacy-policy/index.html': (35, None),
             'could-receive/index.html': (420, 480),
             'how-it-works/index.html': (1030, 1400), 'governance/index.html': (565, 590), 'plans/index.html': (850, 900), 'sponsors/index.html': (1150, 1250),
-            'records/index.html': (260, 300), 'press/index.html': (220, 220), 'updates/index.html': (420, 430), 'guide/index.html': (1040, 1060),
+            'records/index.html': (260, 300), 'records/florida/index.html': (110, 140), 'press/index.html': (220, 220), 'updates/index.html': (420, 430), 'guide/index.html': (1040, 1060),
             'working-toward/index.html': (840, 850), 'materials/2026.5/florida-data-centers/steps/index.html': (120, 2740), 'complaints/index.html': (60, 110)}
 APPROVED.update(PLACE_BUDGET)
 

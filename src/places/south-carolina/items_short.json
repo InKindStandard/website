@@ -1,0 +1,137 @@
+[
+ {
+  "id": "SC-01",
+  "name": "Civic Compute Allocation",
+  "line": "Computing time, or money in its place, hosted by an institution that already runs computing."
+ },
+ {
+  "id": "SC-02",
+  "name": "The county's own share of the computing",
+  "line": "Rent in kind on county land, on top of full cash rent."
+ },
+ {
+  "id": "SC-03",
+  "name": "Spare conduit",
+  "line": "Bought by the county at incremental cost while the developer trenches."
+ },
+ {
+  "id": "SC-04",
+  "name": "Dark fiber or conduit",
+  "line": "For a public body, school, college, library or clinic."
+ },
+ {
+  "id": "SC-06",
+  "name": "Fiber for a nonprofit or residents",
+  "line": "Licensed by a residential developer."
+ },
+ {
+  "id": "SC-07",
+  "name": "Contributions from telecom providers",
+  "line": "In kind, from a cable, video or telecommunications provider."
+ },
+ {
+  "id": "SC-08a",
+  "name": "Emergency power for county facilities",
+  "line": "Equipment and capability at county emergency facilities."
+ },
+ {
+  "id": "SC-08b",
+  "name": "Backup power at community facilities",
+  "line": "For facilities that are not public."
+ },
+ {
+  "id": "SC-16",
+  "name": "Capacity in a public plant",
+  "line": "Or reclaimed-water mains, paid for or built by the developer."
+ },
+ {
+  "id": "SC-17",
+  "name": "Cold storage for a seed bank",
+  "line": "Cold space for seeds, inside the facility."
+ },
+ {
+  "id": "SC-18",
+  "name": "A community seed library",
+  "line": "Seeds for residents to take and share."
+ },
+ {
+  "id": "SC-19",
+  "name": "A room for starting plants",
+  "line": "Space to germinate or propagate plants."
+ },
+ {
+  "id": "SC-20a",
+  "name": "Community space",
+  "line": "Set aside in the project, with no rent term."
+ },
+ {
+  "id": "SC-20b",
+  "name": "Below-market rent",
+  "line": "For child care, nonprofits and makers."
+ },
+ {
+  "id": "SC-21a",
+  "name": "Affordable homes for rent",
+  "line": "At restricted rents."
+ },
+ {
+  "id": "SC-21b",
+  "name": "Affordable homes for sale",
+  "line": "At restricted prices."
+ },
+ {
+  "id": "SC-22",
+  "name": "A public building",
+  "line": "Or other public works the tenant builds for a public body as rent."
+ },
+ {
+  "id": "SC-23",
+  "name": "Fire trucks and other capital facilities",
+  "line": "Delivered in kind, in an impact fee category."
+ },
+ {
+  "id": "SC-25",
+  "name": "First offer of an abandoned site",
+  "line": "To the host institution, or another institution the private agreement names."
+ },
+ {
+  "id": "SC-26",
+  "name": "Computing space and retired equipment",
+  "line": "A cabinet reserved at a set price, and a first right to buy retired computing equipment."
+ },
+ {
+  "id": "SC-27",
+  "name": "A wage floor",
+  "line": "For the facility's workers."
+ },
+ {
+  "id": "SC-28",
+  "name": "Health insurance",
+  "line": "For the facility's workers."
+ },
+ {
+  "id": "SC-29",
+  "name": "Severance pay",
+  "line": "For workers whose jobs are automated."
+ },
+ {
+  "id": "SC-30",
+  "name": "Paid retraining",
+  "line": "With a first right to new roles."
+ },
+ {
+  "id": "SC-31",
+  "name": "Paid leave",
+  "line": "Sick leave and family leave."
+ },
+ {
+  "id": "SC-32",
+  "name": "Retirement contributions",
+  "line": "For workers."
+ },
+ {
+  "id": "SC-33",
+  "name": "Hiring from hard-hit neighborhoods",
+  "line": "On construction, public or private."
+ }
+]

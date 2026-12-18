@@ -688,12 +688,14 @@ def place_tags(pairs):
 
 
 def allowed_list(root, index, slug):
-    """One state's items allowed in at least one place, each with the places, from its items.json."""
+    """One place's items allowed in at least one place, in short (items_short.json): this site's own short name and line, as on every place's page. Where each goes comes from its items.json, whose full words are under them."""
     s = data_of('places', slug, 'items.json')
     rows = [i for i in s['items'] if i['allowed']]
+    short = data_of('places', slug, 'items_short.json')
+    assert [x['id'] for x in short] == [i['id'] for i in rows], f'src/places/{slug}/items_short.json does not name the allowed items of items.json in their order'
     def tags(i):
         return place_tags([PLACE_OF[p[0].upper() + p[1:]] for p in i['allowed'].split('; ')])
-    return '<ul class="could">' + '\n'.join(f'<li><h3 class="theirs">{html.escape(i["item"])}</h3>{tags(i)}</li>' for i in rows) + '</ul>'
+    return '<ul class="could">' + '\n'.join(f'<li><h3>{html.escape(x["name"])}</h3><p>{html.escape(x["line"])}</p>{tags(i)}</li>' for x, i in zip(short, rows)) + '</ul>'
 
 
 def allowed_count(slug):
@@ -701,7 +703,7 @@ def allowed_count(slug):
     return sum(bool(i['allowed']) for i in s['items']), len(s['items'])
 
 
-FL_PLACE = {'p': ('p4', 'Private agreement'), 'c': ('p2', 'County fee or agreement'), 'l': ('p3', 'Public land lease'), 'b': ('p2', 'County purchase, for a county site')}
+FL_PLACE = {'p': ('p4', 'Private agreement'), 'c': ('p2', 'Mitigation'), 'l': ('p3', 'Public land lease'), 'b': ('p2', 'County purchase, for a county site')}
 
 
 def screen_list(root, index, slug):
