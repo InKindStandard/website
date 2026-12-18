@@ -11,11 +11,11 @@ ceiling: 1600
 <div class="wrap hero-grid">
 <div>
 <h1 class="rise">What could a community receive under the model documents?</h1>
-<p class="lead theirs rise">In-Kind Standard is a nonpartisan, educational project that gives communities and their local governments free model documents, plain explanations and public records about large projects, such as automated manufacturing plants, data centers and logistics facilities, so that they can decide knowing the facts: what they could gain, and what it would cost them. Its model documents are written for counties and cities in Florida, Georgia and South Carolina. Its public records so far cover data centers in Florida.</p>
+<p class="lead theirs rise">In-Kind Standard is a nonpartisan, educational project that gives communities and their local governments free model documents, plain explanations and public records about large projects, such as automated manufacturing plants, data centers and logistics facilities, so that they can decide knowing the facts: what they could gain, and what it would cost them. Its model documents are written for counties and cities in Florida, Georgia and South Carolina.</p>
 <p class="muted theirs rise">It is citizen-prepared and planned to become a charitable nonprofit. It is not a government body, a law firm, an advocacy group or a developer, and it enforces nothing. It does not say whether any project should be approved or built, and never urges a county or city to decide a particular way.</p>
 <div class="actions rise">
 <a class="btn" href="materials/{{index}}">Read the model documents</a>
-<a class="btn btn-2" href="#receive">What a community could receive</a>
+<a class="btn btn-2" href="could-receive/{{index}}">What a community could receive</a>
 </div>
 <p class="small rise"><a href="working-toward/{{index}}">What we're working toward</a></p>
 </div>
@@ -23,29 +23,27 @@ ceiling: 1600
 </div>
 </section>
 
-<section class="sec tray" id="receive">
+<section class="sec tray" id="states">
 <div class="wrap">
 <div class="sec-head" data-reveal>
-<div>
-<p class="eyebrow">From the public record: data centers in Florida, so far</p>
-<h2>What a large project could provide, and where each item goes</h2>
+<h2>Choose your state</h2>
 </div>
-<p>Quoted from the public record: the homes, their lines, the cards and the labels. This page does not weigh the benefits against costs. What the data center standards cover, among them water, sound and generator testing, is in <a href="materials/2026.5/florida-data-centers/steps/{{index}}">the eight steps</a>.</p>
+<div class="items">
+<div class="card">
+<h3>Florida</h3>
+<p><a href="materials/2026.5/florida-logistics-manufacturing/{{index}}">Automated manufacturing<span class="vh">, Florida</span></a><br><a href="materials/2026.5/florida-data-centers/{{index}}">Data centers<span class="vh">, Florida</span></a><br><a href="materials/2026.5/florida-logistics-manufacturing/{{index}}">Logistics<span class="vh">, Florida</span></a></p>
+<p><a class="btn btn-2" href="could-receive/florida/{{index}}">What Florida communities could receive</a></p>
 </div>
-<div class="where" data-reveal>
-{{make:home-diagram}}
-{{make:home-homes}}
+<div class="card">
+<h3>Georgia</h3>
+<p><a href="materials/2026.5/georgia-logistics-manufacturing/{{index}}">Automated manufacturing<span class="vh">, Georgia</span></a><br><a href="materials/2026.5/georgia-data-centers/{{index}}">Data centers<span class="vh">, Georgia</span></a><br><a href="materials/2026.5/georgia-logistics-manufacturing/{{index}}">Logistics<span class="vh">, Georgia</span></a></p>
+<p><a class="btn btn-2" href="could-receive/georgia/{{index}}">What Georgia communities could receive</a></p>
 </div>
-<p class="county-line theirs" data-reveal>A county does not need any agreement to protect residents.</p>
-<div class="sec-head sec-head-sub" data-reveal>
-{{make:home-items-heading}}
-{{make:home-items-note}}
+<div class="card">
+<h3>South Carolina</h3>
+<p><a href="materials/2026.5/south-carolina-logistics-manufacturing/{{index}}">Automated manufacturing<span class="vh">, South Carolina</span></a><br><a href="materials/2026.5/south-carolina-data-centers/{{index}}">Data centers<span class="vh">, South Carolina</span></a><br><a href="materials/2026.5/south-carolina-logistics-manufacturing/{{index}}">Logistics<span class="vh">, South Carolina</span></a></p>
+<p><a class="btn btn-2" href="could-receive/south-carolina/{{index}}">What South Carolina communities could receive</a></p>
 </div>
-{{make:home-labels}}
-{{make:home-items}}
-<div class="actions">
-<a class="btn" href="{{screen:address}}">See your own county on the public record</a>
-{{make:home-all-link}}
 </div>
 </div>
 </section>
@@ -68,7 +66,7 @@ ceiling: 1600
 <h3>{{icon:HOME}}Residents</h3>
 <ol class="ways">
 <li><a href="materials/{{index}}"><span>Find your state and kind of project.</span></a></li>
-<li><a href="{{screen:address}}"><span>See what a Florida county has done.</span></a></li>
+<li><a href="records/{{index}}"><span>See what counties and cities have done.</span></a></li>
 <li><a href="could-receive/{{index}}"><span>See what a community in your state could receive.</span></a></li>
 <li><a href="#gaps"><span>Read what the work does not yet have.</span></a></li>
 <li><a href="contact/{{index}}"><span>Found an error? Write to us.</span></a></li>

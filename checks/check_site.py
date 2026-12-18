@@ -209,9 +209,9 @@ APPROVED = {'index.html': (500, 1600), 'materials/index.html': (435, 480), 'cont
             'policies/gift-acceptance-policy/index.html': (35, None),
             'policies/political-neutrality-policy/index.html': (35, None),
             'policies/records-and-privacy-policy/index.html': (35, None),
-            'could-receive/index.html': (305, 2310),
+            'could-receive/index.html': (120, 130), 'could-receive/florida/index.html': (305, 2310),
             'how-it-works/index.html': (1030, 1400), 'governance/index.html': (565, 590), 'plans/index.html': (470, 510), 'sponsors/index.html': (910, 970),
-            'records/index.html': (150, 160), 'press/index.html': (220, 220), 'updates/index.html': (360, 370), 'could-receive/georgia/index.html': (290, 1300), 'could-receive/south-carolina/index.html': (290, 1250), 'guide/index.html': (1040, 1060),
+            'records/index.html': (150, 160), 'press/index.html': (220, 220), 'updates/index.html': (390, 400), 'could-receive/georgia/index.html': (290, 1300), 'could-receive/south-carolina/index.html': (290, 1250), 'guide/index.html': (1040, 1060),
             'working-toward/index.html': (840, 850), 'materials/2026.5/florida-data-centers/steps/index.html': (120, 2740), 'complaints/index.html': (60, 110)}
 
 # The ceilings of Stage 1 are each page's measured words of 18 November 2026, rounded up to ten (decision sheet 5, A); the founder approved them with the pages (decision sheet 16, S2 A, 18 November 2026).
@@ -721,7 +721,9 @@ for d_ in sorted({f_.parent for f_ in (ROOT / 'src' / 'released').rglob('*') if 
     if d_.relative_to(ROOT / 'src' / 'released').as_posix() not in shown_: bad(f'src/released/{d_.relative_to(ROOT / "src" / "released").as_posix()}: no page shows it, so it would be published unchecked; move the older folder out of src/released/ (RUNBOOK.md, section 5)')
 # The home page states what the project is and its known gaps in the nonprofit project's released words.
 home_text = texts.get('index.html', '')
-for need in [WORKS_WHAT, WORKS_WHO + ' ' + NOT_A, AI_FULL, PAYS] + HOME_GAPS:
+RECORDS_SO_FAR = ' Its public records so far cover data centers in Florida.'   # left out of Home: no state or kind of project leads on a shared page, and this gap is said once, on Public records (the founder, 17 December 2026)
+if not WORKS_WHAT.endswith(RECORDS_SO_FAR): bad('the released words on what the project is no longer end as Home\'s cut expects')
+for need in [WORKS_WHAT.removesuffix(RECORDS_SO_FAR), WORKS_WHO + ' ' + NOT_A, AI_FULL, PAYS] + HOME_GAPS:
     if need not in home_text: bad(f'index.html: not word for word as released: "{need[:50]}"')
 for rel_ in ('index.html', 'governance/index.html', 'sponsors/index.html', 'how-it-works/index.html'):   # the four pages of the site's own that say who reviews the work; the funding page carries the statement's
     if f'{REVIEW} {REVIEW_AFTER}' not in texts.get(rel_, ''): bad(f'{rel_}: the sentence on who reviews the work, with the line after it, is not there word for word')
@@ -783,11 +785,7 @@ corpus_text_ = ' | '.join(corpus_)
 # "no character added to the record's words"): each card holds the saved record's words, all of them and only them, in this order: its section, its name, its verdict, its homes, its condition and its
 # home note (a line each, whichever the record has), the title of its disclosure, what it would do, the label with its status, and the record's note on a line of its own.
 def pieces_(h_): return [squash_(x_) for x_ in re.split(r'<[^>]+>', h_) if squash_(x_)]
-cards_got_ = [pieces_(c_) for c_ in re.findall(r'<article class="item"[^>]*>(.*?)</article>', home_page, flags=re.S)]
-cards_want_ = [[i_['sec'], i_['name'], i_['verdict'], *i_['chips'], *[x_ for x_ in (i_['vsub'], i_['hnote']) if x_], 'What it would do', i_['lead'], f'{i_["evLabel"]} {i_["evStatus"]}', i_['evText']] for i_ in sv_['items']]
-if len(cards_got_) != len(cards_want_): bad(f'index.html: {len(cards_got_)} cards; the saved record has {len(cards_want_)} (decision sheet 15, X2 A)')
-for n_, (g_, w_) in enumerate(zip(cards_got_, cards_want_), 1):
-    if g_ != w_: bad(f'index.html: card {n_} reads {g_!r}; the saved record gives {w_!r} (decision sheet 15, X2 A and X3 A; run 19, M2 and N1)')
+if '<article class="item"' in home_page: bad('index.html: a card from one state\'s record is back; the cards stand on that state\'s own page (the founder, 17 December 2026)')
 # Run 21, Should fix 1 and 2, and run 22, Should fix 1 and Note 1: rows of the ledger had cut the nonprofit project's sentence short ("drafts the founder has approved", without "; no organization has adopted
 # them, and no lawyer has reviewed them"; "A live online course", without "paid", beside "Not yet scheduled", which is not that project's wording; the course without who may attend and the free recording;
 # the committee without "and to review the founder's earlier decisions on them"; the open designs without "and would be dropped if an independent evaluation found that it does not lower costs"). A run of
@@ -800,19 +798,19 @@ for want_ in ('<span class="note theirs">The project\'s policies are drafts the 
 # Run 19, S1 and S2: after the cards' heading, the Screen's own lines on what a label means ("Passing the test only means an item is not ruled out. ...", with the link to its "What the colored labels mean"),
 # and under the cards the State-law label with the Screen's line, preceded only by the count, which is this page's own.
 lg_ = sv_['legend']; c_ = sv_['counts']
-labels_ = re.findall(r'<p class="labels theirs">(.*?)</p>', home_page, flags=re.S)
+labels_ = re.findall(r'<p class="labels theirs">(.*?)</p>', (PUB / 'could-receive' / 'florida' / 'index.html').read_text(encoding='utf-8'), flags=re.S)
 if len(labels_) != 1 or pieces_(labels_[0]) != [lg_['passing'], lg_['heading']] or f'<a href="{screen["address"]}#{lg_["anchor"]}">' not in labels_[0]:
-    bad(f'index.html: the note on what the labels mean is {[pieces_(x_) for x_ in labels_]!r}; the Screen\'s lines are {[lg_["passing"], lg_["heading"]]!r}, with the heading linked to {screen["address"]}#{lg_["anchor"]} (run 19, S1)')
+    bad(f'could-receive/florida/index.html: the note on what the labels mean is {[pieces_(x_) for x_ in labels_]!r}; the Screen\'s lines are {[lg_["passing"], lg_["heading"]]!r}, with the heading linked to {screen["address"]}#{lg_["anchor"]} (run 19, S1)')
 if '<p class="law">' in home_page: bad('index.html: the line on what State law does not allow is back; the site shows what is allowed (the founder\'s request of 18 November 2026, 16:03)')
 # Decision sheet 17, T4 (frame v0.6, section 6.1): the page What communities could receive holds the Screen's words as saved under "page" in src/screen_saved.json
 # (tools/save_screen_words.py): every card of the items allowed in Florida, in the Screen's groups and order, with all of its words and only them; the standards
 # by their names, as the Screen opens their list; the items State law does not allow, in the words of the Screen's section on them; and the Screen's lines on
 # what the page is not. The count after each group's title is the page's own.
-cr_file_ = PUB / 'could-receive' / 'index.html'
+cr_file_ = PUB / 'could-receive' / 'florida' / 'index.html'
 cr_html_ = cr_file_.read_text(encoding='utf-8') if cr_file_.is_file() else ''
 pg_ = sv_.get('page')
 if not pg_ or not cr_html_:
-    bad('could-receive/index.html: the page, or its saved words under "page" in src/screen_saved.json, is missing (decision sheet 17, T4)')
+    bad('could-receive/florida/index.html: the page, or its saved words under "page" in src/screen_saved.json, is missing (decision sheet 17, T4)')
 else:
     def sec_(id_=None, n_=None):
         secs_ = re.findall(r'<section class="([^"]*)"(?: id="([^"]*)")?>(.*?)</section>', cr_html_, flags=re.S)
@@ -821,7 +819,7 @@ else:
     # The founder's request of 18 November 2026, 16:03: the page shows the items allowed and only them, in two groups that fold, the Screen's items drafted in the model
     # instruments and its other items allowed, each card with all of its words and only them; what was set aside, what fails and what State law does not allow are left to the Screen.
     cl_ = re.findall(r'<p class="county-line theirs">(.*?)</p>', cr_html_, flags=re.S)
-    if [pieces_(x_) for x_ in cl_] != [[sv_['county_line']]]: bad(f'could-receive/index.html: the county line is {[pieces_(x_) for x_ in cl_]!r}; the Screen gives {sv_["county_line"]!r}')
+    if [pieces_(x_) for x_ in cl_] != [[sv_['county_line']]]: bad(f'could-receive/florida/index.html: the county line is {[pieces_(x_) for x_ in cl_]!r}; the Screen gives {sv_["county_line"]!r}')
     def card_want_(i_):
         w_ = [i_['sec'], i_['name'], i_['verdict'], *i_['chips'], *[x_ for x_ in (i_['vsub'], i_['hnote']) if x_], 'What it would do', i_['lead']]
         w_ += [f'{i_["evLabel"]} {i_["evStatus"]}', i_['evText']] if i_['evStatus'] else []
@@ -830,39 +828,40 @@ else:
     groups_want_ = [(pg_['groups'][0]['title'], [i_ for i_ in pg_['groups'][0]['items'] if i_['verdict'] in PASS_]), ('Other items allowed', [i_ for i_ in pg_['groups'][2]['items'] if i_['verdict'] in PASS_])]
     items_ = re.search(r'<section class="sec tray" id="items">(.*?)</section>', cr_html_, flags=re.S)
     chunks_ = re.split(r'(?=<details class="grp" id="g\d" open data-fold>)', items_.group(1) if items_ else '')[1:]
-    if len(chunks_) != 2: bad(f'could-receive/index.html: {len(chunks_)} groups of cards that fold; the page has 2 (the founder\'s request of 18 November 2026, 16:03)')
+    if len(chunks_) != 2: bad(f'could-receive/florida/index.html: {len(chunks_)} groups of cards that fold; the page has 2 (the founder\'s request of 18 November 2026, 16:03)')
     for k_, (ch_, (t_, its_)) in enumerate(zip(chunks_, groups_want_), 1):
         head_ = re.match(r'<details class="grp" id="g\d" open data-fold><summary>(.*?)</summary>', ch_, flags=re.S)
-        if not head_ or pieces_(head_.group(1)) != [t_, f'({len(its_)})']: bad(f'could-receive/index.html: group {k_} is headed {pieces_(head_.group(1)) if head_ else None!r}; it is "{t_}" and its count')
+        if not head_ or pieces_(head_.group(1)) != [t_, f'({len(its_)})']: bad(f'could-receive/florida/index.html: group {k_} is headed {pieces_(head_.group(1)) if head_ else None!r}; it is "{t_}" and its count')
         got_ = [pieces_(c_) for c_ in re.findall(r'<article class="item"[^>]*>(.*?)</article>', ch_, flags=re.S)]
-        if got_ != [card_want_(i_) for i_ in its_]: bad(f'could-receive/index.html: group {k_} has {len(got_)} cards; the saved record\'s allowed items in it are {len(its_)}, and each card holds the record\'s words')
-    if cr_html_.count('<article class="item"') != sum(len(i_) for _, i_ in groups_want_): bad('could-receive/index.html: a card outside the two groups of items allowed')
-    if 'id="law"' in cr_html_: bad('could-receive/index.html: the section on what State law does not allow is back; it is left to the Screen')
+        if got_ != [card_want_(i_) for i_ in its_]: bad(f'could-receive/florida/index.html: group {k_} has {len(got_)} cards; the saved record\'s allowed items in it are {len(its_)}, and each card holds the record\'s words')
+    if cr_html_.count('<article class="item"') != sum(len(i_) for _, i_ in groups_want_): bad('could-receive/florida/index.html: a card outside the two groups of items allowed')
+    if 'id="law"' in cr_html_: bad('could-receive/florida/index.html: the section on what State law does not allow is back; it is left to the Screen')
     nt_ = re.findall(r'<div class="gaps">(.*?)</div>', cr_html_, flags=re.S)
     d_ = pg_['descriptions']
     if [pieces_(x_) for x_ in nt_] != [[pg_['not_this']['title'], pg_['not_this']['text'], d_['title'] + '.', d_['text'], 'No benefits under these model instruments have been delivered anywhere yet.']]:
-        bad('could-receive/index.html: "What this is not" is not the Screen\'s lines, with "About the descriptions" and the page\'s line that nothing has been delivered')
-    if cr_html_.count(f'<p class="muted read theirs">{html.escape(pg_["caution"])}</p>') != 1: bad('could-receive/index.html: the Screen\'s line on county staff is not there once (frame v0.6, section 6.1)')
+        bad('could-receive/florida/index.html: "What this is not" is not the Screen\'s lines, with "About the descriptions" and the page\'s line that nothing has been delivered')
+    if cr_html_.count(f'<p class="muted read theirs">{html.escape(pg_["caution"])}</p>') != 1: bad('could-receive/florida/index.html: the Screen\'s line on county staff is not there once (frame v0.6, section 6.1)')
 # Run 19, M1 (Neutrality Test, gate 3, for items built on the 3.18 template): the headline says what the page shows; the page says that it does not weigh the benefits against costs, and that the
 # project chose the three cards as examples, not as a ranking. Run 22 (gate 3 passed) asked that it also say that all three pass the test, and where the model documents' standards
 # are; the founder chose those words on 18 November 2026, 08:46 (decision sheet 16, S3 C), and at 09:41 that the line name the test, as run 24 asked,
 # with the Screen's own name for it, "the In-Kind test" (S6 A). A change of these words needs his answer.
+# No state and no kind of project is the default (the founder, 17 December 2026): on a shared page each is named as often as the others, within one, document names and the Public records line left out.
+EVEN = ('index.html', 'could-receive/index.html', 'records/index.html', 'materials/index.html', 'sponsors/index.html', 'plans/index.html')
+EVEN_OUT = (screen['title'], 'County records are published for data centers in Florida.', 'Records on automated manufacturing and logistics have not started.')
+for rel_ in EVEN:
+    m_ = re.search(r'<main\b.*?</main>', (PUB / rel_).read_text(encoding='utf-8'), flags=re.S)
+    t_ = squash_(re.sub(r'<[^>]+>', ' ', re.sub(r'<(?:script|style)\b.*?</(?:script|style)>', ' ', m_.group(0), flags=re.S)))
+    for x_ in EVEN_OUT: t_ = t_.replace(x_, ' ')
+    t_ = re.sub(r'County records are published for data centers in Florida ?\.', ' ', t_).lower()
+    for what_, names_ in (('state', ('florida', 'georgia', 'south carolina')), ('kind of project', ('automated manufacturing', 'data center', 'logistics'))):
+        n_ = {x_: t_.count(x_) for x_ in names_}
+        if max(n_.values()) - min(n_.values()) > 1: bad(f'{rel_}: one {what_} is named more than another: {n_}')
 HOME_H1 = 'What could a community receive under the model documents?'
-HOME_SAYS = ['<p>Quoted from the public record: the homes, their lines, the cards and the labels. This page does not weigh the benefits against costs. '
-             'What the data center standards cover, among them water, sound and generator testing, is in <a href="materials/2026.5/florida-data-centers/steps/" data-url="https://inkindstandard.org/materials/2026.5/florida-data-centers/steps/">the eight steps</a>.</p>',
-             '<p>This project chose these three, all of which pass the In-Kind test, as examples, not a ranking.</p>']
 h1s_ = re.findall(r'<h1\b[^>]*>(.*?)</h1>', home_page, flags=re.S)
 if [squash_(re.sub(r'<[^>]+>', '', x_)) for x_ in h1s_] != [HOME_H1]: bad(f'index.html: the headline is {[squash_(re.sub(chr(60) + "[^>]+>", "", x_)) for x_ in h1s_]!r}; it reads "{HOME_H1}" (run 19, M1; decision sheet 16, S3)')
-for s_ in HOME_SAYS:
-    if home_page.count(s_) != 1: bad(f'index.html: the paragraph "{squash_(re.sub(chr(60) + "[^>]+>", "", s_))[:60]}..." is not there once, as written (run 19, M1; decision sheet 16, S3 C)')
-# Home's notice says that Model documents lists what the standards cover, water, sound and generator testing among them: that page's list, in the release guide's words, must still name them.
-mat_p_ = PUB / 'materials' / '2026.5' / 'florida-data-centers' / 'steps' / 'index.html'; mat_ = mat_p_.read_text(encoding='utf-8') if mat_p_.is_file() else ''   # the steps stand on their own page since 17 December 2026
-cover_ = re.search(r'What the standards cover:</strong>(.*?)</li>', mat_, flags=re.S)
-# The list's own phrases are matched: a bare 'water' is also in 'stormwater' (run 24, Note 2).
-if not cover_ or not all(w_ in cover_.group(1) for w_ in ('water and cooling', 'sound limits', 'generator testing')): bad('the eight steps: the list item "What the standards cover:" does not name water, sound and generator testing, as Home\'s notice says it does (decision sheet 16, S3 C)')
-# Run 19, S3 (frame v0.6, section 5, row 4: each figure "with its date and a link to its source"): the five figures each carry a link and a dated line.
+# Run 19, S3 (frame v0.6, section 5, row 4: each figure "with its date and a link to its source"): the four figures each carry a link and a dated line.
 figs_ = re.findall(r'<div class="num">(.*?)</div>', home_page, flags=re.S)
-if len(figs_) != 5: bad(f'index.html: {len(figs_)} figures; there are five')
+if len(figs_) != 4: bad(f'index.html: {len(figs_)} figures; there are four')
 for n_, f_ in enumerate(figs_, 1):
     if '<a href="' not in f_ or not re.search(r'<small[^>]*>[^<]*\b20\d\d\b', f_): bad(f'index.html: figure {n_} lacks a link to its source or a dated line: {squash_(re.sub(chr(60) + "[^>]+>", " ", f_))[:80]!r} (run 19, S3)')
 def found_(u_):

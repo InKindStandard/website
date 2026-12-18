@@ -315,12 +315,8 @@ def home_items(root, index):
 
 
 def home_numbers(root, index):
-    s = saved_screen(); e = html.escape
     early = earlier_json()
     days = sorted([r['published'] for r in early] + [published_iso(EDITIONS[0][0])])
-    ver = re.search(r'Version (\d+ \w+ \d{4})', s['version_line']).group(1)
-    stat = re.search(r'County status as of (\d+ \w+ \d{4})', s['version_line']).group(1)
-    c = s['counts']; page = e(s['source']['page'])
 
     def fig(n, label, small, href):
         return (f'<div class="num"><span class="fig" data-count="{n}"><span class="fig-n" aria-hidden="true">{n}</span><span class="vh">{n}</span></span>'
@@ -328,10 +324,8 @@ def home_numbers(root, index):
     return '<div class="nums-grid">\n' + '\n'.join([
         fig(len(early) + 1, 'releases published', f'{day_short(days[0])} to {current_day()}', f'{root}materials/{index}#releases'),
         fig(sum(versions_in(k) for k, _, _ in EDITIONS), f'documents in Release {CURRENT}, in six editions', current_day(), f'{root}materials/{index}#editions'),
-        fig(c['items'], 'items on the public record', f'Version {ver}', page),
-        fig(c['actions'], f'<span class="theirs">{e(s["labels"]["actions"].format(**c))}</span>', f'County status as of {stat}', page),
-        f'<div class="num"><span class="fig"><span class="fig-n">{c["provisions_delivered"]}</span></span><p><a href="{page}"><span class="theirs">{e(s["labels"]["delivered"])}</span></a></p>'
-        f'<small>Version {ver}</small><small class="theirs">{e(s["labels"]["none_delivered"])}</small></div>',
+        fig(len({s for _, s, _ in EDITIONS}), 'states: Florida, Georgia and South Carolina', f'Release {CURRENT}, {current_day()}', f'{root}materials/{index}#editions'),
+        fig(3, 'kinds of project: automated manufacturing, data centers and logistics', f'Release {CURRENT}, {current_day()}', f'{root}guide/{index}'),
     ]) + '\n</div>'
 
 
