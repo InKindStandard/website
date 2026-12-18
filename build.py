@@ -897,8 +897,15 @@ def doc_render(text, plain=False):
         return f'<pre class="plain">{html.escape(text.strip(chr(10)), quote=False)}</pre>', []
     out, heads, used = [], [], set()
     lines = text.split('\n')
+    # The page's own title is the first-level heading, so a file's top parts are second-level, whatever level the file gives them,
+    # and no heading is more than one level below the one before it (WB-88: 41 files begin at the file's second level).
+    marks = [len(m.group(1)) + 1 for m in (re.match(r'(#{1,6})\s+(.*?)\s*#*\s*$', x.strip()) for x in lines) if m]
+    marks += [2 for x in lines if (b := re.fullmatch(r'\*\*([^*].*?)\*\*', x.strip())) and len(x.strip()) < 160 and HEAD_WORDS.match(b.group(1))]   # a part's title in bold is second-level
+    shift = max(0, min(marks) - 2) if marks else 0
+    last = [1]
 
     def heading(level, inner):
+        level = min(6, level, last[0] + 1); last[0] = level
         words = doc_text(inner).strip()
         base = re.sub(r'[^a-z0-9]+', '-', words.lower()).strip('-')[:60] or 'part'
         hid, n = base, 2
@@ -912,7 +919,7 @@ def doc_render(text, plain=False):
         if not s: i += 1; continue
         m = re.match(r'(#{1,6})\s+(.*?)\s*#*\s*$', s)
         if m:
-            heading(min(6, len(m.group(1)) + 1), doc_inline(m.group(2))); i += 1; continue
+            heading(min(6, len(m.group(1)) + 1 - shift), doc_inline(m.group(2))); i += 1; continue
         if re.fullmatch(r'(?:-{3,}|\*{3,}|_{3,})', s):
             out.append('<hr>'); i += 1; continue
         if s.startswith('|'):
