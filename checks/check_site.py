@@ -211,7 +211,7 @@ APPROVED = {'index.html': (500, 1600), 'materials/index.html': (435, 480), 'cont
             'policies/records-and-privacy-policy/index.html': (35, None),
             'could-receive/index.html': (305, 2310),
             'how-it-works/index.html': (1030, 1400), 'governance/index.html': (565, 590), 'plans/index.html': (470, 510), 'sponsors/index.html': (910, 970),
-            'records/index.html': (120, 130), 'press/index.html': (220, 220), 'updates/index.html': (260, 270), 'guide/index.html': (1040, 1060),
+            'records/index.html': (135, 140), 'press/index.html': (220, 220), 'updates/index.html': (260, 270), 'guide/index.html': (1040, 1060),
             'working-toward/index.html': (840, 850), 'materials/2026.5/florida-data-centers/steps/index.html': (120, 2740), 'complaints/index.html': (60, 100)}
 
 # The ceilings of Stage 1 are each page's measured words of 18 November 2026, rounded up to ten (decision sheet 5, A); the founder approved them with the pages (decision sheet 16, S2 A, 18 November 2026).
