@@ -1,0 +1,294 @@
+{
+ "release": "2026.5",
+ "edition": "south-carolina-logistics-manufacturing",
+ "read": "Zenodo records API, 17 December 2026",
+ "records": {
+  "instruments": {
+   "id": 25330507,
+   "doi": "10.5281/zenodo.25330507",
+   "conceptdoi": "10.5281/zenodo.25330506",
+   "license": "CC0 1.0",
+   "title": "Model Instruments for Logistics and Automated Manufacturing Development in South Carolina Counties and Cities (Release 2026.5)",
+   "published": "2026-12-17",
+   "total": 2645012,
+   "files": [
+    {
+     "name": "000_START_HERE.md",
+     "size": 11588,
+     "md5": "88afa6d9143ac5bb2032280685ff5600"
+    },
+    {
+     "name": "002_MANIFEST.txt",
+     "size": 8317,
+     "md5": "05c345dbe1ba5b6b4a64ba8711b86019"
+    },
+    {
+     "name": "CHANGELOG_v2026.5.md",
+     "size": 4081,
+     "md5": "e757fa36efc366c50c2528013084b31f"
+    },
+    {
+     "name": "City_Procedure_and_Records_Kit_Logistics_Edition_South_Carolina_v0_10.md",
+     "size": 62731,
+     "md5": "df15e30e9195f442eeadd80a27d0ac7d"
+    },
+    {
+     "name": "County_Procedure_and_Records_Kit_Logistics_Edition_South_Carolina_v0_8.md",
+     "size": 63163,
+     "md5": "ae7fa33b7b8386a0d26ae7039bf3dc30"
+    },
+    {
+     "name": "Drafters_Notes_Incentive_Conditions_Agreement_Part_A_South_Carolina_v0_14.md",
+     "size": 51010,
+     "md5": "0b34eb971b2cefabd9d7a8e8a1364562"
+    },
+    {
+     "name": "Drafters_Notes_Logistics_South_Carolina_v0_34.md",
+     "size": 200421,
+     "md5": "b9d703c5366f7ba72f52ce9ae15def9c"
+    },
+    {
+     "name": "Drafters_Notes_Manufacturing_South_Carolina_v0_31.md",
+     "size": 113812,
+     "md5": "f462db82bf36dc02d63c61dad636969c"
+    },
+    {
+     "name": "Drafting_Notes_by_Section_South_Carolina_v0_2.md",
+     "size": 27064,
+     "md5": "d905401cd4a003627fcec076ab915aad"
+    },
+    {
+     "name": "LICENSE_RECORD_1_CC0.txt",
+     "size": 2044,
+     "md5": "642ca52831c97bc1966524682672a50b"
+    },
+    {
+     "name": "LICENSE_RECORD_2_CCBY.txt",
+     "size": 2058,
+     "md5": "1accac27274a1e90359ca6686efe3786"
+    },
+    {
+     "name": "Logistics_Clause_Set_Private_Agreement_South_Carolina_v0_10.md",
+     "size": 49361,
+     "md5": "4c332f049a4a1439e0f48d6a9af20482"
+    },
+    {
+     "name": "Logistics_Exhibit_B-1_Outline_and_Method_South_Carolina_City_v0_12.md",
+     "size": 40759,
+     "md5": "ae30debafaf56a26ab1adce823da77e3"
+    },
+    {
+     "name": "Logistics_Exhibit_B-1_Outline_and_Method_South_Carolina_v0_12.md",
+     "size": 40626,
+     "md5": "5c3aa5c7312c12e7e4f68bd253430667"
+    },
+    {
+     "name": "Logistics_Lease_Exhibit_S_South_Carolina_City_v0_12.md",
+     "size": 33063,
+     "md5": "2251b4e972c37ab8d2ddcce197292699"
+    },
+    {
+     "name": "Logistics_Lease_Exhibit_S_South_Carolina_v0_12.md",
+     "size": 33173,
+     "md5": "23dca81ae07bc9d2930d53c86bdc7d8b"
+    },
+    {
+     "name": "Manufacturing_Clause_Set_Private_Agreement_South_Carolina_v0_13.md",
+     "size": 78313,
+     "md5": "df28fdc5e857d8e30c80b9496f5e6882"
+    },
+    {
+     "name": "Manufacturing_Exhibit_B-1_Outline_and_Method_South_Carolina_City_v0_12.md",
+     "size": 48258,
+     "md5": "5cdae71cc6bad371e0b8aeb04e0f6388"
+    },
+    {
+     "name": "Manufacturing_Exhibit_B-1_Outline_and_Method_South_Carolina_v0_12.md",
+     "size": 48137,
+     "md5": "e7b318dd5de9c3caba867205cda19c4b"
+    },
+    {
+     "name": "Manufacturing_Lease_Exhibit_S_South_Carolina_City_v0_13.md",
+     "size": 41043,
+     "md5": "6d8ffc413dd5f027f65fea1a9c59a62e"
+    },
+    {
+     "name": "Manufacturing_Lease_Exhibit_S_South_Carolina_v0_13.md",
+     "size": 41179,
+     "md5": "785b9d147ae72e939555e8ea3e460a5b"
+    },
+    {
+     "name": "Model_Community_Benefits_Agreement_Logistics_Edition_South_Carolina_v0_13.md",
+     "size": 141095,
+     "md5": "f043ecf2861c5ab121af471883cf87e8"
+    },
+    {
+     "name": "Model_Community_Benefits_Agreement_Manufacturing_Edition_South_Carolina_v0_13.md",
+     "size": 143011,
+     "md5": "c16e29941600f7b98022c2c5b2b842a8"
+    },
+    {
+     "name": "Model_Ground_Lease_Logistics_Edition_South_Carolina_City_v0_18.md",
+     "size": 106991,
+     "md5": "673e3c464dec138e17cff361a2aeb585"
+    },
+    {
+     "name": "Model_Ground_Lease_Logistics_Edition_South_Carolina_v0_18.md",
+     "size": 107648,
+     "md5": "38ad93c739e99691c830dfbc5fc68537"
+    },
+    {
+     "name": "Model_Ground_Lease_Manufacturing_Edition_South_Carolina_City_v0_17.md",
+     "size": 108342,
+     "md5": "96ff9912a1a73847caa8cccb0880ae68"
+    },
+    {
+     "name": "Model_Ground_Lease_Manufacturing_Edition_South_Carolina_v0_17.md",
+     "size": 108984,
+     "md5": "45793d6df5b9d5ce2fa5093498b633da"
+    },
+    {
+     "name": "Model_HCDA_Logistics_Edition_South_Carolina_City_v0_13.md",
+     "size": 136632,
+     "md5": "9c6a1e2870c158e7cb1fc20ccc91a4d9"
+    },
+    {
+     "name": "Model_HCDA_Logistics_Edition_South_Carolina_v0_13.md",
+     "size": 137508,
+     "md5": "3283358d51db1efc8c6458b95baa72ae"
+    },
+    {
+     "name": "Model_HCDA_Manufacturing_Edition_South_Carolina_City_v0_14.md",
+     "size": 146465,
+     "md5": "1b773c86fc321daaf38c78095d5a4ee9"
+    },
+    {
+     "name": "Model_HCDA_Manufacturing_Edition_South_Carolina_v0_14.md",
+     "size": 147381,
+     "md5": "cf22812c0f250931361cb923f6c5d1a9"
+    },
+    {
+     "name": "Model_Incentive_Conditions_Agreement_South_Carolina_City_v0_5.md",
+     "size": 60860,
+     "md5": "24d3280000f5aa49a27b1728c0fe9963"
+    },
+    {
+     "name": "Model_Incentive_Conditions_Agreement_South_Carolina_v0_4.md",
+     "size": 58443,
+     "md5": "7227aab63452f95b6a653bccbd487779"
+    },
+    {
+     "name": "Model_Logistics_Facility_Standards_Ordinance_South_Carolina_City_v0_9.md",
+     "size": 83566,
+     "md5": "8968bc8c5880b58d40902f36192f37bd"
+    },
+    {
+     "name": "Model_Logistics_Facility_Standards_Ordinance_South_Carolina_v0_9.md",
+     "size": 83757,
+     "md5": "c2b9f1dfa6ccca186ba0b4cff0eddc81"
+    },
+    {
+     "name": "Module_L-1_Logistics_Share_South_Carolina_v0_23.md",
+     "size": 61247,
+     "md5": "ae7692a8abacddbee401fb8c0c0ef81a"
+    },
+    {
+     "name": "README_RECORD_1_INSTRUMENTS.md",
+     "size": 12881,
+     "md5": "6a30dae0d8aba2332b865578bf74cd7e"
+    }
+   ]
+  },
+  "guide": {
+   "id": 25330512,
+   "doi": "10.5281/zenodo.25330512",
+   "conceptdoi": "10.5281/zenodo.25330511",
+   "license": "CC BY 4.0",
+   "title": "Model Instruments for Logistics and Automated Manufacturing Development in South Carolina Counties and Cities: Guides, Explainers, Open Legal Questions and Methodology (Release 2026.5)",
+   "published": "2026-12-17",
+   "total": 649350,
+   "files": [
+    {
+     "name": "000_START_HERE.md",
+     "size": 11588,
+     "md5": "88afa6d9143ac5bb2032280685ff5600"
+    },
+    {
+     "name": "002_MANIFEST.txt",
+     "size": 8317,
+     "md5": "05c345dbe1ba5b6b4a64ba8711b86019"
+    },
+    {
+     "name": "CHANGELOG_v2026.5.md",
+     "size": 4081,
+     "md5": "e757fa36efc366c50c2528013084b31f"
+    },
+    {
+     "name": "Consideration_Adequacy_and_Fit_Test_v1_9_South_Carolina_Logistics.md",
+     "size": 53718,
+     "md5": "19ae88c920739060f1b9f8db05e895c0"
+    },
+    {
+     "name": "Consideration_Adequacy_and_Fit_Test_v1_9_South_Carolina_Manufacturing.md",
+     "size": 53503,
+     "md5": "25498d65567e7560164606cc00e78419"
+    },
+    {
+     "name": "Explainer_Logistics_Residents_South_Carolina_v0_11.md",
+     "size": 49982,
+     "md5": "ad4e5a19092ad90900b0913b670f0fdc"
+    },
+    {
+     "name": "Explainer_Manufacturing_Residents_South_Carolina_v0_14.md",
+     "size": 53605,
+     "md5": "395fda7baeaeb72ce8813ae653c574c6"
+    },
+    {
+     "name": "In_Kind_Eligibility_and_Characterization_Test_v1_12_South_Carolina_Logistics.md",
+     "size": 79839,
+     "md5": "98666c758be93c35c2c199568969fb55"
+    },
+    {
+     "name": "In_Kind_Eligibility_and_Characterization_Test_v1_12_South_Carolina_Manufacturing.md",
+     "size": 81482,
+     "md5": "9efaef067757d2744e9093b06e78f09b"
+    },
+    {
+     "name": "LICENSE_RECORD_1_CC0.txt",
+     "size": 2044,
+     "md5": "642ca52831c97bc1966524682672a50b"
+    },
+    {
+     "name": "LICENSE_RECORD_2_CCBY.txt",
+     "size": 2058,
+     "md5": "1accac27274a1e90359ca6686efe3786"
+    },
+    {
+     "name": "Open_Legal_Questions_Logistics_South_Carolina_v0_24.md",
+     "size": 110253,
+     "md5": "2cecd054be042e831a5293091905e11e"
+    },
+    {
+     "name": "Open_Legal_Questions_Manufacturing_South_Carolina_v0_16.md",
+     "size": 28413,
+     "md5": "efe259299036bbb1f6c7b7b1773bed70"
+    },
+    {
+     "name": "Plain_Language_Guide_Logistics_South_Carolina_v0_18.md",
+     "size": 59485,
+     "md5": "8b328daadfc26a48bf12a7a3dd0918ce"
+    },
+    {
+     "name": "Plain_Language_Guide_Manufacturing_South_Carolina_v0_16.md",
+     "size": 46303,
+     "md5": "cf46c6c230497ece1a845561449cee8d"
+    },
+    {
+     "name": "README_RECORD_2_METHODOLOGY.md",
+     "size": 4679,
+     "md5": "7d942a84e562a1ae548c6c2cb8cfac32"
+    }
+   ]
+  }
+ }
+}

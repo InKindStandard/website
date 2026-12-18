@@ -1,0 +1,644 @@
+{
+ "release": "2026.5",
+ "edition": "south-carolina-logistics-manufacturing",
+ "made_from": "the two README files, 000_START_HERE.md, 002_MANIFEST.txt and the Florida editions' change logs",
+ "title": "Model Instruments for Logistics and Automated Manufacturing Development in South Carolina Counties and Cities",
+ "gaps": "Known gaps: no county or city has adopted these instruments, no developer has signed them, no licensed attorney has reviewed them, and none of the studies they depend on has been done.",
+ "records": [
+  {
+   "key": "instruments",
+   "label": "Record 1: Instruments",
+   "contents": "The logistics standards ordinance, the model agreements and forms for each sector, the impact study outlines, Module L-1 (a standing share of logistics capacity), the Drafting Notes by Section, and three sets of Drafter's Notes",
+   "license": "CC0 1.0",
+   "doi": "10.5281/zenodo.25330507",
+   "notes": [
+    {
+     "text": "You may adopt, adapt, excerpt and codify this material without attribution and without permission.",
+     "source": "README_RECORD_1_INSTRUMENTS.md"
+    },
+    {
+     "text": "If these instruments inform an adopted ordinance or executed agreement, a citation to the deposit DOI helps others trace provenance and locate errata.",
+     "source": "LICENSE_RECORD_1_CC0.txt"
+    }
+   ],
+   "credit": null
+  },
+  {
+   "key": "guide",
+   "label": "Record 2: Guides, Explainers, Open Legal Questions and Methodology",
+   "contents": "For each sector, a plain-language guide, an explainer for residents, the open legal questions, and two tests: where a proposed item belongs, and whether what a ground lease or private agreement gives is adequate",
+   "license": "CC BY 4.0",
+   "doi": "10.5281/zenodo.25330512",
+   "notes": [],
+   "credit": {
+    "text": "To credit this record, use the attribution in its license file",
+    "link": "its license file",
+    "file": "LICENSE_RECORD_2_CCBY.txt"
+   }
+  }
+ ],
+ "begin": [
+  {
+   "text": "{0} and {1} (Record 2), if you are not a lawyer, and {2} and {3} (Record 2), for residents: what a large logistics facility or plant can bring and cost, and the options.",
+   "files": [
+    {
+     "name": "Plain Language Guide, Logistics",
+     "file": "Plain_Language_Guide_Logistics_South_Carolina_v0_18.md",
+     "record": "guide"
+    },
+    {
+     "name": "Plain Language Guide, Automated Manufacturing",
+     "file": "Plain_Language_Guide_Manufacturing_South_Carolina_v0_16.md",
+     "record": "guide"
+    },
+    {
+     "name": "Explainer for Residents, Logistics",
+     "file": "Explainer_Logistics_Residents_South_Carolina_v0_11.md",
+     "record": "guide"
+    },
+    {
+     "name": "Explainer for Residents, Automated Manufacturing",
+     "file": "Explainer_Manufacturing_Residents_South_Carolina_v0_14.md",
+     "record": "guide"
+    }
+   ]
+  },
+  {
+   "text": "{0} (Record 1), or for a city {1}: the standards a covered logistics facility must meet, adopted as part of the land development code.",
+   "files": [
+    {
+     "name": "Model Logistics Facility Standards Ordinance, with Exhibit A, Logistics Facility Standards",
+     "file": "Model_Logistics_Facility_Standards_Ordinance_South_Carolina_v0_9.md",
+     "record": "instruments"
+    },
+    {
+     "name": "Model Logistics Facility Standards Ordinance, with Exhibit A, Logistics Facility Standards, city edition",
+     "file": "Model_Logistics_Facility_Standards_Ordinance_South_Carolina_City_v0_9.md",
+     "record": "instruments"
+    }
+   ]
+  },
+  {
+   "text": "{0} and {1} (Record 1): the blanks and choices to complete, what sets each one, and the South Carolina law each rests on.",
+   "files": [
+    {
+     "name": "Drafter's Notes, Logistics",
+     "file": "Drafters_Notes_Logistics_South_Carolina_v0_34.md",
+     "record": "instruments"
+    },
+    {
+     "name": "Drafter's Notes, Automated Manufacturing",
+     "file": "Drafters_Notes_Manufacturing_South_Carolina_v0_31.md",
+     "record": "instruments"
+    }
+   ]
+  },
+  {
+   "text": "{0} and {1} (Record 2): the legal questions the instruments raise under South Carolina law, the answer the sources support for each and how firm it is, and what is left for counsel.",
+   "files": [
+    {
+     "name": "Open Legal Questions, Logistics",
+     "file": "Open_Legal_Questions_Logistics_South_Carolina_v0_24.md",
+     "record": "guide"
+    },
+    {
+     "name": "Open Legal Questions, Automated Manufacturing",
+     "file": "Open_Legal_Questions_Manufacturing_South_Carolina_v0_16.md",
+     "record": "guide"
+    }
+   ]
+  }
+ ],
+ "instruments": [
+  {
+   "name": "Model Logistics Facility Standards Ordinance, with Exhibit A, Logistics Facility Standards",
+   "version": "0.9",
+   "about": "Adopting ordinance and Exhibit A, Logistics Facility Standards, with an Appendix of methods of measurement",
+   "source": "README_RECORD_1_INSTRUMENTS.md",
+   "kind": "logistics",
+   "files": [
+    {
+     "file": "Model_Logistics_Facility_Standards_Ordinance_South_Carolina_v0_9.md",
+     "label": "County text"
+    },
+    {
+     "file": "Model_Logistics_Facility_Standards_Ordinance_South_Carolina_City_v0_9.md",
+     "label": "City edition"
+    }
+   ]
+  },
+  {
+   "name": "County Procedure and Records Kit, Logistics Edition",
+   "version": "0.8",
+   "about": "Review record, site plan decision, complaints, inspection and enforcement, and the records for adopting the ordinance",
+   "source": "README_RECORD_1_INSTRUMENTS.md",
+   "kind": "logistics",
+   "files": [
+    {
+     "file": "County_Procedure_and_Records_Kit_Logistics_Edition_South_Carolina_v0_8.md",
+     "label": "County text"
+    },
+    {
+     "file": "City_Procedure_and_Records_Kit_Logistics_Edition_South_Carolina_v0_10.md",
+     "label": "City edition, version 0.10",
+     "name": "City Procedure and Records Kit, Logistics Edition"
+    }
+   ]
+  },
+  {
+   "name": "Model Host Community Development Agreement, Logistics Edition, with its exhibits and forms",
+   "version": "0.13",
+   "about": "Agreement under S.C. Code § 6-1-1050, for mitigation of impacts the County's study measures, with an optional development agreement module",
+   "source": "README_RECORD_1_INSTRUMENTS.md",
+   "kind": "logistics",
+   "files": [
+    {
+     "file": "Model_HCDA_Logistics_Edition_South_Carolina_v0_13.md",
+     "label": "County text"
+    },
+    {
+     "file": "Model_HCDA_Logistics_Edition_South_Carolina_City_v0_13.md",
+     "label": "City edition"
+    }
+   ]
+  },
+  {
+   "name": "Exhibit \"B-1\" Outline and Method, for logistics facilities",
+   "version": "0.12",
+   "about": "Outline and method for the County's own impact, nexus and proportionality findings, across thirteen impact categories",
+   "source": "README_RECORD_1_INSTRUMENTS.md",
+   "kind": "logistics",
+   "files": [
+    {
+     "file": "Logistics_Exhibit_B-1_Outline_and_Method_South_Carolina_v0_12.md",
+     "label": "County text"
+    },
+    {
+     "file": "Logistics_Exhibit_B-1_Outline_and_Method_South_Carolina_City_v0_12.md",
+     "label": "City edition"
+    }
+   ]
+  },
+  {
+   "name": "Model Ground Lease, Logistics Edition",
+   "version": "0.18",
+   "about": "Ground lease of County industrial land or airport land for a logistics facility, with the County as landlord",
+   "source": "README_RECORD_1_INSTRUMENTS.md",
+   "kind": "logistics",
+   "files": [
+    {
+     "file": "Model_Ground_Lease_Logistics_Edition_South_Carolina_v0_18.md",
+     "label": "County text"
+    },
+    {
+     "file": "Model_Ground_Lease_Logistics_Edition_South_Carolina_City_v0_18.md",
+     "label": "City edition"
+    }
+   ]
+  },
+  {
+   "name": "Schedule of Supplemental Operating Covenants (Exhibit \"S\" to the logistics ground lease)",
+   "version": "0.12",
+   "about": "Operating covenants the County sets as landowner, which add to the Standards and never relax them",
+   "source": "README_RECORD_1_INSTRUMENTS.md",
+   "kind": "logistics",
+   "files": [
+    {
+     "file": "Logistics_Lease_Exhibit_S_South_Carolina_v0_12.md",
+     "label": "County text"
+    },
+    {
+     "file": "Logistics_Lease_Exhibit_S_South_Carolina_City_v0_12.md",
+     "label": "City edition"
+    }
+   ]
+  },
+  {
+   "name": "Model Community Benefits Agreement, Logistics Edition",
+   "version": "0.13",
+   "about": "Private agreement between the developer and an existing South Carolina nonprofit community organization. No county or city is a party",
+   "source": "README_RECORD_1_INSTRUMENTS.md",
+   "kind": "logistics",
+   "files": [
+    {
+     "file": "Model_Community_Benefits_Agreement_Logistics_Edition_South_Carolina_v0_13.md",
+     "label": "Open the file"
+    }
+   ]
+  },
+  {
+   "name": "Logistics Clause Set, for the private agreement",
+   "version": "0.10",
+   "about": "Optional terms for the private agreement",
+   "source": "README_RECORD_1_INSTRUMENTS.md",
+   "kind": "logistics",
+   "files": [
+    {
+     "file": "Logistics_Clause_Set_Private_Agreement_South_Carolina_v0_10.md",
+     "label": "Open the file"
+    }
+   ]
+  },
+  {
+   "name": "Model Host Community Development Agreement, Manufacturing Edition, with its exhibits and forms",
+   "version": "0.14",
+   "about": "Agreement under S.C. Code § 6-1-1050, for mitigation of impacts the County's study measures, with an optional development agreement module",
+   "source": "README_RECORD_1_INSTRUMENTS.md",
+   "kind": "manufacturing",
+   "files": [
+    {
+     "file": "Model_HCDA_Manufacturing_Edition_South_Carolina_v0_14.md",
+     "label": "County text"
+    },
+    {
+     "file": "Model_HCDA_Manufacturing_Edition_South_Carolina_City_v0_14.md",
+     "label": "City edition"
+    }
+   ]
+  },
+  {
+   "name": "Exhibit \"B-1\" Outline and Method, for manufacturing plants",
+   "version": "0.12",
+   "about": "Outline and method for the County's own findings, across eighteen impact categories, three of them only for a plant on the water",
+   "source": "README_RECORD_1_INSTRUMENTS.md",
+   "kind": "manufacturing",
+   "files": [
+    {
+     "file": "Manufacturing_Exhibit_B-1_Outline_and_Method_South_Carolina_v0_12.md",
+     "label": "County text"
+    },
+    {
+     "file": "Manufacturing_Exhibit_B-1_Outline_and_Method_South_Carolina_City_v0_12.md",
+     "label": "City edition"
+    }
+   ]
+  },
+  {
+   "name": "Model Ground Lease, Manufacturing Edition",
+   "version": "0.17",
+   "about": "Ground lease of County industrial land or airport land for a manufacturing plant, with the County as landlord",
+   "source": "README_RECORD_1_INSTRUMENTS.md",
+   "kind": "manufacturing",
+   "files": [
+    {
+     "file": "Model_Ground_Lease_Manufacturing_Edition_South_Carolina_v0_17.md",
+     "label": "County text"
+    },
+    {
+     "file": "Model_Ground_Lease_Manufacturing_Edition_South_Carolina_City_v0_17.md",
+     "label": "City edition"
+    }
+   ]
+  },
+  {
+   "name": "Schedule of Supplemental Operating Covenants for plants (Exhibit \"S\" to the manufacturing ground lease)",
+   "version": "0.13",
+   "about": "Operating covenants the County sets as landowner, which add to its land development code and never relax it",
+   "source": "README_RECORD_1_INSTRUMENTS.md",
+   "kind": "manufacturing",
+   "files": [
+    {
+     "file": "Manufacturing_Lease_Exhibit_S_South_Carolina_v0_13.md",
+     "label": "County text"
+    },
+    {
+     "file": "Manufacturing_Lease_Exhibit_S_South_Carolina_City_v0_13.md",
+     "label": "City edition"
+    }
+   ]
+  },
+  {
+   "name": "Model Community Benefits Agreement, Manufacturing Edition",
+   "version": "0.13",
+   "about": "Private agreement between the developer of a plant and an existing South Carolina nonprofit community organization. No county or city is a party",
+   "source": "README_RECORD_1_INSTRUMENTS.md",
+   "kind": "manufacturing",
+   "files": [
+    {
+     "file": "Model_Community_Benefits_Agreement_Manufacturing_Edition_South_Carolina_v0_13.md",
+     "label": "Open the file"
+    }
+   ]
+  },
+  {
+   "name": "Manufacturing Clause Set, for the private agreement",
+   "version": "0.13",
+   "about": "Optional terms for the private agreement, among them workforce and automation transition terms",
+   "source": "README_RECORD_1_INSTRUMENTS.md",
+   "kind": "manufacturing",
+   "files": [
+    {
+     "file": "Manufacturing_Clause_Set_Private_Agreement_South_Carolina_v0_13.md",
+     "label": "Open the file"
+    }
+   ]
+  },
+  {
+   "name": "Model Incentive Conditions Agreement",
+   "version": "0.4",
+   "about": "Workforce and automation notice conditions on a fee in lieu of property taxes (Form A) or a credit against that fee (Form B) the County has decided to grant",
+   "source": "README_RECORD_1_INSTRUMENTS.md",
+   "kind": "both",
+   "files": [
+    {
+     "file": "Model_Incentive_Conditions_Agreement_South_Carolina_v0_4.md",
+     "label": "County text"
+    },
+    {
+     "file": "Model_Incentive_Conditions_Agreement_South_Carolina_City_v0_5.md",
+     "label": "City edition, version 0.5"
+    }
+   ]
+  },
+  {
+   "name": "Module L-1, Standing Share of Logistics Capacity",
+   "version": "0.23",
+   "about": "A fixed yearly share of a facility's storage, delivery runs and loads, delivered without charge to public and nonprofit recipients for food and other essential goods, attached to a ground lease as rent in kind (storage or a plant's capacity, with no delivery runs or loads) or to a private agreement, with an optional schedule on fabrication for the manufacturing editions",
+   "source": "README_RECORD_1_INSTRUMENTS.md",
+   "kind": "both",
+   "files": [
+    {
+     "file": "Module_L-1_Logistics_Share_South_Carolina_v0_23.md",
+     "label": "Open the file"
+    }
+   ]
+  },
+  {
+   "name": "Drafter's Notes, Logistics",
+   "version": "0.34",
+   "about": "By instrument and section: each blank and choice South Carolina changes, what sets it, and the South Carolina law it rests on, with what each city edition changes (Section 6 of the logistics notes, Section 4 of the manufacturing notes); the rest are in Florida's Drafter's Notes (10.5281/zenodo.24345379)",
+   "source": "README_RECORD_1_INSTRUMENTS.md",
+   "kind": "logistics",
+   "files": [
+    {
+     "file": "Drafters_Notes_Logistics_South_Carolina_v0_34.md",
+     "label": "Open the file"
+    }
+   ]
+  },
+  {
+   "name": "Drafter's Notes, Automated Manufacturing",
+   "version": "0.31",
+   "about": "By instrument and section: each blank and choice South Carolina changes, what sets it, and the South Carolina law it rests on, with what each city edition changes (Section 6 of the logistics notes, Section 4 of the manufacturing notes); the rest are in Florida's Drafter's Notes (10.5281/zenodo.24345379)",
+   "source": "README_RECORD_1_INSTRUMENTS.md",
+   "kind": "manufacturing",
+   "files": [
+    {
+     "file": "Drafters_Notes_Manufacturing_South_Carolina_v0_31.md",
+     "label": "Open the file"
+    }
+   ]
+  },
+  {
+   "name": "Drafter's Notes, Model Incentive Conditions Agreement, Part A",
+   "version": "0.14",
+   "about": "The basis of each term of the incentive conditions agreement and the questions still open",
+   "source": "README_RECORD_1_INSTRUMENTS.md",
+   "kind": "both",
+   "files": [
+    {
+     "file": "Drafters_Notes_Incentive_Conditions_Agreement_Part_A_South_Carolina_v0_14.md",
+     "label": "Open the file"
+    }
+   ]
+  },
+  {
+   "name": "Drafting Notes by Section",
+   "version": "0.2",
+   "about": "Each drafting note, by instrument and section, such as which brackets to keep or omit together",
+   "source": "README_RECORD_1_INSTRUMENTS.md",
+   "kind": "both",
+   "files": [
+    {
+     "file": "Drafting_Notes_by_Section_South_Carolina_v0_2.md",
+     "label": "Open the file"
+    }
+   ]
+  },
+  {
+   "name": "About Record 1",
+   "version": "",
+   "about": "",
+   "source": "",
+   "kind": "both",
+   "files": [
+    {
+     "file": "README_RECORD_1_INSTRUMENTS.md",
+     "label": "Open the file"
+    }
+   ]
+  }
+ ],
+ "guide": [
+  {
+   "name": "Plain Language Guide, Logistics",
+   "version": "0.18",
+   "about": "The logistics instruments in plain English, for residents, commissioners or council members, and county and city staff",
+   "source": "README_RECORD_2_METHODOLOGY.md",
+   "kind": "logistics",
+   "files": [
+    {
+     "file": "Plain_Language_Guide_Logistics_South_Carolina_v0_18.md",
+     "label": "Open the file"
+    }
+   ]
+  },
+  {
+   "name": "Plain Language Guide, Automated Manufacturing",
+   "version": "0.16",
+   "about": "The manufacturing instruments in plain English, for the same readers",
+   "source": "README_RECORD_2_METHODOLOGY.md",
+   "kind": "manufacturing",
+   "files": [
+    {
+     "file": "Plain_Language_Guide_Manufacturing_South_Carolina_v0_16.md",
+     "label": "Open the file"
+    }
+   ]
+  },
+  {
+   "name": "Explainer for Residents, Logistics",
+   "version": "0.11",
+   "about": "For residents: what a large logistics facility can bring and cost, what is not known, the options, and what the model documents do and where they stop, with its sources. It recommends none of the options",
+   "source": "README_RECORD_2_METHODOLOGY.md",
+   "kind": "logistics",
+   "files": [
+    {
+     "file": "Explainer_Logistics_Residents_South_Carolina_v0_11.md",
+     "label": "Open the file"
+    }
+   ]
+  },
+  {
+   "name": "Explainer for Residents, Automated Manufacturing",
+   "version": "0.14",
+   "about": "The same for a large automated manufacturing plant. It recommends none of the options",
+   "source": "README_RECORD_2_METHODOLOGY.md",
+   "kind": "manufacturing",
+   "files": [
+    {
+     "file": "Explainer_Manufacturing_Residents_South_Carolina_v0_14.md",
+     "label": "Open the file"
+    }
+   ]
+  },
+  {
+   "name": "Open Legal Questions, Logistics",
+   "version": "0.24",
+   "about": "For each legal question the logistics instruments raise, the answer the sources support, how firm it is, and what is left for counsel. Nothing in this record is a legal review",
+   "source": "README_RECORD_2_METHODOLOGY.md",
+   "kind": "logistics",
+   "files": [
+    {
+     "file": "Open_Legal_Questions_Logistics_South_Carolina_v0_24.md",
+     "label": "Open the file"
+    }
+   ]
+  },
+  {
+   "name": "Open Legal Questions, Automated Manufacturing",
+   "version": "0.16",
+   "about": "The same for the manufacturing instruments, pointing to the logistics answer where the same law reaches a plant",
+   "source": "README_RECORD_2_METHODOLOGY.md",
+   "kind": "manufacturing",
+   "files": [
+    {
+     "file": "Open_Legal_Questions_Manufacturing_South_Carolina_v0_16.md",
+     "label": "Open the file"
+    }
+   ]
+  },
+  {
+   "name": "In-Kind Eligibility and Characterization Test, logistics",
+   "version": "1.12",
+   "about": "Where a proposed item belongs, for a logistics facility",
+   "source": "README_RECORD_2_METHODOLOGY.md",
+   "kind": "logistics",
+   "files": [
+    {
+     "file": "In_Kind_Eligibility_and_Characterization_Test_v1_12_South_Carolina_Logistics.md",
+     "label": "Open the file"
+    }
+   ]
+  },
+  {
+   "name": "Consideration Adequacy and Fit Test, logistics",
+   "version": "1.9",
+   "about": "For a ground lease of public land or a private agreement only, for a logistics facility: whether what is received is adequate and fits the need",
+   "source": "README_RECORD_2_METHODOLOGY.md",
+   "kind": "logistics",
+   "files": [
+    {
+     "file": "Consideration_Adequacy_and_Fit_Test_v1_9_South_Carolina_Logistics.md",
+     "label": "Open the file"
+    }
+   ]
+  },
+  {
+   "name": "In-Kind Eligibility and Characterization Test, manufacturing",
+   "version": "1.12",
+   "about": "Where a proposed item belongs, for a manufacturing plant",
+   "source": "README_RECORD_2_METHODOLOGY.md",
+   "kind": "manufacturing",
+   "files": [
+    {
+     "file": "In_Kind_Eligibility_and_Characterization_Test_v1_12_South_Carolina_Manufacturing.md",
+     "label": "Open the file"
+    }
+   ]
+  },
+  {
+   "name": "Consideration Adequacy and Fit Test, manufacturing",
+   "version": "1.9",
+   "about": "For a ground lease of public land or a private agreement only, for a manufacturing plant: whether what is received is adequate and fits the need",
+   "source": "README_RECORD_2_METHODOLOGY.md",
+   "kind": "manufacturing",
+   "files": [
+    {
+     "file": "Consideration_Adequacy_and_Fit_Test_v1_9_South_Carolina_Manufacturing.md",
+     "label": "Open the file"
+    }
+   ]
+  },
+  {
+   "name": "About Record 2",
+   "version": "",
+   "about": "",
+   "source": "",
+   "kind": "both",
+   "files": [
+    {
+     "file": "README_RECORD_2_METHODOLOGY.md",
+     "label": "Open the file"
+    }
+   ]
+  }
+ ],
+ "shared": [
+  {
+   "name": "Start here",
+   "version": "",
+   "about": "Orientation",
+   "source": "002_MANIFEST.txt",
+   "record": "instruments",
+   "files": [
+    {
+     "file": "000_START_HERE.md",
+     "label": "Open the file"
+    }
+   ]
+  },
+  {
+   "name": "Change log",
+   "version": "",
+   "about": "Release notes and current versions",
+   "source": "002_MANIFEST.txt",
+   "record": "instruments",
+   "files": [
+    {
+     "file": "CHANGELOG_v2026.5.md",
+     "label": "Open the file"
+    }
+   ]
+  },
+  {
+   "name": "List of the release's files (manifest)",
+   "version": "",
+   "about": "",
+   "source": "",
+   "record": "instruments",
+   "files": [
+    {
+     "file": "002_MANIFEST.txt",
+     "label": "Open the file"
+    }
+   ]
+  },
+  {
+   "name": "License for Record 1",
+   "version": "",
+   "about": "CC0 1.0 dedication for Record 1",
+   "source": "002_MANIFEST.txt",
+   "record": "instruments",
+   "files": [
+    {
+     "file": "LICENSE_RECORD_1_CC0.txt",
+     "label": "Open the file"
+    }
+   ]
+  },
+  {
+   "name": "License for Record 2",
+   "version": "",
+   "about": "CC BY 4.0 license for Record 2",
+   "source": "002_MANIFEST.txt",
+   "record": "instruments",
+   "files": [
+    {
+     "file": "LICENSE_RECORD_2_CCBY.txt",
+     "label": "Open the file"
+    }
+   ]
+  }
+ ]
+}

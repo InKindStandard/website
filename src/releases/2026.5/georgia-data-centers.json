@@ -1,0 +1,498 @@
+{
+ "release": "2026.5",
+ "edition": "georgia-data-centers",
+ "made_from": "the two README files, 000_START_HERE.md, 002_MANIFEST.txt and the Florida editions' change logs",
+ "title": "Model Instruments for Data Center Development in Georgia Counties and Cities",
+ "gaps": "Known gaps: no county or city has adopted these instruments, no licensed attorney has reviewed them, and none of the studies they depend on has been done.",
+ "records": [
+  {
+   "key": "instruments",
+   "label": "Record 1: Instruments",
+   "contents": "The model ordinances, agreements, modules and forms, the impact study outline, and the Drafter's Notes",
+   "license": "CC0 1.0",
+   "doi": "10.5281/zenodo.24810317",
+   "notes": [
+    {
+     "text": "You may adopt, adapt, excerpt and codify this material without attribution and without permission.",
+     "source": "README_RECORD_1_INSTRUMENTS.md"
+    },
+    {
+     "text": "If these instruments inform an adopted ordinance or executed agreement, a citation to the deposit DOI helps others trace provenance and locate errata.",
+     "source": "LICENSE_RECORD_1_CC0.txt"
+    }
+   ],
+   "credit": null
+  },
+  {
+   "key": "guide",
+   "label": "Record 2: Guide, Open Legal Questions and Methodology",
+   "contents": "A plain-language guide, the open legal questions and the two methodology tests",
+   "license": "CC BY 4.0",
+   "doi": "10.5281/zenodo.24810331",
+   "notes": [],
+   "credit": {
+    "text": "To credit this record, use the attribution in its license file",
+    "link": "its license file",
+    "file": "LICENSE_RECORD_2_CCBY.txt"
+   }
+  }
+ ],
+ "begin": [
+  {
+   "text": "{0} (Record 2), if you are not a lawyer.",
+   "files": [
+    {
+     "name": "Plain Language Guide",
+     "file": "Plain_Language_Guide_Georgia_v0_10.md",
+     "record": "guide"
+    }
+   ]
+  },
+  {
+   "text": "{0} (Record 1), or for a city {1}: the standards a large data center must meet, adopted as part of the land development code.",
+   "files": [
+    {
+     "name": "Model Data Center Standards Ordinance, with Exhibit A, Data Center Standards",
+     "file": "Model_Data_Center_Standards_Ordinance_Georgia_v0_5.txt",
+     "record": "instruments"
+    },
+    {
+     "name": "Model Data Center Standards Ordinance, with Exhibit A, Data Center Standards, city edition",
+     "file": "Model_Data_Center_Standards_Ordinance_Georgia_City_v0_5.txt",
+     "record": "instruments"
+    }
+   ]
+  },
+  {
+   "text": "{0} (Record 1): for each instrument, what changes for Georgia and why, with the Georgia law each change rests on.",
+   "files": [
+    {
+     "name": "Drafter's Notes",
+     "file": "Drafters_Notes_Georgia_v0_15.md",
+     "record": "instruments"
+    }
+   ]
+  },
+  {
+   "text": "{0} (Record 2): the legal questions the instruments raise under Georgia law, the answer the primary sources support for each and how firm it is, and the narrower questions left for county or city counsel.",
+   "files": [
+    {
+     "name": "Open Legal Questions",
+     "file": "Open_Legal_Questions_Georgia_Release_2026_5.md",
+     "record": "guide"
+    }
+   ]
+  }
+ ],
+ "instruments": [
+  {
+   "name": "Model Data Center Standards Ordinance, with Exhibit A, Data Center Standards",
+   "version": "0.5",
+   "about": "Adopting ordinance and Exhibit A, Data Center Standards: tiers and applications, siting, screening and lighting, water and cooling, water withdrawal and wells, sound, generators, stormwater, karst and flood, burials and archaeological resources, hazardous systems, equipment stewardship, decommissioning, review, monitoring and enforcement",
+   "source": "README_RECORD_1_INSTRUMENTS.md",
+   "kind": "both",
+   "files": [
+    {
+     "file": "Model_Data_Center_Standards_Ordinance_Georgia_v0_5.txt",
+     "label": "County text"
+    },
+    {
+     "file": "Model_Data_Center_Standards_Ordinance_Georgia_City_v0_5.txt",
+     "label": "City edition"
+    }
+   ]
+  },
+  {
+   "name": "Data Center Technical Manual (Exhibit B to the Standards Ordinance)",
+   "version": "0.5",
+   "about": "Exhibit B to the Standards Ordinance: methods, submittals, tests and report formats",
+   "source": "README_RECORD_1_INSTRUMENTS.md",
+   "kind": "both",
+   "files": [
+    {
+     "file": "Data_Center_Technical_Manual_Georgia_v0_5.txt",
+     "label": "County text"
+    },
+    {
+     "file": "Data_Center_Technical_Manual_Georgia_City_v0_5.txt",
+     "label": "City edition"
+    }
+   ]
+  },
+  {
+   "name": "Module M1, Conditional Use Review",
+   "version": "0.6",
+   "about": "Optional conditional use review procedure (Sec. 15A of the Standards)",
+   "source": "README_RECORD_1_INSTRUMENTS.md",
+   "kind": "both",
+   "files": [
+    {
+     "file": "Module_M1_Review_Procedure_Georgia_v0_6.txt",
+     "label": "County text"
+    },
+    {
+     "file": "Module_M1_Review_Procedure_Georgia_City_v0_6.txt",
+     "label": "City edition"
+    }
+   ]
+  },
+  {
+   "name": "County Procedure and Records Kit",
+   "version": "0.5",
+   "about": "Staff report, Sec. 15A insert, resolution, hearing calendar with the steps for sections marked as local amendments to the state minimum standard codes or as a building related ordinance, and a gap check",
+   "source": "README_RECORD_1_INSTRUMENTS.md",
+   "kind": "both",
+   "files": [
+    {
+     "file": "County_Procedure_and_Records_Kit_Georgia_v0_5.txt",
+     "label": "County text"
+    },
+    {
+     "file": "City_Procedure_and_Records_Kit_Georgia_v0_5.txt",
+     "label": "City edition",
+     "name": "City Procedure and Records Kit"
+    }
+   ]
+  },
+  {
+   "name": "Model Data Center Public Safety and Emergency Power Impact Fee Ordinance",
+   "version": "0.3",
+   "about": "Development impact fee for fire rescue and hazardous materials facilities and, where the technical study finds need and benefit, emergency medical services and emergency power at County facilities",
+   "source": "README_RECORD_1_INSTRUMENTS.md",
+   "kind": "both",
+   "files": [
+    {
+     "file": "Model_Data_Center_Public_Safety_Impact_Fee_Ordinance_Georgia_v0_3.md",
+     "label": "County text"
+    },
+    {
+     "file": "Model_Data_Center_Public_Safety_Impact_Fee_Ordinance_Georgia_City_v0_3.md",
+     "label": "City edition"
+    }
+   ]
+  },
+  {
+   "name": "Model Host Community Development Agreement",
+   "version": "0.8",
+   "about": "Host Community Development Agreement under O.C.G.A. § 36-71-13(b), for mitigation of impacts the County's study measures; its payments and conveyances toward system improvements reach only categories with an adopted development impact fee and are credited against it",
+   "source": "README_RECORD_1_INSTRUMENTS.md",
+   "kind": "both",
+   "files": [
+    {
+     "file": "Model_HCDA_Georgia_v0_8.txt",
+     "label": "County text"
+    },
+    {
+     "file": "Model_HCDA_Georgia_City_v0_8.txt",
+     "label": "City edition"
+    }
+   ]
+  },
+  {
+   "name": "Model Host Community Development Agreement: Exhibits and Forms",
+   "version": "0.6",
+   "about": "The agreement's exhibits, and forms of utility cost affidavit, letters of credit, emergency equipment lease, decommissioning security, and commitment status table and completion statement",
+   "source": "README_RECORD_1_INSTRUMENTS.md",
+   "kind": "both",
+   "files": [
+    {
+     "file": "Model_HCDA_Exhibits_and_Forms_Georgia_v0_6.txt",
+     "label": "County text"
+    },
+    {
+     "file": "Model_HCDA_Exhibits_and_Forms_Georgia_City_v0_6.txt",
+     "label": "City edition"
+    }
+   ]
+  },
+  {
+   "name": "Schedule of Supplemental Operating Covenants (Exhibit \"S\")",
+   "version": "0.6",
+   "about": "Exhibit \"S\": operating covenants beyond the Standards, for a County ground lease",
+   "source": "README_RECORD_1_INSTRUMENTS.md",
+   "kind": "both",
+   "files": [
+    {
+     "file": "Supplemental_Operating_Covenants_Schedule_Georgia_v0_6.txt",
+     "label": "County text"
+    },
+    {
+     "file": "Supplemental_Operating_Covenants_Schedule_Georgia_City_v0_6.txt",
+     "label": "City edition"
+    }
+   ]
+  },
+  {
+   "name": "Module M2, Emergency Power for County Facilities",
+   "version": "0.5",
+   "about": "Optional: emergency power capability at County facilities",
+   "source": "README_RECORD_1_INSTRUMENTS.md",
+   "kind": "both",
+   "files": [
+    {
+     "file": "Module_M2_Emergency_Power_for_County_Facilities_Georgia_v0_5.txt",
+     "label": "County text"
+    },
+    {
+     "file": "Module_M2_Emergency_Power_for_City_Facilities_Georgia_v0_5.txt",
+     "label": "City edition",
+     "name": "Module M2, Emergency Power for City Facilities"
+    }
+   ]
+  },
+  {
+   "name": "Exhibit \"B-1\" Outline and Methodology",
+   "version": "0.2",
+   "about": "Outline and method for the County's own Exhibit \"B-1\" impact, nexus and proportionality findings",
+   "source": "README_RECORD_1_INSTRUMENTS.md",
+   "kind": "both",
+   "files": [
+    {
+     "file": "Exhibit_B_Outline_and_Methodology_Georgia_v0_2.txt",
+     "label": "County text"
+    },
+    {
+     "file": "Exhibit_B_Outline_and_Methodology_Georgia_City_v0_2.txt",
+     "label": "City edition"
+    }
+   ]
+  },
+  {
+   "name": "Model Ground Lease",
+   "version": "0.5",
+   "about": "Ground lease of County land for a data center, with the County as landlord",
+   "source": "README_RECORD_1_INSTRUMENTS.md",
+   "kind": "both",
+   "files": [
+    {
+     "file": "Model_Ground_Lease_Georgia_v0_5.txt",
+     "label": "County text"
+    },
+    {
+     "file": "Model_Ground_Lease_Georgia_City_v0_5.txt",
+     "label": "City edition"
+    }
+   ]
+  },
+  {
+   "name": "Module M3, Civic Compute Allocation",
+   "version": "0.8",
+   "about": "Optional: computing capacity as part of lease rent (Part 2) or under the private agreement (Part 3)",
+   "source": "README_RECORD_1_INSTRUMENTS.md",
+   "kind": "both",
+   "files": [
+    {
+     "file": "Module_M3_Civic_Compute_Allocation_Georgia_v0_8.md",
+     "label": "County text"
+    },
+    {
+     "file": "Module_M3_Civic_Compute_Allocation_Georgia_City_v0_8.md",
+     "label": "City edition"
+    }
+   ]
+  },
+  {
+   "name": "Module M3 Options",
+   "version": "0.2",
+   "about": "Optional provisions of Module M3 (a County computing share, an Instruction Share, open hardware obtained through the developer, and first refusal on retired equipment), each inserted at its number when chosen",
+   "source": "README_RECORD_1_INSTRUMENTS.md",
+   "kind": "both",
+   "files": [
+    {
+     "file": "Module_M3_Options_Georgia_v0_2.md",
+     "label": "County text"
+    },
+    {
+     "file": "Module_M3_Options_Georgia_City_v0_2.md",
+     "label": "City edition"
+    }
+   ]
+  },
+  {
+   "name": "Model Community Benefits Agreement",
+   "version": "0.13",
+   "about": "Private agreement between the developer and a community organization. No county or city is a party",
+   "source": "README_RECORD_1_INSTRUMENTS.md",
+   "kind": "both",
+   "files": [
+    {
+     "file": "Model_Community_Benefits_Agreement_Georgia_v0_13.md",
+     "label": "Open the file"
+    }
+   ]
+  },
+  {
+   "name": "Community Benefits Agreement Clause Bank",
+   "version": "0.4",
+   "about": "Optional terms for the private agreement, and the terms not yet drafted",
+   "source": "README_RECORD_1_INSTRUMENTS.md",
+   "kind": "both",
+   "files": [
+    {
+     "file": "CBA_Clause_Bank_Georgia_v0_4.md",
+     "label": "Open the file"
+    }
+   ]
+  },
+  {
+   "name": "Drafter's Notes",
+   "version": "0.15",
+   "about": "By instrument and section: each change from the Florida text, why, and the Georgia law it rests on",
+   "source": "README_RECORD_1_INSTRUMENTS.md",
+   "kind": "both",
+   "files": [
+    {
+     "file": "Drafters_Notes_Georgia_v0_15.md",
+     "label": "Open the file"
+    }
+   ]
+  },
+  {
+   "name": "About Record 1",
+   "version": "",
+   "about": "",
+   "source": "",
+   "kind": "both",
+   "files": [
+    {
+     "file": "README_RECORD_1_INSTRUMENTS.md",
+     "label": "Open the file"
+    }
+   ]
+  }
+ ],
+ "guide": [
+  {
+   "name": "Plain Language Guide",
+   "version": "0.10",
+   "about": "The instruments in plain English, for residents, elected officials and staff",
+   "source": "README_RECORD_2_GUIDE_AND_QUESTIONS.md",
+   "kind": "both",
+   "files": [
+    {
+     "file": "Plain_Language_Guide_Georgia_v0_10.md",
+     "label": "Open the file"
+    }
+   ]
+  },
+  {
+   "name": "Open Legal Questions",
+   "version": "Release 2026.5",
+   "about": "For each legal question the instruments raise under Georgia law, the answer the primary sources support and how firm it is, and the narrower question left for counsel or an agency. Nothing in this record is a legal review",
+   "source": "README_RECORD_2_GUIDE_AND_QUESTIONS.md",
+   "kind": "both",
+   "files": [
+    {
+     "file": "Open_Legal_Questions_Georgia_Release_2026_5.md",
+     "label": "Open the file"
+    }
+   ]
+  },
+  {
+   "name": "In-Kind Eligibility and Characterization Test",
+   "version": "1.12",
+   "about": "Where a proposed item belongs: in a standard, a fee, a development agreement, a lease or a private agreement, or nowhere",
+   "source": "README_RECORD_2_GUIDE_AND_QUESTIONS.md",
+   "kind": "both",
+   "files": [
+    {
+     "file": "In_Kind_Eligibility_and_Characterization_Test_v1_12_Georgia.md",
+     "label": "Open the file"
+    }
+   ]
+  },
+  {
+   "name": "Consideration Adequacy and Fit Test",
+   "version": "1.9",
+   "about": "For a ground lease of public land or a private agreement only: whether what is received is adequate and fits the need",
+   "source": "README_RECORD_2_GUIDE_AND_QUESTIONS.md",
+   "kind": "both",
+   "files": [
+    {
+     "file": "Consideration_Adequacy_and_Fit_Test_v1_9_Georgia.md",
+     "label": "Open the file"
+    }
+   ]
+  },
+  {
+   "name": "About Record 2",
+   "version": "",
+   "about": "",
+   "source": "",
+   "kind": "both",
+   "files": [
+    {
+     "file": "README_RECORD_2_GUIDE_AND_QUESTIONS.md",
+     "label": "Open the file"
+    }
+   ]
+  }
+ ],
+ "shared": [
+  {
+   "name": "Start here",
+   "version": "",
+   "about": "Orientation",
+   "source": "002_MANIFEST.txt",
+   "record": "instruments",
+   "files": [
+    {
+     "file": "000_START_HERE.md",
+     "label": "Open the file"
+    }
+   ]
+  },
+  {
+   "name": "Change log",
+   "version": "",
+   "about": "Release notes and current versions",
+   "source": "002_MANIFEST.txt",
+   "record": "instruments",
+   "files": [
+    {
+     "file": "CHANGELOG_v2026.5.md",
+     "label": "Open the file"
+    }
+   ]
+  },
+  {
+   "name": "List of the release's files (manifest)",
+   "version": "",
+   "about": "",
+   "source": "",
+   "record": "instruments",
+   "files": [
+    {
+     "file": "002_MANIFEST.txt",
+     "label": "Open the file"
+    }
+   ]
+  },
+  {
+   "name": "License for Record 1",
+   "version": "",
+   "about": "CC0 1.0 dedication for Record 1",
+   "source": "002_MANIFEST.txt",
+   "record": "instruments",
+   "files": [
+    {
+     "file": "LICENSE_RECORD_1_CC0.txt",
+     "label": "Open the file"
+    }
+   ]
+  },
+  {
+   "name": "License for Record 2",
+   "version": "",
+   "about": "CC BY 4.0 license for Record 2",
+   "source": "002_MANIFEST.txt",
+   "record": "instruments",
+   "files": [
+    {
+     "file": "LICENSE_RECORD_2_CCBY.txt",
+     "label": "Open the file"
+    }
+   ]
+  }
+ ]
+}

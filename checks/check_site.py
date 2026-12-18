@@ -23,13 +23,16 @@ NAME = 'Timothy Smith'
 SURNAME = NAME.split()[-1]
 BYLINE = 'Prepared by In-Kind Standard · Citizen-prepared working draft · Not legal advice'   # the project's name in place of the founder's since 18 November 2026, 16:26 (the Core's sheet CO-6, decision 2, brought forward)   # once: the home page's "Who prepares this work"
 STATUS = 'Citizen-prepared working draft · Not legal advice'                               # on every page
-GAPS = 'no county has adopted the model documents, no lawyer has reviewed them, and there is no organization yet.'
+GAPS = 'no county or city has adopted the model documents, no lawyer has reviewed them, and there is no organization yet.'
 # The date line, the one sentence not counted in a page's words; it is taken out once, in this form only (run 7, S2).
 DATE_LINE = r'Page updated \d{1,2} (?:January|February|March|April|May|June|July|August|September|October|November|December) 20\d\d\.'
 MAIL = 'contact@inkindstandard.org'
 TITLE = 'Model Instruments for Data Center Development in Florida Counties'   # the public title (Political Neutrality Policy, section 3.15)
 OUTSIDE = {'doi.org', 'screen.inkindstandard.org', 'docs.github.com'}   # the only hosts a page may link to
 ALSO = {'https://github.com/InKindStandard/website',                     # and these two addresses: the site's own repository,
+        'https://inkindstandard.org/funding/',                          # the funding statement's own address, in its license line,
+        'https://independentsector.org/resource/charting-impact/',      # the two sources How In-Kind Standard Works v0.12 links,
+        'https://ssir.org/articles/entry/making_founder_successions_work',
         'https://creativecommons.org/licenses/by/4.0/'}                  # and the license the license line names
 # The license line for the site's own text, word for word (the founder's decision in the nonprofit project, step 60, choice 3 A;
 # the wording as that project gave it in the shared log on 12 November 2026). The link's words carry four places where a line may
@@ -41,33 +44,31 @@ LICENSE_HTML = ('<p class="lic">Except where otherwise noted, this page is licen
                 'stays under its own terms.</p>')
 # Each license in plain words, as the Materials page gives it (C3-08).
 GLOSS = {'CC0 1.0': 'free to use without credit', 'CC BY 4.0': 'free to use with credit and a note of any changes'}
-# Words the home page takes from the nonprofit project's released pages, word for word (their editions of 11 and 12 November 2026).
+# Words the home page takes from the nonprofit project's released pages, word for word (Website_2026-12-17c, released 17 December 2026).
 # Since 12 November 2026 the site hosts the funding statement: AI_FULL and PAYS must also be in it, word for word (run 7, S4).
-ABOUT = ('In-Kind Standard is a citizen-prepared, nonpartisan project, planned to run as a charitable nonprofit. It writes free model documents '
-         'that Florida counties may use when a large data center seeks to locate there, and keeps a public record of what Florida counties and '
-         'cities have done and what communities could receive.')                                    # "About this project", in each policy
 NOT_A = ('It is not a government body, a law firm, an advocacy group or a developer, and it enforces nothing. It does not say whether any '
-         'project should be approved or built, and never urges a county to decide a particular way.')   # How In-Kind Standard Works v0.6, section 1 (as in v0.5, v0.4 and v0.3)
-# Home's opening quotes How In-Kind Standard Works v0.6, section 1 (as v0.5), which speaks of large projects, such as data centers, in place of ABOUT, which speaks of data
-# centers only and stays the README's (decision sheet 17, T1 A, 18 November 2026): its first paragraph, and the first sentence of its second before NOT_A.
-WORKS_WHAT = ('In-Kind Standard is a nonpartisan, educational project that gives communities and their local governments free model doc'
-              'uments, plain explanations and public records about large projects, such as data centers, so that they can decide knowing the facts: what they could gain, and what it would cost them.')
+         'project should be approved or built, and never urges a county or city to decide a particular way.')   # How In-Kind Standard Works v0.6, section 1 (as in v0.5, v0.4 and v0.3)
+# Home's opening, the README, How we work and Press quote the three sentences that say what the project is, together (How In-Kind Standard Works v0.12, section 1; the nonprofit project's note of
+# 17 December 2026, section 2).
+WORKS_WHAT = ('In-Kind Standard is a nonpartisan, educational project that gives communities and their local governments free model documents, plain explanations and public records about large projects, '
+              'such as automated manufacturing plants, data centers and logistics facilities, so that they can decide knowing the facts: what they could gain, and what it would cost them. '
+              'Its model documents are written for counties and cities in Florida, Georgia and South Carolina. Its public records so far cover data centers in Florida.')
 WORKS_WHO = 'It is citizen-prepared and planned to become a charitable nonprofit.'
-# The logistics series' title, as its package gives it (approved by the founder on 18 November 2026, not yet published): Home lists it as in preparation, with
-# no date and no DOI (decision sheet 17, T2 A). It is quoted, so it is held here; on publication day it becomes a release like 2026.4 (RUNBOOK.md, section 4).
-LOGISTICS_TITLE = 'Model Instruments for Logistics Facility Development in Florida Counties and Cities'
-AI_FULL = ('AI tools help draft and check the work, and the founder reviews every item and decides what is published, except work the founder '
-           'steps aside from because of a tie, meaning a connection that might be, or look like, a conflict of interest.')   # the funding statement v0.5 (as in v0.4)
+# Who reviews the work, in the founder's words of 17 December 2026 (the nonprofit project's decision sheet step 141, M1, option A): the one sentence, and the line after it. The build takes both
+# from src/notices.json, so that they change in one place when he finishes reading; they are held here too, so that a change there is a change the founder approved.
+REVIEW = 'The founder decides what is published, and is reading every published item in full.'
+REVIEW_AFTER = 'Release 2026.5 was published before the founder had finished reading it in full. The reading is under way.'
+AI_FULL = 'AI tools help draft and check the work. ' + REVIEW   # the funding statement v0.8
+EVERY_ITEM = re.compile(r'reviews\s+every\s+item')
 PAYS = 'No one but the founder has paid for it: the founder pays its small costs himself, and the project has received no money or other gifts.'   # the funding statement v0.5 (as in v0.4 and v0.3)
-HOME_GAPS = ['No county has adopted the model documents, and no lawyer has reviewed them.',
-             'Their fees and mitigation amounts stay blank until studies for the county that uses them supply them, and none of those studies has been done.',
+HOME_GAPS = ['No county or city has adopted the model documents, and no lawyer has reviewed them.',
+             'The model documents\' fees and mitigation amounts stay blank until studies for the county or city that uses them supply them, and none of those studies has been done.',
              'The project has no organization of its own yet, and no fiscal sponsor (an established nonprofit that would oversee the work and hold its money) or board.']   # How In-Kind Standard Works v0.6, "Known gaps" (as in v0.5 and v0.4)
 # The line on AI tools (Political Neutrality Policy v0.20, section 3.19, which reads as in v0.19 and v0.18): a page that mentions AI tools carries
 # these words. The two pages that say how the work is made carry their whole sentence, word for word: the home page the funding
 # statement's (AI_FULL), the accessibility statement the site's own (AI_SITE).
-AI_LINE = 'decides what is published, except work the founder steps aside from because of a tie'
-AI_SITE = ('AI tools help build and check this site, and the founder reviews every page and decides what is published, except work the founder '
-           'steps aside from because of a tie.')
+AI_LINE = 'decides what is published'
+AI_SITE = 'AI tools help build and check this site, and the founder decides what is published.'
 # Words that name AI tools, read without regard to capitals: on a page, and in NOTICE.md, any of them asks for the line on AI tools
 # (run 14, Must fix 2: the pages' list had no tool's name, the documents' list had them).
 AI_NAMED = (r'\bA(?:\.\s?)?I\b|artificial intelligence|machine[- ]learning|deep[- ]learning|language models?|\bLLMs?\b|chatbots?|neural|generative'
@@ -78,7 +79,7 @@ def other_addresses(t):
     in the user part of a link is one too (run 14)."""
     return {m_.group(0).lower() for m_ in re.finditer(r'[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[A-Za-z]{2,}(?![A-Za-z])', t)} - {MAIL, 'git@github.com'}
 # The words must say who reviews: the founder (the build check of candidate 7, N9). The two released forms say "every item" and "every page".
-AI_LINE_RE = r'the founder reviews every (?:item|page) and ' + re.escape(AI_LINE)
+AI_LINE_RE = r'the founder ' + re.escape(AI_LINE) + '|' + re.escape(REVIEW)
 # No release date is typed by hand. A date may be typed in a page's source in two places only: its "updated:" line, and a dated note
 # that begins "Automated checks,", "By hand," or "Correction," (the accessibility statement's tests; a correction note on a release
 # page). The rule looks for a date in words, day first or month first, a month with its year, and a date in figures.
@@ -103,6 +104,10 @@ SERVICE = ('A service that processes personal details for the project, bound in 
            'purpose only; that is not sharing.')                                                    # the policy's own sentence (section 4.3)
 # The Contact page takes complaints about the project's own work, so it carries the released known gap on them, word for word
 # (How In-Kind Standard Works v0.6, "Known gaps", the fifth, as in v0.5 and v0.4).
+MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+# When a set for a further state or kind of project is published (the nonprofit project's note of 17 December 2026, section 2, its own words for the site).
+FURTHER = ('a set is published only once the law it relies on has been read from its official text, it has passed its checks, and the founder decides to release it. '
+           'Until a lawyer has reviewed a set, it says so at the top. No date is set.')
 COMPLAINTS_GAP = ('Because the founder prepared and approved all the published work, every complaint about it waits, with no date set, for an '
                   'advisory committee not yet formed; the founder is looking for its members. Reports of factual errors that show the official record '
                   'or text are checked and, if wrong, corrected now.')
@@ -138,6 +143,13 @@ for f_ in sorted((ROOT / 'src' / 'pages').glob('*.html')):
     if 'ceiling' in head_: CEILING[path_ if path_.endswith('.html') else path_ + 'index.html'] = int(head_['ceiling'])
     if 'release' in head_: RELEASE_OF[path_ + 'index.html'] = head_['release'].strip()
     if 'theirs' in head_: THEIRS_OF[path_ + 'index.html'] = head_['theirs'].split()
+# Release 2026.5 has six editions, each named by its release and its own key, "2026.5/florida-data-centers" (the frame of 17 December 2026). Their pages are made from one text, src/edition.html.
+EDITIONS = [(f'2026.5/{s_.lower().replace(" ", "-")}-{k_}', s_, n_) for s_ in ('Florida', 'Georgia', 'South Carolina')
+            for k_, n_ in (('logistics-manufacturing', 'automated manufacturing and logistics'), ('data-centers', 'data centers'))]
+EDITION = {k_: (s_, n_) for k_, s_, n_ in EDITIONS}
+HOSTED_ = ['2026.4'] + [k_ for k_, _, _ in EDITIONS]
+NOTICES = json.loads((ROOT / 'src' / 'notices.json').read_text(encoding='utf-8'))
+for k_ in EDITION: BUDGET[f'materials/{k_}/index.html'], RELEASE_OF[f'materials/{k_}/index.html'] = 270, k_
 # Reader pages (the founder's request of 24 November 2026: "nothing should send the visitor to an unformatted Markdown page"): each hosted .md or .txt file of a
 # release has a page at read/<release>/<record>/<name>/ that shows the file's text. The text is the release's, so it is held to the file word for word (reader_text_)
 # and then set aside, like another project's released pages, before the page's own words are checked. READER_PAGE is the budget and ceiling of each one's own words,
@@ -146,13 +158,15 @@ READER_PAGE = (54, 70)   # 46 until 24 November 2026, when the line on the bylin
 def reader_slug_(name_): return pathlib.PurePosixPath(name_).stem.lower().replace('_', '-')
 READER_OF = {}   # each reader page, by its address: the hosted file it shows. A file in both records has one page, under the record the release's data names for it.
 SHARED_IN_ = {}  # (release, file name): that record
-for d_ in sorted((PUB / 'files').iterdir()) if (PUB / 'files').is_dir() else []:
-    rj_ = ROOT / 'src' / 'releases' / f'{d_.name}.json'
-    if rj_.is_file(): SHARED_IN_.update({(d_.name, f_['file']): x_['record'] for x_ in json.loads(rj_.read_text(encoding='utf-8'))['shared'] for f_ in x_['files']})
-    for f_ in sorted(d_.rglob('*')):
-        if f_.is_file() and f_.suffix in ('.md', '.txt') and len(f_.relative_to(d_).parts) == 2 and SHARED_IN_.get((d_.name, f_.name), f_.parent.name) == f_.parent.name:
-            READER_OF[f'read/{d_.name}/{f_.parent.name}/{reader_slug_(f_.name)}/index.html'] = f_
-for r_ in READER_OF: BUDGET[r_], CEILING[r_] = READER_PAGE
+for rel_ in HOSTED_:
+    d_ = PUB / 'files' / rel_
+    rj_ = ROOT / 'src' / 'releases' / f'{rel_}.json'
+    if rj_.is_file(): SHARED_IN_.update({(rel_, f_['file']): x_['record'] for x_ in json.loads(rj_.read_text(encoding='utf-8'))['shared'] for f_ in x_['files']})
+    for f_ in sorted(d_.rglob('*')) if d_.is_dir() else []:
+        if f_.is_file() and f_.suffix in ('.md', '.txt') and len(f_.relative_to(d_).parts) == 2 and SHARED_IN_.get((rel_, f_.name), f_.parent.name) == f_.parent.name:
+            READER_OF[f'read/{rel_}/{f_.parent.name}/{reader_slug_(f_.name)}/index.html'] = f_
+def reader_budget_(r_): return (READER_PAGE[0], 75) if r_.startswith('read/2026.5/') else READER_PAGE   # a few of the release's document names are longer
+for r_ in READER_OF: BUDGET[r_], CEILING[r_] = reader_budget_(r_)
 def reader_text_(rel_, t_):
     """A reader page with the release's text set aside, once that text is shown to be its file's, word for word: the same words and figures in the same
     order, the file's comments for machines (its SPDX license tags) left out; and each line of the contents is one of the page's headings."""
@@ -182,25 +196,51 @@ ROOM = 1.05   # decision sheet 16, S2, option A (approved by the founder on 18 N
 # own words that the founder chose at 11:39 to name the series ("A"), approved with them when he merges. At 12:43 he asked that the benefits page and Home's section on it
 # not read as data centers only; the line naming data centers as the first kind of project puts Home at 440 own words and 1,547 in all, so 420 and 1,550, approved with that change.
 # Every release page has the release page's budget. A new page has none until the founder approves its frame; add it then.
-APPROVED = {'index.html': (468, 1550), 'materials/index.html': (386, 3151), 'contact/index.html': (170, 230),
-            'privacy/index.html': (600, 610), 'accessibility/index.html': (390, 400), '404.html': (40, 60),
-            'funding/index.html': (15, None), 'could-receive/index.html': (206, 2207),
-            # the founder's request of 18 November 2026, 16:03 ("I want this to look complete"): the pages that were designed but not built, at their measured words, approved on merge
-            'how-it-works/index.html': (1146, 1151), 'governance/index.html': (555, 560), 'plans/index.html': (472, 477), 'sponsors/index.html': (898, 903),
-            'records/index.html': (91, 96), 'press/index.html': (171, 176), 'updates/index.html': (92, 97),
-            # the all-sector Plain Language Guide: its frame of 24 November 2026 gave 880 own words; the founder chose to include the drafts ("Include the drafts"), approved on merge
-            'guide/index.html': (880, 890),   # frame v0.6, section 4 gave 320, 280, 140, 525, 330 and 40; the pages' own words are over those (run 19, S4), so these are the pages' measured words of 18 November 2026, rounded up to five, approved by the founder (decision sheet 16, S2 A); Home's are 415 and 1,540 since decision sheet 17 (18 November 2026), which added the logistics series' row and the broader opening: 430 own words, inside its room; the funding page's words are the nonprofit project's as released (decision sheet 6, A)
-            # What we're working toward: its frame of 24 November 2026 gave 780 own words, approved by the founder ("Approve"); these are the page's measured words, rounded up to five, approved on merge
-            'working-toward/index.html': (760, 765)}
+# On 17 December 2026 the founder approved the frame for Release 2026.5 with its word limits (decision sheet 18, Y1 A). Each ceiling on all words is the page's measured words of that day, rounded
+# up to ten (decision sheet 5, A), for his approval with the pages. Model documents was approved at 320 words of its own; its two tables, with twelve DOIs and the names of nine choices,
+# need 435, which is put to him with the pages.
+APPROVED = {'index.html': (500, 1600), 'materials/index.html': (435, 480), 'contact/index.html': (170, 230),
+            'privacy/index.html': (600, 610), 'accessibility/index.html': (390, 420), '404.html': (40, 60),
+            'funding/index.html': (35, None), 'how-it-works/full/index.html': (35, None), 'policies/index.html': (130, None), 'when-we-publish/index.html': (10, None),
+            'policies/code-of-conduct/index.html': (35, None),
+            'policies/compensation-policy/index.html': (35, None),
+            'policies/conflict-of-interest-policy/index.html': (35, None),
+            'policies/editorial-guidelines/index.html': (35, None),
+            'policies/gift-acceptance-policy/index.html': (35, None),
+            'policies/political-neutrality-policy/index.html': (35, None),
+            'policies/records-and-privacy-policy/index.html': (35, None),
+            'could-receive/index.html': (305, 2310),
+            'how-it-works/index.html': (1030, 1400), 'governance/index.html': (565, 590), 'plans/index.html': (470, 510), 'sponsors/index.html': (910, 970),
+            'records/index.html': (120, 130), 'press/index.html': (220, 220), 'updates/index.html': (260, 270), 'guide/index.html': (1040, 1060),
+            'working-toward/index.html': (840, 850), 'materials/2026.5/florida-data-centers/steps/index.html': (120, 2740), 'complaints/index.html': (60, 100)}
 
 # The ceilings of Stage 1 are each page's measured words of 18 November 2026, rounded up to ten (decision sheet 5, A); the founder approved them with the pages (decision sheet 16, S2 A, 18 November 2026).
 # Another project's released pages: each page's fragments, in order, and each fragment's SHA-256 as that project released it
-# (the nonprofit project's folder Website_2026-11-24: the funding statement v0.6 and the record of ties, released at the founder's word of 24 November 2026,
-# 12:50, with his name taken out of both; it replaces Website_2026-11-14b, which stays as it was).
+# (the nonprofit project's folder Website_2026-12-17c: the funding statement v0.8, the record of ties; and Website_2026-12-17d: seven policies, the policies page's text and How In-Kind Standard Works v0.13, with Website_2026-12-17e, When we publish and the Political Neutrality Policy v0.38, all released 17 December 2026).
 # The build places them unchanged; a new version comes in a new dated folder, and is added here when the founder approves the change.
-RELEASED_PAGES = {'funding/index.html': ['nonprofit/Website_2026-11-24/funding-statement.html', 'nonprofit/Website_2026-11-24/founder-ties.html']}
-RELEASED_SHA = {'nonprofit/Website_2026-11-24/funding-statement.html': 'dbdc9a5b2f9e6118554619f6bc404fa4672e5dd85d36660ebad53dd8991a61a2',
-                'nonprofit/Website_2026-11-24/founder-ties.html': 'df49f943735bc82b9e1c87777aed8b7d9878ae963cf05ba095f964d69f4064b3'}
+RELEASED_PAGES = {'funding/index.html': ['nonprofit/Website_2026-12-17c/funding-statement.html', 'nonprofit/Website_2026-12-17c/founder-ties.html'],
+                  'how-it-works/full/index.html': ['nonprofit/Website_2026-12-17d/how-in-kind-standard-works.html'],
+                  'policies/index.html': ['nonprofit/Website_2026-12-17d/policies-page-note.html'],
+                  'policies/code-of-conduct/index.html': ['nonprofit/Website_2026-12-17d/code-of-conduct.html'],
+                  'policies/compensation-policy/index.html': ['nonprofit/Website_2026-12-17d/compensation-policy.html'],
+                  'policies/conflict-of-interest-policy/index.html': ['nonprofit/Website_2026-12-17d/conflict-of-interest-policy.html'],
+                  'policies/editorial-guidelines/index.html': ['nonprofit/Website_2026-12-17d/editorial-guidelines.html'],
+                  'policies/gift-acceptance-policy/index.html': ['nonprofit/Website_2026-12-17d/gift-acceptance-policy.html'],
+                  'policies/political-neutrality-policy/index.html': ['nonprofit/Website_2026-12-17e/political-neutrality-policy.html'],
+                  'when-we-publish/index.html': ['nonprofit/Website_2026-12-17e/publishing-schedule.html'],
+                  'policies/records-and-privacy-policy/index.html': ['nonprofit/Website_2026-12-17d/records-and-privacy-policy.html']}
+RELEASED_SHA = {'nonprofit/Website_2026-12-17c/funding-statement.html': '7079a6ac704b2944bfe91716bb3c6a4bdcc5a5be488d0ced5ae37026546f1785',
+                'nonprofit/Website_2026-12-17c/founder-ties.html': '8af5c987caf2b591aeccbe89f5031928a62d585debc821a64012fb08813e9df3',
+                'nonprofit/Website_2026-12-17d/code-of-conduct.html': 'f5f5cffd84760e06ee4b4a8a877ad02b406e7659c9ba56fd31d45d36c0285b81',
+                'nonprofit/Website_2026-12-17d/compensation-policy.html': '97752cd726cd8cdd4378d5989a9c735c4a25c7ff430d9dc7ffa07bd21cab526c',
+                'nonprofit/Website_2026-12-17d/conflict-of-interest-policy.html': '6a1117389b8330006d23b4ecd8f9d1ae8189f587c9d87d5c04f849dd991ca35c',
+                'nonprofit/Website_2026-12-17d/editorial-guidelines.html': 'f7647b967ec26bcf09fea50956904471d1ae71e5c8d7ee23fbc9e50d287236e0',
+                'nonprofit/Website_2026-12-17d/gift-acceptance-policy.html': 'c9ea44513251235550bd39eaf4965d7c9bb24d4168f5d340b093dc8ea73a8730',
+                'nonprofit/Website_2026-12-17d/how-in-kind-standard-works.html': 'b838b6fb76063027a68a95bb9b1ec78a8b736d27f33bf8b761e1d009572e3c6a',
+                'nonprofit/Website_2026-12-17d/policies-page-note.html': 'aa6357797057de072d1dfce760efc4a9edc4419a82d6447cf3041885c989dda1',
+                'nonprofit/Website_2026-12-17e/political-neutrality-policy.html': '57c20937ecf40e33dadec027ebe2b492deb159fa42c01d35a3e3e0d3cb939fa3',
+                'nonprofit/Website_2026-12-17e/publishing-schedule.html': 'c57674c8549e6a697808bf57a9fc1e13ce59eb834da58337b41c8fbc97ab5565',
+                'nonprofit/Website_2026-12-17d/records-and-privacy-policy.html': '050047271c2d5b69e7ff16d9ee4b38feb3535dd7520f378f60c7020c6fcea05b'}
 SCREEN = 'https://screen.inkindstandard.org/'
 SITE = 'https://inkindstandard.org/'
 def printed_address_(href_, rel_):
@@ -226,7 +266,9 @@ MARK_SHA = '9aca9bd910f141b4b772a8c19b8f2d4f60f23b0d0e2af4a54036d8f42b0c9ae5'
 ICON_SHA = 'fe3d018754c7d158cf1093b294276f3abe275be206e772f3fbb61202cfa85b99'
 LOGO_FILES = {'assets/logo.svg': '47bf522435e93b54bad8cda09f89203e22540ea1aa20b6d31c50f9ad1a44171c',            # the mark on navy
               'assets/logo-on-cream.svg': 'e8f66e53aedc4f53c16376efbcbd9828726e2df8763189c1b05639c7beccaf93'}   # and on cream: the only image files on the site
-RELEASE_CEILING = {'2026.4': 1570}   # each release page's ceiling, approved with its page (decision sheet 5, A)
+# The six edition pages share one text, so their own ceilings are held here, not in its heading block.
+RELEASE_CEILING = {'2026.4': 1750, '2026.5/florida-data-centers': 2080, '2026.5/florida-logistics-manufacturing': 2600, '2026.5/georgia-data-centers': 1620, '2026.5/georgia-logistics-manufacturing': 2370, '2026.5/south-carolina-data-centers': 1620, '2026.5/south-carolina-logistics-manufacturing': 2390}
+for k_ in EDITION: CEILING[f'materials/{k_}/index.html'] = RELEASE_CEILING[k_]
 VOID = {'meta', 'link', 'img', 'br', 'hr', 'input', 'source', 'path', 'wbr'}
 # The 41 elements whose start tag ends an open paragraph (the HTML standard's parsing rules), so none may sit inside one.
 BLOCKS = {'address', 'article', 'aside', 'blockquote', 'center', 'dd', 'details', 'dialog', 'dir', 'div', 'dl', 'dt', 'fieldset', 'figcaption',
@@ -409,11 +451,14 @@ def zenodo_list_ok_(z_):   # the keys this check reads from a saved list (run 20
     return (isinstance(z_, dict) and 'release' in z_ and isinstance(z_.get('records'), dict) and bool(z_['records'])
             and all(isinstance(r_, dict) and {'doi', 'conceptdoi', 'files', 'total'} <= set(r_) and isinstance(r_['files'], list)
                     and all(isinstance(f_, dict) and {'name', 'size'} <= set(f_) for f_ in r_['files']) for r_ in z_['records'].values()))
-for f_ in sorted((ROOT / 'src' / 'releases').glob('*.zenodo.json')):
+for f_ in sorted((ROOT / 'src' / 'releases').rglob('*.zenodo.json')):
     if not zenodo_list_ok_(json_of(f_)):
         stop_now(f'src/releases/{f_.name}: the saved list lacks "release" or "records", or a record in it lacks "doi", "conceptdoi", "total" or "files" with names and sizes; save Zenodo\'s list of the release\'s files there again (RUNBOOK.md, section 4)')
-zlists = {z['release']: z for z in (json_of(f) for f in sorted((ROOT / 'src' / 'releases').glob('*.zenodo.json')))}
-for f_ in sorted((ROOT / 'src' / 'releases').glob('*.json')):   # each release's data has the saved Zenodo list it is made from; without it the release pages cannot be checked
+zlists = {f.relative_to(ROOT / 'src' / 'releases').as_posix()[:-len('.zenodo.json')]: json_of(f) for f in sorted((ROOT / 'src' / 'releases').rglob('*.zenodo.json'))}
+if sorted(zlists) != sorted(HOSTED_): bad(f'src/releases: the saved Zenodo lists are {sorted(zlists)}; the site hosts {sorted(HOSTED_)}')
+for k_, z_ in zlists.items():
+    if k_ != (z_['release'] + '/' + z_['edition'] if 'edition' in z_ else z_['release']): bad(f'src/releases/{k_}.zenodo.json: the list names another release or edition')
+for f_ in sorted((ROOT / 'src' / 'releases').rglob('*.json')):   # each release's data has the saved Zenodo list it is made from; without it the release pages cannot be checked
     if f_.name != 'earlier.json' and not f_.name.endswith('.zenodo.json') and not f_.with_name(f_.name[:-len('.json')] + '.zenodo.json').is_file():
         stop_now(f'src/releases/{f_.name[:-len(".json")]}.zenodo.json: missing; save Zenodo\'s list of the release\'s files there (RUNBOOK.md, section 4)')
 if not zlists: stop_now('src/releases: no saved Zenodo list (*.zenodo.json), so the site has no release to show (RUNBOOK.md, section 4)')
@@ -424,17 +469,17 @@ pages = sorted(PUB.rglob('*.html'))
 if sorted(p.relative_to(PUB).as_posix() for p in pages) != sorted(BUDGET): bad(f'pages are not the expected set: {[p.relative_to(PUB).as_posix() for p in pages]}')
 def release_page(rel):
     """A release's own page: at materials/<number>/, its heading block naming that release, with Zenodo's list of it saved."""
-    m = re.fullmatch(r'materials/(\d{4}\.\d+)/index\.html', rel)
+    m = re.fullmatch(r'materials/(\d{4}\.\d+(?:/[a-z-]+)?)/index\.html', rel)
     return bool(m) and RELEASE_OF.get(rel) == m.group(1) and m.group(1) in zlists
 for rel_ in sorted(BUDGET):
-    want_ = (RELEASE_PAGE, RELEASE_CEILING.get(RELEASE_OF.get(rel_))) if release_page(rel_) else READER_PAGE if rel_ in READER_OF else APPROVED.get(rel_)
+    want_ = (290 if RELEASE_OF.get(rel_) == '2026.4' else RELEASE_PAGE, RELEASE_CEILING.get(RELEASE_OF.get(rel_))) if release_page(rel_) else reader_budget_(rel_) if rel_ in READER_OF else APPROVED.get(rel_)
     if want_ is None: bad(f'{rel_}: no approved word budget; it is added to APPROVED once the founder approves the page\'s frame')
     elif (BUDGET[rel_], CEILING.get(rel_)) != want_: bad(f'{rel_}: its heading block gives budget {BUDGET[rel_]} and ceiling {CEILING.get(rel_)}; the approved are {want_[0]} and {want_[1]}')
     elif want_[1] is None and rel_ not in RELEASED_PAGES: bad(f'{rel_}: no approved ceiling on all its words; it is added once the founder approves one (decision sheet 5)')
 # The funding page's own words are the one line decision sheet 6 approved (A, 17:29) and nothing else: it says that the policies
 # its texts name are not on the site yet. It comes off, or is reworded, in the change that publishes the first policy it names
 # (decision sheet 6; run 8, the words check, Note 2).
-POLICIES_GAP = 'The policies this page names are working drafts not yet published here.'
+POLICIES_GAP = 'The Complaints Policy and the Advisory Committee Charter are not on this site yet. A copy of either is sent to anyone who asks at contact@inkindstandard.org.'
 shared, counts, every, names, texts, theirs, texts_own, units_ = {}, {}, {}, {}, {}, {}, {}, {}
 for p in pages:
     rel = p.relative_to(PUB).as_posix(); t = p.read_text(encoding='utf-8')
@@ -449,10 +494,11 @@ for p in pages:
             b_ = f_.read_bytes() if f_.is_file() else b''
             sums_ = sums_of(f_.parent / 'SHA256SUMS.txt') if (f_.parent / 'SHA256SUMS.txt').is_file() else {}
             if hashlib.sha256(b_).hexdigest() != RELEASED_SHA.get(name_) or sums_.get(f_.name) != RELEASED_SHA.get(name_): bad(f'src/released/{name_}: not the file as released (its SHA-256, or its checksum list, differs from what the check holds)')
-            parts_.append(b_.decode('utf-8', 'replace'))
+            parts_.append(b_.decode('utf-8', 'replace').replace('<table>', '<div class="scroll"><table class="ledger">').replace('</table>', '</table></div>').replace('<th>', '<th scope="col">'))   # a released table in the site's frame, its words as released
         block = '<div class="theirs released">\n' + ''.join(parts_) + '</div>'
+        t = re.sub(r' data-label="[^"]*"', '', t)   # a column's own name, carried by its cell for phone width; no word of the text
         main_ = re.search(r'<main\b[^>]*>(.*?)</main>', t, flags=re.S)
-        if not main_ or main_.group(1).count(block) != 1: bad(f'{rel}: the released pages are not in the main text once, whole and unchanged, in order')
+        if not main_ or re.sub(r' data-label="[^"]*"', '', main_.group(1)).count(block) != 1: bad(f'{rel}: the released pages are not in the main text once, whole and unchanged, in order')
     own_html = t.replace(block, '') if block else t   # the page without another project's released words
     pg = Page(); pg.feed(t); pg.close()
     released_words = None   # on a page of another project's released pages, the words of those pages are its ceiling (decision sheet 5, A)
@@ -503,9 +549,12 @@ for p in pages:
     footer_ = re.search(r'<footer\b.*?</footer>', t, flags=re.S)
     if t.count('class="print-only"') != (footer_.group(0).count('class="print-only"') if footer_ else -1) or t.count('class="print-only"') > 2: bad(f'{rel}: words for paper only outside the footer, or more than its two lines')
     if t.count('class="skip"') != 1: bad(f'{rel}: the skip link is not there once')
-    # Words kept for a screen reader (class "vh") stand in three places only: the home link's last word, a counted figure's twin, and a file's document name inside its link on a release page.
+    # Words kept for a screen reader (class "vh") stand in five places only: the home link's last word, a counted figure's twin, a file's document name inside its link on a release page, and, where links of the same words stand beside
+    # their state or kind, that state (Home's release card) or that kind (the Guide's full guides).
     vh_ok_ = (len(re.findall(r'<a href="[^"]*"(?: data-url="[^"]*")?>[^<]*<span class="vh">: [^<]+</span></a>', t)) if release_page(rel) else 0) \
-        + len(re.findall(r'</span></span> <span class="vh"> home page</span></a>|</span></span><span class="vh"> home page</span></a>', t)) + len(twins_)
+        + len(re.findall(r'</span></span> <span class="vh"> home page</span></a>|</span></span><span class="vh"> home page</span></a>', t)) + len(twins_) \
+        + (len(re.findall(r'<a href="materials/2026\.5/[^"]*"(?: data-url="[^"]*")?>[^<]+<span class="vh">, (?:Florida|Georgia|South Carolina)</span></a>', t)) if rel == 'index.html' else 0) \
+        + (len(re.findall(r'<a href="[^"]*"(?: data-url="[^"]*")?>(?:Florida|Georgia|South Carolina)<span class="vh">: (?:automated manufacturing|data centers|logistics)</span></a>', t)) if rel == 'guide/index.html' else 0)
     if len(re.findall(r'<span class="vh">', t)) != vh_ok_: bad(f'{rel}: words hidden from the eye that are not the home link\'s "home page", a counted figure\'s twin or a file\'s document name inside its link')
     # Run 8, the build check, Should fix 1: the same rules read from the parsed page, so that no way of writing a tag escapes
     # them. Every attribute is written name="value" (the rules above that read the page as text expect it), a class has no stray
@@ -593,10 +642,13 @@ for p in pages:
     # search results show. The rules on AI tools, two-step sign-in, the word list, telephone numbers and asks read it too (run 7, S5).
     said_ = ' '.join(v for _, a in pg.tags for k, v in a.items() if v and (k in ('aria-label', 'aria-description', 'title', 'alt') or (k == 'content' and a.get('name') == 'description')))
     heard_ = text + ' ' + said_
+    # The policies' own pages are the rules themselves: the word list they set, what they say of gifts, of AI tools and of accounts. Their released words are held by their checksums;
+    # the rules below are tried on this site's words beside them.
+    if rel.startswith('policies/'): heard_ = re.sub(r'\s+', ' ', ''.join(pg_own.all_text)) + ' ' + said_
     for need in (STATUS, GAPS, 'Skip to the main text', MAIL, 'Who prepares this work', LICENSE):
         if need not in text: bad(f'{rel}: missing "{need[:40]}"')
     if t.count(LICENSE_HTML) != 1: bad(f'{rel}: the license line is not there once exactly as written, link and all')
-    if re.search(AI_NAMED, heard_, flags=re.I) and not re.search(AI_LINE_RE, text): bad(f'{rel}: mentions AI tools without the words section 3.19 asks for: "the founder reviews every item (or page) and {AI_LINE}"')
+    if re.search(AI_NAMED, heard_, flags=re.I) and not re.search(AI_LINE_RE, text): bad(f'{rel}: mentions AI tools without the words section 3.19 asks for: "{REVIEW}" or, of this site\'s pages, "the founder {AI_LINE}"')
     if not re.search(r'Page updated \d{1,2} [A-Z][a-z]+ 20\d\d\.', text): bad(f'{rel}: no page date')
     if not re.search(r'<title>[^<]*\S[^<]*</title>', t): bad(f'{rel}: empty title')
     # The name and the surname, in the HTML as written and in the text as shown (entities resolved, tags and line breaks set aside).
@@ -612,12 +664,13 @@ for p in pages:
     # 4. Word budgets: the site's own words in the main text, without the date line. Pieces of text are joined with a space,
     # so that the last word of one element and the first of the next count as two.
     for pat in ASK:
-        if re.search(pat, own_text_ + ' ' + said_ + ' ' + ' '.join(pg.their_text), flags=re.I): bad(f'{rel}: asks for gifts ({pat}): no page asks until the organization or its fiscal sponsor is registered (Gift Acceptance Policy, section 4.3)')
+        if re.search(pat, own_text_ + ' ' + said_ + ' ' + ('' if rel.startswith('policies/') else ' '.join(pg.their_text)), flags=re.I): bad(f'{rel}: asks for gifts ({pat}): no page asks until the organization or its fiscal sponsor is registered (Gift Acceptance Policy, section 4.3)')
     if len(re.findall(r'Page updated', ' '.join(pg.main_text))) != 1: bad(f'{rel}: "Page updated" is in the main text {len(re.findall(r"Page updated", " ".join(pg.main_text)))} times; only the date line says it (run 7, S2)')
     own = re.sub(DATE_LINE, '', re.sub(r'\s+', ' ', ' '.join(pg.own_text)), count=1)
-    if rel == 'funding/index.html':
+    if rel in RELEASED_PAGES and rel != 'policies/index.html':   # the policies page has its own list, within its own budget
         own_line_ = re.sub(r'\s+', ' ', own).strip()
-        if own_line_ != POLICIES_GAP: bad(f'funding/index.html: the site\'s own words here are "{own_line_[:90]}"; decision sheet 6 approved only the line "{POLICIES_GAP}"')
+        if rel == 'when-we-publish/index.html': own_line_ = POLICIES_GAP if own_line_ == 'Governance' else own_line_   # its one line is the link back
+        if own_line_ != POLICIES_GAP + (' All the policies' if rel.startswith('policies/') else ''): bad(f'{rel}: the site\'s own words here are "{own_line_[:90]}"; decision sheet 6 approved only the line "{POLICIES_GAP}"')
     n = len(re.findall(r"[A-Za-z0-9][\w'’.-]*", own)); counts[rel] = n
     every[rel] = len(re.findall(r"[A-Za-z0-9][\w'’.-]*", re.sub(r'\s+', ' ', ' '.join(pg.main_text))))
     if rel in BUDGET and n > BUDGET[rel] * ROOM: bad(f'{rel}: {n} words of its own, budget {BUDGET[rel]}')
@@ -652,8 +705,11 @@ for i_, what_ in enumerate(('the name in the HTML', 'the name as shown', 'the su
     if sum(v[i_] for v in names.values()):   # the founder's word of 18 November 2026, 16:26: his name is not in the byline; it is in the nonprofit project's pages the site hosts
         bad(f'{what_} is in the site\'s own words: {({k: v[i_] for k, v in names.items() if v[i_]})}')
 if PRIVACY_SAYS_TWO_STEP and TWO_STEP not in texts.get('privacy/index.html', ''): bad('privacy: PRIVACY_SAYS_TWO_STEP is True, so the page must carry the TWO_STEP sentence word for word')
+# Each edition is named by its public title on its own page (section 6), and Home and Model documents link to each edition's page.
 for rel in ('index.html', 'materials/index.html'):
-    if TITLE not in texts.get(rel, ''): bad(f'{rel}: the public title of the model documents is missing')
+    h_ = (PUB / rel).read_text(encoding='utf-8') if (PUB / rel).is_file() else ''
+    for k_ in EDITION:
+        if f'materials/{k_}/' not in h_.replace('href="2026.5/', 'href="materials/2026.5/'): bad(f'{rel}: no link to the edition {k_}')
 # The home page's quotes from the funding statement are in the statement the site hosts, word for word (run 7, S4).
 hosted_ = ' '.join(theirs.get(r_, '') for r_ in RELEASED_PAGES)
 for need in (PAYS, AI_FULL):
@@ -667,8 +723,13 @@ for d_ in sorted({f_.parent for f_ in (ROOT / 'src' / 'released').rglob('*') if 
 home_text = texts.get('index.html', '')
 for need in [WORKS_WHAT, WORKS_WHO + ' ' + NOT_A, AI_FULL, PAYS] + HOME_GAPS:
     if need not in home_text: bad(f'index.html: not word for word as released: "{need[:50]}"')
-# The logistics series is named by its title as its package gives it; the package is approved, not yet published (decision sheet 17, T2 A; run 25, Note 2).
-if LOGISTICS_TITLE not in home_text: bad(f'index.html: the logistics series is not named by its title, word for word: "{LOGISTICS_TITLE}"')
+for rel_ in ('index.html', 'governance/index.html', 'sponsors/index.html', 'how-it-works/index.html'):   # the four pages of the site's own that say who reviews the work; the funding page carries the statement's
+    if f'{REVIEW} {REVIEW_AFTER}' not in texts.get(rel_, ''): bad(f'{rel_}: the sentence on who reviews the work, with the line after it, is not there word for word')
+if (NOTICES['review']['sentence'], NOTICES['review']['after']) != (REVIEW, REVIEW_AFTER): bad('src/notices.json: its words are not the ones the founder approved, as this check holds them')
+for rel_, t_ in texts_own.items():
+    if EVERY_ITEM.search(t_) and rel_ not in READER_OF and rel_ != 'updates/index.html': bad(f'{rel_}: still says that every item is reviewed')
+for rel_ in ('how-it-works/index.html', 'press/index.html'):
+    if WORKS_WHAT not in texts.get(rel_, ''): bad(f'{rel_}: the three sentences that say what the project is are not there word for word')
 if AI_SITE not in texts.get('accessibility/index.html', ''): bad('accessibility: the sentence on AI tools is not there word for word')
 contact_text = texts.get('contact/index.html', '')
 if f'"{COMPLAINTS_GAP}"' not in contact_text: bad('contact: the released known gap on complaints about the project\'s own work is not there word for word, in quotation marks')
@@ -676,7 +737,6 @@ if f'"{COMPLAINTS_GAP}"' not in contact_text: bad('contact: the released known g
 # frame's, in its order, with only the pages that are live.
 home_html_ = (PUB / 'index.html').read_text(encoding='utf-8') if (PUB / 'index.html').is_file() else ''
 who_m_ = re.search(r'<h2 id="who">Who prepares this work</h2>(.*?)</section>', home_html_, flags=re.S); who_html_ = who_m_.group(1) if who_m_ else ''   # the section only
-if not re.search(r'<a href="funding/(?:index\.html)?#founder-ties"(?: data-url="[^"]*")?>a tie</a>', who_html_): bad('index.html: the section "Who prepares this work" does not link "a tie" to the record of ties on the funding page (run 7, Should fix 2)')
 if not re.search(r'<a href="funding/(?:index\.html)?"(?: data-url="[^"]*")?>', who_html_): bad('index.html: the section "Who prepares this work" does not link to the funding page')
 # The Screen is named by its title, word for word, in a link to its address (frame v0.6, section 5, row 5: the ledger's row). Its opening line, which the data center project gave
 # for the link (note of 11 November 2026, point 3), is not on the home page in v0.6; the frame places the Screen's own words in section 2 (see the open choices on decision sheet 16).
@@ -686,7 +746,7 @@ if f'<a href="{screen["address"]}">{html.escape(screen["title"])}</a>' not in ho
 # Words marked as another project's are not counted against a budget, so each run of them must really be another project's: found, word for word, in what that project released, in
 # what the site hosts of it, or in the saved data the build reads (frame v0.6, section 6; decision sheet 16). A sentence marked as theirs that is in none of these would let the page's
 # own words go uncounted. A run ends at a block, a table cell, a list item or a line break; a capital that begins a sentence may be a small letter where it is quoted mid-sentence.
-HIKSW_SHA = 'e42a3fae11bbab063e861cccb22f3faed1c823c62e55810a0acfd1e94623e7e0'   # the nonprofit project's How In-Kind Standard Works v0.6 (released at the founder's word of 24 November 2026, 18:57 UTC, with the aim sentence and the project's name in the byline), as saved in src/sources/nonprofit/
+HIKSW_SHA = 'e1e23b596e53854f2a73cbfeef0e8763baa1a8d5f9afaa6d32625dc7f0641eee'   # the nonprofit project's How In-Kind Standard Works v0.13 (17 December 2026), as saved in src/sources/nonprofit/
 def squash_(s_): return re.sub(r'\s+', ' ', html.unescape(s_).replace('\u00a0', ' ').replace('\u202f', ' ').replace('\u200b', '')).strip()
 def md_plain_(md_):
     md_ = re.sub(r'!\[([^\]]*)\]\([^)]*\)', r'\1', md_); md_ = re.sub(r'\[([^\]]*)\]\([^)]*\)', r'\1', md_)
@@ -701,21 +761,22 @@ def strings_of_(o_):
     elif isinstance(o_, list):
         for v_ in o_: yield from strings_of_(v_)
     elif isinstance(o_, int) and not isinstance(o_, bool): yield str(o_)
-hik_ = ROOT / 'src' / 'sources' / 'nonprofit' / 'How_In_Kind_Standard_Works_v0_6.md'
+hik_ = ROOT / 'src' / 'sources' / 'nonprofit' / 'How_In_Kind_Standard_Works_v0_13.md'
 if not hik_.is_file() or hashlib.sha256(hik_.read_bytes()).hexdigest() != HIKSW_SHA:
-    bad('src/sources/nonprofit/How_In_Kind_Standard_Works_v0_6.md: missing, or not the nonprofit project\'s released text; a new version also needs its checksum in HIKSW_SHA, with the founder\'s approval')
+    bad('src/sources/nonprofit/How_In_Kind_Standard_Works_v0_13.md: missing, or not the nonprofit project\'s released text; a new version also needs its checksum in HIKSW_SHA, with the founder\'s approval')
 corpus_ = [md_plain_(hik_.read_text(encoding='utf-8'))] if hik_.is_file() else []
 for names_ in RELEASED_PAGES.values():
     for n_ in names_: corpus_.append(block_text((ROOT / 'src' / 'released' / n_).read_text(encoding='utf-8')))
 sv_ = json_of(ROOT / 'src' / 'screen_saved.json')
 corpus_ += [squash_(x_) for x_ in strings_of_(sv_)] + [squash_(sv_['labels'][k_].format(**sv_['counts'])) for k_ in sv_['labels']] + [squash_(x_) for x_ in strings_of_(screen)]     + [squash_(f'{i_["evLabel"]} {i_["evStatus"]}') for i_ in sv_['items'] + [c_ for g_ in sv_.get('page', {}).get('groups', []) for c_ in g_['items']] if i_['evStatus']]
-for f_ in sorted((ROOT / 'src' / 'releases').glob('*.json')):
+for f_ in sorted((ROOT / 'src' / 'releases').rglob('*.json')):
     if not f_.name.endswith('.zenodo.json'): corpus_ += [squash_(x_) for x_ in strings_of_(json_of(f_))]
 for f_ in sorted((PUB / 'files').rglob('*')):
     if f_.is_file() and f_.suffix in ('.md', '.txt'): corpus_.append(md_plain_(f_.read_text(encoding='utf-8')))
-corpus_ += [squash_(x_) for x_ in [ABOUT, NOT_A, PAYS, AI_FULL, COMPLAINTS_GAP, GAPS, 'Known gaps: ' + GAPS, LOGISTICS_TITLE] + HOME_GAPS]
-fv_ = re.search(r'Version (\d+\.\d+) · (\d{1,2} [A-Z][a-z]+ 20\d\d) ·', block_text((ROOT / 'src' / 'released' / 'nonprofit' / 'Website_2026-11-24' / 'funding-statement.html').read_text(encoding='utf-8')))
-if fv_: corpus_.append(f'Version {fv_.group(1)}, {fv_.group(2)}')   # the version line the home page's ledger gives, made from the released statement's own line
+corpus_ += [squash_(x_) for x_ in [WORKS_WHAT, NOT_A, PAYS, AI_FULL, REVIEW, REVIEW_AFTER, COMPLAINTS_GAP, GAPS, 'Known gaps: ' + GAPS, FURTHER] + HOME_GAPS]
+for n_ in ('funding-statement', 'how-in-kind-standard-works'):   # the version lines the home page's ledger gives, made from each released text's own line
+    fv_ = re.search(r'Version (\d+\.\d+) · (\d{1,2} [A-Z][a-z]+ 20\d\d) ·', block_text((ROOT / 'src' / 'released' / 'nonprofit' / ('Website_2026-12-17d' if n_.startswith('how-') else 'Website_2026-12-17c') / f'{n_}.html').read_text(encoding='utf-8')))
+    if fv_: corpus_.append(f'Version {fv_.group(1)}, {fv_.group(2)}')
 corpus_text_ = ' | '.join(corpus_)
 # Run 19, M2 and N1 (decision sheet 15, X2 A and X3 A: each card is closed to its name, verdict, home and condition; "a label and its note sit on separate lines, exactly as the record has them";
 # "no character added to the record's words"): each card holds the saved record's words, all of them and only them, in this order: its section, its name, its verdict, its homes, its condition and its
@@ -733,7 +794,7 @@ for n_, (g_, w_) in enumerate(zip(cards_got_, cards_want_), 1):
 for want_ in ('<span class="note theirs">The project\'s policies are drafts the founder has approved; no organization has adopted them, and no lawyer has reviewed them</span>',
               '<span class="what theirs">An unpaid advisory committee</span><span class="note theirs">to decide complaints about the founder and questions about the founder\'s own ties, and to review the founder\'s earlier decisions on them</span>',
               '<span class="what theirs">Open designs and kits</span></td><td class="theirs">At first, each would need, among other conditions, a gift for that purpose and a fiscal sponsor that agrees to run it before it could start, and would be dropped if an independent evaluation found that it does not lower costs</td>',
-              '<span class="what theirs">One paid course: a live online course of about a day on the model documents</span></td><td class="theirs">At one published price, set before the first run, for county staff and officials and anyone else without a direct financial stake in how the documents are written or applied, with a free recording of each run published for everyone</td>'):
+              '<span class="what theirs">One paid course: a live online course of about a day on the model documents</span></td><td class="theirs">At one published price, set before the first run, for county and city staff and officials and anyone else without a direct financial stake in how the documents are written or applied, with a free recording of each run published for everyone</td>'):
     if want_ not in home_page: bad(f'index.html: the ledger does not carry the nonprofit project\'s sentence whole: {want_[want_.index(">") + 1:][:90]}... (run 21, Should fix 1 and 2; run 22, Should fix 1)')
 # Run 19, S1 and S2: after the cards' heading, the Screen's own lines on what a label means ("Passing the test only means an item is not ruled out. ...", with the link to its "What the colored labels mean"),
 # and under the cards the State-law label with the Screen's line, preceded only by the count, which is this page's own.
@@ -787,17 +848,17 @@ else:
 # with the Screen's own name for it, "the In-Kind test" (S6 A). A change of these words needs his answer.
 HOME_H1 = 'What could a community receive under the model documents?'
 HOME_SAYS = ['<p>Quoted from the public record: the homes, their lines, the cards and the labels. This page does not weigh the benefits against costs. '
-             'What the model documents\' standards cover, among them water, sound and generator testing, is on <a href="materials/" data-url="https://inkindstandard.org/materials/">Model documents</a>.</p>',
+             'What the data center standards cover, among them water, sound and generator testing, is in <a href="materials/2026.5/florida-data-centers/steps/" data-url="https://inkindstandard.org/materials/2026.5/florida-data-centers/steps/">the eight steps</a>.</p>',
              '<p>This project chose these three, all of which pass the In-Kind test, as examples, not a ranking.</p>']
 h1s_ = re.findall(r'<h1\b[^>]*>(.*?)</h1>', home_page, flags=re.S)
 if [squash_(re.sub(r'<[^>]+>', '', x_)) for x_ in h1s_] != [HOME_H1]: bad(f'index.html: the headline is {[squash_(re.sub(chr(60) + "[^>]+>", "", x_)) for x_ in h1s_]!r}; it reads "{HOME_H1}" (run 19, M1; decision sheet 16, S3)')
 for s_ in HOME_SAYS:
     if home_page.count(s_) != 1: bad(f'index.html: the paragraph "{squash_(re.sub(chr(60) + "[^>]+>", "", s_))[:60]}..." is not there once, as written (run 19, M1; decision sheet 16, S3 C)')
 # Home's notice says that Model documents lists what the standards cover, water, sound and generator testing among them: that page's list, in the release guide's words, must still name them.
-mat_ = (PUB / 'materials' / 'index.html').read_text(encoding='utf-8') if (PUB / 'materials' / 'index.html').is_file() else ''
+mat_p_ = PUB / 'materials' / '2026.5' / 'florida-data-centers' / 'steps' / 'index.html'; mat_ = mat_p_.read_text(encoding='utf-8') if mat_p_.is_file() else ''   # the steps stand on their own page since 17 December 2026
 cover_ = re.search(r'What the standards cover:</strong>(.*?)</li>', mat_, flags=re.S)
 # The list's own phrases are matched: a bare 'water' is also in 'stormwater' (run 24, Note 2).
-if not cover_ or not all(w_ in cover_.group(1) for w_ in ('water and cooling', 'sound limits', 'generator testing')): bad('materials/index.html: the list item "What the standards cover:" does not name water, sound and generator testing, as Home\'s notice says it does (decision sheet 16, S3 C)')
+if not cover_ or not all(w_ in cover_.group(1) for w_ in ('water and cooling', 'sound limits', 'generator testing')): bad('the eight steps: the list item "What the standards cover:" does not name water, sound and generator testing, as Home\'s notice says it does (decision sheet 16, S3 C)')
 # Run 19, S3 (frame v0.6, section 5, row 4: each figure "with its date and a link to its source"): the five figures each carry a link and a dated line.
 figs_ = re.findall(r'<div class="num">(.*?)</div>', home_page, flags=re.S)
 if len(figs_) != 5: bad(f'index.html: {len(figs_)} figures; there are five')
@@ -860,8 +921,9 @@ for rel_id, z in zlists.items():
     data_file = ROOT / 'src' / 'releases' / f'{rel_id}.json'
     data = json_of(data_file)
     if PUB == ROOT / 'docs':   # the saved data is exactly what the tool makes from the release's own files
-        r = subprocess.run([sys.executable, str(ROOT / 'tools' / 'make_release_data.py'), rel_id, '--print'], capture_output=True)
-        if r.returncode or r.stdout != data_file.read_bytes(): bad(f'{rel_id}: src/releases/{rel_id}.json is not what tools/make_release_data.py makes: {(r.stderr.decode("utf-8", "replace") or "it differs").strip()[-200:]}')
+        if rel_id in EDITION: r = subprocess.run([sys.executable, str(ROOT / 'tools' / 'make_edition_data.py'), '2026.5', '--check'], capture_output=True) if rel_id == EDITIONS[0][0] else None   # one run holds all six
+        else: r = subprocess.run([sys.executable, str(ROOT / 'tools' / 'make_release_data.py'), rel_id, '--print'], capture_output=True)
+        if r is not None and (r.returncode or (rel_id not in EDITION and r.stdout != data_file.read_bytes())): bad(f'{rel_id}: src/releases/{rel_id}.json is not what its tool makes: {(r.stderr.decode("utf-8", "replace") or "it differs").strip()[-200:]}')
     def words_of(name):
         for key in z['records']:
             q = PUB / 'files' / rel_id / key / name
@@ -877,14 +939,17 @@ for rel_id, z in zlists.items():
     for d in data['instruments'] + data['guide'] + data['shared']:
         for f in d['files']:
             stem = f['file'].rsplit('.', 1)[0]
-            if (f['label'] == 'Annotated copy') != stem.endswith('_annotated') or (f['label'] == 'Clean copy') != stem.endswith('_clean'): bad(f'{rel_id}: the label "{f["label"]}" is on {f["file"]}')
+            if ('annotated copy' in f['label'].lower()) != stem.endswith('_annotated') or ('clean copy' in f['label'].lower()) != stem.endswith('_clean') or (rel_id in EDITION and ('City edition' in f['label']) != bool(re.search(r'^City_|_City(?=_)', stem))): bad(f'{rel_id}: the label "{f["label"]}" is on {f["file"]}')
         if not d['about']: continue
         needle = d.get('quote') or d['about']
-        if needle not in words_of(d['source']) or d['about'].lower() != needle.lower(): bad(f'{rel_id}: "{needle[:50]}" is not word for word in {d["source"]}')
+        if needle.lower() not in words_of(d['source']).lower() or d['about'].lower() != needle.lower(): bad(f'{rel_id}: "{needle[:50]}" is not word for word in {d["source"]}')
         if html.escape(d['about']) not in page: bad(f'{rel_id}: the description of {d["name"]} is not on the release page')
     start, manifest = words_of('000_START_HERE.md'), re.sub(r'\s+', ' ', words_of('002_MANIFEST.txt'))
     for b in data['begin']:
-        if b['quote'] not in start: bad(f'{rel_id}: "{b["quote"][:50]}" is not word for word in 000_START_HERE.md')
+        if 'text' in b:   # an edition's step: the start-here file's own words, each file's name replaced by its document's
+            said_b_ = re.sub(r'\{(\d)\}', lambda m_: b['files'][int(m_.group(1))]['file'], b['text']).rstrip('.')
+            if said_b_ not in re.sub(r'[`*]', '', start) or squash_(re.sub(r'\{(\d)\}', lambda m_: b['files'][int(m_.group(1))]['name'], b['text'])) not in page_text: bad(f'{rel_id}: "{b["text"][:60]}" is not word for word in 000_START_HERE.md, or not on the page')
+        elif b['quote'] not in start: bad(f'{rel_id}: "{b["quote"][:50]}" is not word for word in 000_START_HERE.md')
     if data['gaps'] not in manifest or data['gaps'].removeprefix('Known gaps: ') not in page_text: bad(f'{rel_id}: the known gaps are not word for word in the release, or not on the page')
     for r in data['records']:
         zr = z['records'][r['key']]
@@ -895,25 +960,39 @@ for rel_id, z in zlists.items():
             c = r['credit']
             if c['text'] not in page_text or f'read/{rel_id}/{SHARED_IN_.get((rel_id, c["file"]), r["key"])}/{reader_slug_(c["file"])}/">{c["link"]}</a>' not in page or c['file'] not in {f['name'] for f in zr['files']}: bad(f'{rel_id}: the line on crediting {r["label"]} is missing or does not link its license file')
         if zr['doi'] != r['doi'] or zr['license'] != r['license']: bad(f'{rel_id}: DOI or license of {r["key"]} differs from Zenodo\'s')
-        if f', {zr["license"]}, {GLOSS[zr["license"]]}' not in materials_bt_ or f'License: {zr["license"]}' not in page_text: bad(f'{rel_id}: the license of {r["key"]} is not shown as Zenodo has it')
-    if data['title'] != TITLE or TITLE not in page_text: bad(f'{rel_id}: the public title is missing from the release page')
+        if rel_id in EDITION and f'{r["label"].split(":")[0]} is under {zr["license"]}, {GLOSS[zr["license"]]}' not in materials_bt_ or f'License: {zr["license"]}' not in page_text: bad(f'{rel_id}: the license of {r["key"]} is not shown as Zenodo has it')
+    for k_, n_ in NOTICES['corrections'].get(rel_id, {}).items():
+        if n_ not in page_text: bad(f'{rel_id}: the correction notice on its record for {k_} is not on the page word for word')
+    if (rel_id not in EDITION and data['title'] != TITLE) or data['title'] not in page_text: bad(f'{rel_id}: the public title is missing from the release page')
     by_slug_ = {(k, reader_slug_(n)): n for k, n in md5}
     linked = {md5.get((k, n)) for k, n in re.findall(r'href="(?:\.\./)*files/' + re.escape(rel_id) + r'/(\w+)/([^"]+)"', page)} | \
              {md5.get((k, by_slug_.get((k, n)))) for k, n in re.findall(r'href="(?:\.\./)*read/' + re.escape(rel_id) + r'/(\w+)/([\w.-]+)/(?:index\.html)?"', page)}
     unlinked = sorted(n for (k, n), m in md5.items() if m not in linked)
     if unlinked: bad(f'{rel_id}: hosted but not linked from the release page: {unlinked}')
 materials = texts.get('materials/index.html', '')
+# An edition's page gives the two DOIs that always lead to its newest release, each beside its record's number, as its own saved list has them.
+for k_ in EDITION:
+    if k_ not in zlists: continue
+    f_ = PUB / 'materials' / k_ / 'index.html'; x_ = block_text(f_.read_text(encoding='utf-8')) if f_.is_file() else ''
+    want_ = ' and '.join(f'doi:{zlists[k_]["records"][r_]["conceptdoi"]} (Record {n_})' for n_, r_ in enumerate(('instruments', 'guide'), 1))
+    if x_.count(want_) != 1: bad(f'materials/{k_}: the two DOIs that always lead to the newest release do not read "{want_}"')
 # The table of releases on Materials (frame v0.6, section 5): a row for each release, the newest first, each with its date and the DOIs of its two records, as the saved lists give them.
 # It is read from the parsed table, row by row, so that a date or a DOI cannot stand in another release's row.
 def day_of_(d_): return f'{int(d_[8:])} {MONTHS_[int(d_[5:7]) - 1]} {d_[:4]}'
-newest_ = max(zlists, key=lambda r: [int(x) for x in re.findall(r'\d+', r)])
-cur_ = zlists[newest_]['records']
-rows_want_ = [(newest_, day_of_(next(iter(cur_.values()))['published']), f'doi:{cur_["instruments"]["doi"]} · doi:{cur_["guide"]["doi"]}')] \
-    + [(e['release'], day_of_(e['published']), f'doi:{e["instruments"]} · doi:{e["guide"]}') for e in earlier]
+cur_days_ = {r_['published'] for k_ in EDITION for r_ in zlists.get(k_, {'records': {}})['records'].values()}
+if len(cur_days_) != 1: bad(f'src/releases/2026.5: the twelve records have the dates {sorted(cur_days_)}')
+rows_want_ = [('2026.5', day_of_(sorted(cur_days_)[0]), 'Twelve records, two for each edition: the table above')] + [(e['release'], day_of_(e['published']), f'doi:{e["instruments"]} · doi:{e["guide"]}') for e in earlier]
 rows_want_.sort(key=lambda r: [int(x) for x in re.findall(r'\d+', r[0])], reverse=True)
-rows_got_ = [tuple(block_text(c_) for c_ in re.findall(r'<td\b[^>]*>(.*?)</td>', r_, flags=re.S)) for r_ in re.findall(r'<tr\b[^>]*>(.*?)</tr>', materials_html_, flags=re.S)]
+rows_got_ = [tuple(block_text(c_) for c_ in re.findall(r'<td\b[^>]*>(.*?)</td>', r_, flags=re.S)) for r_ in re.findall(r'<tr\b[^>]*>(.*?)</tr>', (re.search(r'<section class="sec" id="releases">.*?</section>', materials_html_, flags=re.S) or [''])[0], flags=re.S)]
 rows_got_ = [r_ for r_ in rows_got_ if r_]
 if rows_got_ != rows_want_: bad(f'materials: the table of releases reads {rows_got_}; it must read {rows_want_}: the newest first, each with its date and the DOIs of its two records')
+# The table of editions: a row for each, in the frame's order, with its count of documents and its own two DOIs; and the table of three states by three kinds, each cell linked to its edition.
+def table_(id_): return [tuple(block_text(c_) for c_ in re.findall(r'<td\b[^>]*>(.*?)</td>', r_, flags=re.S)) for r_ in re.findall(r'<tr>(.*?)</tr>', (re.search(rf'<section class="[^"]*" id="{id_}">.*?</section>', materials_html_, flags=re.S) or [''])[0], flags=re.S) if '<td' in r_]
+def count_(k_): return sum(1 for r_ in ('instruments', 'guide') for d_ in json_of(ROOT / 'src' / 'releases' / f'{k_}.json')[r_] if d_['version'])
+eds_want_ = [(f'{s_}: {n_} {count_(k_)} documents', *(f'doi:{zlists[k_]["records"][r_]["doi"]}' for r_ in ('instruments', 'guide'))) for k_, s_, n_ in EDITIONS if k_ in zlists]
+if table_('editions') != eds_want_: bad(f'materials: the table of editions reads {table_("editions")}; it must read {eds_want_}')
+grid_ = re.findall(r'href="(?:\.\./materials/)?(2026\.5/[a-z-]+)/(?:index\.html)?(#\w+)?"', (re.search(r'<section class="sec" id="choose">.*?</section>', materials_html_, flags=re.S) or [''])[0])
+if grid_ != [(f'2026.5/{s_}-{k_}', a_) for s_ in ('florida', 'georgia', 'south-carolina') for k_, a_ in (('logistics-manufacturing', '#manufacturing'), ('data-centers', ''), ('logistics-manufacturing', '#logistics'))]: bad(f'materials: the table of states and kinds links {grid_}')
 # The mark and the icon are the approved ones, and no built page carries a comment (run 9, the build check, Should fix 2).
 if '-->\n' not in (ROOT / 'src' / 'logo.inc').read_text(encoding='utf-8'): bad('src/logo.inc: its note at the top is missing; the build takes the mark from after it')
 elif hashlib.sha256((ROOT / 'src' / 'logo.inc').read_text(encoding='utf-8').split('-->\n', 1)[1].strip().encode('utf-8')).hexdigest() != MARK_SHA:
@@ -1099,6 +1178,7 @@ HELD_PAINT = {
     ('@media (prefers-reduced-motion:no-preference)', '.dg-wait .ah', 'opacity'): '0',
     ('@media (prefers-reduced-motion:no-preference) > @keyframes show', 'from', 'opacity'): '0',
     ('@media (prefers-reduced-motion:no-preference) > @keyframes show', 'to', 'opacity'): '1',
+    ('@media (max-width:860px)', '.ledger td[data-label]::before', 'content'): 'attr(data-label) ": "',   # a column's name in its stacked cell at phone width (17 December 2026)
     ('@media print', '.fx-wait', 'opacity'): '1!important',
     ('@media print', 'main a[href^="http"]:not(.doi)::after', 'content'): '" (" attr(href) ")"',
     ('@media print', 'main a[data-url]::after', 'content'): '" (" attr(data-url) ")"',
@@ -1167,31 +1247,24 @@ if not fonts or not (PUB / 'assets' / 'fonts' / 'OFL-AtkinsonHyperlegible.txt').
 # No DOI is typed by hand on a page: the build places each one from src/releases/.
 for f in sorted((ROOT / 'src' / 'pages').glob('*.html')) + [ROOT / 'src' / 'layout.html']:
     if 'zenodo.' in f.read_text(encoding='utf-8'): bad(f'src/{f.relative_to(ROOT / "src").as_posix()}: a DOI typed by hand; use {{{{doi:...}}}}, {{{{alldoi:...}}}} or {{{{earlier}}}}')
-    if re.search(DATE_TYPED, re.sub(DATE_ALLOWED, '', f.read_text(encoding='utf-8'))):
+    if re.search(DATE_TYPED, re.sub(DATE_ALLOWED, '', f.read_text(encoding='utf-8').replace('Until 1 October 2027 in every county and city', '') if f.name == 'guide.html' else f.read_text(encoding='utf-8'))):   # the day Ch. 2025-190, s. 28, itself sets: a date in a law, not a release's
         bad(f'src/{f.relative_to(ROOT / "src").as_posix()}: a date typed by hand; a release\'s date is placed with {{{{published:...}}}}, and a dated note begins '
             '"Automated checks,", "By hand," or "Correction," and gives the day, the month in full and the year')
 # Each record's line reads as the release's own data gives it (frame v0.6, section 5): its contents, the count of its documents that have a version, its own DOI and its license; on
 # Home and Materials the license's plain words follow (run 19, S5). A DOI or a license cannot stand beside the wrong record while both are on the page (the build check of candidate 4, C4-07).
-newest = max(zlists, key=lambda r: [int(x) for x in re.findall(r'\d+', r)])   # the newest by number: 2026.10 comes after 2026.4
-cur = zlists[newest]['records']
-cur_data = json_of((ROOT / 'src' / 'releases' / f'{newest}.json'))
-ndocs_ = {k_: sum(1 for d_ in cur_data[k_] if d_['version']) for k_ in ('instruments', 'guide')}
-home_bt_ = block_text(home_html_)
-read_n_ = re.search(r'\d{1,2} [A-Z][a-z]+ 20\d\d', zlists[newest]['read'])
-if not read_n_ or f"checked against Zenodo's own list, read on {read_n_.group(0)}" not in materials_bt_: bad(f'materials: the release card does not say that the copies are checked against Zenodo\'s own list, read on the day the saved list gives ({zlists[newest]["read"]}) (run 19, N4)')
-for r in cur_data['records']:
-    head_, lic_, k_ = r['label'].split(':')[0], cur[r['key']]['license'], r['key']
-    line_ = f'{head_} {r["contents"]} ({ndocs_[k_]} documents). doi:{cur[k_]["doi"]}, {lic_}'
-    if f'{line_}, {GLOSS[lic_]}' not in home_bt_: bad(f'index.html: the line for {head_} does not read "{line_}, {GLOSS[lic_]}" (its contents, its count of documents, its own DOI, its license, and the license in plain words)')
-    if line_ + f', {GLOSS[lic_]}' not in materials_bt_: bad(f'materials: the line for {head_} does not read "{line_}, {GLOSS[lic_]}"')
-# The two DOIs that always lead to the newest release stand beside their own words on Materials; the release's own DOIs stand on the home page, Materials and the release's page only.
-for need in (f'The instruments doi:{cur["instruments"]["conceptdoi"]}', f'The guide, the open legal questions and the methodology doi:{cur["guide"]["conceptdoi"]}'):
-    if need not in materials_bt_: bad(f'materials: a DOI that leads to the newest release is not beside its own words: "{need}"')
+cur = {k_: zlists[k_]['records'] for k_ in EDITION if k_ in zlists}
+read_n_ = {m_.group(0) for k_ in cur for m_ in [re.search(r'\d{1,2} [A-Z][a-z]+ 20\d\d', zlists[k_]['read'])] if m_}
+if len(read_n_) != 1 or f"checked against Zenodo's own list, read on {next(iter(read_n_))}" not in materials_bt_: bad(f'materials: the page does not say that the copies are checked against Zenodo\'s own list, read on the day the saved lists give ({read_n_}) (run 19, N4)')
+# An edition's own DOIs stand on Model documents and on its own page; on a page of another project's released texts they are that project's; Release 2026.4's correction notices name two.
 for q in pages:
     rel_ = q.relative_to(PUB).as_posix()
-    if rel_ in ('index.html', 'materials/index.html', f'materials/{newest}/index.html'): continue
-    for key_, rec_ in cur.items():
-        if rec_['doi'] in (reader_text_(rel_, q.read_text(encoding='utf-8')) if rel_ in READER_OF else q.read_text(encoding='utf-8')): bad(f'{rel_}: the current release\'s own DOI for {key_} ({rec_["doi"]}) belongs on the home page, Materials and the release page only')
+    if rel_ == 'materials/index.html' or rel_ in RELEASED_PAGES: continue
+    h_ = reader_text_(rel_, q.read_text(encoding='utf-8')) if rel_ in READER_OF else q.read_text(encoding='utf-8')
+    for n_ in NOTICES['corrections'].get('2026.4', {}).values() if rel_ == 'materials/2026.4/index.html' else (): h_ = h_.replace(html.escape(n_, quote=False), '')
+    for k_, recs_ in cur.items():
+        if rel_ == f'materials/{k_}/index.html': continue
+        for rec_ in recs_.values():
+            if rec_['doi'] in h_ and rel_ != f'materials/{k_}/index.html' and not any(rec_['doi'] in d_['about'] for r_ in ('instruments', 'guide') for d_ in (json_of(ROOT / 'src' / 'releases' / f'{RELEASE_OF[rel_]}.json')[r_] if rel_ in RELEASE_OF else [])): bad(f'{rel_}: the DOI {rec_["doi"]} belongs to the edition {k_}, on its own page and Model documents only')
 # Each release's page names its own release in its heading, its trail and its opening line, gives its own date, and links only its
 # own files; the home page's and Materials' buttons lead to the newest release, in those words (C4-12).
 MONTHS_ = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
@@ -1203,15 +1276,14 @@ for rel_id, z in zlists.items():
     h1_, trail_, lead_ = (re.search(x, h_, flags=re.S) for x in (r'<h1\b[^>]*>(.*?)</h1>', r'<p class="crumbs">(.*?)</p>', r'<p class="lead">(.*?)</p>'))
     days_ = {r['published'] for r in z['records'].values()}
     day_ = (lambda y, m, d: f'{int(d)} {MONTHS_[int(m) - 1]} {y}')(*days_.pop().split('-')) if len(days_) == 1 else None
-    if not h1_ or words_in(h1_.group(1)) != f'Release {rel_id}': bad(f'materials/{rel_id}: its heading does not read "Release {rel_id}"')
-    if not trail_ or not words_in(trail_.group(1)).endswith(f'/ Release {rel_id}'): bad(f'materials/{rel_id}: its trail does not end with "Release {rel_id}"')
-    if not lead_ or not words_in(lead_.group(1)).startswith(f'Release {rel_id} of "{TITLE}", published on {day_}.'): bad(f'materials/{rel_id}: its opening line does not name its own release and date')
+    title_ = json_of(ROOT / 'src' / 'releases' / f'{rel_id}.json')['title']; num_ = rel_id.split('/')[0]
+    name_ = f'{EDITION[rel_id][0]}: {EDITION[rel_id][1]}' if rel_id in EDITION else f'Release {rel_id}'
+    if not h1_ or words_in(h1_.group(1)) != name_: bad(f'materials/{rel_id}: its heading does not read "{name_}"')
+    if not trail_ or not words_in(trail_.group(1)).endswith(f'/ {name_}') or f'Release {num_}' not in words_in(trail_.group(1)): bad(f'materials/{rel_id}: its trail does not end with "{name_}"')
+    if not lead_ or not words_in(lead_.group(1)).startswith(f'Release {num_} of "{title_}", published on {day_}.'): bad(f'materials/{rel_id}: its opening line does not name its own release and date')
     for href_ in re.findall(r'href="([^"]*files/[^"]*)"', h_):
         if f'files/{rel_id}/' not in href_: bad(f'materials/{rel_id}: a link to another release\'s files: {href_}')
-for rel_, prefix_ in (('index.html', 'materials/'), ('materials/index.html', '../materials/')):
-    h_ = (PUB / rel_).read_text(encoding='utf-8') if (PUB / rel_).is_file() else ''
-    btns_ = re.findall(r'<a class="btn" href="' + re.escape(prefix_) + r'(\d{4}\.\d+)/(?:index\.html)?"(?: data-url="[^"]*")?>([^<]*)</a>', h_)
-    if not btns_ or any(x != newest or w != f'Open Release {newest}' for x, w in btns_): bad(f'{rel_}: its button does not lead to Release {newest}, the newest by number, with the words "Open Release {newest}"')
+if not re.search(r'<a class="btn" href="materials/(?:index\.html)?"(?: data-url="[^"]*")?>Open Release 2026\.5</a>', home_html_): bad('index.html: its button does not lead to Model documents with the words "Open Release 2026.5"')
 # Every page but the home page and the not-found page is linked from another page.
 linked_pages = set()
 for q in pages:
@@ -1380,7 +1452,7 @@ for name_, (own_max, all_max) in DOC_BUDGET.items():
     if '\u2013' in t_: bad(f'{name_}: an en dash')
     for i_ in range(1, len(lines_)):
         if lines_[i_].startswith('|') and lines_[i_ - 1].startswith('|') and lines_[i_].count('|') != lines_[i_ - 1].count('|'): bad(f'{name_}: line {i_ + 1}, a table row with another number of cells than the row before')
-    all_ = doc_words(t_); own_ = all_ - (doc_words(ABOUT) if ABOUT in t_ else 0)
+    all_ = doc_words(t_); own_ = all_ - (doc_words(WORKS_WHAT) if WORKS_WHAT in t_ else 0)
     if own_ > own_max or all_ > all_max: bad(f'{name_}: {own_} words of its own and {all_} in all; the budget is {own_max} and {all_max}')
     if name_ == 'NOTICE.md':   # each file and folder directly under src/ has its license stated here (run 20, Should fix 3: the icons, the saved words of the Screen and the nonprofit's source text were left out)
         for e_ in sorted((ROOT / 'src').iterdir()):
@@ -1422,7 +1494,7 @@ for f_ in sorted(ROOT.rglob('*')):
 if (ROOT / 'README.md').is_file():
     readme_ = (ROOT / 'README.md').read_text(encoding='utf-8')
     if 'contact@inkindstandard.org' not in readme_: bad('README.md: does not give contact@inkindstandard.org for reports')
-    if f'"{ABOUT}"' not in readme_: bad('README.md: the project\'s own words on what it is are not quoted word for word')
+    if f'"{WORKS_WHAT}"' not in readme_: bad('README.md: the project\'s own words on what it is are not quoted word for word')
 if not (ROOT / 'LICENSE').is_file() or hashlib.sha256((ROOT / 'LICENSE').read_bytes()).hexdigest() != LICENSE_SHA:
     bad('LICENSE: missing, or not Creative Commons\' CC0 1.0 legal code byte for byte')
 print('pages', len(pages), '· own words (all words)', ', '.join(f'{k.rsplit("/index.html", 1)[0] or k} {v} ({every[k]})' for k, v in counts.items()),

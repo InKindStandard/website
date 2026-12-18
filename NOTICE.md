@@ -2,20 +2,20 @@
 
 Prepared by In-Kind Standard · Citizen-prepared working draft · Not legal advice
 
-Known gaps: no county has adopted the model documents, no lawyer has reviewed them, and there is no organization yet.
+Known gaps: no county or city has adopted the model documents, no lawyer has reviewed them, and there is no organization yet.
 
 This repository holds work under several licenses. Each file stays under the license its owner gave it.
 
 | What | Where | License |
 |---|---|---|
 | The site's code: the build script, the checks, the tools, the style sheet, the script and the icons | `build.py`, `checks/`, `tools/`, `src/assets/site.css`, `src/assets/site.js`, `src/icons.json` | CC0 1.0, in `LICENSE` (Creative Commons' legal code, word for word) |
-| The site's own text | `src/pages/`, `src/layout.html` and the pages built from them in `docs/`; `README.md`, `RUNBOOK.md` and `NOTICE.md` | CC BY 4.0, https://creativecommons.org/licenses/by/4.0/ |
-| Release 2026.4, Record 1: Instruments | `docs/files/2026.4/instruments/` | CC0 1.0, as the record's license file, `LICENSE_RECORD_1_CC0.txt`, says |
-| Release 2026.4, Record 2: Guide, Open Legal Questions and Methodology | `docs/files/2026.4/guide/` | CC BY 4.0, as the record's license file, `LICENSE_RECORD_2_CCBY.txt`, says; to credit it, use the attribution in that file |
+| The site's own text | `src/pages/`, `src/edition.html`, `src/layout.html` and the pages built from them in `docs/`; `README.md`, `RUNBOOK.md` and `NOTICE.md` | CC BY 4.0, https://creativecommons.org/licenses/by/4.0/ |
+| Each hosted release's and edition's Record 1 | `docs/files/`, each folder named `instruments` | CC0 1.0, as its license file, `LICENSE_RECORD_1_CC0.txt`, says |
+| Each hosted release's and edition's Record 2 | `docs/files/`, each folder named `guide` | CC BY 4.0, as its license file, `LICENSE_RECORD_2_CCBY.txt`, says; to credit it, use the attribution in that file |
 | The organization's texts shown on the site | `src/released/` and `src/sources/nonprofit/` | CC BY 4.0, as each text's own license line says |
 | Atkinson Hyperlegible and Atkinson Hyperlegible Mono, the typefaces | `src/assets/fonts/` and its copy in `docs/` | SIL Open Font License, Version 1.1; copyright 2020 Braille Institute of America, Inc. (Atkinson Hyperlegible) and 2020-2024 The Atkinson Hyperlegible Mono Project Authors (Atkinson Hyperlegible Mono). Each license is beside its fonts |
 | The name In-Kind Standard and its logo | `src/logo.inc`, the two logo files in `src/assets/`, the browser icon, and every page | Not licensed |
 
-Words the pages and `checks/check_site.py` quote from others, and the lists made from a release's own files and Zenodo's records (`src/releases/`), and the Screen's words (`src/screen.json` and `src/screen_saved.json`), stay under their owners' terms.
+Words the pages and `checks/check_site.py` quote from others, and the lists made from a release's own files and Zenodo's records (`src/releases/`), and the Screen's words (`src/screen.json` and `src/screen_saved.json`), and the notices and the review sentence (`src/notices.json`), stay under their owners' terms.
 
-Updated 18 November 2026.
+Updated 17 December 2026.

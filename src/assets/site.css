@@ -220,6 +220,8 @@ p{margin:0 0 1rem}
 .pill+h3,.pill+h4{margin-top:.85rem}
 h2+.items,h2+.grid-2{margin-top:1.3rem}
 .items+.notice,.grid-2+.notice,.grid-2+p{margin-top:2rem}
+.scroll+p,.items+p,.grid+p,.actions+.notice,h2+.scroll{margin-top:1.3rem}
+#editions td:first-child{width:21rem}
 p:has(>.btn:only-child){margin-top:1.5rem}
 .item{background:var(--card);border:1px solid var(--rule);border-radius:var(--r);padding:1.3rem 1.4rem 1.3rem;box-shadow:var(--sh-1);display:flex;flex-direction:column;gap:.7rem}
 .item .kick{font-family:var(--mono);font-size:.78rem;line-height:1.4;letter-spacing:.05em;text-transform:uppercase;color:var(--ink2);margin:0}
@@ -276,7 +278,7 @@ p:has(>.btn:only-child){margin-top:1.5rem}
 .foot ul{list-style:none;margin:0;padding:0;display:grid;gap:.4rem}
 .foot .status{font-weight:700;margin:0 0 .5rem}
 .foot .lic{color:var(--ink2);margin:1.4rem 0 0}
-/* Effects. Each is off when the device asks for reduced motion; nothing here hides content unless a script has first shown it can bring it back. */
+/* Effects: off when the device asks for reduced motion; none hides content unless the script can bring it back. */
 @media (prefers-reduced-motion:no-preference){
 .stepper::before{transition:height .2s linear}
 .rise{animation:rise .5s ease-out both;animation-delay:calc(var(--i,0)*80ms)}
@@ -285,7 +287,7 @@ p:has(>.btn:only-child){margin-top:1.5rem}
 @keyframes rise{from{opacity:.35;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes reveal{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 }
-/* Narrow pages: measured on the page's own width, so a phone-width frame gets the phone layout */
+/* Narrow pages */
 @media (max-width:1080px){
 .mast-nav,.util{display:none}
 .mnav{display:block}
@@ -306,7 +308,8 @@ p:has(>.btn:only-child){margin-top:1.5rem}
 .ledger tr{display:block;border-bottom:1px solid var(--rule);padding:.9rem 1rem}
 .ledger tr:last-child{border-bottom:0}
 .ledger td{display:block;padding:.2rem 0;border:0}
-.ledger td:first-child{width:auto}
+.ledger td:first-child,#editions td:first-child{width:auto}
+.ledger td[data-label]::before{content:attr(data-label) ": ";font-weight:700;font-family:"Atkinson Hyperlegible",Verdana,sans-serif}
 .facts{grid-template-columns:minmax(0,1fr);gap:.1rem}
 .facts dd{margin-bottom:.5rem}
 .stepper>li{padding-left:3.3rem}
@@ -388,7 +391,7 @@ main :is(p,dd,td,blockquote),main .steps>li>div,main :is(ul,ol):not(.stepper,.st
 .foot .fh{margin:0 0 .7rem;font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
 .foot p{margin:0 0 .6rem}
 .foot .known{color:var(--ink2)}
-/* The drawing of who is party to what: SVG, drawn in the page's colors; hidden from a screen reader, which has the four lines under it */
+/* Who is party to what: SVG, hidden from a screen reader, which has the four lines under it */
 .dg-box{padding:1.5rem 1.7rem 1.3rem;margin-bottom:1.1rem;background:var(--card);border:1px solid var(--rule);border-radius:var(--r);box-shadow:var(--sh-1)}
 .dg{display:block;width:100%;max-width:984px;height:auto;margin:0 auto;color:var(--ink);overflow:visible}
 .dg-cap{font-size:13px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;fill:var(--ink2)}
@@ -405,7 +408,7 @@ main :is(p,dd,td,blockquote),main .steps>li>div,main :is(ul,ol):not(.stepper,.st
 .home:hover{border-color:var(--accent)}
 .rise:nth-child(1){--i:0}.rise:nth-child(2){--i:1}.rise:nth-child(3){--i:2}.rise:nth-child(4){--i:3}
 .item:nth-child(3n+2){--i:1}.item:nth-child(3n){--i:2}
-/* Effects (frame v0.6, section 7): each stops when the device asks for reduced motion. */
+/* Effects (frame v0.6, section 7) */
 @media (prefers-reduced-motion:no-preference){
 .home,.item,.btn,.tab{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease,background-color .15s ease,color .15s ease}
 .item:hover{transform:translateY(-3px);box-shadow:var(--sh-3);border-color:var(--rule2)}
@@ -421,7 +424,7 @@ main :is(p,dd,td,blockquote),main .steps>li>div,main :is(ul,ol):not(.stepper,.st
 @media (max-width:1080px){
 .dg-box{display:none}
 }
-/* The watermark is cropped at the top by the drawing itself, not by the edge of the band, so no box of it lies over the masthead (a contrast checker reads one as a cover) */
+/* The drawing itself crops the watermark's top, so no box of it lies over the masthead */
 .hero .wm{clip-path:inset(8rem 0 0 0)}
 .phead .wm{clip-path:inset(9rem 0 0 0)}
 @media (max-width:860px){

@@ -1,0 +1,524 @@
+*Georgia edition, Release 2026.5. Clean copy, without a heading block or drafting notes, except a title the text needs. Georgia's Drafter's Notes give each change from the Florida text and the Georgia law it rests on, and Florida's Drafter's Notes explain the blanks and the design choices the Georgia text keeps. No county or city has adopted the instruments of this release, no developer has signed them, no licensed attorney has reviewed them, and none of the studies they depend on has been done. Remove this note, the license and notice lines below, and the status, author and release-notes lines at the end before the text is adopted, signed or recorded.*
+
+<!-- SPDX-License-Identifier: CC0-1.0 -->
+*LICENSE: CC0 1.0 Universal (Public Domain Dedication). To the extent possible under law, Timothy Smith has waived all copyright and related or neighboring rights to this instrument.*
+
+*ADOPTION NOTICE. **No attribution, notice, citation, credit, or acknowledgment of any kind is required in any adopted ordinance, executed agreement, staff report, or recorded instrument**, and no provision of this document shall be construed to require one. A jurisdiction may adopt, modify, renumber, or reject any portion without notice to or consent of the author. Attribution is requested only in derivative published works, and only as a courtesy.*
+
+---
+
+**COUNTY PROCEDURE AND RECORDS KIT**
+
+| Part | Use it for |
+| --- | --- |
+| A. Staff report | Every application for a Covered Facility (Tier 3 data center) under the County's special exception or conditional use procedure (Sec. 15(a)) |
+| B. Sec. 15A insert | With Part A, only where the County has adopted Module M1 (Sec. 15A), for each Tier 2 or Tier 3 application |
+| C. Resolution | Every decision on an application; it adopts the Part A findings by reference |
+| D. [Reserved] |  |
+| E. Hearing calendar | Each ordinance adopting or amending Exhibit A (Data Center Standards), Exhibit B (Technical Manual), Sec. 15A, or the impact fee ordinance, with the steps for each section marked as a local amendment to the state minimum standard codes (Tables E-6 and E-7) or as a building related ordinance (Table E-6), and the hearings on a mitigation agreement (Table E-5) |
+| F. Gap check | A county with existing data center rules or a moratorium study, before it drafts the adopting ordinance |
+| G. [Reserved] |  |
+
+In this kit, "Sec." means a section of the Data Center Standards, including Sec. 15A where adopted, and "Sec. B-" means a section of the Technical Manual.
+
+# PART A. STAFF REPORT
+
+**[COUNTY NAME] COUNTY STAFF REPORT**
+
+Data center, [Tier 3 (Covered Facility)] [Tier 2] · [special exception / conditional use] under [cite the County's code section]
+
+Complete every section. Where a section does not apply, answer "studied; no material impact identified," and state the basis. Strike each bracketed alternative that does not apply. Write each finding in Section 10 as one sentence that the resolution in Part C may adopt by reference.
+
+## 1. Application
+
+**Application number**  ______________
+
+**Applicant, and each person holding, directly or indirectly, the percentage stated in the definition of Common control (Sec. 2), or more, of the voting interests, capital, or profits of the applicant (Sec. B-4.2(b)(1))**  ______________
+
+**Agent**  ______________
+
+**Parcel identification numbers**  ______________
+
+**Requested approvals**  ______________
+
+**Hearing body and date**  ______________
+
+**Preparer, title, and qualifications**  ______________
+
+## 2. Development Unit and tier
+
+Attach the written Development Unit determination Sec. 3(f) requires, and state here the land included, by parcel, the criteria applied, and the measured values, describing any instrument by which a person holds or controls included land only by its type (Sec. 3(f)). Where the determination aggregated separately owned or separately filed parcels, state the basis under Sec. 2 ("Common control") or Sec. 3(d).
+
+| Measure | Value | Source | Flag |
+| --- | --- | --- | --- |
+| Aggregate Infrastructure Demand (MW) and its basis (projected, authorized, or measured; highest 15-minute average) |
+| Connected Compute Load (MW) |
+| Site Electrical Capacity (MW) |
+| Critical IT load (MW), as the mitigation agreement defines it, where one is proposed (Section 13) |
+| Land area in the Development Unit (ac) |
+| Tier under Sec. 3(a) and, for Tier 3, the criterion first met (Sec. 3(a)(1)(A) to (C)) |
+
+Disclosure under Sec. 4(c) received and complete:  ☐ Yes  ☐ No.  Date: ________
+
+**End users (Sec. 4(c)(1)(B)): each person holding, under an executed agreement, rights to [__] percent or more of the Connected Compute Load projected at full build-out, or "none" as sworn**  ______________
+
+End user identity filed after the time Sec. B-4.2(e) allows for withholding it ended (Sec. B-4.2(e)):  ☐ N/A  ☐ Yes: agency named under Sec. B-4.2(e) ________; date the agency first received the identity ________; withholding ended ________; identity filed ________.
+
+**Shared use of any substation, transmission interconnection, fiber path, water service, or reclaimed water service with any other site (Sec. 4(c)(1)(A)), or "none"**  ______________
+
+**Capacity acquisitions (Sec. 4(c)(1)(A); Sec. B-4.2(a)): for each, the counterparty, the site or project it came from, MW, date, and any public identifier, or "none"**  ______________
+
+**Unrecorded option, contract, or similar acquisition rights within the radius stated in clause (2) of the definition of Development Unit, measured from the application site (Sec. B-4.2(b)(2), (c)).** Not disclosable without the County Administrator's written finding, stating the basis, that disclosure is necessary to make the determination under Sec. 3(f). Finding:  ☐ None  ☐ Dated ________ (attach). Aggregate acreage then disclosed, without parcel, owner, or price: ________ ac. Further written finding that the aggregate figure is insufficient, allowing parcel-level identification:  ☐ N/A  ☐ Dated ________.
+
+## 3. Review timeframes
+
+The periods below are the County's own and apply only where its code adopts them; no Georgia statute read sets a period for deciding an application for a special use. The extension and the denial without prejudice under Sec. 4(c)(3) apply to every application, and the periods of Sec. 15A(f), where adopted, are in Part B, Insert 3. Cite the section that adopts each other period: [____], or enter "not adopted" beside it.
+
+A later site plan for the project (Sec. 15(g)) is decided within the period the County's code sets, and no Georgia statute read deems it complete or approved. Review of the plans for a building permit for the project follows O.C.G.A. § 8-2-26(g), with notice within five business days whether the application is complete, 30 days for plan review, and the applicant's option to retain a private professional provider.
+
+| Step (where the County's code adopts it) | Period | Date |
+| --- | --- | --- |
+| Receipt of the application confirmed, using contact information the applicant provided | Within [five (5)] business days after receiving the application |
+| Completeness reviewed (Sec. 4(b); Sec. B-4.1); written notice that all required information is submitted, or specifying in writing with particularity any areas that are deficient | Within [thirty (30)] days after receiving the application; the applicant then has [thirty (30)] days to address any deficiency |
+| Approval, approval with conditions, or denial, after the hearing O.C.G.A. § 36-66-4(a) requires | Within [one hundred eighty (180)] days after the County has deemed the application complete |
+| Extension agreed in writing or in a public meeting or hearing, including one under Sec. 4(c)(3) | As agreed |
+| Denial without prejudice to refiling, by written notice citing Sec. 4(c)(3), where by the day that paragraph sets the applicant has neither filed the identity nor extended the time for decision | After that day |
+| Restart after a substantive change: an applicant-initiated change of [fifteen (15)] percent or more in the proposed density, intensity, or square footage of a parcel | Date of the change |
+
+Enter beside each step any shorter period the County's code sets, and the date of each further request for additional information and of each answer.
+
+## 4. Comprehensive plan
+
+Identify by number each goal, objective, and policy of the comprehensive plan adopted under Chapter 70 of Title 36 that the application implicates, and state for each whether the application is consistent with it and why, as the County's standards for zoning decisions under O.C.G.A. § 36-66-5(b) and, where adopted, Sec. 15A(b)(9) provide; those standards "may include any factors which the local government finds relevant" (§ 36-66-5(b)).
+
+**Policies applied, and the consistency determination for each**  ______________
+
+## 5. Data Center Standards
+
+One row for each standard. Result: "Complies"; "Conditioned" where compliance is achieved only through a condition in Section 11; or "Does not comply". For each standard the Data Center Standards mark as a local amendment under O.C.G.A. § 8-2-25(c), also state the date a copy of it as adopted was filed with the Department of Community Affairs (Part E, Table E-6); until then it is not in effect (§ 8-2-25(c)(4)), and its result is "Not in effect".
+
+| Standard | Sec. | Required | Proposed | Result |
+| --- | --- | --- | --- | --- |
+| Utility capacity letters | 4(d) |
+| Setbacks, including from Sensitive Receptors; reduction | 5(a), (b) |
+| On-site electric lines | 5(c) |
+| Site area; impervious coverage; height; facade | 5(d) to (g) |
+| Screening | 6(a) |
+| Lighting | 6(b) |
+| Construction hours | 6(c) |
+| Cooling: groundwater and potable water (7(a)(1), (2)); water use limit where adopted (7(a)(3), a local amendment) | 7(a) |
+| Comparison of cooling architectures | 7(a); B-7.2 |
+| Reclaimed water | 7(b) |
+| Legionella program | 7(c) |
+| Metering and water balance; Mechanical Load Component | 7(d) |
+| Cross-connection; potable backup | 7(a)(2); B-7.6 |
+| Heat rejection servicing; plant design data | 7(e); B-7.7 |
+| Water service priority; drought | 7(f) |
+| Water withdrawal and well protection | 8 |
+| Sound limits; tonal penalty | 9(a), (b) |
+| Sound monitoring | 9(c) |
+| Exceedance response | 9(d) |
+| Acoustic study; commissioning tests | 9(e), (f) |
+| Generator testing | 10 |
+| Floodplain; wetlands | 11(a), (b) |
+| Stormwater | 11(c) |
+| Karst investigation and stormwater design (11(d)(1)); foundation design on karst (11(d)(2), a local amendment) | 11(d) |
+| Flood elevation | 11(e) |
+| Burials and archaeological resources: records review, any field survey, no-disturbance areas, discovery plan (state no location more precise than the parcel) | 11A |
+| BESS | 12(a) |
+| Fuel storage | 12(b) |
+| Pre-incident plan; joint exercise | 12(c) |
+| Chemicals and fluids (PFAS) | 12(d) |
+| Equipment stewardship | 13 |
+| Decommissioning; financial assurance; abandonment | 14 |
+| Independent review escrow | 15(b) |
+| Cumulative impact assessment | 15(c) |
+| Annual compliance report | 17(a) |
+| Project page; complaints | 17(b) to (f) |
+
+## 6. Agency and utility review
+
+| Reviewer | Comment received | Date | Resolution |
+| --- | --- | --- | --- |
+| County Engineer |
+| Fire department or fire marshal |
+| Emergency Management |
+| County water and wastewater utility, where the County provides that service |
+| Environmental Protection Division of the Department of Natural Resources (water withdrawal permits) |
+| Electric provider (Sec. 4(d) letter) |
+| Other water or wastewater provider (Sec. 4(d) letter) |
+| Georgia Department of Transportation, where applicable |
+| Wildlife Resources Division of the Department of Natural Resources; U.S. Fish and Wildlife Service (listed species) |
+| State historic preservation officer (notice of the application; Sec. 11A) |
+| Each federally recognized tribe that has asked the County in writing for notice of applications for a Covered Facility |
+| School District |
+| County board of tax assessors (informational only) |
+| Regional commission, where the project is a development of regional impact under the Department of Community Affairs' rules (O.C.G.A. § 50-8-7.1(b)(3), (d)(3); Ga. Comp. R. & Regs. chs. 110-12-3 and 110-12-7) |
+| Independent technical reviewer (Sec. 15(b)) |
+
+The County gives the state historic preservation officer, and each tribe that has asked in writing, notice of each application for a Covered Facility and of each later site plan that adds an area to be disturbed, with a copy of the summary under Sec. B-11A.5, and invites comment. The notice does not extend any review period. A comment is part of the record and is weighed like other evidence. No condition of approval rests on a comment alone, and the County neither waits for a comment nor draws any conclusion from its absence. The notice asks that a comment state no location more precise than the parcel and that any location information go to the state historic preservation officer instead (Sec. 11A(e)).
+
+**Each provider letter's statement under Sec. 4(d)(2): whether delivery requires new generation, transmission, substation, wellfield, treatment, or storage capacity, and whether any portion of that cost is proposed to be recovered from the general body of ratepayers**  ______________
+
+**Electric service terms, as the electric provider's letter (Sec. B-4.4(b)) or the applicant's sworn statement (Sec. 4(d)(4)) states them: tariff or rate schedule, by name and sheet; minimum term; minimum demand or minimum bill; early termination terms; form of security for cost recovery and the tariff, or the terms for new large loads filed with or approved by the Georgia Public Service Commission, on which its amount is set ("not yet set" where the filing says so; "not stated" for any it does not address)**  ______________
+
+**Executed electric service or interconnection agreement: date its terms were filed under Sec. B-4.4(e), or "not yet executed"**  ______________
+
+Record these terms as the public copy states them, and make no finding on their adequacy (Sec. 4(d)(5)).
+
+**Environmental Protection Division permit (Sec. 8), where groundwater or surface water withdrawal is proposed: the surface water withdrawal permit (O.C.G.A. § 12-5-31(b)(1)) or groundwater withdrawal permit (§ 12-5-96(a)(1)) application or permit number and its status, or a statement, with its basis, that neither paragraph requires a permit; the date staff sent its karst and cumulative analysis to the Division, if it has (the County's findings follow with its decision, Secs. 8(f)(4) and 15(c)(3)); and whether the County commented or will comment**  ______________
+
+The County may comment to the Division for its residents, with its karst findings, the well inventory and the baseline test results, and ask the Division for conditions protecting the wells within the projected cone of depression. It may also send staff's karst and cumulative analysis to the Division once the analysis is ready; the County's findings go to the Division when the County renders its decision (Secs. 8(f)(4) and 15(c)(3)). No public notice of a withdrawal permit application was found in the sections and rules read, apart from the director's press release at least seven days before issuing a permit for an interbasin transfer of surface waters, notice of the draft permit for a new interbasin transfer with 30 days for public comment, and any public hearing the director holds in the affected area before issuing it where public interest warrants one (§ 12-5-31(n)(2); Ga. Comp. R. & Regs. r. 391-3-6-.07(14)(b)), and whether the County may take part as a party in a hearing on the permit (§§ 12-5-31(o), 12-5-96(c), (h)), which turns on whether it is aggrieved or adversely affected (§§ 12-5-31(o)(2), 12-5-96(h)(2)) or, for a ground water permit, is a water user wishing to contest the proposed action (§ 12-5-96(c)), is not settled. Commenting gives the applicant no assurance.
+
+**Reclaimed water (Sec. 7(a)(2)): whether reclaimed water lines of the County's reclaimed water program, if any, or of another utility, are at or near the property boundary, with their capacity and the date they reach it**  ______________
+
+Where the County retained an independent technical reviewer under Sec. 15(b), list each recommendation and the County's answer, with the reason for each one not adopted.
+
+| Recommendation | Adopted (Y/N) | Condition or finding adopting it, or reason not adopted |
+| --- | --- | --- |
+|  |
+
+## 7. Impacts
+
+Where the technical study for an adopted impact fee exists, attach it and summarize it by category. Do not attach or summarize Exhibit "B-1" findings prepared on a request for an agreement under O.C.G.A. § 36-71-13(b); they go only with the separate item in Section 13 (Section 4A(e) of the ordinance adopting the Standards). Where no study exists, say so, state what the recommendation rests on instead, and do not paraphrase a study that has not been done.
+
+| Category | Marginal impact attributable | Method and source | Borne elsewhere? | Where it falls | Flag |
+| --- | --- | --- | --- | --- | --- |
+| Transmission and distribution |
+| Generation and reserve margin |
+| Water supply and recharge |
+| Wastewater and reclaimed |
+| Transportation, construction |
+| Transportation, operations |
+| Fire, hazmat, battery response |
+| Emergency power at County facilities |
+| Law enforcement emergency response |
+| Stormwater and floodplain |
+| Noise and vibration |
+| Solid waste and electronics |
+| Construction-period housing |
+| Compliance monitoring |
+
+Borne elsewhere: name any tariff, impact fee, or other charge that already recovers the cost, and do not count that cost again. Where it falls: the places and distances affected, such as the nearest Sensitive Receptors, known wells, and roads, or "system-wide" where an effect spreads across a utility system or the whole County.
+
+For the row "Emergency power at County facilities," state the measured impact on emergency response. Do not rest it on grid reliability or the cost of electric service, which the serving utility's rates and service terms address.
+
+For the row "Law enforcement emergency response," measure emergency calls only, such as evacuation and traffic and perimeter control during an incident at the facility. The row supports no camera, video feed, license plate reader, link to a real-time crime center, drone or other means of surveillance.
+
+## 8. Notice and public comment
+
+**Notice given, method and date**  ______________
+
+Notice steps taken (check each):  ☐ Mailed to owners of record in the notice area  ☐ Mailed to "Occupant" at each address in the notice area  ☐ Sign posted at the site  ☐ One-page plain-language summary attached (capacity, water source, nearest Sensitive Receptors, hearing date)  ☐ Notices, the summary, and the application record available in accessible formats on request  ☐ Notice of the hearing published at least 15 but not more than 45 days before it, within a newspaper of general circulation within the County's territorial boundaries, stating the time, place, and purpose of the hearing (O.C.G.A. §§ 36-66-3(2), 36-66-4(a)), and, for a quasi-judicial decision that a quasi-judicial board or agency hears on its own, such as a variance not decided with the application, also mailed to the owner of the property (§ 36-66-4(g)); the grant or denial of the application, an application for a special use of property, and of a variance or condition decided with it, is a zoning decision (§ 36-66-3(4)(E), (F)), whatever the County's code calls it; where the County's code has a quasi-judicial board or agency decide the application, also mailed to the owner of the property (§ 36-66-4(g))  ☐ Where the application includes a rezoning initiated by a party other than the County, the location of the property and its present and proposed zoning classifications stated in the notice, and a sign containing the information the County's ordinance requires placed in a conspicuous location on the property not less than 15 days nor more than 45 days before the hearing (§ 36-66-4(b))  ☐ Hearing called and conducted under the County's printed hearing policies and procedures, with a minimum time for proponents and an equal minimum time for opponents of no less than ten minutes per side (§ 36-66-5(a))  ☐ Proof of publication for each published notice, and certificate of mailing, with the list and date, filed in the record before the hearing opened
+
+**Neighborhood meeting held**  ______________
+
+**Written comments received, number and themes**  ______________
+
+## 9. Communications and confidentiality record
+
+Record facts only, without characterizing them, and apply this Section the same way to every person, for or against the application.
+
+**Communications with members of the decision-making body.** List each communication about this application, and each investigation or site visit, disclosed under the County's procedure for disclosing such communications, including any made before the application was filed about the project, and attach each written communication. Where the County has no such procedure, list each communication an official discloses on the record. Add disclosures made at the hearing before the vote.
+
+| Official | Date | Person or entity | Subject | Written copy attached? |
+| --- | --- | --- | --- | --- |
+|  |
+
+**Disclosures in a rezoning action.** Where the application includes a rezoning action, an amendment to the zoning ordinance that rezones real property from one zoning classification to another (O.C.G.A. § 36-67A-1(9)), list each disclosure filed with the Board under § 36-67A-2 by a local government official (a member of the Board or of a planning or zoning commission, § 36-67A-1(5)) of a property or financial interest of the official or of a member of the official's family, and each official who disqualified himself or herself from voting; and each disclosure of campaign contributions aggregating $250.00 or more to such an official within the two years before the application, filed by an applicant within ten days after the application was first filed (§ 36-67A-3(a), (b)) or by an opponent at least five calendar days before the first hearing (§ 36-67A-3(c), (d)). Attach each disclosure.
+
+| Official or person filing | Date filed | Interest or contributions disclosed | Disqualified from voting (Y/N) |
+| --- | --- | --- | --- |
+|  |
+
+**Meetings with the applicant.** List each pre-application meeting, conference, and staff meeting with the applicant, its agents, or its consultants about this project, including any held under Sec. 15(d).
+
+| Date | Attendees | Subject | Materials exchanged |
+| --- | --- | --- | --- |
+|  |
+
+**Confidentiality.** (1) For each request that information about this project be withheld from public inspection as exempt, such as documents a state agency maintains that pertain to an economic development project until the project is secured by binding commitment (O.C.G.A. § 50-18-72(a)(46)), record only that it was made and its dates, never the information it covered, and only once that information is no longer exempt. Confirm with the County Attorney when the exemption ended. The exemption for documents that pertain to an economic development project reaches only documents a state agency maintains (O.C.G.A. §§ 50-18-72(a)(46), 50-14-1(a)(1)(A)), not the County's own records. (2) List each agreement restricting disclosure about this project to which the County, or an official or employee acting as such, is a party, once no exemption keeps it confidential, stating no confidential information. Such an agreement does not itself make any County record confidential; only a statutory exemption does. (3) Add by supplement, when confidentiality ends, each request or agreement still confidential when this report is issued. Exemptions are interpreted narrowly, and only the portion of a record an exemption reaches may be withheld (§§ 50-18-70(a), 50-18-72(b)): for example, trade secrets an applicant declares by the affidavit § 50-18-72(a)(34) requires, as § 10-1-761(4) defines them, or security plans and vulnerability assessments (§ 50-18-72(a)(25)(A)(i)). Records a private person or entity, such as a consultant under Sec. 15(b), prepares and maintains or receives in performing a service or function for or on behalf of the County are public records (§ 50-18-70(b)(2)).
+
+☐ None to record when this report is issued  ☐ Listed below
+
+| Request or agreement | Recipient, or parties | Date received or signed | Subject (agreements only) | Date ended, or "in effect" |
+| --- | --- | --- | --- | --- |
+|  |
+
+## 10. Findings
+
+Each finding must be supported by substantial evidence in the record, the County's own standard (Sec. 15A(b), where adopted); a court hears a challenge to a zoning decision de novo, on the whole record and any other competent evidence, presuming the decision valid unless the challenger shows by clear and convincing evidence that the zoning classification is a significant detriment to the challenger and is insubstantially related to the public health, safety, morality, or general welfare (O.C.G.A. § 36-66-5.1(a)(1)). Every approval, approval with conditions, or denial must include written findings supporting the County's decision; this is the County's own rule (Sec. 15A(b) and (d), where adopted), and no Georgia statute read requires it. A challenge or appeal must be brought within 30 days of the written decision (O.C.G.A. § 36-66-5.1(b)). Add a Finding 10.3 for each criterion of the County's special exception or conditional use provision, except where Sec. 15A governs the application (Part B).
+
+| Finding | Made (Y/N) | Evidence and record cite |
+| --- | --- | --- |
+| 10.1 The Development Unit is as stated in Section 2, was determined on the criteria of Sec. 3 alone, and [is / is not] a Covered Facility. |
+| 10.2 [Where the County's standards for zoning decisions (O.C.G.A. § 36-66-5(b)) or Sec. 15A(b)(9) include it.] The application is consistent with the comprehensive plan, for the reasons stated in Section 4. |
+| 10.3 The application meets [quote the criterion, with its code citation], because [state the reason]. |
+| 10.4 The application complies with each standard of the Data Center Standards that applies to it, as Section 5 shows, or will comply through the conditions in Section 11. |
+| 10.5 The utility capacity letters Sec. 4(d) requires are filed, transmitted to the Board, and published in the application record. |
+| 10.6 [Where Sec. 15(c)(1) applies.] The cumulative impact assessment Sec. 15(c) requires is filed, and [the standards of the Data Center Standards remain adequate at the cumulative level assessed] [the standards of the Data Center Standards do not remain adequate at the cumulative level assessed, because the assessment shows [state the result under Sec. 15(c)(3)(A) to (E)], and the conditions numbered [__] in Section 11 go no further than needed to bring that result within the limit, capacity, or standard exceeded [or, under Sec. 15(c)(3)(C), extend Sec. 8(d) and (e) to the wells within the combined cone]]. Combined surface water withdrawals [would / would not] draw a source below any flow condition the Environmental Protection Division has set for it (Ga. Comp. R. & Regs. r. 391-3-6-.07(4)(b)9.(iii)); this statement is not a ground for a condition and is sent to the Division with the decision (Sec. 15(c)(3)). |
+| 10.[__] [Only where a denial under Sec. 18(d) is recommended; number it after the last finding.] The land in this application lies within the Development Unit of the Covered Facility at which the violation of [Sec. __] stated in the notice of violation dated [____] occurred, the violation was not cured within the period the Data Center Standards allow, and the application does not seek a permit or order to cure the violation (Sec. 18(d)). |
+
+**Findings not made.** For each finding not made, state the finding and the evidence on which that conclusion rests.  ______________
+
+## 11. Recommendation and conditions
+
+State the recommendation: approve, approve with conditions, or deny. Number each recommended condition and tie it to a finding in Section 10 or a standard listed in Section 5. If denial is recommended, cite the findings not made in Section 10, or, for a denial under Sec. 18(d), the finding of the uncured violation. No condition may require a payment, dedication, contribution, or conveyance of any kind.
+
+**Recommendation**  ______________
+
+**Condition [1], and the finding or standard it implements (one entry for each condition)**  ______________
+
+## 12. Certifications
+
+The preparer certifies that:
+
+(a) no matter described in Sec. 16(b) was considered, requested, required, solicited, or taken into account in the Development Unit determination, the findings, the recommendation, or any reduction, alternative compliance, or extension recommended in this report, except as Sec. 16(f) or (g) allows; no determination or review of the application was delayed, deprioritized, or expedited because of such a matter; no one represented to the applicant that any approval, its timing, or the application of any standard depends on such a matter, except as Sec. 16(f) or (g) allows; and, to the preparer's knowledge, no County officer or employee acting as such referred any person to the applicant, or the applicant to any person, for an instrument described in Sec. 16(b) to which the County is not a party, attended or facilitated its negotiation, reviewed its drafts, or described it in a staff report, agenda item, or application form, except as Sec. 16(b) permits;
+
+(b) each end user's identity has been used only as Sec. 4(c)(4) allows; no hearing on the application has been scheduled or held, and no decision made, while an identity remained to be filed (Sec. 4(c)(3)); and no price of a capacity acquisition is recorded, and no finding made on whether it was permitted (Sec. 4(c)(2));
+
+(c) no figure the applicant has marked under Sec. B-4.3 is stated in this report, and no finding rests on one, unless the County has determined under Sec. B-4.3(b) that the figure is not exempt and has published it; and
+
+(d) the preparer prepared or supervised this report, the sources cited are in the file, and each item flagged as a placeholder has no evidentiary basis and is identified as such.
+
+☐ Certified.
+
+**Any matter described in Sec. 16(b) that appears in the record, and its disposition**  ______________
+
+**Signature and date**  ______________
+
+**Reviewed by, County Attorney's Office**  ______________
+
+## 13. Separate item: mitigation agreement
+
+Complete only where a mitigation agreement is before the Board: an agreement under O.C.G.A. § 36-71-13(b) on the construction or installation of system improvements, providing for credits or reimbursements (§ 36-71-7). Its terms on project improvements rest on § 36-71-13(a). Any item that is neither a system improvement nor a project improvement rests on the County's home rule powers (Ga. Const. art. IX, § II, ¶ I(a)), subject to their limits (¶ I(c) and (d)), and not on § 36-71-13(b), and whether the County may take such an item by agreement is not settled. The agreement's payments and conveyances toward system improvements reach only categories for which the County has adopted a development impact fee, and each is credited against the fee (Agreement Recital C; Agreement Sections 2.4(c), 4.2(a), 4.7(b), (c)). The agreement is a separate agenda item, separately noticed (Table E-5) and separately voted. It is taken up after the decision on the application, is not a criterion for approval, and is not weighed in Sections 5, 7, 10, or 11 (Sec. 16(b)). It is never a condition of any approval, since development exactions for other than project improvements come only by way of development impact fees (§ 36-71-3(a)), and no remedy under it withholds a permit or approval. The agreement, and the credits or reimbursements it provides, may be considered in calculating any development impact fee on the development, as Sec. 16(f) provides.
+
+The agreement carries no item given in exchange for an approval. Besides mitigation of impacts that its impact study (Exhibit "B-1") measures, it carries only its schedule of public facilities (Agreement Section 2.4) and County purchases at cost (Agreement Section 4.5) (In-Kind Eligibility and Characterization Test, Part 5 and Sec. 5.1). Attach Exhibit "B-1" and complete one row for each impact it measures (In-Kind Eligibility and Characterization Test, Sec. 5.3).
+
+Exhibit "B-1" was prepared by a preparer the County selected and directed, paid from the deposit under Sec. 15(f) [or: at the County's cost, which the Developer reimburses under Agreement Section 4.1(d) if the agreement takes effect].
+
+**Date of the deposit under Sec. 15(f) (or N/A)**  ______________
+
+| Impact measured in Exhibit "B-1" | Answered by: Data Center Standards section, Agreement section, impact fee category, or "no lawful item available" with the reason | Nexus and proportionality record | Burden value and recipient value of each Agreement item that answers an impact (In-Kind Eligibility and Characterization Test, Sec. 5.4); for land or an interest in land, its fair market value | Impact fee credit |
+| --- | --- | --- | --- | --- |
+|  |
+
+The package is complete only when (1) every measured impact has an answer in the table; (2) every Agreement item, other than the schedule of public facilities of Agreement Section 2.4 and a County purchase at cost under Agreement Section 4.5, traces to a measured impact, and no impact is answered twice, whether by two items or by an item and an impact fee; (3) each Agreement item that answers an impact, other than land or an interest in land, states both values and is treated as roughly proportional only if it is proportional at the higher of the two (In-Kind Eligibility and Characterization Test, Sec. 5.4), and the package as a whole is roughly proportional to the project's total measured impacts (In-Kind Eligibility and Characterization Test, Sec. 5.2), each figure is within the range the study supports, and the Board's reason for the point chosen is stated; and (4) no count of items and no dollar total is used as a pass line.
+
+**Package complete:**  ☐ Yes  ☐ No. If no, state the gap and how it will be closed or explained  ______________
+
+Staff have not requested, reviewed, summarized, or attached any agreement, contribution, or other voluntary undertaking between the applicant and a person other than the County of a kind Sec. 16(b) bars from consideration, and none is cited in this Section.  ☐ Confirmed.
+
+**Date the County published any form of agreement it will consider (or N/A)**  ______________
+
+**Dates of the public hearings (Part E, Table E-5)**  ______________
+
+# PART B. SEC. 15A INSERT
+
+Use this Part with Part A where the County has adopted Sec. 15A (Module M1). Add each item to the Part A Section it names. Omit Finding 10.3; the findings Sec. 15A(b) requires take its place (Sec. 15(a); Sec. 15A(d)).
+
+**Insert 3. Add to Part A, Section 3.**
+
+| Sec. 15A(f) milestone | Maximum | Date achieved | Reason stated in writing by the County Administrator, if exceeded |
+| --- | --- | --- | --- |
+| Completeness determined | Within [thirty (30)] days of submittal |
+| Staff report issued | Within [sixty (60)] days of a complete application |
+| Public hearing scheduled | At the next regularly scheduled meeting for which notice can lawfully be given |
+
+Days not counted under Sec. 4(c)(3) or Sec. 15(b)(3), with dates: ________. Date of any written request by the applicant for placement on the agenda under Sec. 15A(f): ________.
+
+**Insert 10. Add to Part A, Section 10.** In Finding 10.1, also state that the data center is in [Tier 2 / Tier 3] under Sec. 3(a). Finding 10.2 is the finding Sec. 15A(b)(9) requires. Add these findings, one for each other finding Sec. 15A(b) requires.
+
+| Finding | Made (Y/N) | Evidence and record cite |
+| --- | --- | --- |
+| 10.7 Electric transmission, distribution, and generation capacity is or will be available to serve the use at the requested load, and the costs of serving the use are recoverable from the applicant without shifting cost to other retail customers or, in the case of an electric membership corporation or a municipality that furnishes retail electric service, to its other members or customers (Sec. 15A(b)(1); Sec. 16(g)). |
+| 10.8 Water supply adequate to the proposed cooling architecture is available from a lawful source consistent with Secs. 7 and 8 (Sec. 15A(b)(2); Sec. 16(g)). |
+| 10.9 Any reclaimed water proposed is documented and reconciled with any irrigation, aquifer recharge, or other prior use to which it is committed, and any diversion from a committed recharge use is documented, as Sec. 7(b) and Sec. B-7.3 require (Sec. 15A(b)(3)). |
+| 10.10 Traffic from the use, in both the construction and operating phases, does not exceed [the County's adopted level of service standard on a road segment] [the traffic impact requirements of Section __ of the Land Development Code] (Sec. 15A(b)(4)). |
+| 10.11 Fire suppression, hazardous materials, and battery and thermal event response capability adequate to the proposed installation exists or will exist upon commencement of operations, consistent with Sec. 12 (Sec. 15A(b)(5)). |
+| 10.12 The application demonstrates compliance with Secs. 5 through 14 (Sec. 15A(b)(6)). |
+| 10.13 Siting, screening, lighting, and sound design are compatible with adjoining designated uses, and the setbacks of Sec. 5 are met or lawfully reduced (Sec. 15A(b)(7)). |
+| 10.14 Financial assurance under Sec. 14(b) is or will be in place (Sec. 15A(b)(8)). |
+
+**Insert 12. Add to Part A, Section 12.** The preparer also certifies that:
+
+(e) no finding not made rests on generalized opposition, the character of the applicant, the identity of the applicant's customers, the lawful content of computation performed, or any factor not stated in Sec. 15A(b), whose findings include consistency with the comprehensive plan (Sec. 15A(b)(9); Finding 10.2) (Sec. 15A(d)).
+
+☐ Certified.
+
+# PART C. RESOLUTION
+
+**RESOLUTION NO. ______**
+
+A RESOLUTION OF THE [BOARD OF COMMISSIONERS / NAME OF DECISION-MAKING BODY] OF [COUNTY NAME] COUNTY, GEORGIA, [APPROVING [WITH CONDITIONS] / DENYING] APPLICATION NO. [____] FOR A [SPECIAL EXCEPTION / CONDITIONAL USE] FOR A [TIER 3 DATA CENTER (COVERED FACILITY) / TIER 2 DATA CENTER] ON THE PROPERTY DESCRIBED IN EXHIBIT "1"; INCORPORATING BY REFERENCE THE FINDINGS IN THE STAFF REPORT; PROVIDING CONDITIONS; AND PROVIDING AN EFFECTIVE DATE.
+
+WHEREAS, [applicant] filed Application No. [____] on [date] for a [special exception / conditional use] under [cite the County's code section] for a data center, as defined in the Data Center Standards adopted by Ordinance No. [____], on the property described in Exhibit "1"; and
+
+WHEREAS, County staff issued a staff report dated [date] (the "Staff Report"), attached as Exhibit "2"; and
+
+WHEREAS, after notice as O.C.G.A. § 36-66-4 and [cite the County's notice provisions] require, the [Board] held a public hearing on [date] at which the applicant and all interested persons had an opportunity to be heard; and
+
+WHEREAS, no end user's identity remained to be filed under Sec. 4(c)(3) of the Data Center Standards when the hearing was scheduled and held, or on the date of this decision; and
+
+WHEREAS, the [Board] has considered the application, the Staff Report, and the testimony and evidence in the record;
+
+NOW, THEREFORE, BE IT RESOLVED BY THE [BOARD] OF [COUNTY NAME] COUNTY, GEORGIA:
+
+**Section 1. Findings.** The [Board] incorporates by reference the findings in Section 10 of the Staff Report, being Findings [10.1 to 10.6] [10.1, 10.2, and 10.4 to 10.14, where the County has adopted Sec. 15A], and finds that each finding made, and each conclusion that a finding is not made, is supported by substantial evidence in the record. [State any finding the [Board] makes differently from the Staff Report, and the evidence for it.]
+
+**Section 2. Approval.** Application No. [____] is approved, subject to the conditions in Section 3.
+
+**Section 3. Conditions.** [The approval is subject to Conditions [__] to [__] in Section 11 of the Staff Report[, modified as follows: ____].] Each condition implements the finding or standard stated for it in the Staff Report, and no condition requires a payment, dedication, contribution, or conveyance of any kind. All other applicable state or federal permits shall be obtained before commencement of the development.
+
+**Section 4. State and federal permits.** Issuance of this approval by the County does not in any way create any rights on the part of the applicant to obtain a permit from a state or federal agency and does not create any liability on the part of the County for issuance of the permit if the applicant fails to obtain requisite approvals or fulfill the obligations imposed by a state or federal agency or undertakes actions that result in a violation of state or federal law.
+
+**Section 5. Agreements not considered.** In making this decision the [Board] did not consider, request, require, solicit, or take into account any matter described in Sec. 16(b) of the Data Center Standards, and neither this decision nor its timing depends on any such matter. [Where the decision rests in part on a matter considered as Sec. 16(f) or (g) of the Data Center Standards allows, add this sentence: This Section does not reach [an agreement under O.C.G.A. § 36-71-13(b) to which the applicant is a party, or the credits or reimbursements it and § 36-71-7 provide] [a contract, service agreement, or written commitment with the provider of electric, water, or wastewater service, for that service or the facilities that provide it] as Sec. 16[(f)] [(g)] of the Data Center Standards allows.]
+
+**Section 6. Effective date.** This Resolution takes effect upon adoption.
+
+[Denial. Where the [Board] denies the application, use "DENYING" in the title and delete "PROVIDING CONDITIONS;", and replace Sections 2 to 4 with: "**Section 2. Denial.** Application No. [____] is denied. The findings not made, and the evidence on which the decision rests, are stated in Section 10 of the Staff Report[, as modified as follows: ____]. The County shall give the applicant written notice of the denial, which must include a citation to the applicable portions of an ordinance, rule, statute, or other legal authority for the denial."; then renumber Sections 5 and 6 as Sections 3 and 4.]
+
+[Denial under Sec. 18(d). Where the application is withheld under Sec. 18(d) of the Data Center Standards, use the denial form, include Finding 10.[__] in Section 1, and replace the second sentence of Section 2 with: "The application is denied under Sec. 18(d) of the Data Center Standards because the violation of [Sec. __] stated in the notice of violation dated [____] was not cured within the period the Data Center Standards allow, as Finding 10.[__] of the Staff Report finds. The denial is without prejudice to a new application once compliance is restored."]
+
+PASSED AND ADOPTED by the [Board] of [COUNTY NAME] County, Georgia, this ___ day of ________, 20__.
+
+ATTEST: [Clerk]  ______________________          [BOARD]  By: ______________________, Chair
+
+Approved as to form and legal sufficiency: ______________________, County Attorney
+
+Exhibit "1": Legal description of the property.
+Exhibit "2": Staff Report.
+
+# PART D. [RESERVED]
+
+# PART E. HEARING CALENDAR
+
+**E-1. Which procedure applies**
+
+| Ordinance | Procedure |
+| --- | --- |
+| The adopting ordinance (Exhibits A and B and the use-table amendment in its Section 3); an ordinance adopting Sec. 15A; a later amendment that changes a use list, including one that changes the tier thresholds of Sec. 3(a) or a definition they use | It amends the text of the zoning ordinance, a zoning decision (O.C.G.A. § 36-66-3(4)(B)), made after the hearing of § 36-66-4(a): Table E-2; where it adopts or amends standards for zoning decisions, such as the findings of Sec. 15A, the hearing of § 36-66-5(c) as well; and, for each section marked as a local amendment to the state minimum standard codes, Tables E-6 and E-7, and, for each section marked as a building related ordinance under O.C.G.A. § 8-2-25(d), the Department's review that Table E-6 describes |
+| An amendment to Exhibit A or Exhibit B that changes no use list | Treat it as an amendment of the text of the zoning ordinance (§ 36-66-3(4)(B)): Table E-2, and, for a section marked as a local amendment, Tables E-6 and E-7, or as a building related ordinance, the Department's review that Table E-6 describes |
+| Impact fee ordinance, adopted on its own or as a division of an existing impact fee chapter | The Georgia Development Impact Fee Act: a comprehensive plan with a capital improvements element (O.C.G.A. § 36-71-3(a)), the advisory committee (§ 36-71-5), and "two duly noticed public hearings", the second at least two weeks after the first (§ 36-71-6): Table E-3 |
+
+The Zoning Procedures Law sets minimum procedures for the exercise of the zoning power, and the County may provide by ordinance or resolution for procedures in addition to them (O.C.G.A. § 36-66-2(a), (b)(2)); the sections read make no exception for an emergency.
+
+**Before any notice.** The County Attorney's written confirmation that any part of the ordinance resting on home rule is within the County's home rule power: that general law makes no provision for its subject, that it is not inconsistent with the Constitution or any local law applicable to the County (Ga. Const. art. IX, § II, ¶ I(a)), and that it is not a matter that ¶ I(c) excludes or that the General Assembly by general law has preempted (¶ I(c)); or, where one of these is not so, of how that law governs. Date ______________. For each ordinance that adopts or amends the zoning ordinance, referral to the [planning or zoning commission] for review and recommendation, as the County's procedure provides (the recital of the adopting ordinance on that referral). Date referred ______________. Date of recommendation ______________. For each section marked as a local amendment under O.C.G.A. § 8-2-25(c), the Board's legislative findings and their submission to the Department of Community Affairs (Tables E-6 and E-7), at least 60 days before the meeting at which the section is to be adopted. Date submitted ______________. For each section marked as a building related ordinance under O.C.G.A. § 8-2-25(d), its submission to the Department for the review that Table E-6 describes, which precedes adoption. Date submitted ______________. Date of the Department's review ______________.
+
+**E-2. The zoning hearing (O.C.G.A. §§ 36-66-4, 36-66-5)**
+
+| Step | Requirement | Date |
+| --- | --- | --- |
+| Notice of the hearing published | At least 15 but not more than 45 days before the hearing, within a newspaper of general circulation within the County's territorial boundaries (§§ 36-66-3(2), 36-66-4(a)). The notice states the time, place, and purpose of the hearing (§ 36-66-4(a)), in substantially the form below. Where the ordinance also rezones property at the request of a party other than the County, the notice also states the location of the property and its present and proposed zoning classifications, and a sign is placed on the property (§ 36-66-4(b)) |
+| Public hearing | Called and conducted under the policies and procedures the County has adopted as part of the zoning ordinance, available in print to the public, which give proponents of the proposed action a minimum time to present data, evidence, and opinion, and opponents an equal minimum time, no less than ten minutes per side (§ 36-66-5(a), (c)) |
+| Standards for zoning decisions | Where the ordinance adopts or amends standards governing the exercise of the zoning power, such as the findings of Sec. 15A, they are printed, available to the public, and adopted as part of the zoning ordinance after a public hearing, which may be advertised and held with the hearing above (§ 36-66-5(b), (c)) |
+| Adoption | After the hearing, at a meeting open to the public, by a vote taken in public (Table E-4), as the County's procedure for enacting ordinances provides (Ga. Const. art. IX, § II, ¶ I(a)) |
+| Proof of notice | Before each hearing opens, file in the record, for each published notice, proof of publication with a true copy of the notice, and a certificate of mailing with the list and date for each mailed notice. If either is missing or defective, continue and re-notice |
+
+Notice form (the County's own; it states the time, place, and purpose of the hearing, § 36-66-4(a)):
+
+NOTICE OF (TYPE OF) CHANGE
+
+The (name of local governmental unit) proposes to adopt the following by ordinance or resolution: (title of ordinance or resolution).
+
+A public hearing on the ordinance or resolution will be held on (date and time) at (meeting place).
+
+**E-3. Impact fee ordinance (O.C.G.A. §§ 36-71-2 to 36-71-6)**
+
+| Step | Requirement | Date |
+| --- | --- | --- |
+| Capital improvements element | The comprehensive plan adopted under Chapter 70 of Title 36 contains a capital improvements element, setting out projected needs for system improvements during the planning horizon the plan establishes, a schedule of capital improvements that will meet them, and a description of anticipated funding sources for each required improvement (O.C.G.A. § 36-71-2(2)); the County may impose development impact fees only once its plan contains one (§ 36-71-3(a)), and the fees rest on the levels of service the plan adopts (§ 36-71-4(c)). Adopt or amend the element before the ordinance, under the Department of Community Affairs' minimum standards and procedures for local comprehensive planning (§ 50-8-7.1(b)(2); Ga. Comp. R. & Regs. ch. 110-12-1) and its Development Impact Fee Compliance Requirements (Ga. Comp. R. & Regs. ch. 110-12-2) |
+| Development Impact Fee Advisory Committee | Established before the ordinance is adopted, of not less than five nor more than ten members the Board appoints, at least 50 percent of them representatives from the development, building, or real estate industries; an existing planning commission or other existing committee that meets these requirements may serve. It advises the Board, and no action of it is a necessary prerequisite for the Board's action (§ 36-71-5) |
+| First public hearing | Duly noticed, before adoption (§ 36-71-6, which sets no form or time for the notice) |
+| Second public hearing | Duly noticed, at least two weeks after the first hearing (§ 36-71-6) |
+| Adoption | After the second hearing, at a meeting open to the public, by a vote taken in public (Table E-4), as the County's procedure for enacting ordinances provides (Ga. Const. art. IX, § II, ¶ I(a)) |
+| Proof of notice | Before each hearing opens, file in the record, for each published notice, proof of publication with a true copy of the notice, and a certificate of mailing with the list and date for each mailed notice. If either is missing or defective, continue and re-notice |
+| Effective date | As the ordinance provides; the portion of a project for which a valid building permit was issued before that date is not subject to the fee so long as the permit remains valid and construction is commenced and pursued according to its terms (§ 36-71-3(b)) |
+
+**E-4. Both procedures**
+
+| Step | Requirement | Date |
+| --- | --- | --- |
+| Continuance, if any | As the County's hearing policies and procedures provide (§ 36-66-5(a)): announce at the hearing the date, time, and place of the continued hearing, list it on the agenda of that meeting (O.C.G.A. § 50-14-1(e)(1)), and, where the continued hearing would fall more than 45 days after the published notice, publish a new notice (§ 36-66-4(a), which does not address continuances; this is the cautious reading) |
+| Open meetings | Each meeting at which an ordinance this kit covers is heard or adopted is open to the public, and votes are taken in public after due notice of the meeting and compliance with the posting and agenda requirements of the open meetings act (§ 50-14-1(b)(1)): the schedule of regular meetings posted at least one week in advance at the regular meeting place and on the County's website, if any (§ 50-14-1(d)(1)); for any other meeting, notice at least 24 hours in advance as § 50-14-1(d)(2) provides; and an agenda of all matters expected to come before the Board, posted at the meeting site as far in advance as reasonably possible and at least at some time during the two weeks before the meeting (§ 50-14-1(e)(1)). An ordinance adopted at a meeting not open to the public as the act requires is not binding (§ 50-14-1(b)(2)) |
+| Minutes | A summary of the subjects acted on and the members present, available for public inspection within two business days after the meeting (§ 50-14-1(e)(2)(A)); minutes naming the members present, describing each motion and who made and seconded it, and recording the name of each person voting for or against (§ 50-14-1(e)(2)(B)) |
+| Conflicts of interest | Where an ordinance this kit covers also rezones property from one zoning classification to another, it is a rezoning action (§ 36-67A-1(9)), and the disclosures of §§ 36-67A-2 and 36-67A-3 are made and recorded as Part A, Section 9 provides; a member with a property or financial interest that § 36-67A-2 describes does not vote on it. Otherwise each member's disclosure and abstention follow the County's own ethics rules |
+| Record and effective date | Each ordinance takes effect as it provides (Section 9 of the adopting ordinance); a section marked as a local amendment takes effect only once a copy of it as adopted is filed with the Department of Community Affairs (Table E-6; § 8-2-25(c)(4)). Codification and publication as § 36-80-19 and the County's procedure provide |
+| Challenge period | A challenge to a zoning decision is brought within 30 days of the written decision (§ 36-66-5.1(b)); an opponent's challenge stays proceedings in furtherance of the decision unless the County certifies that a stay would cause imminent peril to life or property (§ 36-66-5.1(d)); an action under the open meetings act contesting a zoning decision is commenced within the time allowed by law for appeal of the decision (§ 50-14-1(b)(3)) |
+
+**E-5. Mitigation agreement hearings**
+
+Use this table for an agreement under O.C.G.A. § 36-71-13(b) (Part A, Section 13). No Georgia statute read sets its hearings or their notice; the County holds two public hearings on notice as it provides, as the agreement's recitals state, and the Board approves it at a public meeting.
+
+| Step | Requirement | Date |
+| --- | --- | --- |
+| Request received | Confirm receipt within [five (5)] business days (Section 4A(b) of the ordinance adopting the Standards) |
+| Completeness | Within [thirty (30)] days after receipt, state in writing that the request is complete or what it lacks; the person then has [thirty (30)] days to supply it (Section 4A(b)) |
+| Final action | Within [one hundred eighty (180)] days after the request is complete, unless the County and the person agree, in writing or in a public meeting or hearing, to a longer period (Section 4A(b)), and only after the final decision on the application or its withdrawal. Where the period, as extended, would end first, denial without prejudice to a new request; for any denial, written notice citing its legal authority (Section 4A(b)) |
+| Proposed agreement complete | Before notice of the first hearing, so that the copy the notice offers is the complete proposed agreement, with its exhibits |
+| Mailed notice (where the County's procedures adopt it; no Georgia statute read requires it) | To all affected property owners [the owners of the land subject to the agreement and of land within [__] feet of it], before the first hearing |
+| Newspaper notice (where the County's procedures adopt it; no Georgia statute read requires it) | At least [seven (7)] days before each hearing, a period the County sets, stating the location of the land, the proposed uses, population densities, building intensities and height (including any maximums the agreement sets for later phases), and where a copy of the proposed agreement can be obtained |
+| First public hearing | Announce at it the day, time, and place of the second hearing |
+| Second public hearing | At least two public hearings in all; at the Board's option, the planning or zoning commission may hold one of them |
+| Approval | By the Board at a meeting open to the public, by a vote taken in public (O.C.G.A. § 50-14-1(b)(1)); the agreement is in writing and entered on the Board's minutes (§ 36-10-1) |
+| Proof of notice | Before each hearing opens, file in the record, for each notice the County's procedures require, proof of publication with a true copy of the notice, or a certificate of mailing with the list and date. If one is missing or defective, continue and re-notice |
+
+**E-6. Local amendments to the state minimum standard codes, and the review of building related ordinances (O.C.G.A. § 8-2-25(c), (d))**
+
+Use this table for each section of Exhibit A or Exhibit B that the Data Center Standards mark as a local amendment under O.C.G.A. § 8-2-25(c), whether it is adopted with the adopting ordinance or later. The process reaches the state minimum standard codes, which include the International Fire Code (§ 8-2-20(9)(B)(i)(VIII)) but "shall specifically not include the Georgia State Fire Code as adopted by the Safety Fire Commissioner" (§ 8-2-20(9)(D)); whether the County may adopt a fire safety rule stricter than the state minimum fire safety standards is not settled. Allow at least 60 days between the submission and the meeting at which the section is adopted, and follow any form the Department's rules set.
+
+A section the Data Center Standards mark as a building related ordinance under O.C.G.A. § 8-2-25(d), such as the facade standard (Sec. 5(g)), deals with architectural design standards for which no state minimum standard code exists, and such an ordinance "may be adopted by a local jurisdiction following review by the department"; "The department's review shall be limited to a determination that the proposed code or ordinance is consistent with the approved state minimum standard codes when common elements exist and is not less restrictive than the requirement of said codes" (§ 8-2-25(d)). Send the proposed section to the Department, adopt it only after the Department's review, and record the date sent and the date and result of the review. Section 8-2-25(d) sets no period for that review, does not, as subsection (c)(2) does, let the County adopt the section when the Department does not respond, and does not say what follows a determination that the section is inconsistent with the codes or less restrictive than them. The steps in the table below are those for local amendments under § 8-2-25(c) and do not apply to that review.
+
+| Step | Requirement | Date |
+| --- | --- | --- |
+| Legislative findings | The Board determines that the state minimum standard codes do not meet the County's needs, and makes its legislative findings that the section is not less stringent than the state minimum standard codes, is based on local climatic, geologic, topographic, or public safety factors, and is justified by local conditions for the protection of life and property, in the form of Table E-7 (§ 8-2-25(c)(1)) |
+| Submission to the Department | The proposed section, with the Board's legislative findings in writing and any other documentation the Board deems helpful in justifying it, submitted to the Department of Community Affairs at least 60 days before the section is adopted (§ 8-2-25(c)(1)) |
+| The Department's review | The Department reviews the section and comments in writing, recommending that it not be adopted, that it be adopted, or that the Department has no recommendation, within 60 days after it receives the submission; where it does not respond within that time, the Board may adopt the section (§ 8-2-25(c)(1), (2)) |
+| Vote on a recommendation against | Where the Department recommends against adoption, the Board "shall specifically vote to reject the department's recommendations before any local amendment may be adopted" (§ 8-2-25(c)(3)) |
+| Adoption | With the hearing of Table E-2, at least 60 days after the submission and, unless the Department has already commented, at least 60 days after it received the submission; the Department's approval is not required (§ 8-2-25(c)(1), (2), (5)) |
+| Filing and effective date | A copy of the section as adopted filed with the Department; a copy placed in the United States mail, return receipt requested, is filed when mailed. The section takes effect only once the copy is filed (§ 8-2-25(c)(4)) |
+| Notice with each building permit | At the time of issuing a building permit, notice to the holder of the local amendments in effect and that they are on file with the Department, or a posted summary with the Department's address and telephone number (§ 8-2-25(c)(7)) |
+
+**E-7. Legislative findings for a local amendment (O.C.G.A. § 8-2-25(c)(1))**
+
+Complete one form for each marked section. The Board makes the findings at a public meeting before the submission under Table E-6; staff prepare the record on which they rest. Follow any form the Department's rules set.
+
+| Finding | Made (Y/N) | Evidence and record cite |
+| --- | --- | --- |
+| E-7.1 Section [__] of [Exhibit A / Exhibit B] amends or adds to [code, edition, and section] of the state minimum standard codes. |
+| E-7.2 The state minimum standard codes do not meet the County's needs as to [subject], because [state the reason], and there is a need to amend their requirements. |
+| E-7.3 Section [__] is not less stringent than [code section], because [state the comparison]. |
+| E-7.4 Section [__] is based on these local [climatic] [geologic] [topographic] [public safety] factors: [state each factor and the evidence for it]. |
+| E-7.5 Local conditions justify Section [__] for the protection of life and property, as the County's demonstration shows: [cite the data, studies, and analysis]. |
+| E-7.6 Other documentation submitted with these findings: [list each document]. |
+
+# PART F. GAP CHECK
+
+Before drafting the adopting ordinance, cite for each row below the County's existing rule or the study's finding, compare the two point by point, and record the comparison and the action the County chooses. Where a stricter rule of the County's Land Development Code covers a point, it governs under Section 6 of the adopting ordinance unless the County changes it, and a conflicting rule in another ordinance is repealed to the extent of the conflict; where the County's rule is weaker or silent, the text of Exhibit A or Exhibit B governs, as the County adopts it; where the two are the same, conform rather than duplicate. Part E sets what must come before notice.
+
+| Sec. | Subject | County rule or study finding (cite) | Compared with Exhibits A and B: none / weaker / same / stricter | Action |
+| --- | --- | --- | --- | --- |
+| Ordinance | Findings (Section 1); use table entry with tiers and districts (Section 3); conflicts (Section 6) |
+| 15(a); 15A | The County's special exception or conditional use procedure, or Sec. 15A |
+| 1 | Purpose; applicability; vested rights; relationship to other law; no exaction; same terms; not a moratorium; no alternative compliance; referenced standards; Technical Manual |
+| 2 | Definitions |
+| 3 | Tiers; measurement; aggregation; anti-circumvention; Development Unit determination |
+| 4 | Application requirements; complete application (B-4.1); ownership and Development Unit disclosure |
+| 5 to 17; Exhibit B | One row for each standard listed in Part A, Section 5, with the Exhibit B Part of the same number |
+| Each section marked as a local amendment | The state minimum standard code provision it amends, and any local amendment to that provision the County has already filed with the Department of Community Affairs (O.C.G.A. § 8-2-25(c)(4), (6); Part E, Tables E-6 and E-7) |
+| 15(d) | Coordinated review |
+| 16 | Agreements not considered; rehearing |
+| 18 | Enforcement, in the magistrate court or another court that has jurisdiction over violations of county ordinances (§ 36-1-20(c), (d)) or before a code enforcement board the County creates by ordinance (§ 36-74-3), but not before both for one instance of a violation (§ 36-74-30(a); for a board created before 1 January 2003, § 36-74-50) |
+| 19 | Existing facilities |
+
+# PART G. [RESERVED]
+
+---
+
+## AUTHOR
+
+*Prepared by In-Kind Standard · Citizen-prepared working draft · Not legal advice*
+
+*Citizen-prepared. Not legal advice. The author is not licensed to practice law and is not affiliated with, and does not write on behalf of, any university, law school, clinic, law firm, or governmental body. No attorney-client relationship is created by this document or by any use of it. Any jurisdiction considering adoption should obtain review by licensed counsel admitted in that jurisdiction.*
+
+*The release notes (CHANGELOG) published with each release identify its contents and the current version of each instrument.*

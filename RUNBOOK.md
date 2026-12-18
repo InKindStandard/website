@@ -4,7 +4,7 @@ Prepared by In-Kind Standard · Citizen-prepared working draft · Not legal advi
 
 How to build, check and publish this site, and how to keep it running, so that anyone given access to its accounts can carry on from this repository alone. Nothing here is a password or a recovery detail.
 
-Known gaps: no county has adopted the model documents, no lawyer has reviewed them, and there is no organization yet.
+Known gaps: no county or city has adopted the model documents, no lawyer has reviewed them, and there is no organization yet.
 
 ## 1. What runs where
 
@@ -33,20 +33,20 @@ The founder keeps a sealed recovery kit, offline, for the day an account cannot 
    - `python3 checks/check_site.py`: the rules in section 6.
    - `python3 checks/look_check.py`, with `CHROME` and `AXE` set; before a publication, also with `SWEEP=1`, which tries every width from 320 to 720 pixels and takes a few minutes more.
 4. New or changed words pass the Neutrality Test of the project's Political Neutrality Policy (section 3.13), and a second check by an AI tool, in a session that did not draft them, before they are published. Before each publication, every public file is also read for anything private: a password or a code, a personal address or telephone number, a private place or name, or a weakness in an account's security.
-5. Commit the change with Git on a branch of its own and open a pull request, with a short description and the checks' results. `main` is protected (section 7): a change reaches it only through a pull request, which the founder reviews and merges; the merge publishes it, and GitHub Pages serves the new `docs/` within minutes. AI tools help build and check this site, and the founder reviews every page and decides what is published, except work the founder steps aside from because of a tie. A tie means a connection that might be, or look like, a conflict of interest. An AI tool may prepare and propose a change; it does not merge one.
+5. Commit the change with Git on a branch of its own and open a pull request, with a short description and the checks' results. `main` is protected (section 7): a change reaches it only through a pull request, which the founder reviews and merges; the merge publishes it, and GitHub Pages serves the new `docs/` within minutes. AI tools help build and check this site, and the founder decides what is published. An AI tool may prepare and propose a change; it does not merge one.
 6. Once it is live, open the changed pages at https://inkindstandard.org and look at them.
 
 ## 4. Add a release of the model documents
 
 When a new release is deposited at Zenodo:
 
-1. Put its files in `docs/files/{release}/{record}/`, unchanged, in two folders: `instruments` (Record 1) and `guide` (Record 2), as for 2026.4.
-2. Save Zenodo's list of each record's files as `src/releases/{release}.zenodo.json`, in the shape of the 2026.4 file. Read it from Zenodo itself: its records interface, `https://zenodo.org/api/records/{record id}`, gives each file's name, size and MD5 checksum. Until step 3 is done, `check_site.py` stops and says why.
-3. Run `python3 tools/make_release_data.py {release}` and read the result. It stops, and says why, if a file it needs is missing or a version in a file name differs from the release's change log.
-4. Copy `src/pages/materials-2026.4.html` to a page for the new release. Change its heading block, breadcrumb and heading, and the release number in its text and in each link to a hosted file. Read its paragraphs against the new release's start-here file.
+1. Put its files, unchanged, in `docs/files/{release}/instruments/` (Record 1) and `guide/` (Record 2). For a release in editions, every path below has `{release}/{edition}`, such as `2026.5/florida-data-centers`, for `{release}`.
+2. Save Zenodo's list of each record's files as `src/releases/{release}.zenodo.json`, in the shape of the last release's (an edition's also names its `edition`). Read it from `https://zenodo.org/api/records/{record id}`, which gives each file's name, size and MD5 checksum.
+3. Run `python3 tools/make_release_data.py {release}`, or for editions `python3 tools/make_edition_data.py 2026.6`, and read the result. It stops, and says why, if a file is missing, a version differs from the change log, or a new document, state or kind has no name in its `NAMES`.
+4. For editions, add the release to `EDITIONED` in `build.py`, and to `EDITIONS` and `HOSTED_` in `checks/check_site.py`; `src/edition.html` makes their pages. Otherwise, copy `src/pages/materials-2026.4.html` and change its heading block and every release number.
 5. Before building, ask the founder what happens to the release it replaces: whether its page and files stay at their address, linked from the Materials page, or leave the site, Zenodo keeping them. Then make `src/releases/earlier.json`, the Materials page's words and its word budget and ceiling (`APPROVED` in `checks/check_site.py`) agree with that answer: `checks/check_site.py` fails on a page that no other page links to, and on a page over its ceiling. Set the new release page's approved ceiling in `RELEASE_CEILING` in `checks/check_site.py`.
-6. In `src/pages/index.html` and `src/pages/materials.html`, change the release number in the words and in every link and placeholder that names it, and `CURRENT` in `build.py`. Build, run the checks, and read the built pages as text (`python3 tools/pages_as_text.py`) before publishing: the checks hold those pages' buttons and DOIs to the newest release, not every other mention of its number.
-7. If a correction note is posted on a record at Zenodo, show it at the top of the release page, dated, beginning "Correction," and the date.
+6. Change `CURRENT` in `build.py`, and, in `src/pages/` and the check's rules, every mention of the old release that is no longer true: `grep -rn "2026\.5" src/pages build.py checks` lists them. Build, check, and read the built pages as text (`python3 tools/pages_as_text.py`).
+7. If a correction note is posted on a record at Zenodo, put it in `src/notices.json`, word for word, and the page shows it. That file also holds the review sentence.
 
 ## 5. A new version of the organization's texts
 
@@ -109,4 +109,4 @@ Each year, check the renewal date and the payment details on file.
 - When the organization or a fiscal sponsor can hold them, the address, the GitHub organization, the email account and the account that deposits the releases at Zenodo move to its name.
 - Keep this runbook true: a change to an account, a setting or a step is written here in the same pull request.
 
-Updated 18 November 2026.
+Updated 17 December 2026.

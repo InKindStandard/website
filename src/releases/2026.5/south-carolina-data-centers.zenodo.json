@@ -1,0 +1,254 @@
+{
+ "release": "2026.5",
+ "edition": "south-carolina-data-centers",
+ "read": "Zenodo records API, 17 December 2026",
+ "records": {
+  "instruments": {
+   "id": 24810260,
+   "doi": "10.5281/zenodo.24810260",
+   "conceptdoi": "10.5281/zenodo.24810259",
+   "license": "CC0 1.0",
+   "title": "Model Instruments for Data Center Development in South Carolina Counties and Cities (Release 2026.5)",
+   "published": "2026-12-17",
+   "total": 2092704,
+   "files": [
+    {
+     "name": "000_START_HERE.md",
+     "size": 7588,
+     "md5": "65a005e766bf659d4529dea4fe884e7c"
+    },
+    {
+     "name": "002_MANIFEST.txt",
+     "size": 6319,
+     "md5": "996cd90d2c17d68cfb1cc64a270a5bd1"
+    },
+    {
+     "name": "CBA_Clause_Bank_South_Carolina_v0_4.md",
+     "size": 45683,
+     "md5": "2fead95a7b102e7f79ede667c0df08e5"
+    },
+    {
+     "name": "CHANGELOG_v2026.5.md",
+     "size": 3278,
+     "md5": "bd972eb019ec3f67e8f926021d86d488"
+    },
+    {
+     "name": "City_Procedure_and_Records_Kit_South_Carolina_v0_5.txt",
+     "size": 63960,
+     "md5": "d360327d58eb41aed24eaa53097d61bb"
+    },
+    {
+     "name": "County_Procedure_and_Records_Kit_South_Carolina_v0_5.txt",
+     "size": 64354,
+     "md5": "eb48a1382a7fefa54b9809a2f9595ca4"
+    },
+    {
+     "name": "Data_Center_Technical_Manual_South_Carolina_City_v0_3.txt",
+     "size": 35526,
+     "md5": "707b205d5761b6b59dc7d25832f487e7"
+    },
+    {
+     "name": "Data_Center_Technical_Manual_South_Carolina_v0_3.txt",
+     "size": 35579,
+     "md5": "09d22f7aaedf7a65953e88145b8a7cb5"
+    },
+    {
+     "name": "Drafters_Notes_South_Carolina_v0_17.md",
+     "size": 109690,
+     "md5": "7a7729b249164b750a36a6bc7962cace"
+    },
+    {
+     "name": "Exhibit_B_Outline_and_Methodology_South_Carolina_City_v0_4.txt",
+     "size": 37276,
+     "md5": "534fcdb007860c9b9b51dd591910a3ed"
+    },
+    {
+     "name": "Exhibit_B_Outline_and_Methodology_South_Carolina_v0_4.txt",
+     "size": 37240,
+     "md5": "9271cfd134e48b470bf48fdd70c2bd63"
+    },
+    {
+     "name": "LICENSE_RECORD_1_CC0.txt",
+     "size": 2018,
+     "md5": "7e8e73d4b7223c7d4e314107b6513edc"
+    },
+    {
+     "name": "LICENSE_RECORD_2_CCBY.txt",
+     "size": 1974,
+     "md5": "c1622ed4dc28e9282eda7c51747ed84c"
+    },
+    {
+     "name": "Model_Community_Benefits_Agreement_South_Carolina_v0_14.md",
+     "size": 150656,
+     "md5": "c466c4e44718e68cf695501da4f42a0a"
+    },
+    {
+     "name": "Model_Data_Center_Public_Safety_Impact_Fee_Ordinance_South_Carolina_City_v0_2.md",
+     "size": 43366,
+     "md5": "96da1209df742f48c062ef60df9b2759"
+    },
+    {
+     "name": "Model_Data_Center_Public_Safety_Impact_Fee_Ordinance_South_Carolina_v0_2.md",
+     "size": 43062,
+     "md5": "aa2e5edc96cdf67e611083336aa8fd7a"
+    },
+    {
+     "name": "Model_Data_Center_Standards_Ordinance_South_Carolina_City_v0_4.txt",
+     "size": 108567,
+     "md5": "a4fecd2e027c1128ac7a93413e5ad760"
+    },
+    {
+     "name": "Model_Data_Center_Standards_Ordinance_South_Carolina_v0_4.txt",
+     "size": 109594,
+     "md5": "4a7d454487ff4385628844524aeec9a0"
+    },
+    {
+     "name": "Model_Ground_Lease_South_Carolina_City_v0_6.txt",
+     "size": 95343,
+     "md5": "fbdfde7a0abf7c5f07e62048ec3872b7"
+    },
+    {
+     "name": "Model_Ground_Lease_South_Carolina_v0_6.txt",
+     "size": 96305,
+     "md5": "067856b7df94decb09cd3ab7dad8771d"
+    },
+    {
+     "name": "Model_HCDA_Exhibits_and_Forms_South_Carolina_City_v0_5.txt",
+     "size": 29892,
+     "md5": "8955308135fae0c6c1b734cedcfb4f1d"
+    },
+    {
+     "name": "Model_HCDA_Exhibits_and_Forms_South_Carolina_v0_5.txt",
+     "size": 30104,
+     "md5": "4b01c635e9f282776c1aacf94eec4b00"
+    },
+    {
+     "name": "Model_HCDA_South_Carolina_City_v0_8.txt",
+     "size": 136305,
+     "md5": "43ee9266a5bd07f8c269f16021794347"
+    },
+    {
+     "name": "Model_HCDA_South_Carolina_v0_8.txt",
+     "size": 137377,
+     "md5": "c1114b1c806947f891ab711277692aef"
+    },
+    {
+     "name": "Module_M1_Review_Procedure_South_Carolina_City_v0_4.txt",
+     "size": 9832,
+     "md5": "da01e02b4f64e6a7215b3f8b885fd7f4"
+    },
+    {
+     "name": "Module_M1_Review_Procedure_South_Carolina_v0_4.txt",
+     "size": 9849,
+     "md5": "69067ef42e3efa474ae4005f316e631a"
+    },
+    {
+     "name": "Module_M2_Emergency_Power_for_City_Facilities_South_Carolina_v0_5.txt",
+     "size": 25836,
+     "md5": "52773388bc4ff70001c0f9e57d62fbfa"
+    },
+    {
+     "name": "Module_M2_Emergency_Power_for_County_Facilities_South_Carolina_v0_5.txt",
+     "size": 26076,
+     "md5": "6940298b93a91b376240655aa305938d"
+    },
+    {
+     "name": "Module_M3_Civic_Compute_Allocation_South_Carolina_City_v0_8.md",
+     "size": 213639,
+     "md5": "0e1e8de8c0e83d9f7db924c43a0fb9e7"
+    },
+    {
+     "name": "Module_M3_Civic_Compute_Allocation_South_Carolina_v0_8.md",
+     "size": 213738,
+     "md5": "392e25c547efeadd22b8086542a8e065"
+    },
+    {
+     "name": "Module_M3_Options_South_Carolina_City_v0_2.md",
+     "size": 24891,
+     "md5": "d670e0cc9891539e7c5bb0e5cae19f62"
+    },
+    {
+     "name": "Module_M3_Options_South_Carolina_v0_2.md",
+     "size": 24991,
+     "md5": "f85073a04935768a252161a3b8f5e0d5"
+    },
+    {
+     "name": "README_RECORD_1_INSTRUMENTS.md",
+     "size": 9033,
+     "md5": "d27151f2f6b248e231dd4256e68efc39"
+    },
+    {
+     "name": "Supplemental_Operating_Covenants_Schedule_South_Carolina_City_v0_6.txt",
+     "size": 51945,
+     "md5": "a05285fc6d0b6a3c059ce2c337aa3705"
+    },
+    {
+     "name": "Supplemental_Operating_Covenants_Schedule_South_Carolina_v0_6.txt",
+     "size": 51818,
+     "md5": "5467bae5daf680fb9c8a744f721c9870"
+    }
+   ]
+  },
+  "guide": {
+   "id": 24810283,
+   "doi": "10.5281/zenodo.24810283",
+   "conceptdoi": "10.5281/zenodo.24810282",
+   "license": "CC BY 4.0",
+   "title": "Model Instruments for Data Center Development in South Carolina Counties and Cities: Guide, Open Legal Questions and Methodology (Release 2026.5)",
+   "published": "2026-12-17",
+   "total": 645933,
+   "files": [
+    {
+     "name": "000_START_HERE.md",
+     "size": 7588,
+     "md5": "65a005e766bf659d4529dea4fe884e7c"
+    },
+    {
+     "name": "002_MANIFEST.txt",
+     "size": 6319,
+     "md5": "996cd90d2c17d68cfb1cc64a270a5bd1"
+    },
+    {
+     "name": "CHANGELOG_v2026.5.md",
+     "size": 3278,
+     "md5": "bd972eb019ec3f67e8f926021d86d488"
+    },
+    {
+     "name": "Consideration_Adequacy_and_Fit_Test_v1_9_South_Carolina.md",
+     "size": 53512,
+     "md5": "b916fdacb82fb66b733194d59937d817"
+    },
+    {
+     "name": "In_Kind_Eligibility_and_Characterization_Test_v1_12_South_Carolina.md",
+     "size": 77945,
+     "md5": "ef539deaef4845efba6b5c45752c8d3d"
+    },
+    {
+     "name": "LICENSE_RECORD_1_CC0.txt",
+     "size": 2018,
+     "md5": "7e8e73d4b7223c7d4e314107b6513edc"
+    },
+    {
+     "name": "LICENSE_RECORD_2_CCBY.txt",
+     "size": 1974,
+     "md5": "c1622ed4dc28e9282eda7c51747ed84c"
+    },
+    {
+     "name": "Open_Legal_Questions_South_Carolina_Release_2026_5.md",
+     "size": 440732,
+     "md5": "cfcceedfcca4864b47e76aad81eb8e70"
+    },
+    {
+     "name": "Plain_Language_Guide_South_Carolina_v0_9.md",
+     "size": 49611,
+     "md5": "29af7db3e661003c74969a80c0efa179"
+    },
+    {
+     "name": "README_RECORD_2_GUIDE_AND_QUESTIONS.md",
+     "size": 2956,
+     "md5": "efbf44e4e6b772b9a86f8a89a28a1060"
+    }
+   ]
+  }
+ }
+}

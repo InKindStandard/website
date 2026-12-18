@@ -1,0 +1,294 @@
+{
+ "release": "2026.5",
+ "edition": "florida-logistics-manufacturing",
+ "read": "Zenodo records API, 17 December 2026",
+ "records": {
+  "instruments": {
+   "id": 24345379,
+   "doi": "10.5281/zenodo.24345379",
+   "conceptdoi": "10.5281/zenodo.24345378",
+   "license": "CC0 1.0",
+   "title": "Model Instruments for Logistics and Automated Manufacturing Development in Florida Counties and Cities (Release 2026.5)",
+   "published": "2026-12-17",
+   "total": 2740206,
+   "files": [
+    {
+     "name": "000_START_HERE.md",
+     "size": 13269,
+     "md5": "002130fd710b919cc2a47c7a78ec54c0"
+    },
+    {
+     "name": "002_MANIFEST.txt",
+     "size": 7724,
+     "md5": "e90133879a9e816618c58ea8cf975163"
+    },
+    {
+     "name": "CHANGELOG_v2026.5.md",
+     "size": 9124,
+     "md5": "568b16fd5a5dd4275f378e87f26f00f0"
+    },
+    {
+     "name": "City_Procedure_and_Records_Kit_Logistics_Edition_v0_12.md",
+     "size": 70755,
+     "md5": "8175e12babdbae723381b5438834b475"
+    },
+    {
+     "name": "County_Procedure_and_Records_Kit_Logistics_Edition_v0_12.md",
+     "size": 70216,
+     "md5": "f87b9323c1a2319f61fb23622ebfd382"
+    },
+    {
+     "name": "Drafters_Notes_Incentive_Conditions_Agreement_Part_A_v0_12.md",
+     "size": 102258,
+     "md5": "c94826d94cd51afda0b2ef331aabdc96"
+    },
+    {
+     "name": "Drafters_Notes_Logistics_v0_30.md",
+     "size": 221711,
+     "md5": "ace70071197fcbc767a4f72227208e36"
+    },
+    {
+     "name": "Drafters_Notes_Manufacturing_v0_27.md",
+     "size": 135123,
+     "md5": "50f281199d0a951b015e2dce6cc9d29b"
+    },
+    {
+     "name": "Drafting_Notes_by_Section_v0_2.md",
+     "size": 35176,
+     "md5": "5c2f9dd87195588f50c15884e22195dc"
+    },
+    {
+     "name": "LICENSE_RECORD_1_CC0.txt",
+     "size": 2037,
+     "md5": "ab6083fb3b3e55d7f9d4d5b528903888"
+    },
+    {
+     "name": "LICENSE_RECORD_2_CCBY.txt",
+     "size": 2044,
+     "md5": "865568febb758c97daa33e7cfb0cfea8"
+    },
+    {
+     "name": "Logistics_Clause_Set_Private_Agreement_v0_9.md",
+     "size": 50177,
+     "md5": "5c19b6296c0771ab3429ad5fa46cc4da"
+    },
+    {
+     "name": "Logistics_Exhibit_B-1_Outline_and_Method_City_v0_7.md",
+     "size": 36715,
+     "md5": "a3fa8ab88224fe2ce07c4ada72d60e80"
+    },
+    {
+     "name": "Logistics_Exhibit_B-1_Outline_and_Method_v0_7.md",
+     "size": 36382,
+     "md5": "56ebef220fd4e58e7e86ac6e4afaccad"
+    },
+    {
+     "name": "Logistics_Lease_Exhibit_S_City_v0_10.md",
+     "size": 33423,
+     "md5": "f86662420d16839abb3565d58800c439"
+    },
+    {
+     "name": "Logistics_Lease_Exhibit_S_v0_10.md",
+     "size": 33533,
+     "md5": "fb31f173814a1d93f936121cac0e2be4"
+    },
+    {
+     "name": "Manufacturing_Clause_Set_Private_Agreement_v0_8.md",
+     "size": 80478,
+     "md5": "921961220ce57f6a1e1f9604bf49fa35"
+    },
+    {
+     "name": "Manufacturing_Exhibit_B-1_Outline_and_Method_City_v0_5.md",
+     "size": 42668,
+     "md5": "5be3c7e75b5631b54cd9d76460dbdbdb"
+    },
+    {
+     "name": "Manufacturing_Exhibit_B-1_Outline_and_Method_v0_5.md",
+     "size": 42467,
+     "md5": "731e7d6378dc4d0b10d5ee80da492b6b"
+    },
+    {
+     "name": "Manufacturing_Lease_Exhibit_S_City_v0_8.md",
+     "size": 41304,
+     "md5": "eb93a5717dbcf27f034e2414c28983d2"
+    },
+    {
+     "name": "Manufacturing_Lease_Exhibit_S_v0_8.md",
+     "size": 41434,
+     "md5": "1e553603a118cb5386bd5b29e1540bc8"
+    },
+    {
+     "name": "Model_Community_Benefits_Agreement_Logistics_Edition_v0_14.md",
+     "size": 145215,
+     "md5": "56e19b6dcf42b0bcd31cd56a2967e15c"
+    },
+    {
+     "name": "Model_Community_Benefits_Agreement_Manufacturing_Edition_v0_11.md",
+     "size": 146937,
+     "md5": "b7f30a51a8aa4cf083c4e0a086b4634e"
+    },
+    {
+     "name": "Model_Ground_Lease_Logistics_Edition_City_v0_22.md",
+     "size": 109401,
+     "md5": "b3a964f7e8623d18088f309f501df6fe"
+    },
+    {
+     "name": "Model_Ground_Lease_Logistics_Edition_v0_22.md",
+     "size": 109495,
+     "md5": "cce1ee24c36efb74ba16e7fc2965e5dd"
+    },
+    {
+     "name": "Model_Ground_Lease_Manufacturing_Edition_City_v0_17.md",
+     "size": 110031,
+     "md5": "b01b562b5e8b8e06ccfa4d753865f133"
+    },
+    {
+     "name": "Model_Ground_Lease_Manufacturing_Edition_v0_17.md",
+     "size": 110108,
+     "md5": "8ebfae5ecc23a863c61ce482ef5aebc2"
+    },
+    {
+     "name": "Model_HCDA_Logistics_Edition_City_v0_12.md",
+     "size": 130772,
+     "md5": "f3cefd0f5850be7d71b88e531fed3f17"
+    },
+    {
+     "name": "Model_HCDA_Logistics_Edition_v0_12.md",
+     "size": 130493,
+     "md5": "85cdb6f4166d9d13c3e3f4a7e7b2d902"
+    },
+    {
+     "name": "Model_HCDA_Manufacturing_Edition_City_v0_10.md",
+     "size": 139833,
+     "md5": "248e031e446e02df4ce91aec459aca29"
+    },
+    {
+     "name": "Model_HCDA_Manufacturing_Edition_v0_10.md",
+     "size": 139572,
+     "md5": "9cc4ab52bac0ebc3168d4f259de14904"
+    },
+    {
+     "name": "Model_Incentive_Conditions_Agreement_City_v0_15.md",
+     "size": 60239,
+     "md5": "343696385050536f4f35ce581e5c9c46"
+    },
+    {
+     "name": "Model_Incentive_Conditions_Agreement_v0_15.md",
+     "size": 59775,
+     "md5": "a2efba03c88c34ebfc1c584cc0e07b16"
+    },
+    {
+     "name": "Model_Logistics_Facility_Standards_Ordinance_City_v0_11.md",
+     "size": 82586,
+     "md5": "18ca26517676f8c7d9b6d21334d4770b"
+    },
+    {
+     "name": "Model_Logistics_Facility_Standards_Ordinance_v0_12.md",
+     "size": 81985,
+     "md5": "c0666f44fcce7d8e42e325af0d5bb407"
+    },
+    {
+     "name": "Module_L-1_Logistics_Share_v0_23.md",
+     "size": 61039,
+     "md5": "8507a6f8a048ab21d3a3d567bf72b1f8"
+    },
+    {
+     "name": "README_RECORD_1_INSTRUMENTS.md",
+     "size": 14707,
+     "md5": "502492e328237e281f62c9158910d638"
+    }
+   ]
+  },
+  "guide": {
+   "id": 24345427,
+   "doi": "10.5281/zenodo.24345427",
+   "conceptdoi": "10.5281/zenodo.24345426",
+   "license": "CC BY 4.0",
+   "title": "Model Instruments for Logistics and Automated Manufacturing Development in Florida Counties and Cities: Guides, Explainers, Open Legal Questions and Methodology (Release 2026.5)",
+   "published": "2026-12-17",
+   "total": 746787,
+   "files": [
+    {
+     "name": "000_START_HERE.md",
+     "size": 13269,
+     "md5": "002130fd710b919cc2a47c7a78ec54c0"
+    },
+    {
+     "name": "002_MANIFEST.txt",
+     "size": 7724,
+     "md5": "e90133879a9e816618c58ea8cf975163"
+    },
+    {
+     "name": "CHANGELOG_v2026.5.md",
+     "size": 9124,
+     "md5": "568b16fd5a5dd4275f378e87f26f00f0"
+    },
+    {
+     "name": "Consideration_Adequacy_and_Fit_Test_v1_9_Florida_Logistics.md",
+     "size": 51543,
+     "md5": "6d7e469950e83dd1de24f61262ce8833"
+    },
+    {
+     "name": "Consideration_Adequacy_and_Fit_Test_v1_9_Florida_Manufacturing.md",
+     "size": 51510,
+     "md5": "c11e497996c911b5007550e7e2a2452c"
+    },
+    {
+     "name": "Explainer_Logistics_Residents_v0_13.md",
+     "size": 51584,
+     "md5": "eb94308720efa5b81e3bd7c37ac390e3"
+    },
+    {
+     "name": "Explainer_Manufacturing_Residents_v0_14.md",
+     "size": 52807,
+     "md5": "806cabf535eba0d3e7f62387729c1fdc"
+    },
+    {
+     "name": "In_Kind_Eligibility_and_Characterization_Test_v1_12_Florida_Logistics.md",
+     "size": 73344,
+     "md5": "7205b635fc386e4347fcd6ff47bfd38f"
+    },
+    {
+     "name": "In_Kind_Eligibility_and_Characterization_Test_v1_12_Florida_Manufacturing.md",
+     "size": 74804,
+     "md5": "cc7f340affc6759c85cfa934533064ea"
+    },
+    {
+     "name": "LICENSE_RECORD_1_CC0.txt",
+     "size": 2037,
+     "md5": "ab6083fb3b3e55d7f9d4d5b528903888"
+    },
+    {
+     "name": "LICENSE_RECORD_2_CCBY.txt",
+     "size": 2044,
+     "md5": "865568febb758c97daa33e7cfb0cfea8"
+    },
+    {
+     "name": "Open_Legal_Questions_Logistics_v0_30.md",
+     "size": 167971,
+     "md5": "5bcb1e7deada943d8fb3577daf4ca9b5"
+    },
+    {
+     "name": "Open_Legal_Questions_Manufacturing_v0_22.md",
+     "size": 80587,
+     "md5": "67a3746bc8480715cc6b85868f2284df"
+    },
+    {
+     "name": "Plain_Language_Guide_Logistics_v0_18.md",
+     "size": 58694,
+     "md5": "e81454da7a44116d8efee2952df62518"
+    },
+    {
+     "name": "Plain_Language_Guide_Manufacturing_v0_14.md",
+     "size": 44525,
+     "md5": "f448e45aa31e9f1241ec7d1c1f7d0b8b"
+    },
+    {
+     "name": "README_RECORD_2_METHODOLOGY.md",
+     "size": 5220,
+     "md5": "621c540f770965327f0c55ceaac9b708"
+    }
+   ]
+  }
+ }
+}

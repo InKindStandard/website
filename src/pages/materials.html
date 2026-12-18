@@ -2,71 +2,38 @@
 title: Model documents
 tab: Model documents
 path: materials/
-description: Every release of "Model Instruments for Data Center Development in Florida Counties", the order a county would use the documents in, and every document of the current release, which is hosted on this site.
-updated: 18 November 2026
-budget: 386
-ceiling: 3151
+description: Free model documents for automated manufacturing, data centers and logistics, for counties and cities in Florida, Georgia and South Carolina, with every release and how to cite it.
+updated: 17 December 2026
+budget: 435
+ceiling: 480
 ---
 <section class="phead">
 {{wm}}
 <div class="wrap">
 <p class="eyebrow">Free to use</p>
 <h1>Model documents</h1>
-<p class="lead">The current release is hosted here. Every release is also kept at Zenodo, a public archive where anyone may deposit work; a record there is not a review. The data center series is published; logistics facilities and automation, and Georgia and South Carolina, are coming soon.</p>
+<p class="lead">Ordinances, agreements and forms that a county or city in Florida, Georgia or South Carolina can adapt when an automated manufacturing plant, a large data center or a logistics facility seeks to locate there. Choose your state and kind of project.</p>
 </div>
 </section>
 
-<section class="sec">
+<section class="sec" id="choose">
 <div class="wrap">
-<p class="eyebrow">By kind of project</p>
-<h2>Model documents for each kind of large project</h2>
-<div class="items">
-<div class="card"><span class="pill p-pub">Published</span><h3>Data centers</h3><p class="muted">Florida: Release {{current}}, below. Georgia and South Carolina: coming soon.</p></div>
-<div class="card"><span class="pill p-prep">Coming soon</span><h3>Logistics facilities</h3><p class="muted">Florida, Georgia and South Carolina, with Release 2026.5.</p></div>
-<div class="card"><span class="pill p-prep">Coming soon</span><h3>Automation</h3><p class="muted">Florida, Georgia and South Carolina, with Release 2026.5.</p></div>
-</div>
-</div>
-</section>
-
-<section class="sec">
-<div class="wrap">
+<h2>Release {{current}}, by state and kind of project</h2>
+<div id="begin">{{make:editions-table}}</div>
+<p class="muted">Logistics and automated manufacturing share one edition in each state. A plant of any kind is covered, whatever the degree to which it is automated.</p>
+<div class="actions"><a class="btn" href="../guide/{{index}}">What the documents do, in plain words</a></div>
+<p id="steps"><a href="2026.5/florida-data-centers/steps/{{index}}">The order in which a Florida county would use the data center documents</a></p>
 {{gaps}}
-{{make:materials-release}}
 </div>
 </section>
 
-<section class="sec tray" id="steps">
+<section class="sec tray" id="editions">
 <div class="wrap">
 <div class="sec-head" data-reveal>
-<div>
-<p class="eyebrow">How a county uses the data center documents</p>
-<h2 class="theirs">The instruments, in the order a county would use them</h2>
+<h2>The six editions, and their records</h2>
+<p>Every file is hosted here and kept at Zenodo, a public archive where anyone may deposit work; a record there is not a review.</p>
 </div>
-</div>
-{{make:guide-steps}}
-</div>
-</section>
-
-<section class="sec" id="begin">
-<div class="wrap">
-<div class="sec-head" data-reveal>
-<h2>Where to begin</h2>
-<p>The data center release's start-here file suggests this order.</p>
-</div>
-{{make:begin}}
-</div>
-</section>
-
-<section class="sec tray" id="all">
-<div class="wrap">
-<div class="sec-head" data-reveal>
-<h2>All the documents</h2>
-<p>Each instrument comes as an annotated copy to study and a clean copy to adapt.</p>
-</div>
-<div class="grid-2">
-<div>{{make:docs-instruments}}</div>
-<div>{{make:docs-guide}}</div>
-</div>
+<div id="all">{{make:editions-records}}</div>
 </div>
 </section>
 
@@ -74,7 +41,7 @@ ceiling: 3151
 <div class="wrap">
 <div class="sec-head" data-reveal>
 {{make:releases-heading}}
-<p>Earlier releases are kept at Zenodo and are not hosted here. Release 2026.4 corrects errors in Release 2026.3; the 2026.4 <a href="../files/2026.4/instruments/CHANGELOG_v2026.4.md">change log</a> {{file:2026.4/instruments/CHANGELOG_v2026.4.md}}, section 2, lists them. Releases 2026.1 and 2026.2, published as the Automation Resilience and Community Benefit Framework, are superseded by the current release.</p>
+<p><a href="2026.4/{{index}}">Release 2026.4</a>, for data centers in Florida counties, stays on this site, with two corrections. Earlier releases are kept at Zenodo only. Releases 2026.1 and 2026.2 were published as the Automation Resilience and Community Benefit Framework.</p>
 </div>
 {{make:releases}}
 </div>
@@ -84,11 +51,7 @@ ceiling: 3151
 <div class="wrap">
 <div class="sec-head" data-reveal>
 <h2>How to cite</h2>
-<p>Cite the record you used, by its own DOI. Two more DOIs always lead to the newest release; use them to find it, not to cite:</p>
+<p>Cite the record you used, by its own DOI, and name the document and its version. Each edition's page also gives two DOIs that always lead to its newest release.</p>
 </div>
-<dl class="facts">
-<dt>The instruments</dt><dd>{{alldoi:2026.4/instruments}}</dd>
-<dt>The guide, the open legal questions and the methodology</dt><dd>{{alldoi:2026.4/guide}}</dd>
-</dl>
 </div>
 </section>
