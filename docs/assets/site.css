@@ -396,7 +396,7 @@ main .names>li{break-inside:avoid;border-top:2px solid var(--rule);padding:.55re
 .sheet{background:var(--page);color:var(--page-ink);padding:1.9rem 1.75rem 2.75rem;font-size:1.0625rem;line-height:1.55}
 .sheet h3{font-size:1.25rem;line-height:1.2;letter-spacing:0;padding-bottom:.8rem;margin:0 0 1rem;border-bottom:3px solid var(--page-ink);min-height:5.5rem}
 .sheet p{margin:0}
-.sheet mark,.texts mark{background:var(--hl);color:var(--hl-ink);padding:.05em .3em;font-weight:700}
+.sheet mark{background:var(--hl);color:var(--hl-ink);padding:.05em .3em;font-weight:700}
 /* Ruled rows: what is new, what is not done, what comes next */
 .rows{list-style:none;margin:0 0 1.2rem;padding:0}
 .rows>li{border-top:3px solid var(--rule);padding:1.05rem 0;font-size:1.25rem;line-height:1.4}
@@ -485,7 +485,7 @@ main .rels dd{max-width:none}
 .could>li{border-top:2px solid var(--rule);padding:1.05rem 0 1.2rem}
 .could h4{font-size:1.375rem;line-height:1.2;letter-spacing:-.005em}
 .could p{margin:0 0 .5rem}
-.kind-set{margin-top:3.2rem}.texts p{font-size:1.0625rem}.texts .more{margin:0}.kind-set+.read,.places+.read{margin-top:2.4rem}.kind-h{display:flex;align-items:center;gap:.8rem;font-size:1.9rem;margin:0 0 .4rem}.kind-h svg{width:2.4rem;height:2.4rem;flex:none;fill:none;stroke:currentColor;stroke-width:1.6}.kind-set .could{margin-top:1.4rem}.kind-set .full{margin-top:1.6rem}.by-status{grid-column:1/-1}.by-status p{max-width:none;margin:0 0 .6rem}
+.kind-set{margin-top:3.2rem}.kind-set+.read,.places+.read{margin-top:2.4rem}.kind-h{display:flex;align-items:center;gap:.8rem;font-size:1.9rem;margin:0 0 .4rem}.kind-h svg{width:2.4rem;height:2.4rem;flex:none;fill:none;stroke:currentColor;stroke-width:1.6}.kind-set .could{margin-top:1.4rem}.kind-set .full{margin-top:1.6rem}.by-status{grid-column:1/-1}.by-status p{max-width:none;margin:0 0 .6rem}
 main .could .where-to{display:flex;flex-wrap:wrap;gap:.25rem 1.1rem;font-size:1.0625rem;font-weight:700;margin:0;max-width:none}
 .where-to span{display:flex;align-items:center;gap:.5rem}
 .where-to span::before{content:"";width:.95rem;height:.95rem;background:var(--a4)}

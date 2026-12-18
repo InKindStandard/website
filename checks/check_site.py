@@ -154,7 +154,7 @@ EDITIONS = [(f'2026.5/{p_}-{k_}', s_, n_[0] if len(n_) == 1 else ', '.join(n_[:-
 PLACES = [(s_, p_) for s_, p_ in EVERY_PLACE if any(e_ == s_ for _, e_, _ in EDITIONS)]
 KINDS = [x_ for x_ in EVERY_KIND if any(k_.endswith('-' + x_[1]) for k_, _, _ in EDITIONS)]
 # A place's page has one of two lengths: the full cards of a place whose record is the Screen, or this site's own list.
-PLACE_BUDGET = {f'could-receive/{p_}/index.html': (4300, 10500) for _, p_ in PLACES}
+PLACE_BUDGET = {f'could-receive/{p_}/index.html': (2300, 4200) for _, p_ in PLACES}
 for k_, (b_, c_) in PLACE_BUDGET.items(): BUDGET[k_], CEILING[k_] = b_, c_
 EDITION = {k_: (s_, n_) for k_, s_, n_ in EDITIONS}
 HOSTED_ = ['2026.4'] + [k_ for k_, _, _ in EDITIONS]
@@ -286,7 +286,7 @@ VOID = {'meta', 'link', 'img', 'br', 'hr', 'input', 'source', 'path', 'wbr'}
 BLOCKS = {'address', 'article', 'aside', 'blockquote', 'center', 'dd', 'details', 'dialog', 'dir', 'div', 'dl', 'dt', 'fieldset', 'figcaption',
           'figure', 'footer', 'form', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'header', 'hgroup', 'hr', 'li', 'listing', 'main', 'menu', 'nav', 'ol', 'p',
           'plaintext', 'pre', 'search', 'section', 'summary', 'table', 'ul', 'xmp'}
-AVOID = [r'\brights\b(?!-of-way)', r'\buniversal\b', '—', r'\bequity\b', r'\bBig Tech\b', r'\bfair share\b', r'\bNIMBY\b',
+AVOID = [r'\brights\b', r'\buniversal\b', '—', r'\bequity\b', r'\bBig Tech\b', r'\bfair share\b', r'\bNIMBY\b',
          r'\bred tape\b', r'\bvulnerable\b', r'\bmarginalized\b', r'\bfrontline\b', r'\bCP\b']
 problems = []
 def bad(msg):
@@ -788,7 +788,7 @@ sv_ = json_of(ROOT / 'src' / 'screen_saved.json')
 corpus_ += [squash_(x_) for x_ in strings_of_(sv_)] + [squash_(sv_['labels'][k_].format(**sv_['counts'])) for k_ in sv_['labels']] + [squash_(x_) for x_ in strings_of_(screen)]     + [squash_(f'{i_["evLabel"]} {i_["evStatus"]}') for i_ in sv_['items'] + [c_ for g_ in sv_.get('page', {}).get('groups', []) for c_ in g_['items']] if i_['evStatus']]
 for f_ in sorted((ROOT / 'src' / 'releases').rglob('*.json')):
     if not f_.name.endswith('.zenodo.json'): corpus_ += [squash_(x_) for x_ in strings_of_(json_of(f_))]
-for f_ in sorted((ROOT / 'src' / 'places').glob('../items/full/*.json')): corpus_ += [squash_(x_) for x_ in strings_of_(json_of(f_))]   # the openings of each item's model text, held word for word to the documents by tools/items_full.py --check
+for f_ in sorted((ROOT / 'src' / 'places').glob('*/items.json')): corpus_ += [squash_(x_) for x_ in strings_of_(json_of(f_))]   # a place's items, from its register
 for f_ in sorted((PUB / 'files').rglob('*')):
     if f_.is_file() and f_.suffix in ('.md', '.txt'): corpus_.append(md_plain_(f_.read_text(encoding='utf-8')))
 corpus_ += [squash_(x_) for x_ in [WORKS_WHAT, NOT_A, PAYS, AI_FULL, AI_SITE_FULL, REVIEW, REVIEW_RELEASED, COMPLAINTS_GAP, GAPS, 'Known gaps: ' + GAPS, FURTHER] + HOME_GAPS]
