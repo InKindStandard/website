@@ -253,7 +253,7 @@ def editions_records(root, index):
     lic = {r: {zenodo_list(k)['records'][r]['license'] for k, _, _ in EDITIONS} for r in ('instruments', 'guide')}
     assert all(len(v) == 1 for v in lic.values()), 'the editions\' records do not share their licenses'
     a, b = lic['instruments'].pop(), lic['guide'].pop()
-    return ('<div class="scroll"><table class="ledger"><thead><tr><th scope="col">Edition</th><th scope="col">Record 1: the instruments</th><th scope="col">Record 2: the guides, questions and tests</th></tr></thead>'
+    return ('<div class="scroll wide"><table class="ledger"><thead><tr><th scope="col">Edition</th><th scope="col">Record 1: the instruments</th><th scope="col">Record 2: the guides, questions and tests</th></tr></thead>'
             f'<tbody>{"".join(rows)}</tbody></table></div>'
             f'<p class="muted">Record 1 is under {a}, {GLOSS[a]}; Record 2 is under {b}, {GLOSS[b]}. The copies on this site are checked against Zenodo\'s own list, read on {zenodo_read(EDITIONS[0][0])}.</p>')
 
@@ -420,6 +420,16 @@ def home_items_note(root, index):
     return f'<p>This project chose these {NUMWORD[len(items)].lower()}, all of which pass the In-Kind test, as examples, not a ranking.</p>'
 
 
+def state_items(key, settled):
+    """One state's options, from src/state_items.json: those its law allows in at least one place, or those whose every place is still an open question."""
+    s = json.loads((SRC / 'state_items.json').read_text(encoding='utf-8'))['states'][key]; e = html.escape
+    rows = [i for i in s['items'] if bool(i['allowed']) == settled]
+    heads = ['Item'] + (['Allowed through'] if settled else []) + ['Not settled', 'Barred by law as']
+    cells = lambda i: ''.join(f'<td class="theirs">{e(i[k]) or "&#8203;"}</td>' for k in (('allowed',) if settled else ()) + ('open', 'barred'))
+    return (f'<p class="muted">{len(rows)} items</p><div class="scroll wide"><table class="ledger"><thead><tr>' + ''.join(f'<th scope="col">{h}</th>' for h in heads) + '</tr></thead><tbody>'
+            + ''.join(f'<tr><td><span class="what theirs">{e(i["item"])}</span></td>{cells(i)}</tr>' for i in rows) + '</tbody></table></div>')
+
+
 def home_labels(root, index):
     """The Screen's own lines on what passing its test means, with a link to its explanation of the labels (run 19, S1; frame v0.6, section 6.1)."""
     s = saved_screen(); lg = s['legend']; e = html.escape
@@ -529,7 +539,7 @@ def cr_not(root, index):
             f'<p class="theirs"><strong>{e(d["title"])}.</strong> {e(d["text"])}</p><p>No benefits under these model instruments have been delivered anywhere yet.</p></div>')
 
 
-MAKERS = {'ledger-screen': ledger_screen, 'home-release': home_release, 'editions-table': editions_table, 'editions-records': editions_records, 'guides-data-centers': lambda r, i: guide_links(r, i)(''), 'guides-logistics': lambda r, i: guide_links(r, i)('logistics'), 'guides-manufacturing': lambda r, i: guide_links(r, i)('manufacturing'), 'home-homes': home_homes, 'home-diagram': home_diagram,
+MAKERS = {**{f'checked-{k}': (lambda r, i, k=k: json.loads((SRC / 'state_items.json').read_text(encoding='utf-8'))['states'][k]['checked']) for k in ('georgia', 'south-carolina')}, **{f'items-{k}-{w}': (lambda r, i, k=k, w=w: state_items(k, w == 'allowed')) for k in ('georgia', 'south-carolina') for w in ('allowed', 'open')}, 'ledger-screen': ledger_screen, 'home-release': home_release, 'editions-table': editions_table, 'editions-records': editions_records, 'guides-data-centers': lambda r, i: guide_links(r, i)(''), 'guides-logistics': lambda r, i: guide_links(r, i)('logistics'), 'guides-manufacturing': lambda r, i: guide_links(r, i)('manufacturing'), 'home-homes': home_homes, 'home-diagram': home_diagram,
           'home-items': home_items, 'home-numbers': home_numbers, 'guide-steps': guide_steps,
           'releases': releases_table,
           'home-items-heading': home_items_heading, 'home-law-line': home_law_line, 'home-items-note': home_items_note, 'home-labels': home_labels, 'releases-heading': releases_heading,
@@ -806,7 +816,7 @@ def reader_pages(rel, local):
 
 def funding_version(name='funding-statement.html'):
     """The funding statement's version and date, as its own first line gives them (\"Working draft · Version 0.5 · 12 November 2026 · Released\"), so that no date of another project's release is typed on a page."""
-    t = (SRC / 'released' / 'nonprofit' / ('Website_2026-12-17d' if name.startswith('how-') else 'Website_2026-12-17c') / name).read_text(encoding='utf-8')
+    t = (SRC / 'released' / 'nonprofit' / ('Website_2026-12-17f' if name.startswith('how-') else 'Website_2026-12-17c') / name).read_text(encoding='utf-8')
     m = re.search(r'<em>[^<]*· Version (\d+\.\d+) · (\d{1,2} [A-Z][a-z]+ 20\d\d) ·[^<]*</em>', t)
     assert m, "the funding statement's first line is not in the form this build reads"
     return f'Version {m.group(1)}, {m.group(2)}'
@@ -836,7 +846,7 @@ def released(names):
 STAND_IN = '\x00released text\x00'   # stands in for another project's released text while the page's own links are given their addresses
 
 
-LABELED = ('Florida', 'Georgia', 'South Carolina', 'What we offer', 'What we never do', 'Data centers', 'Logistics and manufacturing', 'When', 'Next')
+LABELED = ('Florida', 'Georgia', 'South Carolina', 'What we offer', 'What we never do', 'Data centers', 'Logistics and manufacturing', 'When', 'Next', 'Allowed through', 'Not settled', 'Barred by law as')
 
 
 def column_labels(page):
@@ -850,7 +860,7 @@ def column_labels(page):
             def cell(c):
                 head = next(n, '')
                 label = head.split(':')[0] if re.match(r'Record \d:', head) else head if head in LABELED else ''
-                return c.group(0) if not label or html.unescape(text(c.group(2))).startswith(label) else f'<td{c.group(1)} data-label="{html.escape(label, quote=True)}">{c.group(2)}</td>'
+                return c.group(0) if not label or not html.unescape(text(c.group(2))).strip('\u200b ') or html.unescape(text(c.group(2))).startswith(label) else f'<td{c.group(1)} data-label="{html.escape(label, quote=True)}">{c.group(2)}</td>'
             return re.sub(r'<td([^>]*)>(.*?)</td>', cell, r.group(0), flags=re.S)
         return re.sub(r'<tr[^>]*>.*?</tr>', row, m.group(0), flags=re.S)
     return re.sub(r'<table class="ledger">.*?</table>', table, page, flags=re.S)

@@ -1,6 +1,6 @@
 # How In-Kind Standard Works
 
-*Working draft · Version 0.13 · 17 December 2026 · Released*
+*Working draft · Version 0.14 · 17 December 2026 · Released*
 
 Prepared by In-Kind Standard · Citizen-prepared working draft · Not legal advice
 
@@ -16,7 +16,7 @@ Except where otherwise noted, this page is licensed under CC BY 4.0 (https://cre
 - The model documents' fees and mitigation amounts stay blank until studies for the county or city that uses them supply them, and none of those studies has been done.
 - The project has no organization of its own yet, and no fiscal sponsor (an established nonprofit that would oversee the work and hold its money) or board.
 - Today the founder decides the content, and the checks are run with AI tools the founder directs. The Neutrality Test, the project's six checks that an item takes no side, is new and so far run only within the project, with no outside review; a pass shows that its checks were made, not that the result is fair.
-- Because the founder prepared and approved all the published work, every complaint about it waits, with no date set, for an advisory committee not yet formed; the founder is looking for its members. Reports of factual errors that show the official record or text are checked and, if wrong, corrected now.
+- Because the founder prepared and approved all the published work, every complaint about it waits, with no date set, for an advisory committee not yet formed; the founder is looking for its members. Reports of factual errors that show the official record or text are checked now, and the work is corrected if the report is right.
 - The project's policies are drafts the founder has approved; no organization has adopted them, and no lawyer has reviewed them.
 
 **How to read this.** This page answers five questions adapted from Charting Impact (https://independentsector.org/resource/charting-impact/), a framework from Independent Sector, GuideStar and the BBB Wise Giving Alliance, none of which has reviewed this page:
@@ -57,7 +57,7 @@ Today the project is the work of one person, the founder, who runs it unpaid and
 
 - **What the founder may decide** (Conflict of Interest Policy, section 9.2). Unless a sponsor's named contact decides such questions, the founder may decide what the founder's own tie touches only in writing, with reasons, and only when not in doubt; in doubt, the founder steps aside, and the work waits or an outside person prepares it.
 - **Listed and reviewed** (Conflict of Interest Policy, section 9.3). Each decision under its section 9.2 on the founder's own ties is listed publicly before the work it allows goes out; the committee, or a board if first, reviews each and may reverse it, and work under a reversed decision is redone.
-- **Never decided by the founder** (Conflict of Interest Policy, section 9.4). The committee, or a sponsor or partner nonprofit once there is one, decides whether the founder steps aside from a funder's proposal, and the founder does no work on it meanwhile; only a sponsor or partner approves a budget line paying the founder, a relative or a household member.
+- **Never decided by the founder** (Conflict of Interest Policy, section 9.4). The committee, or a sponsor or partner nonprofit once there is one, decides whether the founder steps aside from a funder's proposal, and the founder does no work on it meanwhile; only a sponsor or partner approves a budget line paying the founder, a relative or a household member; the founder may draft only the founder's own, for a possible sponsor or partner, on the terms set there.
 - **Complaints about the founder** (Complaints Policy, section 5.3). A complaint about the founder's work or conduct, or one in which the founder has a conflict, is logged and decided by the advisory committee, never the founder, and is held until the committee exists.
 
 **What comparable practice adds.** The Bridgespan Group advises boards to review a founder's performance and to discuss the founder's succession regularly, well before any change of leader ("Making Founder Successions Work", Stanford Social Innovation Review, Spring 2018, https://ssir.org/articles/entry/making_founder_successions_work). Neither is in place, since there is no board yet. Both are planned for when there is a board: a yearly review of the founder's work, and a written plan for the founder's succession.
@@ -114,7 +114,7 @@ It also plans one paid course: a live online course of about a day on the model 
 
 We count it a success when a community decides knowing the facts, whichever way it decides (section 1). We do not count adoptions: a county or city that reads the documents and then approves a project or turns it down, with or without the documents, has used them as they are meant to be used. So each measure below is about our own work, and says where anyone can check it:
 
-1. **Corrected.** Complaints about published material are logged within 2 business days (Complaints Policy, section 6.1) and decided within 30 calendar days, or later with notice, with reasons (its section 4). Today every such complaint concerns the founder's own work, so it waits for the advisory committee (its section 5.3). Reports of factual errors that show the official record or text are checked now and, if wrong, corrected as prominently as the original (its sections 2.1 and 4.5). Where to check: the complaints log on the project's website, and the labeled corrections.
+1. **Corrected.** Complaints about published material are logged within 2 business days (Complaints Policy, section 6.1) and decided within 30 calendar days, or later with notice, with reasons (its section 4). Today every such complaint concerns the founder's own work, so it waits for the advisory committee (its section 5.3). Reports of factual errors that show the official record or text are checked now, and the work is corrected, as prominently as the original, if the report is right (its sections 2.1 and 4.5). Where to check: the complaints log on the project's website, and the labeled corrections.
 2. **Free, and kept.** Every document is free (section 2 above), and every earlier version is kept (Records and Privacy Policy, section 2.4). Where to check: the model documents' record pages (sections 2 and 8), which show the current release and its date; earlier versions of the project's other documents are kept in its archive, which is not public.
 3. **Reported each year.** A public report on neutrality, gifts and complaints, with an outside review once there is a board (section 5, step 9; planned). Where to check: the report itself; none has been published yet.
 4. **Recorded, whichever way.** The County Record shows what Florida counties and cities have done about data centers, whatever they decided. Adoption is reported, never a target, since the project never urges any body to adopt or reject anything (Political Neutrality Policy, section 3.6). Where to check: the County Record (section 2).
@@ -130,15 +130,15 @@ As of the date at the top of this page:
 
 - **The model documents** are published, free, in their current release, Release 2026.5 of 17 December 2026. A release is a dated, numbered set of the model documents, kept online. It has two sets for each state, and each set has two records: the documents themselves, and their guides, open legal questions and methodology.
 
-| State | Data centers | Logistics and manufacturing |
+| State | Logistics and manufacturing | Data centers |
 |---|---|---|
-| Florida | Documents: https://doi.org/10.5281/zenodo.24809940. Guides and questions: https://doi.org/10.5281/zenodo.24809979 | Documents: https://doi.org/10.5281/zenodo.24345379. Guides and questions: https://doi.org/10.5281/zenodo.24345427 |
-| Georgia | Documents: https://doi.org/10.5281/zenodo.24810317. Guides and questions: https://doi.org/10.5281/zenodo.24810331 | Documents: https://doi.org/10.5281/zenodo.25330489. Guides and questions: https://doi.org/10.5281/zenodo.25330499 |
-| South Carolina | Documents: https://doi.org/10.5281/zenodo.24810260. Guides and questions: https://doi.org/10.5281/zenodo.24810283 | Documents: https://doi.org/10.5281/zenodo.25330507. Guides and questions: https://doi.org/10.5281/zenodo.25330512 |
+| Florida | Documents: https://doi.org/10.5281/zenodo.24345379. Guides and questions: https://doi.org/10.5281/zenodo.24345427 | Documents: https://doi.org/10.5281/zenodo.24809940. Guides and questions: https://doi.org/10.5281/zenodo.24809979 |
+| Georgia | Documents: https://doi.org/10.5281/zenodo.25330489. Guides and questions: https://doi.org/10.5281/zenodo.25330499 | Documents: https://doi.org/10.5281/zenodo.24810317. Guides and questions: https://doi.org/10.5281/zenodo.24810331 |
+| South Carolina | Documents: https://doi.org/10.5281/zenodo.25330507. Guides and questions: https://doi.org/10.5281/zenodo.25330512 | Documents: https://doi.org/10.5281/zenodo.24810260. Guides and questions: https://doi.org/10.5281/zenodo.24810283 |
 
-- **A guide for beginners,** "The In-Kind Standard: A Beginner's Guide", is written and not yet published. It explains the common core of all the sets and the plans in section 6, and will be brought up to date with this release before it goes out.
+- **A guide for beginners,** "The In-Kind Standard: A Beginner's Guide", is written and not yet published. It explains the common core of all the sets, as of this release, and the plans in section 6.
 - **The County Record and the Screen** are published on the project's web page (section 2).
-- **The policies** that govern the project's own work, among them those named in the note "The full rules", are approved by the founder. Each states its version and its known gaps, and the history of its drafts is kept on record. The founder signed the Advisory Committee Charter on 12 November 2026; the committee is not yet formed.
+- **The policies** that govern the project's own work, among them those named in the note "The full rules", are approved by the founder. Each states its version and its known gaps, and the history of its drafts is kept on record. The founder signed an earlier version of the Advisory Committee Charter on 12 November 2026. The current version awaits the founder's signature, and the committee is not yet formed.
 - **The founder's ties**, and the decisions on them, are shown with the funding statement and sent to anyone who asks (section 3).
 
 What is not done yet is listed under "Known gaps" at the top, and what is planned in sections 3, 6 and 7.
@@ -153,7 +153,9 @@ Questions, corrections and complaints about our work: contact@inkindstandard.org
 
 **The full rules.** This page sets no rules of its own. Where a line sums up a rule, the rule is set in full in one of the project's documents, which governs: the Political Neutrality Policy, the Gift Acceptance Policy, the Complaints Policy, the Compensation Policy, the Conflict of Interest Policy, the Records and Privacy Policy, the Advisory Committee Charter and the funding statement. The Complaints Policy and the Advisory Committee Charter are not on the website yet; a copy of either is sent to anyone who asks. The other lines describe what the project does today or plans.
 
-**Changes in version 0.13.** Version 0.6 was released on 24 November 2026; versions 0.7 to 0.12 were not published. Version 0.13 says what each policy states (section 8) and which two are not on the website yet (The full rules), and brings one glossary entry in line with the Political Neutrality Policy.
+**Changes in version 0.14.** This version corrects version 0.13, of the same day. Section 3 now says that the founder may draft the line for the founder's own pay, for a possible sponsor or partner to approve or not, as the Conflict of Interest Policy allows (its section 9); version 0.13 left that out. Section 8 now says that the charter signed on 12 November 2026 was an earlier version, and that the beginner's guide is up to date with this release. The known gaps and section 7 say more clearly that the work is corrected when a report of an error is right. The table in section 8 lists logistics and manufacturing first. No rule changes.
+
+Carried from version 0.13, which made these changes from version 0.12: version 0.6 was released on 24 November 2026; versions 0.7 to 0.12 were not published. Version 0.13 says what each policy states (section 8) and which two are not on the website yet (The full rules), and brings one glossary entry in line with the Political Neutrality Policy.
 
 Carried from version 0.12, which made these changes from version 0.11: version 0.12 says, in the known gaps and section 3, that Release 2026.5 was published before the founder had finished reading it in full, and that the founder is reading it; the known gaps say who runs the checks; earlier versions said that the founder reviews every item, except work touched by a tie. Section 3 says in its own sentence what happens to an item a tie touches. No rule changes.
 
