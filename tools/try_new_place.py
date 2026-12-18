@@ -5,7 +5,7 @@
     python3 tools/try_new_place.py 4 --keep   (leaves the copy, and prints where, so that its pages can be opened)
 
 What a new place needs, in src/places/<key>/ (the key is its name in lower case, with hyphens):
-  place.json          name; type ("state" or another word); words (what its local governments are called); updated; description; law_line, the sentence on what its law bars;
+  place.json          name; type ("state" or another word); words (what its local governments are called); updated; description; limits, its answer to each question of limit_questions.json;
                       guide_answers, one for each question in src/places/guide_questions.json. "steps": a set's key, where that set has the eight steps
   outline.json        its map: box and paths
   county_status.json  the kind of project it is about, the day read and each county's status; left out until its counties have been checked
@@ -41,10 +41,11 @@ def main():
     for n, name in enumerate(names):
         key = name.lower().replace(' ', '-'); here = to / 'src' / 'places' / key; here.mkdir()
         p = json.loads((to / 'src' / 'places' / 'georgia' / 'place.json').read_text(encoding='utf-8'))
-        p |= {'name': name, 'description': f'A made-up place, to try the site: {name}.', 'law_line': 'This place is made up.', 'guide_answers': ['Made up.'] * 4}
+        p |= {'name': name, 'description': f'A made-up place, to try the site: {name}.', 'limits': [{'answer': 'Made up.', 'why': '', 'questions': []}] * 7, 'guide_answers': ['Made up.'] * 4}
         (here / 'place.json').write_text(json.dumps(p), encoding='utf-8')
         shutil.copy(to / 'src' / 'places' / ('south-carolina', 'georgia', 'florida')[n % 3] / 'outline.json', here)   # a real place's map, under a made-up name
         copy_set(to, 'georgia-data-centers', f'{key}-data-centers')
+        lo = to / 'src' / 'items' / 'law_open.json'; marks = json.loads(lo.read_text(encoding='utf-8')); marks[key] = marks['georgia']; lo.write_text(json.dumps(marks), encoding='utf-8')
     if names:
         k = json.loads((to / 'src' / 'kinds' / 'data-centers.json').read_text(encoding='utf-8'))
         k |= {'name': 'Example plants', 'one': 'an example plant', 'many': 'example plants', 'set': 'example-plants', 'share': {'name': 'A made-up share', 'line': 'A made-up example, to try the site.'}}

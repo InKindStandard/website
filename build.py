@@ -538,6 +538,14 @@ def guide_kinds(root, index):
                      + f'<p class="small">Full guides: {guide_links(root, index, k)}</p>\n</div>' for k in KINDS)
 
 
+def limits(root, index, slug):
+    """What the law does not let a place's local governments do: the same questions for every place (limit_questions.json), each with the place's own answer. tools/law_open.py checks each against its Open Legal Questions."""
+    asks = data_of('places', 'limit_questions.json'); said = PLACE[slug]['limits']; e = html.escape
+    assert len(asks) == len(said), f'src/places/{slug}: {len(said)} limits for {len(asks)} questions'
+    return ('<div class="scroll">\n<table class="ledger">\n<thead><tr><th scope="col">Question</th><th scope="col">Answer</th></tr></thead>\n<tbody>\n'
+            + '\n'.join(f'<tr><td class="what">{e(q, quote=False)}</td><td><b>{e(a["answer"], quote=False)}</b> {e(a["why"], quote=False)}'.rstrip() + '</td></tr>' for q, a in zip(asks, said)) + '\n</tbody>\n</table>\n</div>')
+
+
 def guide_states(root, index):
     """Where the places differ: a column for each, or, past three, a row for each under its question."""
     asks = data_of('places', 'guide_questions.json'); get = lambda slug, i: PLACE[slug]['guide_answers'][i]
@@ -618,7 +626,7 @@ MAKERS = {'star': lambda r, i: star('petals'), 'star8': lambda r, i: star('petal
           'editions-records': editions_records, 'releases': releases_table,
           'releases-heading': releases_heading}
 # What a place's page is made of; each takes the place's key.
-PLACE_MAKERS = {'items-mfg': lambda r, i, k: carried_list('automated-manufacturing', k), 'items-log': lambda r, i, k: carried_list('logistics', k), 'items-dc': lambda r, i, k: carried_list('data-centers', k), 'shape': lambda r, i, k: state_shape(k), 'kinds': lambda r, i, k: kind_cards(r, i, PLACE[k]['name']), 'map': county_map}
+PLACE_MAKERS = {'limits': limits, 'items-mfg': lambda r, i, k: carried_list('automated-manufacturing', k), 'items-log': lambda r, i, k: carried_list('logistics', k), 'items-dc': lambda r, i, k: carried_list('data-centers', k), 'shape': lambda r, i, k: state_shape(k), 'kinds': lambda r, i, k: kind_cards(r, i, PLACE[k]['name']), 'map': county_map}
 
 
 def link_href(target, root, index):
@@ -1061,14 +1069,14 @@ def place_pages():
     for state, slug in STATES:
         meta, body = read_page(SRC / 'place.html')
         p = PLACE[slug]; here = SRC / 'places' / slug
-        has = {'map': (here / 'county_status.json').is_file(), 'law': bool(p.get('law_line'))}
+        has = {'map': (here / 'county_status.json').is_file()}
         for _ in range(2):   # one part can sit inside another
             body = re.sub(r'\{\{has:(\w+)\}\}\n(.*?)\{\{end:\1\}\}\n', lambda m: m.group(2) if has[m.group(1)] else '', body, flags=re.S)
         if '{{set-links}}' in body:
             body = body.replace('{{set-links}}', listed(f'for <a href="../../materials/{CURRENT}/{slug}-{s}/{{{{index}}}}">{listed(lower(k["name"]) for k in ks)}</a>' for s, ks in sorted(SETS.items())
                                                         if f'{CURRENT}/{slug}-{s}' in EDITION))
             body = body.replace('{{see-also}}', see_also(slug))
-        fill = {'name': p['name'], 'key': slug, 'governments': p['words']['governments'], 'law_line': p.get('law_line', ''), 'description': p['description'], 'updated': p['updated']}
+        fill = {'name': p['name'], 'key': slug, 'governments': p['words']['governments'], 'description': p['description'], 'updated': p['updated']}
         for k, v in fill.items():
             body = body.replace('{{p:' + k + '}}', v); meta = {a: x.replace('{{p:' + k + '}}', v) for a, x in meta.items()}
         yield meta, body

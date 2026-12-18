@@ -4,8 +4,8 @@ tab: What communities could receive in {{p:name}}
 path: could-receive/{{p:key}}/
 description: {{p:description}}
 updated: {{p:updated}}
-budget: 2300
-ceiling: 4200
+budget: 2700
+ceiling: 4600
 ---
 <section class="band cream first one-state">
 <div>
@@ -27,9 +27,6 @@ ceiling: 4200
 <p class="read"><b>Law not settled</b> marks an item when {{p:name}}'s law, or federal law, leaves open whether it can be received in full that way. No mark means our reading found no law that rules it out. It does not make the item lawful in every case.</p>
 {{make:places}}
 <p class="read">A county or city does not need any agreement to protect residents. Standards do that. Nothing in a private agreement goes to the county or city itself.</p>
-{{has:law}}
-<p class="read">{{p:law_line}}</p>
-{{end:law}}
 <div class="kind-set">
 {{place:items-mfg:{{p:key}}}}
 </div>
@@ -40,6 +37,13 @@ ceiling: 4200
 {{place:items-log:{{p:key}}}}
 </div>
 <p class="read">The reasons are in {{p:name}}'s Open Legal Questions, {{set-links}}. {{see-also}}</p>
+</section>
+
+<section class="band" id="limits">
+<h2>What the law does not let a county or city do</h2>
+<p class="lead">The same questions for every state. They apply to every kind of project.</p>
+{{place:limits:{{p:key}}}}
+<p class="read">These are the limits residents are most likely to meet, not all of them. The reasons are in {{p:name}}'s Open Legal Questions, except where an answer says they do not cover it. No lawyer has reviewed them.</p>
 </section>
 
 <section class="note3">

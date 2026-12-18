@@ -154,7 +154,7 @@ EDITIONS = [(f'2026.5/{p_}-{k_}', s_, n_[0] if len(n_) == 1 else ', '.join(n_[:-
 PLACES = [(s_, p_) for s_, p_ in EVERY_PLACE if any(e_ == s_ for _, e_, _ in EDITIONS)]
 KINDS = [x_ for x_ in EVERY_KIND if any(k_.endswith('-' + x_[1]) for k_, _, _ in EDITIONS)]
 # A place's page has one of two lengths: the full cards of a place whose record is the Screen, or this site's own list.
-PLACE_BUDGET = {f'could-receive/{p_}/index.html': (2300, 4200) for _, p_ in PLACES}
+PLACE_BUDGET = {f'could-receive/{p_}/index.html': (2700, 4600) for _, p_ in PLACES}
 for k_, (b_, c_) in PLACE_BUDGET.items(): BUDGET[k_], CEILING[k_] = b_, c_
 EDITION = {k_: (s_, n_) for k_, s_, n_ in EDITIONS}
 HOSTED_ = ['2026.4'] + [k_ for k_, _, _ in EDITIONS]
