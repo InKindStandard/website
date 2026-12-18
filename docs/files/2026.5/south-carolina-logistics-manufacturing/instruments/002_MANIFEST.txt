@@ -1,0 +1,132 @@
+<!-- SPDX-License-Identifier: CC0-1.0 -->
+*LICENSE: CC0 1.0 Universal (Public Domain Dedication). No attribution is required in any adopted instrument.*
+
+---
+
+MANIFEST: MODEL INSTRUMENTS FOR LOGISTICS AND AUTOMATED MANUFACTURING DEVELOPMENT IN SOUTH CAROLINA COUNTIES AND CITIES
+Release 2026.5
+
+Generated from the two record folders. The navigation files (000_START_HERE.md,
+CHANGELOG_v2026.5.md, this manifest) and both license files appear in both
+records; everything else appears in one record only. Each instrument in Record 1
+appears once.
+
+Known gaps: no county or city has adopted these instruments, no developer has
+signed them, no licensed attorney has reviewed them, and none of the studies
+they depend on has been done.
+
+Files are UTF-8 with LF line endings. SHA-256 hashes travel with any transmittal.
+
+RECORD 1: INSTRUMENTS · CC0 1.0 · 37 files, including this manifest
+--------------------------------------------------------------------------------
+  000_START_HERE.md
+        1817 words   Orientation
+  CHANGELOG_v2026.5.md
+         670 words   Release notes and current versions
+  City_Procedure_and_Records_Kit_Logistics_Edition_South_Carolina_v0_10.md
+       10532 words   City Procedure and Records Kit, Logistics Edition
+  County_Procedure_and_Records_Kit_Logistics_Edition_South_Carolina_v0_8.md
+       10558 words   County Procedure and Records Kit, Logistics Edition
+  Drafters_Notes_Incentive_Conditions_Agreement_Part_A_South_Carolina_v0_14.md
+        8483 words   Drafter's Notes, Model Incentive Conditions Agreement, Part A
+  Drafters_Notes_Logistics_South_Carolina_v0_34.md
+       33030 words   Drafter's Notes, Logistics
+  Drafters_Notes_Manufacturing_South_Carolina_v0_31.md
+       18690 words   Drafter's Notes, Automated Manufacturing
+  Drafting_Notes_by_Section_South_Carolina_v0_2.md
+        4629 words   Drafting Notes by Section
+  LICENSE_RECORD_1_CC0.txt
+         307 words   CC0 1.0 dedication for Record 1
+  LICENSE_RECORD_2_CCBY.txt
+         298 words   CC BY 4.0 license for Record 2
+  Logistics_Clause_Set_Private_Agreement_South_Carolina_v0_10.md
+        8176 words   Logistics Clause Set, for the private agreement
+  Logistics_Exhibit_B-1_Outline_and_Method_South_Carolina_City_v0_12.md
+        6648 words   Exhibit "B-1" Outline and Method, for logistics facilities, city edition
+  Logistics_Exhibit_B-1_Outline_and_Method_South_Carolina_v0_12.md
+        6603 words   Exhibit "B-1" Outline and Method, for logistics facilities, county edition
+  Logistics_Lease_Exhibit_S_South_Carolina_City_v0_12.md
+        5169 words   Schedule of Supplemental Operating Covenants (Exhibit "S" to the logistics ground lease), city edition
+  Logistics_Lease_Exhibit_S_South_Carolina_v0_12.md
+        5169 words   Schedule of Supplemental Operating Covenants (Exhibit "S" to the logistics ground lease), county edition
+  Manufacturing_Clause_Set_Private_Agreement_South_Carolina_v0_13.md
+       13038 words   Manufacturing Clause Set, for the private agreement
+  Manufacturing_Exhibit_B-1_Outline_and_Method_South_Carolina_City_v0_12.md
+        7882 words   Exhibit "B-1" Outline and Method, for manufacturing plants, city edition
+  Manufacturing_Exhibit_B-1_Outline_and_Method_South_Carolina_v0_12.md
+        7837 words   Exhibit "B-1" Outline and Method, for manufacturing plants, county edition
+  Manufacturing_Lease_Exhibit_S_South_Carolina_City_v0_13.md
+        6393 words   Schedule of Supplemental Operating Covenants for plants (Exhibit "S" to the manufacturing ground lease), city edition
+  Manufacturing_Lease_Exhibit_S_South_Carolina_v0_13.md
+        6393 words   Schedule of Supplemental Operating Covenants for plants (Exhibit "S" to the manufacturing ground lease), county edition
+  Model_Community_Benefits_Agreement_Logistics_Edition_South_Carolina_v0_13.md
+       23256 words   Model Community Benefits Agreement, Logistics Edition
+  Model_Community_Benefits_Agreement_Manufacturing_Edition_South_Carolina_v0_13.md
+       23569 words   Model Community Benefits Agreement, Manufacturing Edition
+  Model_Ground_Lease_Logistics_Edition_South_Carolina_City_v0_18.md
+       17418 words   Model Ground Lease, Logistics Edition, city edition
+  Model_Ground_Lease_Logistics_Edition_South_Carolina_v0_18.md
+       17447 words   Model Ground Lease, Logistics Edition, county edition
+  Model_Ground_Lease_Manufacturing_Edition_South_Carolina_City_v0_17.md
+       17650 words   Model Ground Lease, Manufacturing Edition, city edition
+  Model_Ground_Lease_Manufacturing_Edition_South_Carolina_v0_17.md
+       17676 words   Model Ground Lease, Manufacturing Edition, county edition
+  Model_HCDA_Logistics_Edition_South_Carolina_City_v0_13.md
+       21666 words   Model Host Community Development Agreement, Logistics Edition, with its exhibits and forms, city edition
+  Model_HCDA_Logistics_Edition_South_Carolina_v0_13.md
+       21699 words   Model Host Community Development Agreement, Logistics Edition, with its exhibits and forms, county edition
+  Model_HCDA_Manufacturing_Edition_South_Carolina_City_v0_14.md
+       23252 words   Model Host Community Development Agreement, Manufacturing Edition, with its exhibits and forms, city edition
+  Model_HCDA_Manufacturing_Edition_South_Carolina_v0_14.md
+       23285 words   Model Host Community Development Agreement, Manufacturing Edition, with its exhibits and forms, county edition
+  Model_Incentive_Conditions_Agreement_South_Carolina_City_v0_5.md
+       10163 words   Model Incentive Conditions Agreement, city edition
+  Model_Incentive_Conditions_Agreement_South_Carolina_v0_4.md
+        9734 words   Model Incentive Conditions Agreement, county edition
+  Model_Logistics_Facility_Standards_Ordinance_South_Carolina_City_v0_9.md
+       13631 words   Model Logistics Facility Standards Ordinance, with Exhibit A, Logistics Facility Standards, city edition
+  Model_Logistics_Facility_Standards_Ordinance_South_Carolina_v0_9.md
+       13597 words   Model Logistics Facility Standards Ordinance, with Exhibit A, Logistics Facility Standards, county edition
+  Module_L-1_Logistics_Share_South_Carolina_v0_23.md
+       10319 words   Module L-1, Standing Share of Logistics Capacity
+  README_RECORD_1_INSTRUMENTS.md
+        1738 words   About this record
+  002_MANIFEST.txt
+                   This list
+
+RECORD 2: GUIDES, EXPLAINERS, OPEN LEGAL QUESTIONS AND METHODOLOGY · CC BY 4.0 · 16 files, including this manifest
+--------------------------------------------------------------------------------
+  000_START_HERE.md
+        1817 words   Orientation
+  CHANGELOG_v2026.5.md
+         670 words   Release notes and current versions
+  Consideration_Adequacy_and_Fit_Test_v1_9_South_Carolina_Logistics.md
+        8922 words   Adequacy and fit, for leases and private agreements, logistics
+  Consideration_Adequacy_and_Fit_Test_v1_9_South_Carolina_Manufacturing.md
+        8892 words   Adequacy and fit, for leases and private agreements, manufacturing
+  Explainer_Logistics_Residents_South_Carolina_v0_11.md
+        7353 words   Explainer for Residents, Logistics
+  Explainer_Manufacturing_Residents_South_Carolina_v0_14.md
+        7944 words   Explainer for Residents, Automated Manufacturing
+  In_Kind_Eligibility_and_Characterization_Test_v1_12_South_Carolina_Logistics.md
+       13139 words   Where a proposed item belongs, logistics
+  In_Kind_Eligibility_and_Characterization_Test_v1_12_South_Carolina_Manufacturing.md
+       13399 words   Where a proposed item belongs, manufacturing
+  LICENSE_RECORD_1_CC0.txt
+         307 words   CC0 1.0 dedication for Record 1
+  LICENSE_RECORD_2_CCBY.txt
+         298 words   CC BY 4.0 license for Record 2
+  Open_Legal_Questions_Logistics_South_Carolina_v0_24.md
+       18280 words   Open Legal Questions, Logistics
+  Open_Legal_Questions_Manufacturing_South_Carolina_v0_16.md
+        4656 words   Open Legal Questions, Automated Manufacturing
+  Plain_Language_Guide_Logistics_South_Carolina_v0_18.md
+       10046 words   Plain Language Guide, Logistics
+  Plain_Language_Guide_Manufacturing_South_Carolina_v0_16.md
+        7763 words   Plain Language Guide, Automated Manufacturing
+  README_RECORD_2_METHODOLOGY.md
+         673 words   About this record
+  002_MANIFEST.txt
+                   This list
+
+*Prepared by In-Kind Standard · Citizen-prepared working draft · Not legal advice*

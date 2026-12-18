@@ -1,0 +1,394 @@
+{
+ "release": "2026.5",
+ "edition": "florida-data-centers",
+ "read": "Zenodo records API, 17 December 2026",
+ "records": {
+  "instruments": {
+   "id": 24809940,
+   "doi": "10.5281/zenodo.24809940",
+   "conceptdoi": "10.5281/zenodo.22216018",
+   "license": "CC0 1.0",
+   "title": "Model Instruments for Data Center Development in Florida Counties and Cities (Release 2026.5)",
+   "published": "2026-12-17",
+   "total": 4158654,
+   "files": [
+    {
+     "name": "000_START_HERE.md",
+     "size": 8175,
+     "md5": "c07e7a91f1fe9e9fbb58caf2738b68eb"
+    },
+    {
+     "name": "002_MANIFEST.txt",
+     "size": 10068,
+     "md5": "2b1ad9dc71bbc9c0c2775e02f1b4324a"
+    },
+    {
+     "name": "CBA_Clause_Bank_v1_12_annotated.md",
+     "size": 51126,
+     "md5": "1c109ca78bd2b918c76c82742d1fe4a5"
+    },
+    {
+     "name": "CBA_Clause_Bank_v1_12_clean.md",
+     "size": 45939,
+     "md5": "d96bb4550336cf9519d4955508f2add1"
+    },
+    {
+     "name": "CHANGELOG_v2026.5.md",
+     "size": 34588,
+     "md5": "362a3e321d7dff049402ae53f93d440d"
+    },
+    {
+     "name": "City_Procedure_and_Records_Kit_v1_15_annotated.txt",
+     "size": 67636,
+     "md5": "608eafa63bbc1e6034c432514fe6a3b3"
+    },
+    {
+     "name": "City_Procedure_and_Records_Kit_v1_15_clean.txt",
+     "size": 64686,
+     "md5": "240efdbda3526d28158545c8bcd091c5"
+    },
+    {
+     "name": "County_Procedure_and_Records_Kit_v1_15_annotated.txt",
+     "size": 66826,
+     "md5": "faa6836f86fdbb941d55c5c600bf824c"
+    },
+    {
+     "name": "County_Procedure_and_Records_Kit_v1_15_clean.txt",
+     "size": 64128,
+     "md5": "f262fd16ac7dddf8af906e60f5d0e248"
+    },
+    {
+     "name": "Data_Center_Technical_Manual_City_v1_12_annotated.txt",
+     "size": 36870,
+     "md5": "c2cb22fdc542ee2677ee5e25a9ce5584"
+    },
+    {
+     "name": "Data_Center_Technical_Manual_City_v1_12_clean.txt",
+     "size": 34575,
+     "md5": "7f55ae6475dfd40f0c4e052fc6da4b0b"
+    },
+    {
+     "name": "Data_Center_Technical_Manual_v1_12_annotated.txt",
+     "size": 36663,
+     "md5": "58ae99266720270b678b956e16bf0467"
+    },
+    {
+     "name": "Data_Center_Technical_Manual_v1_12_clean.txt",
+     "size": 34630,
+     "md5": "8f39ab28f0bd6e6ff165366fa6de2253"
+    },
+    {
+     "name": "Drafters_Notes_v1_41.md",
+     "size": 227395,
+     "md5": "5d6e0d4ad5503d39b5900e8f86d0576b"
+    },
+    {
+     "name": "Exhibit_B_Outline_and_Methodology_City_v1_10_annotated.txt",
+     "size": 32697,
+     "md5": "88d7e0777c2aa632e55c51d2f6a668d2"
+    },
+    {
+     "name": "Exhibit_B_Outline_and_Methodology_City_v1_10_clean.txt",
+     "size": 30573,
+     "md5": "0477b239e40ced0117176d3661ae76e8"
+    },
+    {
+     "name": "Exhibit_B_Outline_and_Methodology_v1_10_annotated.txt",
+     "size": 32357,
+     "md5": "3549a08555e04e0624cba9a42211dd9e"
+    },
+    {
+     "name": "Exhibit_B_Outline_and_Methodology_v1_10_clean.txt",
+     "size": 30507,
+     "md5": "44887a2068ce4c468451ccae70ff11e3"
+    },
+    {
+     "name": "LICENSE_RECORD_1_CC0.txt",
+     "size": 2112,
+     "md5": "dda7a95ad46ae3962e8b401d81e5e244"
+    },
+    {
+     "name": "LICENSE_RECORD_2_CCBY.txt",
+     "size": 2065,
+     "md5": "eb90e9073dcaa78ac4afb39834b48b2b"
+    },
+    {
+     "name": "Model_Community_Benefits_Agreement_v0_31_annotated.md",
+     "size": 158770,
+     "md5": "e83a4c8e23298e16a2d3c59a13a4cb11"
+    },
+    {
+     "name": "Model_Community_Benefits_Agreement_v0_31_clean.md",
+     "size": 151758,
+     "md5": "080d510ba6bbfba26b689367bd0e4083"
+    },
+    {
+     "name": "Model_Data_Center_Public_Safety_Impact_Fee_Ordinance_City_v0_11_annotated.md",
+     "size": 37102,
+     "md5": "9285eaaa146465434851b8f3f0fffa34"
+    },
+    {
+     "name": "Model_Data_Center_Public_Safety_Impact_Fee_Ordinance_City_v0_11_clean.md",
+     "size": 31891,
+     "md5": "0394c6a4571619e46abb4f2e0ee06666"
+    },
+    {
+     "name": "Model_Data_Center_Public_Safety_Impact_Fee_Ordinance_v0_11_annotated.md",
+     "size": 35785,
+     "md5": "09e2916b191292d86b5676382ec93176"
+    },
+    {
+     "name": "Model_Data_Center_Public_Safety_Impact_Fee_Ordinance_v0_11_clean.md",
+     "size": 31391,
+     "md5": "c3f62a26f7b987eeeae31147dc5eba9a"
+    },
+    {
+     "name": "Model_Data_Center_Standards_Ordinance_City_v3_16_annotated.txt",
+     "size": 111196,
+     "md5": "becb807e95bc4f4466c4060345a9a87c"
+    },
+    {
+     "name": "Model_Data_Center_Standards_Ordinance_City_v3_16_clean.txt",
+     "size": 103902,
+     "md5": "6acd925e4620e6aa117f866e82ccca04"
+    },
+    {
+     "name": "Model_Data_Center_Standards_Ordinance_v3_16_annotated.txt",
+     "size": 110360,
+     "md5": "37bf65292cdd4f9251c1539390da5b6d"
+    },
+    {
+     "name": "Model_Data_Center_Standards_Ordinance_v3_16_clean.txt",
+     "size": 103988,
+     "md5": "8c3a268c03970dde5606d6da0b06bef6"
+    },
+    {
+     "name": "Model_Ground_Lease_City_v1_22_annotated.txt",
+     "size": 99367,
+     "md5": "c5798fabee9e58e1b6b0f8fa5ca5bc6b"
+    },
+    {
+     "name": "Model_Ground_Lease_City_v1_22_clean.txt",
+     "size": 94288,
+     "md5": "715ce3f2d39797eb957661487e49c590"
+    },
+    {
+     "name": "Model_Ground_Lease_v1_22_annotated.txt",
+     "size": 99251,
+     "md5": "f20ac393bdd3d5b056a24f6d7c541e1e"
+    },
+    {
+     "name": "Model_Ground_Lease_v1_22_clean.txt",
+     "size": 94630,
+     "md5": "07061dc278e3fee827fe38bbfe407095"
+    },
+    {
+     "name": "Model_HCDA_City_v2_26_annotated.txt",
+     "size": 136747,
+     "md5": "781e431ec164360736af5ddb1b266e2c"
+    },
+    {
+     "name": "Model_HCDA_City_v2_26_clean.txt",
+     "size": 127888,
+     "md5": "67ec3904c75cac6101543b08592067fc"
+    },
+    {
+     "name": "Model_HCDA_Exhibits_and_Forms_City_v2_15_annotated.txt",
+     "size": 31425,
+     "md5": "42e181e2b60595dcd831650c914d5bcb"
+    },
+    {
+     "name": "Model_HCDA_Exhibits_and_Forms_City_v2_15_clean.txt",
+     "size": 28760,
+     "md5": "959e4e81002ff2fcd6e3869c7234962c"
+    },
+    {
+     "name": "Model_HCDA_Exhibits_and_Forms_v2_15_annotated.txt",
+     "size": 30818,
+     "md5": "6b784352fb0b216afc078ba1e16c78aa"
+    },
+    {
+     "name": "Model_HCDA_Exhibits_and_Forms_v2_15_clean.txt",
+     "size": 28880,
+     "md5": "89b1fb0896b39662ea1426221b8e4fae"
+    },
+    {
+     "name": "Model_HCDA_v2_26_annotated.txt",
+     "size": 135291,
+     "md5": "e571d4b3e68e4f3b5ff5e567a028c125"
+    },
+    {
+     "name": "Model_HCDA_v2_26_clean.txt",
+     "size": 128174,
+     "md5": "4927b1efba7918cc838e40be27f67816"
+    },
+    {
+     "name": "Module_M1_Review_Procedure_City_v1_3_annotated.txt",
+     "size": 11385,
+     "md5": "d49251e48b39de95291529b91eab1c9a"
+    },
+    {
+     "name": "Module_M1_Review_Procedure_City_v1_3_clean.txt",
+     "size": 8544,
+     "md5": "52fa3395bbfaa8f98ca52cc15f2602c6"
+    },
+    {
+     "name": "Module_M1_Review_Procedure_v1_3_annotated.txt",
+     "size": 11144,
+     "md5": "861b3aa415d5d139b658c12b2d09b04b"
+    },
+    {
+     "name": "Module_M1_Review_Procedure_v1_3_clean.txt",
+     "size": 8561,
+     "md5": "bcfdf2fdd8730fee28af8a99dfe77265"
+    },
+    {
+     "name": "Module_M2_Emergency_Power_for_City_Facilities_v1_7_annotated.txt",
+     "size": 29006,
+     "md5": "cf9b6ec5df95789895b8c60c279bb3a1"
+    },
+    {
+     "name": "Module_M2_Emergency_Power_for_City_Facilities_v1_7_clean.txt",
+     "size": 24624,
+     "md5": "584fe2e2fa0c628e23756b6858b737f4"
+    },
+    {
+     "name": "Module_M2_Emergency_Power_for_County_Facilities_v1_7_annotated.txt",
+     "size": 28518,
+     "md5": "a54a4650b828ff1d551b1cd79cbb935c"
+    },
+    {
+     "name": "Module_M2_Emergency_Power_for_County_Facilities_v1_7_clean.txt",
+     "size": 24710,
+     "md5": "0d35c5e58fc339b1d45a18fc613bda84"
+    },
+    {
+     "name": "Module_M3_Civic_Compute_Allocation_City_v1_17_annotated.md",
+     "size": 218639,
+     "md5": "66469f1b86dccd7fb4dccbb0c1fa3ef2"
+    },
+    {
+     "name": "Module_M3_Civic_Compute_Allocation_City_v1_17_clean.md",
+     "size": 212435,
+     "md5": "d6dd3bd631e2aed1c87985acb28f6e42"
+    },
+    {
+     "name": "Module_M3_Civic_Compute_Allocation_v1_17_annotated.md",
+     "size": 218389,
+     "md5": "e2aec0c8dbd2e4b208cb90e17fc45fe9"
+    },
+    {
+     "name": "Module_M3_Civic_Compute_Allocation_v1_17_clean.md",
+     "size": 212471,
+     "md5": "d5524d8f0f514bb5aa75dbcf8692adc5"
+    },
+    {
+     "name": "Module_M3_Options_City_v1_6_annotated.md",
+     "size": 27670,
+     "md5": "2afa063e136ae30e5106a6e4593250d0"
+    },
+    {
+     "name": "Module_M3_Options_City_v1_6_clean.md",
+     "size": 24558,
+     "md5": "7edac2b069bcb800ab83d286f0b378eb"
+    },
+    {
+     "name": "Module_M3_Options_v1_6_annotated.md",
+     "size": 27506,
+     "md5": "5d89dbd55dbf2a8dfdecb7b9ca00a132"
+    },
+    {
+     "name": "Module_M3_Options_v1_6_clean.md",
+     "size": 24654,
+     "md5": "f4cb90c7ade82161ded4ebafb3824703"
+    },
+    {
+     "name": "README_RECORD_1_INSTRUMENTS.md",
+     "size": 9023,
+     "md5": "60f612b048a26b6018445ed57408d283"
+    },
+    {
+     "name": "Supplemental_Operating_Covenants_Schedule_City_v1_12_annotated.txt",
+     "size": 55115,
+     "md5": "49504997e2592f461021d6b835f1b8f6"
+    },
+    {
+     "name": "Supplemental_Operating_Covenants_Schedule_City_v1_12_clean.txt",
+     "size": 51148,
+     "md5": "df81348914e1c8dba53103dbde69fc4f"
+    },
+    {
+     "name": "Supplemental_Operating_Covenants_Schedule_v1_12_annotated.txt",
+     "size": 54263,
+     "md5": "28d0ef86cd79e6da7c33c0341a63b1b9"
+    },
+    {
+     "name": "Supplemental_Operating_Covenants_Schedule_v1_12_clean.txt",
+     "size": 51013,
+     "md5": "49778e9b0c1f2ecec8880853aff6aee4"
+    }
+   ]
+  },
+  "guide": {
+   "id": 24809979,
+   "doi": "10.5281/zenodo.24809979",
+   "conceptdoi": "10.5281/zenodo.22216262",
+   "license": "CC BY 4.0",
+   "title": "Model Instruments for Data Center Development in Florida Counties and Cities: Guide, Open Legal Questions and Methodology (Release 2026.5)",
+   "published": "2026-12-17",
+   "total": 639436,
+   "files": [
+    {
+     "name": "000_START_HERE.md",
+     "size": 8175,
+     "md5": "c07e7a91f1fe9e9fbb58caf2738b68eb"
+    },
+    {
+     "name": "002_MANIFEST.txt",
+     "size": 10068,
+     "md5": "2b1ad9dc71bbc9c0c2775e02f1b4324a"
+    },
+    {
+     "name": "CHANGELOG_v2026.5.md",
+     "size": 34588,
+     "md5": "362a3e321d7dff049402ae53f93d440d"
+    },
+    {
+     "name": "Consideration_Adequacy_and_Fit_Test_v1_9_Florida.md",
+     "size": 51304,
+     "md5": "261110ef600da9eb8de135363159ce89"
+    },
+    {
+     "name": "In_Kind_Eligibility_and_Characterization_Test_v1_12_Florida.md",
+     "size": 73395,
+     "md5": "2e9c3338838f4fcc183ceb706cf4bdbd"
+    },
+    {
+     "name": "LICENSE_RECORD_1_CC0.txt",
+     "size": 2112,
+     "md5": "dda7a95ad46ae3962e8b401d81e5e244"
+    },
+    {
+     "name": "LICENSE_RECORD_2_CCBY.txt",
+     "size": 2065,
+     "md5": "eb90e9073dcaa78ac4afb39834b48b2b"
+    },
+    {
+     "name": "Open_Legal_Questions_Release_2026_5.md",
+     "size": 414489,
+     "md5": "4cec6a4890dbfe9e742276b705ea09c6"
+    },
+    {
+     "name": "Plain_Language_Guide_Release_2026_5.md",
+     "size": 39671,
+     "md5": "7abb1c3235f76e15c59df5925c786bb1"
+    },
+    {
+     "name": "README_RECORD_2_METHODOLOGY.md",
+     "size": 3569,
+     "md5": "3e52ba83bd7b2e669817dd8b82636887"
+    }
+   ]
+  }
+ }
+}

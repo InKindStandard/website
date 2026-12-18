@@ -1,0 +1,254 @@
+{
+ "release": "2026.5",
+ "edition": "georgia-data-centers",
+ "read": "Zenodo records API, 17 December 2026",
+ "records": {
+  "instruments": {
+   "id": 24810317,
+   "doi": "10.5281/zenodo.24810317",
+   "conceptdoi": "10.5281/zenodo.24810316",
+   "license": "CC0 1.0",
+   "title": "Model Instruments for Data Center Development in Georgia Counties and Cities (Release 2026.5)",
+   "published": "2026-12-17",
+   "total": 2096306,
+   "files": [
+    {
+     "name": "000_START_HERE.md",
+     "size": 7489,
+     "md5": "bcaa6eecb5547985f2e15209214f8092"
+    },
+    {
+     "name": "002_MANIFEST.txt",
+     "size": 6049,
+     "md5": "a59c7136c33048df3f958b2dc6fafb86"
+    },
+    {
+     "name": "CBA_Clause_Bank_Georgia_v0_4.md",
+     "size": 46528,
+     "md5": "b2eebe5b9628b470714438eb4c1ba03d"
+    },
+    {
+     "name": "CHANGELOG_v2026.5.md",
+     "size": 3237,
+     "md5": "d9919a45d52a5451aeb839bddbca9744"
+    },
+    {
+     "name": "City_Procedure_and_Records_Kit_Georgia_v0_5.txt",
+     "size": 65048,
+     "md5": "35d9114c9e0391c03db81d1bb3e3f9a7"
+    },
+    {
+     "name": "County_Procedure_and_Records_Kit_Georgia_v0_5.txt",
+     "size": 65359,
+     "md5": "0ec0f35ce0db83c8f705637e04fa422f"
+    },
+    {
+     "name": "Data_Center_Technical_Manual_Georgia_City_v0_5.txt",
+     "size": 35186,
+     "md5": "34548443770901bcc4682d87f0ccd584"
+    },
+    {
+     "name": "Data_Center_Technical_Manual_Georgia_v0_5.txt",
+     "size": 35239,
+     "md5": "7eedbf16790e1ab8a12402550560763b"
+    },
+    {
+     "name": "Drafters_Notes_Georgia_v0_15.md",
+     "size": 114762,
+     "md5": "2f130c0874f0783f159c9e26d695078c"
+    },
+    {
+     "name": "Exhibit_B_Outline_and_Methodology_Georgia_City_v0_2.txt",
+     "size": 36443,
+     "md5": "2fb7aa7a884b9beb96f59a97412601d9"
+    },
+    {
+     "name": "Exhibit_B_Outline_and_Methodology_Georgia_v0_2.txt",
+     "size": 36401,
+     "md5": "4b8a4016aa1b4015b77fd7e2ec1d280e"
+    },
+    {
+     "name": "LICENSE_RECORD_1_CC0.txt",
+     "size": 2011,
+     "md5": "77d2aaa27401f5d3579a150ce0c6add9"
+    },
+    {
+     "name": "LICENSE_RECORD_2_CCBY.txt",
+     "size": 1960,
+     "md5": "75ca81c6647201b4eaca84bed833bed3"
+    },
+    {
+     "name": "Model_Community_Benefits_Agreement_Georgia_v0_13.md",
+     "size": 152952,
+     "md5": "ccfa5c90359b91e1201a5bc1217d9a87"
+    },
+    {
+     "name": "Model_Data_Center_Public_Safety_Impact_Fee_Ordinance_Georgia_City_v0_3.md",
+     "size": 41446,
+     "md5": "0c7c874b35ea1de7b17e0b35b639c2d1"
+    },
+    {
+     "name": "Model_Data_Center_Public_Safety_Impact_Fee_Ordinance_Georgia_v0_3.md",
+     "size": 40944,
+     "md5": "b315ac5d9915fb493a970f15b76d3aa3"
+    },
+    {
+     "name": "Model_Data_Center_Standards_Ordinance_Georgia_City_v0_5.txt",
+     "size": 104711,
+     "md5": "6d80b876c4a6dc005570b1d0888ecba7"
+    },
+    {
+     "name": "Model_Data_Center_Standards_Ordinance_Georgia_v0_5.txt",
+     "size": 105001,
+     "md5": "a396900674cde90549cee6b330cf43c9"
+    },
+    {
+     "name": "Model_Ground_Lease_Georgia_City_v0_5.txt",
+     "size": 97182,
+     "md5": "bc93a4a5a96f7c360b6bd5b5a176c90d"
+    },
+    {
+     "name": "Model_Ground_Lease_Georgia_v0_5.txt",
+     "size": 97151,
+     "md5": "bf4c9ebbd6b63d9a924e63067303aba3"
+    },
+    {
+     "name": "Model_HCDA_Exhibits_and_Forms_Georgia_City_v0_6.txt",
+     "size": 30335,
+     "md5": "73ed13ba418af2c0489593a1d103e8f1"
+    },
+    {
+     "name": "Model_HCDA_Exhibits_and_Forms_Georgia_v0_6.txt",
+     "size": 30515,
+     "md5": "756688931405eed66953f4a86a409e39"
+    },
+    {
+     "name": "Model_HCDA_Georgia_City_v0_8.txt",
+     "size": 131235,
+     "md5": "852be59a91a358288b34afb07cfbb6fa"
+    },
+    {
+     "name": "Model_HCDA_Georgia_v0_8.txt",
+     "size": 131556,
+     "md5": "a27be822e91980531ef2ebb9cfbc1ef8"
+    },
+    {
+     "name": "Module_M1_Review_Procedure_Georgia_City_v0_6.txt",
+     "size": 10811,
+     "md5": "e65f95a2ca94ccd9c0edc7da1d0c7cab"
+    },
+    {
+     "name": "Module_M1_Review_Procedure_Georgia_v0_6.txt",
+     "size": 10824,
+     "md5": "3d4822d707826e6e7bdd2d7ae8800def"
+    },
+    {
+     "name": "Module_M2_Emergency_Power_for_City_Facilities_Georgia_v0_5.txt",
+     "size": 29103,
+     "md5": "213a43420e8fa2958d4d9d8824d0bc6e"
+    },
+    {
+     "name": "Module_M2_Emergency_Power_for_County_Facilities_Georgia_v0_5.txt",
+     "size": 29312,
+     "md5": "7c36b842896aca015c93c6d43210ce2d"
+    },
+    {
+     "name": "Module_M3_Civic_Compute_Allocation_Georgia_City_v0_8.md",
+     "size": 217182,
+     "md5": "a7ab714e43054e6c99fe877ac00bd3b8"
+    },
+    {
+     "name": "Module_M3_Civic_Compute_Allocation_Georgia_v0_8.md",
+     "size": 217334,
+     "md5": "e9d94192f30078233f3d461de5377c26"
+    },
+    {
+     "name": "Module_M3_Options_Georgia_City_v0_2.md",
+     "size": 24666,
+     "md5": "e8d20207b89ccfa3c06733afbcbaae93"
+    },
+    {
+     "name": "Module_M3_Options_Georgia_v0_2.md",
+     "size": 24739,
+     "md5": "18089c8c7783b9ef5be4ea9ceed45fc1"
+    },
+    {
+     "name": "README_RECORD_1_INSTRUMENTS.md",
+     "size": 8734,
+     "md5": "c5b744f35cd04b5bcaaffed62672628e"
+    },
+    {
+     "name": "Supplemental_Operating_Covenants_Schedule_Georgia_City_v0_6.txt",
+     "size": 52495,
+     "md5": "f0f84dfc95120c442e188c69c86a6265"
+    },
+    {
+     "name": "Supplemental_Operating_Covenants_Schedule_Georgia_v0_6.txt",
+     "size": 52366,
+     "md5": "b28e837b2a0c5bdaf6b84e0d780e9ad0"
+    }
+   ]
+  },
+  "guide": {
+   "id": 24810331,
+   "doi": "10.5281/zenodo.24810331",
+   "conceptdoi": "10.5281/zenodo.24810330",
+   "license": "CC BY 4.0",
+   "title": "Model Instruments for Data Center Development in Georgia Counties and Cities: Guide, Open Legal Questions and Methodology (Release 2026.5)",
+   "published": "2026-12-17",
+   "total": 780915,
+   "files": [
+    {
+     "name": "000_START_HERE.md",
+     "size": 7489,
+     "md5": "bcaa6eecb5547985f2e15209214f8092"
+    },
+    {
+     "name": "002_MANIFEST.txt",
+     "size": 6049,
+     "md5": "a59c7136c33048df3f958b2dc6fafb86"
+    },
+    {
+     "name": "CHANGELOG_v2026.5.md",
+     "size": 3237,
+     "md5": "d9919a45d52a5451aeb839bddbca9744"
+    },
+    {
+     "name": "Consideration_Adequacy_and_Fit_Test_v1_9_Georgia.md",
+     "size": 53060,
+     "md5": "c9ccab6311baf8ffa80502a2b5f73e4d"
+    },
+    {
+     "name": "In_Kind_Eligibility_and_Characterization_Test_v1_12_Georgia.md",
+     "size": 70720,
+     "md5": "c0f2ef89b4ba11dbba6ba1f6944c2ae5"
+    },
+    {
+     "name": "LICENSE_RECORD_1_CC0.txt",
+     "size": 2011,
+     "md5": "77d2aaa27401f5d3579a150ce0c6add9"
+    },
+    {
+     "name": "LICENSE_RECORD_2_CCBY.txt",
+     "size": 1960,
+     "md5": "75ca81c6647201b4eaca84bed833bed3"
+    },
+    {
+     "name": "Open_Legal_Questions_Georgia_Release_2026_5.md",
+     "size": 581739,
+     "md5": "5c829c61a4fe8f3a000ccc92868ad4a6"
+    },
+    {
+     "name": "Plain_Language_Guide_Georgia_v0_10.md",
+     "size": 51770,
+     "md5": "3c1cc7315b905d64bb2ffd209a2df9b7"
+    },
+    {
+     "name": "README_RECORD_2_GUIDE_AND_QUESTIONS.md",
+     "size": 2880,
+     "md5": "3fb30df05985a5a0635f716b219b1fb3"
+    }
+   ]
+  }
+ }
+}

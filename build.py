@@ -28,7 +28,31 @@ ROOT = pathlib.Path(__file__).resolve().parent
 SRC, PUB = ROOT / 'src', ROOT / 'docs'
 PUB_FILES = PUB / 'files'   # the hosted release files, which the reader pages show
 SITE = 'https://inkindstandard.org/'
-CURRENT = '2026.4'   # the release the pages show as current; a new release changes this line and the words that name it (RUNBOOK.md)
+CURRENT = '2026.5'   # the release the pages show as current; a new release changes this line and the words that name it (RUNBOOK.md)
+# Since Release 2026.5 a release has editions, one for each state and kind of project it was deposited by, each in two records of its own. An edition is named everywhere by its
+# release and its own key, "2026.5/florida-data-centers": its files are in docs/files/2026.5/florida-data-centers/, its data in src/releases/2026.5/. Release 2026.4 has none and keeps its
+# name and every address. The order is the frame's (17 December 2026, section 3): states, then kinds of project, each in alphabetical order, so that no state or kind is put first.
+EDITIONED = ['2026.5']   # every release with editions that this site hosts; a new one is added here and stays here, so that the older ones keep their pages when CURRENT moves on
+ALL_EDITIONS = [(f'{r}/{s.lower().replace(" ", "-")}-{k}', s, name) for r in EDITIONED for s in ('Florida', 'Georgia', 'South Carolina')
+            for k, name in (('logistics-manufacturing', 'automated manufacturing and logistics'), ('data-centers', 'data centers'))]
+EDITIONS = [x for x in ALL_EDITIONS if x[0].startswith(CURRENT + '/')]   # the current release's
+EDITION = {key: (state, kinds) for key, state, kinds in ALL_EDITIONS}
+HOSTED = ['2026.4'] + [key for key, _, _ in ALL_EDITIONS]   # every release or edition whose files this site hosts, each with a page and reading pages
+REL = r'\d{4}\.\d+(?:/[a-z-]+)?'   # how a release, or an edition of one, is named in a placeholder or an address
+
+
+def release_name(rel):
+    """A release or an edition in words: "Release 2026.4"; "Release 2026.5, Florida: data centers"."""
+    return f'Release {rel}' if rel not in EDITION else f'Release {rel.split("/")[0]}, {EDITION[rel][0]}: {EDITION[rel][1]}'
+
+
+NOTICES = json.loads((SRC / 'notices.json').read_text(encoding='utf-8'))
+REVIEW = NOTICES['review']   # who reviews the work, in one place (decision sheet step 141 of the nonprofit project, 17 December 2026)
+
+
+def day_words(iso):
+    y, m, d = iso.split('-')
+    return f'{int(d)} {MONTHS[int(m) - 1]} {y}'
 
 
 def zenodo_list(name):
@@ -55,7 +79,7 @@ BYLINE = 'Prepared by In-Kind Standard · Citizen-prepared working draft · Not 
 STATUS = 'Citizen-prepared working draft · Not legal advice'
 FORMATS = {'.txt': 'plain text', '.md': 'Markdown text'}
 # The known gaps, in the same words wherever they appear. A page places this notice with {{gaps}}.
-GAPS = 'no county has adopted the model documents, no lawyer has reviewed them, and there is no organization yet.'
+GAPS = 'no county or city has adopted the model documents, no lawyer has reviewed them, and there is no organization yet.'
 GAPS_NOTICE = f'<p class="notice fixed"><strong>Known gaps:</strong> {GAPS}</p>'
 
 
@@ -157,56 +181,81 @@ def versioned(data):
     return [d for d in data['instruments'] + data['guide'] if d['version']]
 
 
-def guide_file(data):
-    return next(b['file'] for b in data['begin'] if b['name'] == 'Plain Language Guide')
+def guide_name(rel, kind=''):
+    """The file of an edition's Plain Language Guide; where the edition has one for each kind of project, the kind's."""
+    want = 'Plain Language Guide' + {'': '', 'logistics': ', Logistics', 'manufacturing': ', Automated Manufacturing'}[kind]
+    return next(d['files'][0]['file'] for d in release_json(rel)['guide'] if d['name'] == want)
 
 
-def guide_link(root, data):
-    return f'{root}files/{data["release"]}/guide/{guide_file(data)}'
+def guide_links(root, index):
+    """The three states' full guides for one kind of project."""
+    def make(kind):
+        ed = 'data-centers' if not kind else 'logistics-manufacturing'
+        return ' · '.join(f'<a href="{root}files/{k}/guide/{guide_name(k, kind)}">{s}<span class="vh">: {dict(manufacturing="automated manufacturing", logistics="logistics").get(kind, "data centers")}</span></a>' for k, s, _ in EDITIONS if k.endswith(ed))
+    return make
+
+
+def versions_in(rel):
+    """How many documents an edition holds that show a version; a county text and its city edition count once."""
+    return len(versioned(release_json(rel)))
+
+
+def edition_link(root, index, key, text, anchor='', more=''):
+    """`more` is for anyone who hears or lists the links without the state's name beside them."""
+    return f'<a href="{root}materials/{key}/{index}{anchor}">{html.escape(text)}' + (f'<span class="vh">{html.escape(more)}</span>' if more else '') + '</a>'
 
 
 def home_release(root, index):
-    """The release card in the opening, from the release's own data (src/releases/)."""
-    data = release_json(CURRENT); e = html.escape
+    """The release card in the opening: the six editions by state, from the saved data."""
+    e = html.escape
     early = sorted(earlier_json(), key=lambda r: r['published'])
-    recs = {r['key']: r for r in data['records']}
-    count = {'instruments': len([d for d in data['instruments'] if d['version']]), 'guide': len([d for d in data['guide'] if d['version']])}
-
-    def rec(k):
-        r = recs[k]
-        return f'<span class="theirs">{e(r["contents"])}</span> ({count[k]} documents). {doi_link(r["doi"])}, {e(r["license"])}, {GLOSS[r["license"]]}'
+    rows = []
+    for state in dict.fromkeys(s for _, s, _ in EDITIONS):
+        links = ' · '.join(edition_link(root, index, k, name[0].upper() + name[1:], more=f', {state}') for k, s, name in EDITIONS if s == state)
+        rows.append(f'<dt>{state}</dt><dd>{links}</dd>')
     earlier = ', '.join(f'{e(r["release"])} ({day_short(r["published"])})' for r in early)
-    note = file_note(CURRENT, 'guide', guide_file(data))
     return ('<article class="release rise" aria-labelledby="rel-title">\n'
-            f'<div class="release-top"><span class="pill p-pub">Published</span><span class="mono muted">Release {CURRENT}</span></div>\n'
+            f'<div class="release-top"><span class="pill p-pub">Published</span><span class="mono muted">Release {CURRENT} · {current_day()}</span></div>\n'
             '<div class="release-body">\n'
-            f'<h2 id="rel-title" class="h3 theirs">{e(data["title"])}</h2>\n<dl class="facts">\n'
-            f'<dt>Published</dt><dd>{published(CURRENT)}</dd>\n<dt>Record 1</dt><dd>{rec("instruments")}</dd>\n<dt>Record 2</dt><dd>{rec("guide")}</dd>\n'
-            f'<dt>Earlier</dt><dd>{earlier}</dd>\n</dl>\n'
-            '<p class="small muted">Not legal advice. <span class="theirs">No county has adopted the model documents, and no lawyer has reviewed them.</span></p>\n'
-            f'<div class="actions"><a class="btn" href="{root}materials/{CURRENT}/{index}">Open Release {CURRENT}</a>'
-            f'<a class="btn btn-2" href="{guide_link(root, data)}"><span>Plain Language Guide <span class="nb">{e(note)}</span></span></a></div>\n</div>\n</article>')
+            '<h2 id="rel-title" class="h3">Six sets of model documents, for counties and cities</h2>\n<dl class="facts">\n'
+            + '\n'.join(rows) + f'\n<dt>Earlier</dt><dd>{earlier}</dd>\n</dl>\n'
+            '<p class="small muted">Not legal advice. <span class="theirs">No county or city has adopted the model documents, and no lawyer has reviewed them.</span></p>\n'
+            f'<div class="actions"><a class="btn" href="{root}materials/{index}">Open Release {CURRENT}</a>'
+            f'<a class="btn btn-2" href="{root}guide/{index}">Plain Language Guide</a></div>\n</div>\n</article>')
 
 
-def materials_release(root, index):
-    """The release card on the Model documents page: two columns, the release's own words and data."""
-    data = release_json(CURRENT); e = html.escape
-    recs = {r['key']: r for r in data['records']}
-    count = {'instruments': len([d for d in data['instruments'] if d['version']]), 'guide': len([d for d in data['guide'] if d['version']])}
-    note = file_note(CURRENT, 'guide', guide_file(data))
+def current_day():
+    """The day the current release was published: the same for its six editions."""
+    days = {published(k) for k, _, _ in EDITIONS}
+    assert len(days) == 1, f'Release {CURRENT}: its editions have different dates'
+    return days.pop()
 
-    def rec(k):
-        r = recs[k]
-        return f'<span class="theirs">{e(r["contents"])}</span> ({count[k]} documents). {doi_link(r["doi"])}, {e(r["license"])}, {GLOSS[r["license"]]}'
-    return ('<article class="release" aria-labelledby="rel-title">\n'
-            f'<div class="release-top"><span class="pill p-pub">Published</span><span class="mono muted">Release {CURRENT} · {published(CURRENT)}</span></div>\n'
-            '<div class="release-body two">\n<div>\n<p class="eyebrow">Data centers · Florida</p>\n'
-            f'<h2 id="rel-title" class="h3 theirs">{e(data["title"])}</h2>\n'
-            f'<p class="muted">Every file is kept at Zenodo, a public archive, as two records, each with its own license and permanent address (DOI). The copies on this site are checked against Zenodo\'s own list, read on {zenodo_read(CURRENT)}.</p>\n'
-            f'<div class="actions"><a class="btn" href="{root}materials/{CURRENT}/{index}">Open Release {CURRENT}</a>'
-            f'<a class="btn btn-2" href="{guide_link(root, data)}"><span>Plain Language Guide <span class="nb">{e(note)}</span></span></a></div>\n</div>\n'
-            f'<dl class="facts">\n<dt>Record 1</dt><dd>{rec("instruments")}</dd>\n<dt>Record 2</dt><dd>{rec("guide")}</dd>\n'
-            f'<dt>Known gaps</dt><dd class="theirs">{e(data["gaps"].removeprefix("Known gaps: ")[0].upper() + data["gaps"].removeprefix("Known gaps: ")[1:])}</dd>\n</dl>\n</div>\n</article>')
+
+def editions_table(root, index):
+    """Three states by three kinds of project, each cell a link. Logistics and automated manufacturing share an edition, so two cells of a row lead to one page, each at its own heading."""
+    rows = []
+    for state in dict.fromkeys(s for _, s, _ in EDITIONS):
+        lm, dc = (next(k for k, s, n in EDITIONS if s == state and n.startswith(x)) for x in ('automated', 'data'))
+        rows.append(f'<tr><td><span class="what">{state}</span></td>'
+                    f'<td>{edition_link(root, index, lm, f"Automated manufacturing, {state}", "#manufacturing")}<span class="note">Agreements and leases; no standards ordinance</span></td>'
+                    f'<td>{edition_link(root, index, dc, f"Data centers, {state}")}</td><td>{edition_link(root, index, lm, f"Logistics, {state}", "#logistics")}</td></tr>')
+    return ('<div class="scroll"><table class="ledger"><thead><tr><th scope="col">State</th><th scope="col">Automated manufacturing</th><th scope="col">Data centers</th><th scope="col">Logistics</th></tr></thead>'
+            f'<tbody>{"".join(rows)}</tbody></table></div>')
+
+
+def editions_records(root, index):
+    """The two records of each edition at Zenodo, each by its own DOI, with its license, from the saved lists."""
+    rows = []
+    for k, state, name in EDITIONS:
+        z = zenodo_list(k)['records']
+        rows.append(f'<tr><td>{edition_link(root, index, k, f"{state}: {name}")} <span class="note">{versions_in(k)} documents</span></td>'
+                    f'<td class="mono">{doi_link(z["instruments"]["doi"])}</td><td class="mono">{doi_link(z["guide"]["doi"])}</td></tr>')
+    lic = {r: {zenodo_list(k)['records'][r]['license'] for k, _, _ in EDITIONS} for r in ('instruments', 'guide')}
+    assert all(len(v) == 1 for v in lic.values()), 'the editions\' records do not share their licenses'
+    a, b = lic['instruments'].pop(), lic['guide'].pop()
+    return ('<div class="scroll"><table class="ledger"><thead><tr><th scope="col">Edition</th><th scope="col">Record 1: the instruments</th><th scope="col">Record 2: the guides, questions and tests</th></tr></thead>'
+            f'<tbody>{"".join(rows)}</tbody></table></div>'
+            f'<p class="muted">Record 1 is under {a}, {GLOSS[a]}; Record 2 is under {b}, {GLOSS[b]}. The copies on this site are checked against Zenodo\'s own list, read on {zenodo_read(EDITIONS[0][0])}.</p>')
 
 
 def home_homes(root, index):
@@ -267,9 +316,8 @@ def home_items(root, index):
 
 def home_numbers(root, index):
     s = saved_screen(); e = html.escape
-    data = release_json(CURRENT)
     early = earlier_json()
-    days = sorted([r['published'] for r in early] + [published_iso(CURRENT)])
+    days = sorted([r['published'] for r in early] + [published_iso(EDITIONS[0][0])])
     ver = re.search(r'Version (\d+ \w+ \d{4})', s['version_line']).group(1)
     stat = re.search(r'County status as of (\d+ \w+ \d{4})', s['version_line']).group(1)
     c = s['counts']; page = e(s['source']['page'])
@@ -278,8 +326,8 @@ def home_numbers(root, index):
         return (f'<div class="num"><span class="fig" data-count="{n}"><span class="fig-n" aria-hidden="true">{n}</span><span class="vh">{n}</span></span>'
                 f'<p><a href="{href}">{label}</a></p><small>{small}</small></div>')
     return '<div class="nums-grid">\n' + '\n'.join([
-        fig(len(early) + 1, 'releases published', f'{day_short(days[0])} to {published(CURRENT)}', f'{root}materials/{index}#releases'),
-        fig(len(versioned(data)), f'documents in Release {CURRENT}, each with its version', f'{published(CURRENT)}', f'{root}materials/{index}#all'),
+        fig(len(early) + 1, 'releases published', f'{day_short(days[0])} to {current_day()}', f'{root}materials/{index}#releases'),
+        fig(sum(versions_in(k) for k, _, _ in EDITIONS), f'documents in Release {CURRENT}, in six editions', current_day(), f'{root}materials/{index}#editions'),
         fig(c['items'], 'items on the public record', f'Version {ver}', page),
         fig(c['actions'], f'<span class="theirs">{e(s["labels"]["actions"].format(**c))}</span>', f'County status as of {stat}', page),
         f'<div class="num"><span class="fig"><span class="fig-n">{c["provisions_delivered"]}</span></span><p><a href="{page}"><span class="theirs">{e(s["labels"]["delivered"])}</span></a></p>'
@@ -324,8 +372,8 @@ def md_blocks(lines):
 def guide_steps(root, index):
     """The eight steps of the Plain Language Guide's section 2, in the Guide's own words (frame v0.6, section 6.2): step 1 open,
     each other step behind the browser's own disclosure control, so that it works without scripts."""
-    data = release_json(CURRENT)
-    g = (PUB / 'files' / CURRENT / 'guide' / guide_file(data)).read_text(encoding='utf-8')
+    rel = f'{CURRENT}/florida-data-centers'
+    g = (PUB / 'files' / rel / 'guide' / guide_name(rel)).read_text(encoding='utf-8')
     sec = g[g.index('## 2. The instruments, in the order a county would use them'):g.index('### The two methodology tests')]
     parts = re.split(r'(?m)^### ', sec)[1:]
     steps = [p for p in parts if p.startswith('Step ')]
@@ -345,28 +393,10 @@ def guide_steps(root, index):
     out.append('</ol>')
     thead, _, tbody = track[0].partition('\n')
     first = [l for l in tbody.split('\n') if l.strip()][0]
-    note = file_note(CURRENT, 'guide', guide_file(data))
+    note = file_note(rel, 'guide', guide_name(rel))
     out.append(f'<div class="card community"><h3 class="theirs">{html.escape(thead.strip())}</h3><p class="muted"><span class="theirs">{html.escape(first)}</span> '
-               f'<a href="{guide_link(root, data)}">Read it in the Plain Language Guide</a> <span class="nb">{html.escape(note)}</span></p></div>')
+               f'<a href="{root}files/{rel}/guide/{guide_name(rel)}">Read it in the Plain Language Guide</a> <span class="nb">{html.escape(note)}</span></p></div>')
     return '\n'.join(out)
-
-
-def begin_list(root, index):
-    data = release_json(CURRENT); e = html.escape
-    return '<ol class="steps">' + ''.join(
-        f'<li><div><strong class="theirs"><a href="{root}files/{CURRENT}/{b["record"]}/{e(b["file"])}">{e(b["name"])}</a>:</strong> <span class="theirs">{e(b["quote"])}</span></div></li>'
-        for b in data['begin']) + '</ol>'
-
-
-def docs_list(key):
-    """A record's heading, as the release names it, and its documents that show a version, each with that version."""
-    def make(root, index):
-        data = release_json(CURRENT); e = html.escape
-        label = next(r['label'] for r in data['records'] if r['key'] == key)
-        items = [d for d in data[key] if d['version']]
-        return (f'<h3 class="theirs">{e(label)}</h3><ul class="docs theirs">'
-                + ''.join(f'<li><span>{e(d["name"])}</span><span class="v">{e(d["version"].removeprefix("Release "))}</span></li>' for d in items) + '</ul>')
-    return make
 
 
 NUMWORD = {1: 'One', 2: 'Two', 3: 'Three', 4: 'Four', 5: 'Five', 6: 'Six', 7: 'Seven', 8: 'Eight', 9: 'Nine'}
@@ -404,35 +434,23 @@ def home_law_line(root, index):
 
 
 def releases_heading(root, index):
-    days = sorted([r['published'] for r in earlier_json()] + [published_iso(CURRENT)])
+    days = sorted([r['published'] for r in earlier_json()] + [published_iso(EDITIONS[0][0])])
     return f'<h2>{NUMWORD[len(days)]} releases since {MONTHS[int(days[0].split("-")[1]) - 1]}</h2>'
 
 
 def releases_table(root, index):
-    """Every release, newest first, with its two records' DOIs in full, each linked, from the saved Zenodo list and src/releases/earlier.json."""
-    zen = zenodo_list(CURRENT)['records']
+    """Every release, newest first. The current one's twelve records are in the table of editions; each earlier one's two DOIs stand here in full, from src/releases/earlier.json."""
     pre = '10.5281/zenodo.'
-    rows = [(CURRENT, published(CURRENT), zen['instruments']['doi'], zen['guide']['doi'])]
+    rows = []
     for r in earlier_json():
         y, m, d = r['published'].split('-')
         rows.append((r['release'], f'{int(d)} {MONTHS[int(m) - 1]} {y}', r['instruments'], r['guide']))
     for r in rows:
         assert r[2].startswith(pre) and r[3].startswith(pre), r
     body = ''.join(f'<tr><td class="mono">{a}</td><td>{b}</td><td class="mono">{doi_link(c)} · {doi_link(d)}</td></tr>' for a, b, c, d in rows)
+    body = f'<tr><td class="mono">{CURRENT}</td><td>{current_day()}</td><td>Twelve records, two for each edition: <a href="#editions">the table above</a></td></tr>' + body
     return ('<div class="scroll"><table class="ledger"><thead><tr><th scope="col">Release</th><th scope="col">Published</th><th scope="col">Record 1 · Record 2</th></tr></thead>'
             f'<tbody>{body}</tbody></table></div>')
-
-
-def cite_list(root, index):
-    data = release_json(CURRENT)
-    recs = {r['key']: r['doi'] for r in data['records']}
-    return ('<dl class="facts">'
-            f'<dt>The instruments</dt><dd><a class="doi" href="https://doi.org/{recs["instruments"]}">https://doi.org/{recs["instruments"]}</a></dd>'
-            f'<dt>The guide and methodology</dt><dd><a class="doi" href="https://doi.org/{recs["guide"]}">https://doi.org/{recs["guide"]}</a></dd></dl>')
-
-
-def ledger_release(root, index):
-    return f'<a class="theirs" href="{root}materials/{index}">{html.escape(release_json(CURRENT)["title"])}</a>'
 
 
 def ledger_screen(root, index):
@@ -511,9 +529,9 @@ def cr_not(root, index):
             f'<p class="theirs"><strong>{e(d["title"])}.</strong> {e(d["text"])}</p><p>No benefits under these model instruments have been delivered anywhere yet.</p></div>')
 
 
-MAKERS = {'ledger-release': ledger_release, 'ledger-screen': ledger_screen, 'home-release': home_release, 'materials-release': materials_release, 'home-homes': home_homes, 'home-diagram': home_diagram,
-          'home-items': home_items, 'home-numbers': home_numbers, 'guide-steps': guide_steps, 'begin': begin_list,
-          'docs-instruments': docs_list('instruments'), 'docs-guide': docs_list('guide'), 'releases': releases_table, 'cite': cite_list,
+MAKERS = {'ledger-screen': ledger_screen, 'home-release': home_release, 'editions-table': editions_table, 'editions-records': editions_records, 'guides-data-centers': lambda r, i: guide_links(r, i)(''), 'guides-logistics': lambda r, i: guide_links(r, i)('logistics'), 'guides-manufacturing': lambda r, i: guide_links(r, i)('manufacturing'), 'home-homes': home_homes, 'home-diagram': home_diagram,
+          'home-items': home_items, 'home-numbers': home_numbers, 'guide-steps': guide_steps,
+          'releases': releases_table,
           'home-items-heading': home_items_heading, 'home-law-line': home_law_line, 'home-items-note': home_items_note, 'home-labels': home_labels, 'releases-heading': releases_heading,
           'home-all-link': home_all_link, 'cr-caution': cr_caution, 'cr-standards': cr_standards, 'cr-jump': cr_jump, 'cr-groups': cr_groups, 'cr-law': cr_law, 'cr-not': cr_not}
 
@@ -564,14 +582,21 @@ def release_blocks(rel, root):
         return (f'<a href="{root}files/{rel}/{record}/{e(name)}">{e(text)}<span class="vh">: {e(doc)}</span></a> '
                 f'<span class="meta">({fmt}, {kb} KB)</span>')
 
+    items_of = data['instruments'] + data['guide']
+
     def docs(items, record):
+        if not items: return ''
         out = ['<ul class="rdocs theirs">']
         for d in items:
             r = d.get('record', record)
             v = d['version']
             ver = f' <span class="ver">{"" if v.startswith("Release") else "version "}{e(v)}</span>' if v else ''
-            copies = ''.join(f'<li>{link(r, f["file"], f["label"], d["name"])}</li>' for f in d['files'])
+            copies = ''.join(f'<li>{link(r, f["file"], f["label"], f.get("name", d["name"]))}</li>' for f in d['files'])
             about = f'<p>{e(d["about"])}</p>' if d['about'] else ''
+            if re.match(r'The same\b', d['about']) or 'for the same readers' in d['about']:   # it leans on the logistics document's description, which its source lists first: both are shown, in that order
+                first = [x for x in items_of if x['name'] == d['name'].replace('Automated Manufacturing', 'Logistics') and x is not d]
+                assert len(first) == 1, f'{rel}: {d["name"]}: no logistics document to take the first description from'
+                about = f'<p>{e(first[0]["name"])}: {e(first[0]["about"])}</p><p>{e(d["name"])}: {e(d["about"])}</p>'
             out.append(f'<li class="rdoc"><h3>{e(d["name"])}{ver}</h3>{about}<ul class="copies">{copies}</ul></li>')
         return '\n'.join(out + ['</ul>'])
 
@@ -587,9 +612,17 @@ def release_blocks(rel, root):
                     f'{notes}'
                     f'<p class="tocite">To cite: <a class="doi" href="https://doi.org/{e(r["doi"])}">doi:{e(r["doi"]).replace("/", "/<wbr>")}</a></p></li>')
     records = '\n'.join(recs + ['</ul>'])
-    begin = '\n'.join(['<ol class="theirs">'] + [f'<li><a href="{root}files/{rel}/{b["record"]}/{e(b["file"])}">{e(b["name"])}</a>: {e(b["quote"])}</li>'
-                                                 for b in data['begin']] + ['</ol>'])
-    return {'records': records, 'begin': begin, 'instruments': docs(data['instruments'], 'instruments'),
+    def step(b):
+        if 'quote' in b: return f'<a href="{root}files/{rel}/{b["record"]}/{e(b["file"])}">{e(b["name"])}</a>: {e(b["quote"])}'
+        return re.sub(r'\{(\d)\}', lambda m: (lambda f: f'<a href="{root}files/{rel}/{f["record"]}/{e(f["file"])}">{e(f["name"])}</a>')(b['files'][int(m.group(1))]), e(b['text']))
+    begin = '\n'.join(['<ol class="theirs">'] + [f'<li>{step(b)}</li>' for b in data['begin']] + ['</ol>'])
+    kinds = {}   # an edition for two kinds of project lists its documents by kind, each kind's two records in turn
+    for kind in ('manufacturing', 'logistics', 'both'):
+        kinds[f'kind_{kind}'] = '\n'.join(f'<p class="eyebrow">{RECORD_NAME[r]}</p>\n' + docs([d for d in data[r] if d.get('kind') == kind], r)
+                                          for r in ('instruments', 'guide') if any(d.get('kind') == kind for d in data[r]))
+    fixes = NOTICES['corrections'].get(rel, {})
+    return {**kinds, 'corrections': '\n'.join(f'<p class="notice theirs">{e(fixes[k], quote=False)}</p>' for k in ('instruments', 'guide') if k in fixes),
+            'records': records, 'begin': begin, 'instruments': docs(data['instruments'], 'instruments'),
             'guide': docs(data['guide'], 'guide'), 'shared': docs(data['shared'], 'instruments'),
             # The release's sentence begins "Known gaps:"; the label says whose they are, and the rest is word for word.
             'gaps': f'<p class="notice"><strong>The release\'s own known gaps:</strong> <span class="theirs">{e(data["gaps"].removeprefix("Known gaps: "))}</span></p>'}
@@ -599,7 +632,7 @@ def release_blocks(rel, root):
 # Each hosted .md or .txt file of a release gets a page of its own at read/<release>/<record>/<name>/, which shows the file's text,
 # word for word, as headings, paragraphs, lists and tables, with a list of contents and a button to download the file as released.
 # The file itself is unchanged; every link the site makes to it goes to its page instead (see reader_links), except the download button.
-READER_UPDATED = '24 November 2026'   # the date the reader pages were first made; a change to how they are made changes it
+READER_UPDATED = {'2026.4': '24 November 2026', '2026.5': '17 December 2026'}   # the date the reader pages were first made; a change to how they are made changes it
 RECORD_NAME = {'instruments': 'Record 1, the model documents', 'guide': 'Record 2, the guide and the tests'}
 PLAIN_FILES = ('002_MANIFEST.txt',)   # set out in columns with spaces, so shown as written, in a fixed-width block
 HEAD_WORDS = re.compile(r'(?:ARTICLE|PART|CHAPTER|EXHIBIT|SCHEDULE|APPENDIX|ATTACHMENT|ANNEX)\b')
@@ -619,7 +652,7 @@ def reader_links(body, local):
     """Points every link to a hosted .md or .txt file at that file's reader page. A link with the download attribute
     written before its address (the reader page's own button) is left as it is."""
     index = 'index.html' if local else ''
-    return re.sub(r'(?<!download )href="((?:\.\./)*|/)files/([\w.]+)/(\w+)/([^"/]+\.(?:md|txt))"',
+    return re.sub(r'(?<!download )href="((?:\.\./)*|/)files/(' + REL + r')/(instruments|guide)/([^"/]+\.(?:md|txt))"',
                   lambda m: f'href="{m.group(1)}{reader_path(m.group(2), m.group(3), html.unescape(m.group(4)))}{index}"', body)
 
 
@@ -675,7 +708,7 @@ def doc_render(text, plain=False):
             sep = lambda r: re.fullmatch(r'\|?(?:\s*:?-{2,}:?\s*\|)*\s*:?-{2,}:?\s*\|?', r.strip())
             head = rows[0] if len(rows) > 1 and sep(rows[1]) else None
             body_rows = [r for r in (rows[2:] if head else rows) if not sep(r)]
-            t = ['<div class="tbl"><table>']
+            t = ['<div class="tbl" tabindex="0" role="group" aria-label="Table, scrolls sideways"><table>']   # reached by keyboard, so that it can be scrolled without a mouse
             if head: t.append('<thead><tr>' + ''.join(f'<th scope="col">{doc_inline(c)}</th>' for c in doc_cells(head)) + '</tr></thead>')
             t.append('<tbody>' + ''.join('<tr>' + ''.join(f'<td>{doc_inline(c)}</td>' for c in doc_cells(r)) + '</tr>' for r in body_rows) + '</tbody></table></div>')
             out.append(''.join(t)); continue
@@ -722,7 +755,7 @@ def reader_docs(rel):
         for d in data[key]:
             for f in d['files']:
                 r = d.get('record') or f.get('record') or record
-                found[(r, f['file'])] = (d['name'], f['label'], d['version'])
+                found[(r, f['file'])] = (f.get('name', d['name']), f['label'], d['version'])
     return found
 
 
@@ -744,7 +777,8 @@ def reader_pages(rel, local):
             if not path.startswith(f'read/{rel}/{record}/'): continue   # the other record's copy of a shared file
             # The founder's choice of 24 November 2026 (option 2): each byline shows the project's name in place of his, and the page says so; the hosted file
             # is unchanged, its license lines included. The next release of each document carries the project's name itself.
-            body_html, heads = doc_render(q.read_text(encoding='utf-8').replace(BYLINE_FILE, BYLINE_SHOWN), plain=name in PLAIN_FILES)
+            text = q.read_text(encoding='utf-8'); named = BYLINE_FILE in text
+            body_html, heads = doc_render(text.replace(BYLINE_FILE, BYLINE_SHOWN), plain=name in PLAIN_FILES)
             top = min((l for l, _, _ in heads), default=2)
             ver = '' if not version else (f'{version}' if version.startswith('Release') else f'Version {version}')
             sub = ' · '.join(x for x in (label, ver) if x)
@@ -752,26 +786,27 @@ def reader_pages(rel, local):
             fmt = FORMATS[pathlib.PurePosixPath(name).suffix]
             body = (f'<section class="phead">\n{mark_svg("wm")}\n<div class="wrap">\n'
                     f'<p class="crumbs"><a href="{root}{index}">Home</a> / <a href="{root}materials/{index}">Model documents</a> / '
-                    f'<a href="{root}materials/{rel}/{index}">Release {rel}</a></p>\n'
-                    f'<p class="eyebrow">Release {rel} · {RECORD_NAME.get(record, record)}</p>\n'
+                    f'<a href="{root}materials/{rel}/{index}">{release_name(rel)}</a></p>\n'
+                    f'<p class="eyebrow">{release_name(rel)} · {RECORD_NAME.get(record, record)}</p>\n'
                     f'<h1><span class="theirs">{e(doc)}</span></h1>\n'
                     + (f'<p class="lead">{e(sub)}</p>\n' if sub else '') +
-                    f'<p class="muted read">The text below is the release\'s file, set out for reading, with the project\'s name in place of the founder\'s in its byline. Not legal advice.</p>\n'
+                    f'<p class="muted read">The text below is the release\'s file, set out for reading{", with the project" + chr(39) + "s name in place of the founder" + chr(39) + "s in its byline" if named or rel not in EDITION else ""}. Not legal advice.</p>\n'
                     f'<div class="actions"><a class="btn" download href="{root}files/{rel}/{record}/{e(name)}"><span>Download the file <span class="nb">({fmt}, {kb} KB)</span></span></a>'
-                    f'<a class="btn btn-2" href="{root}materials/{rel}/{index}">Every document in Release {rel}</a></div>\n'
+                    f'<a class="btn btn-2" href="{root}materials/{rel}/{index}">Every document in {'Release ' + rel if rel not in EDITION else 'this edition'}</a></div>\n'
                     f'</div>\n</section>\n'
                     f'<section class="sec">\n<div class="wrap">\n'
                     f'<article class="doc theirs{" has-toc" if len([h for h in heads if h[0] <= top + 1]) >= 2 else ""}" data-source="files/{rel}/{record}/{e(name)}">\n'
                     f'{doc_contents(heads, top)}<section class="doc-body">\n{body_html}\n</section>\n</article>\n</div>\n</section>')
-            meta = {'title': f'{doc}' + (f', {label.lower()}' if label else ''), 'tab': doc + (f' ({label.lower()})' if label else ''), 'path': path,
-                    'description': f'{doc}, from Release {rel} of In-Kind Standard\'s model documents, to read here or download.',
-                    'updated': READER_UPDATED, 'budget': '0'}
+            shared_title = rel in EDITION and (doc.startswith('About ') or name in {f_['file'] for d_ in release_json(rel)['shared'] for f_ in d_['files']})   # a file that both of a state's editions hold, under one name
+            meta = {'title': f'{doc}' + (f', {label.lower()}' if label else ''), 'tab': doc + (f' ({label.lower()})' if label else '') + (f', {EDITION[rel][0]}' + (f': {EDITION[rel][1]}' if shared_title else '') if rel in EDITION else ''), 'path': path,
+                    'description': f'{doc}, from {release_name(rel)}, of In-Kind Standard\'s model documents, to read here or download.',
+                    'updated': READER_UPDATED[rel.split('/')[0]], 'budget': '0'}
             yield meta, body
 
 
-def funding_version():
+def funding_version(name='funding-statement.html'):
     """The funding statement's version and date, as its own first line gives them (\"Working draft · Version 0.5 · 12 November 2026 · Released\"), so that no date of another project's release is typed on a page."""
-    t = (SRC / 'released' / 'nonprofit' / 'Website_2026-11-24' / 'funding-statement.html').read_text(encoding='utf-8')
+    t = (SRC / 'released' / 'nonprofit' / ('Website_2026-12-17d' if name.startswith('how-') else 'Website_2026-12-17c') / name).read_text(encoding='utf-8')
     m = re.search(r'<em>[^<]*· Version (\d+\.\d+) · (\d{1,2} [A-Z][a-z]+ 20\d\d) ·[^<]*</em>', t)
     assert m, "the funding statement's first line is not in the form this build reads"
     return f'Version {m.group(1)}, {m.group(2)}'
@@ -791,11 +826,34 @@ def released(names):
             sums[m.group(2)] = m.group(1)
         data = f.read_bytes()
         assert hashlib.sha256(data).hexdigest() == sums.get(f.name), f'{name}: not the file its checksum list names'
-        parts.append(data.decode('utf-8'))
+        part = data.decode('utf-8')
+        # A table gets the site's frame, so that it scrolls on a phone and a screen reader can tie each cell to its column; its words stay as released.
+        part = part.replace('<table>', '<div class="scroll"><table class="ledger">').replace('</table>', '</table></div>').replace('<th>', '<th scope="col">')
+        parts.append(part)
     return '<div class="theirs released">\n' + ''.join(parts) + '</div>'
 
 
 STAND_IN = '\x00released text\x00'   # stands in for another project's released text while the page's own links are given their addresses
+
+
+LABELED = ('Florida', 'Georgia', 'South Carolina', 'What we offer', 'What we never do', 'Data centers', 'Logistics and manufacturing', 'When', 'Next')
+
+
+def column_labels(page):
+    """At phone width a table's rows are stacked and its heading row is put away, so a cell whose own words do not say which column it is in carries that column's name (data-label),
+    which the style sheet shows there: the tables by state, and the two records of an edition."""
+    text = lambda h: ' '.join(re.sub(r'<[^>]+>', ' ', h).split())
+    def table(m):
+        heads = [html.unescape(text(h)) for h in re.findall(r'<th scope="col">(.*?)</th>', m.group(0), re.S)]
+        def row(r):
+            n = iter(heads)
+            def cell(c):
+                head = next(n, '')
+                label = head.split(':')[0] if re.match(r'Record \d:', head) else head if head in LABELED else ''
+                return c.group(0) if not label or html.unescape(text(c.group(2))).startswith(label) else f'<td{c.group(1)} data-label="{html.escape(label, quote=True)}">{c.group(2)}</td>'
+            return re.sub(r'<td([^>]*)>(.*?)</td>', cell, r.group(0), flags=re.S)
+        return re.sub(r'<tr[^>]*>.*?</tr>', row, m.group(0), flags=re.S)
+    return re.sub(r'<table class="ledger">.*?</table>', table, page, flags=re.S)
 
 
 def print_addresses(page, path):
@@ -829,18 +887,19 @@ def render(meta, body, layout, local):
     phone = ''.join(f'<li><a href="{link_href(t_, root, index)}"{current_attrs(t_, path)}>{e(l)}</a></li>' for t_, l in NAV) + \
         ''.join(f'<li class="sub"><a href="{link_href(t_, root, index)}"{current_attrs(t_, path)}>{e(l)}</a></li>' for t_, l in READERS)
     readers = ''.join(f'<a href="{link_href(t_, root, index)}"{current_attrs(t_, path)}>{e(l)}</a>' for t_, l in READERS)
-    body = body.replace('{{gaps}}', GAPS_NOTICE)
+    body = body.replace('{{gaps}}', GAPS_NOTICE).replace('{{review}}', REVIEW['sentence']).replace('{{review:after}}', REVIEW['after'])
     words = screen_words()
     body = re.sub(r'\{\{screen:(title|opening|address)\}\}', lambda m: e(words[m.group(1)]), body)
     # The note stays on one line where there is room, and a mark of punctuation that follows it stays with it.
-    body = re.sub(r'\{\{file:([\w.]+)/(\w+)/([^}]+)\}\}([.,;:]?)', lambda m: '<span class="nb">' + e(file_note(m.group(1), m.group(2), m.group(3))) + m.group(4) + '</span>', body)
-    body = re.sub(r'\{\{doi:([\w.]+)/(\w+)\}\}', lambda m: record_doi(m.group(1), m.group(2)), body)
-    body = re.sub(r'\{\{alldoi:([\w.]+)/(\w+)\}\}', lambda m: record_doi(m.group(1), m.group(2), 'conceptdoi'), body)
-    body = re.sub(r'\{\{published:([\w.]+)\}\}', lambda m: published(m.group(1)), body)
-    body = re.sub(r'\{\{zenodoread:([\w.]+)\}\}', lambda m: zenodo_read(m.group(1)), body)
-    body = body.replace('{{funding:version}}', funding_version())
+    body = re.sub(r'\{\{file:(' + REL + r')/(instruments|guide)/([^}]+)\}\}([.,;:]?)', lambda m: '<span class="nb">' + e(file_note(m.group(1), m.group(2), m.group(3))) + m.group(4) + '</span>', body)
+    body = re.sub(r'\{\{doi:(' + REL + r')/(instruments|guide)\}\}', lambda m: record_doi(m.group(1), m.group(2)), body)
+    body = re.sub(r'\{\{alldoi:(' + REL + r')/(instruments|guide)\}\}', lambda m: record_doi(m.group(1), m.group(2), 'conceptdoi'), body)
+    body = re.sub(r'\{\{published:(' + REL + r')\}\}', lambda m: published(m.group(1)), body)
+    body = re.sub(r'\{\{zenodoread:(' + REL + r')\}\}', lambda m: zenodo_read(m.group(1)), body)
+    body = body.replace('{{funding:version}}', funding_version()).replace('{{works:version}}', funding_version('how-in-kind-standard-works.html'))
     body = re.sub(r'\{\{make:([\w-]+)\}\}', lambda m: MAKERS[m.group(1)](root, index), body)
     body = re.sub(r'\{\{icon:(\w+)\}\}', lambda m: icon(m.group(1)), body)
+    body = body.replace('{{page:updated}}', meta['updated'])   # a page whose own words give its date, such as the complaints log
     body = body.replace('{{wm}}', mark_svg('wm')).replace('{{current}}', CURRENT)
     if 'release' in meta:
         blocks = release_blocks(meta['release'], root)
@@ -877,7 +936,21 @@ def render(meta, body, layout, local):
         assert out.count(STAND_IN) == 1, f'{path}: the released text is not placed once'
         out = out.replace(STAND_IN, kept)
     assert STAND_IN not in out and '{{' not in out, f'{path}: unfilled placeholder'
+    if not path.startswith('read/'): out = column_labels(out)
     return out
+
+
+def edition_pages():
+    """The page of each edition of the current release, from one text (src/edition.html) and the edition's own data."""
+    page = SRC / 'edition.html'
+    for key, state, kinds in ALL_EDITIONS:
+        meta, body = read_page(page)
+        data = release_json(key); fill = {'state': state, 'kinds': kinds, 'kinds_cap': kinds[0].upper() + kinds[1:], 'key': key, 'title': html.escape(data['title'])}
+        two = 'logistics' in key
+        body = re.sub(r'\{\{if:(two|one|steps)\}\}(.*?)\{\{end\}\}', lambda m: m.group(2) if {'two': two, 'one': not two, 'steps': key.endswith('florida-data-centers')}[m.group(1)] else '', body, flags=re.S)
+        for k, v in fill.items():
+            body = body.replace('{{ed:' + k + '}}', v); meta = {a: b.replace('{{ed:' + k + '}}', html.unescape(v)) for a, b in meta.items()}
+        yield meta, body
 
 
 def build(dest, local=False):
@@ -901,8 +974,8 @@ def build(dest, local=False):
             target = new / path if path.endswith('.html') else new / path / 'index.html'
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(render(meta, body, layout, local), encoding='utf-8', newline='\n')
-        for rel in sorted(q.name for q in PUB_FILES.iterdir() if q.is_dir() and (SRC / 'releases' / f'{q.name}.json').is_file()):
-            for meta, body in reader_pages(rel, local):
+        for made_pages in [edition_pages()] + [reader_pages(rel, local) for rel in HOSTED]:
+            for meta, body in made_pages:
                 path = meta['path']
                 assert path not in seen, f'two pages at {path!r}'
                 seen.add(path)

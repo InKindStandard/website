@@ -1,0 +1,289 @@
+{
+ "release": "2026.5",
+ "edition": "georgia-logistics-manufacturing",
+ "read": "Zenodo records API, 17 December 2026",
+ "records": {
+  "instruments": {
+   "id": 25330489,
+   "doi": "10.5281/zenodo.25330489",
+   "conceptdoi": "10.5281/zenodo.25330488",
+   "license": "CC0 1.0",
+   "title": "Model Instruments for Logistics and Automated Manufacturing Development in Georgia Counties and Cities (Release 2026.5)",
+   "published": "2026-12-17",
+   "total": 2497940,
+   "files": [
+    {
+     "name": "000_START_HERE.md",
+     "size": 11782,
+     "md5": "0b0e61dc8f6a134c03152e837b901197"
+    },
+    {
+     "name": "002_MANIFEST.txt",
+     "size": 7870,
+     "md5": "03cfece1ca833c3f481ec815dd82af94"
+    },
+    {
+     "name": "CHANGELOG_v2026.5.md",
+     "size": 4076,
+     "md5": "6a21439573cd1df5f9811aea7fc7cf6e"
+    },
+    {
+     "name": "City_Procedure_and_Records_Kit_Logistics_Edition_Georgia_v0_9.md",
+     "size": 57957,
+     "md5": "ec9650d1ec49893eb1347a337125fcff"
+    },
+    {
+     "name": "County_Procedure_and_Records_Kit_Logistics_Edition_Georgia_v0_9.md",
+     "size": 58241,
+     "md5": "de1644a2019da6657b28a43595fc4db9"
+    },
+    {
+     "name": "Drafters_Notes_Incentive_Conditions_Agreement_Part_A_Georgia_v0_12.md",
+     "size": 45020,
+     "md5": "e6b528bace14e07e72c5237c4831d981"
+    },
+    {
+     "name": "Drafters_Notes_Logistics_Georgia_v0_34.md",
+     "size": 170951,
+     "md5": "16a1ea64112502003bff2c5060635bcf"
+    },
+    {
+     "name": "Drafters_Notes_Manufacturing_Georgia_v0_25.md",
+     "size": 99983,
+     "md5": "c3f06861bc6b20d5733886b63f8a59dc"
+    },
+    {
+     "name": "Drafting_Notes_by_Section_Georgia_v0_2.md",
+     "size": 28454,
+     "md5": "b5f7c78b2508c1ce7ff399e69ee805fd"
+    },
+    {
+     "name": "LICENSE_RECORD_1_CC0.txt",
+     "size": 2037,
+     "md5": "31f4f28bdafc056bd90de244fb565f5b"
+    },
+    {
+     "name": "LICENSE_RECORD_2_CCBY.txt",
+     "size": 2044,
+     "md5": "1f3938ee262c3b26d991717d8dc83503"
+    },
+    {
+     "name": "Logistics_Clause_Set_Private_Agreement_Georgia_v0_12.md",
+     "size": 51529,
+     "md5": "e9dbc4cf7089c53c19db9f5c59f5c0aa"
+    },
+    {
+     "name": "Logistics_Exhibit_B-1_Outline_and_Method_Georgia_City_v0_7.md",
+     "size": 40269,
+     "md5": "feb7a51961ee9bc4b1aae9292e8b722f"
+    },
+    {
+     "name": "Logistics_Exhibit_B-1_Outline_and_Method_Georgia_v0_7.md",
+     "size": 40094,
+     "md5": "351df556d1449edcab003ba571a82dee"
+    },
+    {
+     "name": "Logistics_Lease_Exhibit_S_Georgia_City_v0_12.md",
+     "size": 32407,
+     "md5": "756d4c4a95332bcae2b127f829a13509"
+    },
+    {
+     "name": "Logistics_Lease_Exhibit_S_Georgia_v0_12.md",
+     "size": 32515,
+     "md5": "390394f1ecb9460e7d6987001887635c"
+    },
+    {
+     "name": "Manufacturing_Clause_Set_Private_Agreement_Georgia_v0_13.md",
+     "size": 83974,
+     "md5": "a004247c885c0b633a01478828819281"
+    },
+    {
+     "name": "Manufacturing_Exhibit_B-1_Outline_and_Method_Georgia_City_v0_9.md",
+     "size": 47090,
+     "md5": "6240001223404e5261f55713121152ef"
+    },
+    {
+     "name": "Manufacturing_Exhibit_B-1_Outline_and_Method_Georgia_v0_9.md",
+     "size": 46939,
+     "md5": "20d0b281b1a25b6d118eef0b8f1da769"
+    },
+    {
+     "name": "Manufacturing_Lease_Exhibit_S_Georgia_City_v0_15.md",
+     "size": 40367,
+     "md5": "9c377f21ee3d1d27ac69d5d702258b62"
+    },
+    {
+     "name": "Manufacturing_Lease_Exhibit_S_Georgia_v0_15.md",
+     "size": 40590,
+     "md5": "c3017eaa9b010c94857682d837e0912f"
+    },
+    {
+     "name": "Model_Community_Benefits_Agreement_Logistics_Edition_Georgia_v0_10.md",
+     "size": 147304,
+     "md5": "87950e0b7712a7e085ffbaeeb18ab8a2"
+    },
+    {
+     "name": "Model_Community_Benefits_Agreement_Manufacturing_Edition_Georgia_v0_10.md",
+     "size": 149310,
+     "md5": "bf655f6371f9ec32613d1c90a368c4ad"
+    },
+    {
+     "name": "Model_Ground_Lease_Logistics_Edition_Georgia_City_v0_15.md",
+     "size": 105937,
+     "md5": "3d7ca0c5ecfd0c3adf70363c13d28b90"
+    },
+    {
+     "name": "Model_Ground_Lease_Logistics_Edition_Georgia_v0_16.md",
+     "size": 105251,
+     "md5": "efa0ce5e31a8a6a960078d6e61054a65"
+    },
+    {
+     "name": "Model_Ground_Lease_Manufacturing_Edition_Georgia_City_v0_16.md",
+     "size": 106568,
+     "md5": "907033e17f62b9c65fa67204f80106c5"
+    },
+    {
+     "name": "Model_Ground_Lease_Manufacturing_Edition_Georgia_v0_17.md",
+     "size": 105859,
+     "md5": "4b8e67c36e9be535dbd6bbbd1be4d892"
+    },
+    {
+     "name": "Model_HCDA_Logistics_Edition_Georgia_City_v0_12.md",
+     "size": 131736,
+     "md5": "1735116eb27b820bc1a54ad1fb984eda"
+    },
+    {
+     "name": "Model_HCDA_Logistics_Edition_Georgia_v0_12.md",
+     "size": 132205,
+     "md5": "f84d36eaeceb4c1a5896fd929f6ea18e"
+    },
+    {
+     "name": "Model_HCDA_Manufacturing_Edition_Georgia_City_v0_15.md",
+     "size": 142480,
+     "md5": "f79f2e76047b570a7c2517ed94a4b4fa"
+    },
+    {
+     "name": "Model_HCDA_Manufacturing_Edition_Georgia_v0_15.md",
+     "size": 143072,
+     "md5": "5241634a93f52bec0121d731a296731c"
+    },
+    {
+     "name": "Model_Incentive_Conditions_Agreement_Georgia_v0_7.md",
+     "size": 51235,
+     "md5": "8c90d924ddb64329092d9e14f3c24732"
+    },
+    {
+     "name": "Model_Logistics_Facility_Standards_Ordinance_Georgia_City_v0_9.md",
+     "size": 79213,
+     "md5": "53568e96190b03685d7344989ede5cea"
+    },
+    {
+     "name": "Model_Logistics_Facility_Standards_Ordinance_Georgia_v0_9.md",
+     "size": 79523,
+     "md5": "cd8eae3abfa7c8da28b67060e1ed7735"
+    },
+    {
+     "name": "Module_L-1_Logistics_Share_Georgia_v0_21.md",
+     "size": 61463,
+     "md5": "16de5b5e620de11b65733a238b5580c3"
+    },
+    {
+     "name": "README_RECORD_1_INSTRUMENTS.md",
+     "size": 12595,
+     "md5": "5df44d289249b878994c0f61dc69aa93"
+    }
+   ]
+  },
+  "guide": {
+   "id": 25330499,
+   "doi": "10.5281/zenodo.25330499",
+   "conceptdoi": "10.5281/zenodo.25330498",
+   "license": "CC BY 4.0",
+   "title": "Model Instruments for Logistics and Automated Manufacturing Development in Georgia Counties and Cities: Guides, Explainers, Open Legal Questions and Methodology (Release 2026.5)",
+   "published": "2026-12-17",
+   "total": 635109,
+   "files": [
+    {
+     "name": "000_START_HERE.md",
+     "size": 11782,
+     "md5": "0b0e61dc8f6a134c03152e837b901197"
+    },
+    {
+     "name": "002_MANIFEST.txt",
+     "size": 7870,
+     "md5": "03cfece1ca833c3f481ec815dd82af94"
+    },
+    {
+     "name": "CHANGELOG_v2026.5.md",
+     "size": 4076,
+     "md5": "6a21439573cd1df5f9811aea7fc7cf6e"
+    },
+    {
+     "name": "Consideration_Adequacy_and_Fit_Test_v1_9_Georgia_Logistics.md",
+     "size": 52975,
+     "md5": "02f92255efcc57009aa50d6b47f3c714"
+    },
+    {
+     "name": "Consideration_Adequacy_and_Fit_Test_v1_9_Georgia_Manufacturing.md",
+     "size": 52747,
+     "md5": "5975ad65513adbb44fe3c889a1e5ab4e"
+    },
+    {
+     "name": "Explainer_Logistics_Residents_Georgia_v0_11.md",
+     "size": 51544,
+     "md5": "76e9e03cd3ad211018b4989a408292cb"
+    },
+    {
+     "name": "Explainer_Manufacturing_Residents_Georgia_v0_13.md",
+     "size": 53292,
+     "md5": "089064584adc0b28690b3594cb58da63"
+    },
+    {
+     "name": "In_Kind_Eligibility_and_Characterization_Test_v1_12_Georgia_Logistics.md",
+     "size": 73163,
+     "md5": "86fc71599d5b6eb75779d6bc185c3790"
+    },
+    {
+     "name": "In_Kind_Eligibility_and_Characterization_Test_v1_12_Georgia_Manufacturing.md",
+     "size": 74789,
+     "md5": "e1064571c4f345f86895096da2757775"
+    },
+    {
+     "name": "LICENSE_RECORD_1_CC0.txt",
+     "size": 2037,
+     "md5": "31f4f28bdafc056bd90de244fb565f5b"
+    },
+    {
+     "name": "LICENSE_RECORD_2_CCBY.txt",
+     "size": 2044,
+     "md5": "1f3938ee262c3b26d991717d8dc83503"
+    },
+    {
+     "name": "Open_Legal_Questions_Logistics_Georgia_v0_26.md",
+     "size": 121124,
+     "md5": "30b57794e70588741fa7f982073833d7"
+    },
+    {
+     "name": "Open_Legal_Questions_Manufacturing_Georgia_v0_17.md",
+     "size": 21893,
+     "md5": "0299be8413e140631624fa83cf809f60"
+    },
+    {
+     "name": "Plain_Language_Guide_Logistics_Georgia_v0_13.md",
+     "size": 55758,
+     "md5": "b01452a7013400ceebc474a571bc5eeb"
+    },
+    {
+     "name": "Plain_Language_Guide_Manufacturing_Georgia_v0_17.md",
+     "size": 45427,
+     "md5": "4d4f83f37ba819be1d13b09d26dae9b5"
+    },
+    {
+     "name": "README_RECORD_2_METHODOLOGY.md",
+     "size": 4588,
+     "md5": "3de30a09a8a28c1caec0fce9c3a1d2ca"
+    }
+   ]
+  }
+ }
+}

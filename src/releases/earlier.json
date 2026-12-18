@@ -1,6 +1,14 @@
 {
- "read": "Zenodo's versions lists (11 November 2026) and record pages (12 November 2026)",
+ "read": "Zenodo's versions lists (11 November 2026) and record pages (12 November 2026); Release 2026.4 from src/releases/2026.4.zenodo.json",
  "releases": [
+  {
+   "release": "2026.4",
+   "published": "2026-11-06",
+   "instruments": "10.5281/zenodo.24021154",
+   "guide": "10.5281/zenodo.24021153",
+   "instruments_label": "The instruments",
+   "guide_label": "The guide, the open legal questions and the methodology"
+  },
   {
    "release": "2026.3",
    "published": "2026-10-19",

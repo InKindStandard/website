@@ -1,0 +1,172 @@
+<!-- SPDX-License-Identifier: CC0-1.0 -->
+*LICENSE: CC0 1.0 Universal (Public Domain Dedication). No attribution is required in any adopted instrument.*
+
+---
+
+MANIFEST: MODEL INSTRUMENTS FOR DATA CENTER DEVELOPMENT IN FLORIDA COUNTIES AND CITIES
+Release 2026.5
+
+Generated from the two record folders. The navigation files (000_START_HERE.md,
+CHANGELOG_v2026.5.md, this manifest) and both license files appear in both
+records; everything else appears in one record only. Each instrument in Record 1
+appears twice: an annotated copy (_annotated) and a clean copy (_clean).
+
+Known gaps: no county or city has adopted these instruments, no licensed
+attorney has reviewed them, and none of the studies they depend on has been done.
+
+Files are UTF-8 with LF line endings. SHA-256 hashes are generated on the
+uploading machine after the DOIs are filled in, and travel with any transmittal.
+
+RECORD 1: INSTRUMENTS · CC0 1.0 · 63 files, including this manifest
+--------------------------------------------------------------------------------
+  000_START_HERE.md
+        1339 words   Orientation
+  CBA_Clause_Bank_v1_12_annotated.md
+        8440 words   Optional terms and terms not yet drafted (annotated)
+  CBA_Clause_Bank_v1_12_clean.md
+        7596 words   Optional terms and terms not yet drafted (clean)
+  CHANGELOG_v2026.5.md
+        5812 words   Release notes and current versions
+  City_Procedure_and_Records_Kit_v1_15_annotated.txt
+       11070 words   City edition of the procedure and records kit (annotated)
+  City_Procedure_and_Records_Kit_v1_15_clean.txt
+       10568 words   City edition of the procedure and records kit (clean)
+  County_Procedure_and_Records_Kit_v1_15_annotated.txt
+       10910 words   Staff report, resolution, business impact estimate, hearings, gap check, plan policy (annotated)
+  County_Procedure_and_Records_Kit_v1_15_clean.txt
+       10453 words   Staff report, resolution, business impact estimate, hearings, gap check, plan policy (clean)
+  Data_Center_Technical_Manual_City_v1_12_annotated.txt
+        5733 words   City edition of the Technical Manual (annotated)
+  Data_Center_Technical_Manual_City_v1_12_clean.txt
+        5352 words   City edition of the Technical Manual (clean)
+  Data_Center_Technical_Manual_v1_12_annotated.txt
+        5681 words   Exhibit B to the Standards Ordinance: methods, submittals, tests (annotated)
+  Data_Center_Technical_Manual_v1_12_clean.txt
+        5345 words   Exhibit B to the Standards Ordinance: methods, submittals, tests (clean)
+  Drafters_Notes_v1_41.md
+       37721 words   Blanks, what sets each, governing statute; the city editions (Part 8)
+  Exhibit_B_Outline_and_Methodology_City_v1_10_annotated.txt
+        5166 words   City edition of the Exhibit "B-1" Outline and Methodology (annotated)
+  Exhibit_B_Outline_and_Methodology_City_v1_10_clean.txt
+        4843 words   City edition of the Exhibit "B-1" Outline and Methodology (clean)
+  Exhibit_B_Outline_and_Methodology_v1_10_annotated.txt
+        5100 words   Outline and method for the Exhibit "B-1" findings (annotated)
+  Exhibit_B_Outline_and_Methodology_v1_10_clean.txt
+        4822 words   Outline and method for the Exhibit "B-1" findings (clean)
+  LICENSE_RECORD_1_CC0.txt
+         317 words   CC0 1.0 dedication for Record 1
+  LICENSE_RECORD_2_CCBY.txt
+         303 words   CC BY 4.0 license for Record 2
+  Model_Community_Benefits_Agreement_v0_31_annotated.md
+       25730 words   Private agreement; no government is a party (annotated)
+  Model_Community_Benefits_Agreement_v0_31_clean.md
+       24604 words   Private agreement; no government is a party (clean)
+  Model_Data_Center_Public_Safety_Impact_Fee_Ordinance_City_v0_11_annotated.md
+        5853 words   City edition of the impact fee ordinance (annotated)
+  Model_Data_Center_Public_Safety_Impact_Fee_Ordinance_City_v0_11_clean.md
+        5003 words   City edition of the impact fee ordinance (clean)
+  Model_Data_Center_Public_Safety_Impact_Fee_Ordinance_v0_11_annotated.md
+        5644 words   Public safety and emergency power impact fee ordinance (annotated)
+  Model_Data_Center_Public_Safety_Impact_Fee_Ordinance_v0_11_clean.md
+        4933 words   Public safety and emergency power impact fee ordinance (clean)
+  Model_Data_Center_Standards_Ordinance_City_v3_16_annotated.txt
+       17400 words   City edition of the Standards Ordinance (annotated)
+  Model_Data_Center_Standards_Ordinance_City_v3_16_clean.txt
+       16213 words   City edition of the Standards Ordinance (clean)
+  Model_Data_Center_Standards_Ordinance_v3_16_annotated.txt
+       17202 words   Adopting ordinance and Exhibit A, Data Center Standards (annotated)
+  Model_Data_Center_Standards_Ordinance_v3_16_clean.txt
+       16173 words   Adopting ordinance and Exhibit A, Data Center Standards (clean)
+  Model_Ground_Lease_City_v1_22_annotated.txt
+       15753 words   City edition of the ground lease, of City land (annotated)
+  Model_Ground_Lease_City_v1_22_clean.txt
+       14962 words   City edition of the ground lease, of City land (clean)
+  Model_Ground_Lease_v1_22_annotated.txt
+       15658 words   Ground lease of County land, County as landlord (annotated)
+  Model_Ground_Lease_v1_22_clean.txt
+       14942 words   Ground lease of County land, County as landlord (clean)
+  Model_HCDA_City_v2_26_annotated.txt
+       21024 words   City edition of the development agreement (annotated)
+  Model_HCDA_City_v2_26_clean.txt
+       19654 words   City edition of the development agreement (clean)
+  Model_HCDA_Exhibits_and_Forms_City_v2_15_annotated.txt
+        4808 words   City edition of the agreement's exhibits and forms (annotated)
+  Model_HCDA_Exhibits_and_Forms_City_v2_15_clean.txt
+        4411 words   City edition of the agreement's exhibits and forms (clean)
+  Model_HCDA_Exhibits_and_Forms_v2_15_annotated.txt
+        4682 words   Exhibits and forms for the agreement (annotated)
+  Model_HCDA_Exhibits_and_Forms_v2_15_clean.txt
+        4401 words   Exhibits and forms for the agreement (clean)
+  Model_HCDA_v2_26_annotated.txt
+       20713 words   Host Community Development Agreement (mitigation) (annotated)
+  Model_HCDA_v2_26_clean.txt
+       19623 words   Host Community Development Agreement (mitigation) (clean)
+  Module_M1_Review_Procedure_City_v1_3_annotated.txt
+        1783 words   City edition of Module M1 (annotated)
+  Module_M1_Review_Procedure_City_v1_3_clean.txt
+        1310 words   City edition of Module M1 (clean)
+  Module_M1_Review_Procedure_v1_3_annotated.txt
+        1737 words   Optional conditional use review procedure (Sec. 15A) (annotated)
+  Module_M1_Review_Procedure_v1_3_clean.txt
+        1309 words   Optional conditional use review procedure (Sec. 15A) (clean)
+  Module_M2_Emergency_Power_for_City_Facilities_v1_7_annotated.txt
+        4645 words   City edition of Module M2, for City facilities (annotated)
+  Module_M2_Emergency_Power_for_City_Facilities_v1_7_clean.txt
+        3963 words   City edition of Module M2, for City facilities (clean)
+  Module_M2_Emergency_Power_for_County_Facilities_v1_7_annotated.txt
+        4548 words   Optional: emergency power at County facilities (annotated)
+  Module_M2_Emergency_Power_for_County_Facilities_v1_7_clean.txt
+        3961 words   Optional: emergency power at County facilities (clean)
+  Module_M3_Civic_Compute_Allocation_City_v1_17_annotated.md
+       34493 words   City edition of Module M3 (annotated)
+  Module_M3_Civic_Compute_Allocation_City_v1_17_clean.md
+       33502 words   City edition of Module M3 (clean)
+  Module_M3_Civic_Compute_Allocation_v1_17_annotated.md
+       34425 words   Optional: computing capacity (lease Part 2; private agreement Part 3) (annotated)
+  Module_M3_Civic_Compute_Allocation_v1_17_clean.md
+       33483 words   Optional: computing capacity (lease Part 2; private agreement Part 3) (clean)
+  Module_M3_Options_City_v1_6_annotated.md
+        4414 words   City edition of the Module M3 Options (annotated)
+  Module_M3_Options_City_v1_6_clean.md
+        3922 words   City edition of the Module M3 Options (clean)
+  Module_M3_Options_v1_6_annotated.md
+        4369 words   Optional provisions of Module M3, each inserted at its number (annotated)
+  Module_M3_Options_v1_6_clean.md
+        3922 words   Optional provisions of Module M3, each inserted at its number (clean)
+  README_RECORD_1_INSTRUMENTS.md
+        1268 words   About this record
+  Supplemental_Operating_Covenants_Schedule_City_v1_12_annotated.txt
+        8306 words   City edition of Exhibit "S" (annotated)
+  Supplemental_Operating_Covenants_Schedule_City_v1_12_clean.txt
+        7674 words   City edition of Exhibit "S" (clean)
+  Supplemental_Operating_Covenants_Schedule_v1_12_annotated.txt
+        8150 words   Exhibit "S": supplemental operating covenants (annotated)
+  Supplemental_Operating_Covenants_Schedule_v1_12_clean.txt
+        7634 words   Exhibit "S": supplemental operating covenants (clean)
+  002_MANIFEST.txt
+                   This list
+
+RECORD 2: GUIDE, OPEN LEGAL QUESTIONS AND METHODOLOGY · CC BY 4.0 · 10 files, including this manifest
+--------------------------------------------------------------------------------
+  000_START_HERE.md
+        1339 words   Orientation
+  CHANGELOG_v2026.5.md
+        5812 words   Release notes and current versions
+  Consideration_Adequacy_and_Fit_Test_v1_9_Florida.md
+        8512 words   Adequacy and fit, for leases and private agreements
+  In_Kind_Eligibility_and_Characterization_Test_v1_12_Florida.md
+       12125 words   Where a proposed item belongs
+  LICENSE_RECORD_1_CC0.txt
+         317 words   CC0 1.0 dedication for Record 1
+  LICENSE_RECORD_2_CCBY.txt
+         303 words   CC BY 4.0 license for Record 2
+  Open_Legal_Questions_Release_2026_5.md
+       66616 words   Open legal questions, answered from the sources
+  Plain_Language_Guide_Release_2026_5.md
+        6579 words   The instruments in plain English
+  README_RECORD_2_METHODOLOGY.md
+         526 words   About this record
+  002_MANIFEST.txt
+                   This list
+
+*Prepared by In-Kind Standard · Citizen-prepared working draft · Not legal advice*

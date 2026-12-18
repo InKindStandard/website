@@ -1,0 +1,130 @@
+<!-- SPDX-License-Identifier: CC0-1.0 -->
+*LICENSE: CC0 1.0 Universal (Public Domain Dedication). No attribution is required in any adopted instrument.*
+
+---
+
+MANIFEST: MODEL INSTRUMENTS FOR LOGISTICS AND AUTOMATED MANUFACTURING DEVELOPMENT IN GEORGIA COUNTIES AND CITIES
+Release 2026.5
+
+Generated from the two record folders. The navigation files (000_START_HERE.md,
+CHANGELOG_v2026.5.md, this manifest) and both license files appear in both
+records; everything else appears in one record only. Each instrument in Record 1
+appears once.
+
+Known gaps: no county or city has adopted these instruments, no developer has
+signed them, no licensed attorney has reviewed them, and none of the studies
+they depend on has been done.
+
+Files are UTF-8 with LF line endings. SHA-256 hashes travel with any transmittal.
+
+RECORD 1: INSTRUMENTS · CC0 1.0 · 36 files, including this manifest
+--------------------------------------------------------------------------------
+  000_START_HERE.md
+        1850 words   Orientation
+  CHANGELOG_v2026.5.md
+         670 words   Release notes and current versions
+  City_Procedure_and_Records_Kit_Logistics_Edition_Georgia_v0_9.md
+        9723 words   City Procedure and Records Kit, Logistics Edition
+  County_Procedure_and_Records_Kit_Logistics_Edition_Georgia_v0_9.md
+        9719 words   County Procedure and Records Kit, Logistics Edition
+  Drafters_Notes_Incentive_Conditions_Agreement_Part_A_Georgia_v0_12.md
+        7404 words   Drafter's Notes, Model Incentive Conditions Agreement, Part A
+  Drafters_Notes_Logistics_Georgia_v0_34.md
+       28443 words   Drafter's Notes, Logistics
+  Drafters_Notes_Manufacturing_Georgia_v0_25.md
+       16478 words   Drafter's Notes, Automated Manufacturing
+  Drafting_Notes_by_Section_Georgia_v0_2.md
+        4851 words   Drafting Notes by Section
+  LICENSE_RECORD_1_CC0.txt
+         306 words   CC0 1.0 dedication for Record 1
+  LICENSE_RECORD_2_CCBY.txt
+         296 words   CC BY 4.0 license for Record 2
+  Logistics_Clause_Set_Private_Agreement_Georgia_v0_12.md
+        8539 words   Logistics Clause Set, for the private agreement
+  Logistics_Exhibit_B-1_Outline_and_Method_Georgia_City_v0_7.md
+        6543 words   Exhibit "B-1" Outline and Method, for logistics facilities, city edition
+  Logistics_Exhibit_B-1_Outline_and_Method_Georgia_v0_7.md
+        6495 words   Exhibit "B-1" Outline and Method, for logistics facilities, county edition
+  Logistics_Lease_Exhibit_S_Georgia_City_v0_12.md
+        5068 words   Schedule of Supplemental Operating Covenants (Exhibit "S" to the logistics ground lease), city edition
+  Logistics_Lease_Exhibit_S_Georgia_v0_12.md
+        5068 words   Schedule of Supplemental Operating Covenants (Exhibit "S" to the logistics ground lease), county edition
+  Manufacturing_Clause_Set_Private_Agreement_Georgia_v0_13.md
+       13969 words   Manufacturing Clause Set, for the private agreement
+  Manufacturing_Exhibit_B-1_Outline_and_Method_Georgia_City_v0_9.md
+        7668 words   Exhibit "B-1" Outline and Method, for manufacturing plants, city edition
+  Manufacturing_Exhibit_B-1_Outline_and_Method_Georgia_v0_9.md
+        7623 words   Exhibit "B-1" Outline and Method, for manufacturing plants, county edition
+  Manufacturing_Lease_Exhibit_S_Georgia_City_v0_15.md
+        6291 words   Schedule of Supplemental Operating Covenants for plants (Exhibit "S" to the manufacturing ground lease), city edition
+  Manufacturing_Lease_Exhibit_S_Georgia_v0_15.md
+        6304 words   Schedule of Supplemental Operating Covenants for plants (Exhibit "S" to the manufacturing ground lease), county edition
+  Model_Community_Benefits_Agreement_Logistics_Edition_Georgia_v0_10.md
+       24273 words   Model Community Benefits Agreement, Logistics Edition
+  Model_Community_Benefits_Agreement_Manufacturing_Edition_Georgia_v0_10.md
+       24607 words   Model Community Benefits Agreement, Manufacturing Edition
+  Model_Ground_Lease_Logistics_Edition_Georgia_City_v0_15.md
+       17242 words   Model Ground Lease, Logistics Edition, city edition
+  Model_Ground_Lease_Logistics_Edition_Georgia_v0_16.md
+       17081 words   Model Ground Lease, Logistics Edition, county edition
+  Model_Ground_Lease_Manufacturing_Edition_Georgia_City_v0_16.md
+       17342 words   Model Ground Lease, Manufacturing Edition, city edition
+  Model_Ground_Lease_Manufacturing_Edition_Georgia_v0_17.md
+       17178 words   Model Ground Lease, Manufacturing Edition, county edition
+  Model_HCDA_Logistics_Edition_Georgia_City_v0_12.md
+       20854 words   Model Host Community Development Agreement, Logistics Edition, with its exhibits and forms, city edition
+  Model_HCDA_Logistics_Edition_Georgia_v0_12.md
+       20833 words   Model Host Community Development Agreement, Logistics Edition, with its exhibits and forms, county edition
+  Model_HCDA_Manufacturing_Edition_Georgia_City_v0_15.md
+       22586 words   Model Host Community Development Agreement, Manufacturing Edition, with its exhibits and forms, city edition
+  Model_HCDA_Manufacturing_Edition_Georgia_v0_15.md
+       22579 words   Model Host Community Development Agreement, Manufacturing Edition, with its exhibits and forms, county edition
+  Model_Incentive_Conditions_Agreement_Georgia_v0_7.md
+        8495 words   Model Incentive Conditions Agreement
+  Model_Logistics_Facility_Standards_Ordinance_Georgia_City_v0_9.md
+       12869 words   Model Logistics Facility Standards Ordinance, with Exhibit A, Logistics Facility Standards, city edition
+  Model_Logistics_Facility_Standards_Ordinance_Georgia_v0_9.md
+       12867 words   Model Logistics Facility Standards Ordinance, with Exhibit A, Logistics Facility Standards, county edition
+  Module_L-1_Logistics_Share_Georgia_v0_21.md
+       10364 words   Module L-1, Standing Share of Logistics Capacity
+  README_RECORD_1_INSTRUMENTS.md
+        1743 words   About this record
+  002_MANIFEST.txt
+                   This list
+
+RECORD 2: GUIDES, EXPLAINERS, OPEN LEGAL QUESTIONS AND METHODOLOGY · CC BY 4.0 · 16 files, including this manifest
+--------------------------------------------------------------------------------
+  000_START_HERE.md
+        1850 words   Orientation
+  CHANGELOG_v2026.5.md
+         670 words   Release notes and current versions
+  Consideration_Adequacy_and_Fit_Test_v1_9_Georgia_Logistics.md
+        8804 words   Adequacy and fit, for leases and private agreements, logistics
+  Consideration_Adequacy_and_Fit_Test_v1_9_Georgia_Manufacturing.md
+        8770 words   Adequacy and fit, for leases and private agreements, manufacturing
+  Explainer_Logistics_Residents_Georgia_v0_11.md
+        7530 words   Explainer for Residents, Logistics
+  Explainer_Manufacturing_Residents_Georgia_v0_13.md
+        7849 words   Explainer for Residents, Automated Manufacturing
+  In_Kind_Eligibility_and_Characterization_Test_v1_12_Georgia_Logistics.md
+       12051 words   Where a proposed item belongs, logistics
+  In_Kind_Eligibility_and_Characterization_Test_v1_12_Georgia_Manufacturing.md
+       12313 words   Where a proposed item belongs, manufacturing
+  LICENSE_RECORD_1_CC0.txt
+         306 words   CC0 1.0 dedication for Record 1
+  LICENSE_RECORD_2_CCBY.txt
+         296 words   CC BY 4.0 license for Record 2
+  Open_Legal_Questions_Logistics_Georgia_v0_26.md
+       20123 words   Open Legal Questions, Logistics
+  Open_Legal_Questions_Manufacturing_Georgia_v0_17.md
+        3639 words   Open Legal Questions, Automated Manufacturing
+  Plain_Language_Guide_Logistics_Georgia_v0_13.md
+        9322 words   Plain Language Guide, Logistics
+  Plain_Language_Guide_Manufacturing_Georgia_v0_17.md
+        7560 words   Plain Language Guide, Automated Manufacturing
+  README_RECORD_2_METHODOLOGY.md
+         670 words   About this record
+  002_MANIFEST.txt
+                   This list
+
+*Prepared by In-Kind Standard · Citizen-prepared working draft · Not legal advice*
