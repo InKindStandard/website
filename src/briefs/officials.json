@@ -1,0 +1,60 @@
+{
+ "places": {
+  "florida": {
+   "name": "Florida",
+   "yours": "A rezoning, a change to the comprehensive plan, public land or an incentive.",
+   "no": "If the use is already allowed, you'd need a stricter rule, and those are on hold until at least 1 October 2027.",
+   "keep": "Nothing changes. State law holds off stricter rules until at least 1 October 2027 anyway.",
+   "rules": "On hold until at least 1 October 2027 if they're stricter than today's.",
+   "fee": "You carry the burden of proof. A new impact fee is probably on hold too.",
+   "land": "Counties award it competitively, unless their own ordinance or charter sets another way.",
+   "tax": "Voters have to authorize a property tax exemption first, by referendum."
+  },
+  "georgia": {
+   "name": "Georgia",
+   "yours": "A rezoning, a change to the comprehensive plan or public land. The development authority usually decides an incentive, sometimes with your consent.",
+   "no": "If the use is already allowed, you'd need a new, stricter rule first.",
+   "keep": "We found no state law that makes you wait to change them later.",
+   "rules": "Newspaper notice 15 to 45 days ahead, then a public hearing.",
+   "fee": "A fee can pay only for facilities the state act lists, after two hearings.",
+   "land": "Highest responsible bidder, after notice. Whether that covers a long lease is open.",
+   "tax": "Usually your development authority grants it. Wage terms are most likely barred. Which others it can carry isn't settled."
+  },
+  "south-carolina": {
+   "name": "South Carolina",
+   "yours": "A rezoning, a change to the comprehensive plan, public land or an incentive.",
+   "no": "If the use is already allowed, you'd need a new, stricter rule first.",
+   "keep": "We found no state law that makes you wait to change them later.",
+   "rules": "Planning commission first, then a hearing and three readings. Two for a city.",
+   "fee": "You need a comprehensive plan, or a capital improvements plan that meets the act.",
+   "land": "By ordinance, after a public hearing on published notice.",
+   "tax": "Usually a fee agreement, by ordinance. Whether it can carry extra terms isn't settled."
+  }
+ },
+ "kinds": {
+  "automated-manufacturing": {
+   "noun": "A factory",
+   "ask": [
+    "What will it make, and how automated is it?",
+    "How much water, from where, and what goes down the drain?",
+    "What chemicals will it hold, and how much?"
+   ]
+  },
+  "data-centers": {
+   "noun": "A data center",
+   "ask": [
+    "How much water, from where, and what happens in a drought?",
+    "How loud at the nearest home, day and night?",
+    "Who pays for the new power lines?"
+   ]
+  },
+  "logistics": {
+   "noun": "A warehouse",
+   "ask": [
+    "How many trucks, at what hours, on which roads?",
+    "How loud and how bright at the nearest home?",
+    "Will it bring in more than it costs us?"
+   ]
+  }
+ }
+}

@@ -86,6 +86,59 @@
     each(document.querySelectorAll('.util, .mnav'), function (h) { h.appendChild(makeSwitch()); });
     paint();
 
+    /* Home's sentence: each colored word becomes a button that opens its choices, and the page shows the one briefing that fits. Every link is in the page already; the script only hides the others. */
+    var words = document.querySelectorAll('[data-pick]');
+    if (words.length) {
+      var hero = words.item(0).closest('section'), line = words.item(0).parentNode, rows = [];
+      var now = function (k) { return hero.querySelector('[data-pick=' + k + ']').getAttribute('data-now'); };
+      var show = function () {
+        each(hero.querySelectorAll('.brief-set'), function (s) {
+          s.hidden = s.getAttribute('data-who') !== now('who');
+          each(s.querySelectorAll('li'), function (li) { li.hidden = li.getAttribute('data-place') !== now('place') || li.getAttribute('data-kind') !== now('kind'); });
+        });
+      };
+      var choices = function (k) {
+        var list = [], seen = [];
+        each(hero.querySelectorAll(k === 'who' ? '.brief-set' : '.brief-set:first-of-type li'), function (n) {
+          var v = n.getAttribute('data-' + k);
+          if (seen.indexOf(v) < 0) { seen.push(v); list.push({ value: v, text: n.getAttribute('data-' + k + '-word') }); }
+        });
+        return list;
+      };
+      each(words, function (w) {
+        var k = w.getAttribute('data-pick');
+        var b = el('button', { type: 'button', 'aria-expanded': 'false', 'aria-controls': 'choose-' + k }, w.textContent);
+        var row = el('div', { 'class': 'choose', id: 'choose-' + k, role: 'group', 'aria-label': 'Change: ' + w.textContent });
+        row.hidden = true;
+        w.textContent = '';
+        w.appendChild(b);
+        choices(k).forEach(function (c) {
+          var pick = el('button', { type: 'button', 'aria-pressed': String(c.value === now(k)) }, c.text);
+          pick.addEventListener('click', function () {
+            w.setAttribute('data-now', c.value);
+            b.textContent = c.text;
+            each(row.querySelectorAll('button'), function (x) { x.setAttribute('aria-pressed', String(x === pick)); });
+            row.hidden = true;
+            b.setAttribute('aria-expanded', 'false');
+            show();
+            b.focus();
+          });
+          row.appendChild(pick);
+        });
+        b.addEventListener('click', function () {
+          var open = row.hidden;
+          rows.forEach(function (x) { x.row.hidden = true; x.word.setAttribute('aria-expanded', 'false'); });
+          row.hidden = !open;
+          b.setAttribute('aria-expanded', String(open));
+        });
+        rows.push({ row: row, word: b });
+      });
+      rows.slice().reverse().forEach(function (x) { line.parentNode.insertBefore(x.row, line.nextSibling); });
+      line.parentNode.insertBefore(el('div', { 'class': 'tap' }, 'Tap a colored word to change it.'), hero.querySelector('.briefs'));
+      hero.classList.add('picked');
+      show();
+    }
+
     /* Carrying the choice to the Screen: when a link to it is followed, the choice is written after the link's #, and the Screen keeps it. A link that already has its own # is left as it is. */
     function carry(ev) {
       var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
