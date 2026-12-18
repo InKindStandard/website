@@ -46,7 +46,7 @@ SWEEP_FROM, SWEEP_TO = 320, 720                 # (found 12 Nov 2026: a footer l
 LINE_WIDTHS = (800, 1280)      # no line of text longer than LINE_MAX characters, spaces included
 LINE_MAX = 80
 TYPES = {'.html': 'text/html; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.md': 'text/markdown; charset=utf-8',
-         '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.woff': 'font/woff', '.ico': 'image/vnd.microsoft.icon'}
+         '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.woff': 'font/woff', '.woff2': 'font/woff2', '.ico': 'image/vnd.microsoft.icon'}
 
 PROBE = """() => {
   const vw = document.documentElement.clientWidth, out = [];

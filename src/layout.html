@@ -16,34 +16,31 @@
 <a class="skip" href="#main">Skip to the main text</a>
 <header class="mast">
 <div class="wrap mast-top">
-<a class="brand" href="{{home}}">{{mark}}<span><span class="brand-name">In-Kind Standard</span> <span class="brand-sub">Model documents and public records</span></span><span class="vh"> home page</span></a>
-<div class="util">
-<nav aria-label="For particular readers">{{readers}}</nav>
-</div>
+<a class="brand" href="{{home}}"><img src="{{root}}assets/logo.svg" alt="" width="50" height="50"><span class="brand-name">In-Kind Standard</span><span class="vh"> home page</span></a>
+<nav class="nav" aria-label="Main">{{nav}}</nav>
+<div class="util"></div>
 <details class="mnav">
 <summary><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</summary>
 <nav aria-label="Main, at phone width">{{navphone}}</nav>
 </details>
 </div>
-<div class="mast-nav">
-<nav class="wrap nav" aria-label="Main">{{nav}}</nav>
-</div>
 </header>
 <main id="main">
 {{body}}
-<div class="wrap"><p class="updated">Page updated {{updated}}.</p></div>
 </main>
 <footer class="foot">
 <div class="wrap">
 <div class="foot-grid">
 <div>
+<p class="foot-brand"><img src="{{root}}assets/logo.svg" alt="" width="50" height="50">In-Kind Standard</p>
 <p class="status">{{footline}}</p>
-<p class="muted known"><strong>Known gaps:</strong> {{gaps_line}}</p>
+<p class="known"><strong>Known gaps:</strong> {{gaps_line}}</p>
 <p>Write to <a href="mailto:contact@inkindstandard.org">contact@inkindstandard.org</a></p>
 <p><a href="{{home}}#who">Who prepares this work</a></p>
 </div>
 {{foot_lists}}
 </div>
+<p class="updated">Page updated {{updated}}.</p>
 <p class="lic">Except where otherwise noted, this page is licensed under CC BY 4.0 (<a href="https://creativecommons.org/licenses/by/4.0/">https://<wbr>creativecommons.org/<wbr>licenses/<wbr>by/<wbr>4.0/</a>). The name In-Kind Standard and its logo are not licensed, and material quoted from others stays under its own terms.</p>
 <p class="print-only">Who prepares this work: https://inkindstandard.org/#who · Privacy statement: https://inkindstandard.org/privacy/ · Accessibility statement: https://inkindstandard.org/accessibility/</p>
 {{printed}}</div>

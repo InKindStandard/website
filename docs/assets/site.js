@@ -1,9 +1,9 @@
 /* In-Kind Standard: the site's one script (decision sheet 15, X1 A, 17 November 2026; frame v0.6, sections 7 and 9).
-   It adds, and nothing more: the color theme switch, the readers' tabs, the stepper's line, the reveal, the count-up and the
+   It adds, and nothing more: the color theme switch, the stepper's line, the reveal and the
    drawing of who is party to what; it closes the disclosures that the pages write open, and opens them again for print. Every page reads, links and prints in full without it.
    Nothing is hidden until this script has shown it can bring it back. No libraries, no network calls, no cookies.
    The theme choice is kept in the browser's own storage on this device, under "iks-theme", and nowhere else; a link to the Screen carries it after its #, which no site receives.
-   When the device asks for reduced motion, the reveal, the count-up, the drawing and the stepper's line do not run. */
+   When the device asks for reduced motion, the reveal, the drawing and the stepper's line do not run. */
 (function () {
   'use strict';
   var root = document.documentElement;
@@ -69,39 +69,6 @@
     document.addEventListener('click', carry, true);
     document.addEventListener('auxclick', carry, true);
 
-    /* The readers' tabs. Without this script each reader's way is a short list under its own heading. */
-    each(document.querySelectorAll('[data-tabs]'), function (box, n) {
-      var panels = box.querySelectorAll('[data-tab]');
-      if (panels.length < 2) return;
-      var list = el('div', { 'class': 'tabs', role: 'tablist', 'aria-label': box.getAttribute('data-tabs') });
-      var tabs = [];
-      function pick(i, focus) {
-        tabs.forEach(function (t, j) {
-          var on = i === j;
-          t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1;
-          if (on) panels[j].removeAttribute('hidden'); else panels[j].setAttribute('hidden', '');
-        });
-        if (focus) tabs[i].focus();
-      }
-      each(panels, function (p, i) {
-        var h = p.querySelector('h3'), id = 'tab-' + n + '-' + i;
-        var b = el('button', { type: 'button', 'class': 'tab', role: 'tab', id: id, 'aria-controls': id + '-p' });
-        each(h.childNodes, function (c) { b.appendChild(c.cloneNode(true)); });
-        p.setAttribute('role', 'tabpanel'); p.id = id + '-p'; p.setAttribute('aria-labelledby', id);
-        h.setAttribute('hidden', '');
-        b.addEventListener('click', function () { pick(i); });
-        b.addEventListener('keydown', function (e) {
-          var k = e.key, j = k === 'ArrowRight' ? (i + 1) % tabs.length : k === 'ArrowLeft' ? (i + tabs.length - 1) % tabs.length : k === 'Home' ? 0 : k === 'End' ? tabs.length - 1 : -1;
-          if (j < 0) return;
-          e.preventDefault(); pick(j, true);
-        });
-        tabs.push(b); list.appendChild(b);
-      });
-      box.insertBefore(list, panels[0]);
-      box.classList.add('is-tabs');
-      pick(0);
-    });
-
     /* Print: every disclosure is open on paper, and closed again after. */
     var shut = [];
     window.addEventListener('beforeprint', function () {
@@ -119,28 +86,15 @@
         io.unobserve(t);
         if (t.classList.contains('fx-wait')) { t.classList.remove('fx-wait'); t.classList.add('fx-in'); }
         if (t.classList.contains('dg-wait')) { t.classList.remove('dg-wait'); t.classList.add('dg-draw'); }
-        if (t.hasAttribute('data-count')) count(t);
       });
     }, { threshold: 0.15 });
-
-    function count(t) {
-      var n = t.querySelector('.fig-n'), to = parseInt(t.getAttribute('data-count'), 10), t0 = null;
-      if (!n || !n.firstChild || isNaN(to)) return;
-      function step(now) {
-        if (t0 === null) t0 = now;
-        var p = Math.min(1, (now - t0) / 1200);
-        n.firstChild.nodeValue = String(Math.round(to * (1 - Math.pow(1 - p, 3))));
-        if (p < 1) window.requestAnimationFrame(step);
-      }
-      window.requestAnimationFrame(step);
-    }
 
     /* A reveal waits for the reader's first scroll, so a page never scrolled shows everything; what is already in view stays as it is. */
     var armed = false;
     function arm() {
       if (armed) return;
       armed = true;
-      each(document.querySelectorAll('[data-reveal], [data-count], .dg'), function (t) {
+      each(document.querySelectorAll('[data-reveal], .dg'), function (t) {
         if (t.getBoundingClientRect().top <= vh()) return;
         if (t.hasAttribute('data-reveal')) t.classList.add('fx-wait');
         if (t.classList.contains('dg')) t.classList.add('dg-wait');
