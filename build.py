@@ -687,6 +687,30 @@ def place_tags(pairs):
     return '<p class="where-to">' + ''.join(f'<span class="{c}">{t}</span>' for c, t in pairs) + '</p>'
 
 
+FIRST = 6   # how many of a kind's items show before its list unfolds: the same for every kind
+
+
+def item_list(rows):
+    """One kind's items: the first few, then the rest under a button. rows: (name, line, tags)."""
+    li = [f'<li><h4>{html.escape(n)}</h4><p>{html.escape(l)}</p>{place_tags(t)}</li>' for n, l, t in rows]
+    head = '<ul class="could">' + '\n'.join(li[:FIRST]) + '</ul>'
+    return head if len(li) <= FIRST else head + f'\n<details class="full" open data-fold>\n<summary>See all {len(li)} items</summary>\n<ul class="could">' + '\n'.join(li[FIRST:]) + '</ul>\n</details>'
+
+
+def kind_head(key):
+    k = next(x for x in ALL_KINDS if x['key'] == key)
+    return f'<h3 class="kind-h">{kind_icon(k)}{k["name"]}</h3>'
+
+
+CARRIED = {'p': ('p4', 'Private agreement'), 'l': ('p3', 'Public land lease'), 'm': ('p2', 'Mitigation')}
+
+
+def carried_list(key):
+    """The items the released documents carry for one kind of project (src/items/). tools/items_in_documents.py checks each against every place's documents."""
+    rows = data_of('items', f'{key}.json')
+    return f'{kind_head(key)}\n<p class="read">{len(rows)} items with model text in Release {CURRENT}.</p>\n' + item_list([(x['name'], x['line'], [CARRIED[c] for c in x['places']]) for x in rows])
+
+
 def allowed_list(root, index, slug):
     """One place's items allowed in at least one place, in short (items_short.json): this site's own short name and line, as on every place's page. Where each goes comes from its items.json, whose full words are under them."""
     s = data_of('places', slug, 'items.json')
@@ -694,8 +718,8 @@ def allowed_list(root, index, slug):
     short = data_of('places', slug, 'items_short.json')
     assert [x['id'] for x in short] == [i['id'] for i in rows], f'src/places/{slug}/items_short.json does not name the allowed items of items.json in their order'
     def tags(i):
-        return place_tags([PLACE_OF[p[0].upper() + p[1:]] for p in i['allowed'].split('; ')])
-    return '<ul class="could">' + '\n'.join(f'<li><h3>{html.escape(x["name"])}</h3><p>{html.escape(x["line"])}</p>{tags(i)}</li>' for x, i in zip(short, rows)) + '</ul>'
+        return [PLACE_OF[p[0].upper() + p[1:]] for p in i['allowed'].split('; ')]
+    return item_list([(x['name'], x['line'], tags(i)) for x, i in zip(short, rows)])
 
 
 def allowed_count(slug):
@@ -711,18 +735,16 @@ def screen_list(root, index, slug):
     short = data_of('places', slug, 'items_short.json')
     names = [i['name'] for _, g in cr_allowed() for i in g]
     assert [x['screen_name'] for x in short] == names, f'src/places/{slug}/items_short.json does not name the Screen\'s allowed items in its order: {names}'
-    return '<ul class="could">' + '\n'.join(f'<li><h3>{html.escape(x["name"])}</h3><p>{html.escape(x["line"])}</p>{place_tags([FL_PLACE[c] for c in x["places"]])}</li>' for x in short) + '</ul>'
+    return item_list([(x['name'], x['line'], [FL_PLACE[c] for c in x['places']]) for x in short])
 
 
-STATUS_NAMES = [('paused', 'Paused'), ('ban', 'Bans data centers'), ('pending', 'Vote pending'), ('none', 'No pause or ban found')]   # the counties looked up; any other county is drawn plain and not counted
+STATUS_NAMES = [('paused', 'Paused'), ('ban', 'Bans data centers'), ('pending', 'Action pending'), ('none', 'No pause or ban found')]   # the counties looked up; any other county is drawn plain and not counted
 
 
 def county_map(root, index, slug):
-    """Each county of a place by its status on one kind of project, as the Screen had it on the day read (county_status.json): told apart by pattern as well as color."""
+    """Each county of a place by its status on one kind of project, as of the day its file gives (county_status.json): told apart by pattern as well as color."""
     d = outline(slug); st = data_of('places', slug, 'county_status.json'); paths = d['paths']; name = PLACE[slug]['name']; kind = next(lower(k['name']) for k in ALL_KINDS if k['key'] == st['kind'])
     assert len(paths) == len(st['counties']), f'src/places/{slug}: {len(paths)} outlines and {len(st["counties"])} counties'
-    ver = re.search(r'(Version \d+ \w+ \d{4})', saved_screen()['version_line']).group(1)
-    assert ver == st['screen_version'], f'src/places/{slug}/county_status.json holds the map of {st["screen_version"]}, and the saved words are of {ver}; run tools/save_screen_map.py'
     assert {s for _, s in st['counties']} <= {k for k, _ in STATUS_NAMES} | {'unchecked'}, f'src/places/{slug}/county_status.json: a status this page does not know'
     by = {k: [p for p, (_, s) in zip(paths, st['counties']) if s == k] for k, _ in STATUS_NAMES + [('unchecked', '')]}
     looked = sum(len(by[k]) for k, _ in STATUS_NAMES)
@@ -734,10 +756,11 @@ def county_map(root, index, slug):
     body = ''.join(f'<path class="s-{k}" d="{"".join(by[k])}"/>' + over(k, f'<path d="{"".join(by[k])}"/>') for k, _ in STATUS_NAMES + [('unchecked', '')])
     box = '<rect width="26" height="26"/>'
     legend = '<ul class="legend">' + ''.join(f'<li><svg viewBox="0 0 26 26" aria-hidden="true" focusable="false">{box.replace("<rect", f"""<rect class="s-{k}" """.rstrip())}{over(k, box)}</svg><b>{len(by[k])}</b> {t}</li>' for k, t in STATUS_NAMES) + '</ul>'
-    return (f'<div><h2>What each {name} county has done on {kind}</h2><p>Unincorporated areas only. County status as of {st["status_as_of"]}.</p><p class="looked">{looked} of {name}\'s {len(paths)} counties looked up.</p>{legend}'
+    return (f'<div><h2>What each {name} county has done on {kind}</h2><p>{st.get("areas", "Unincorporated areas only.")} County status as of {st["status_as_of"]}.</p><p class="looked">{f"All {looked} counties" if looked == len(paths) else f"{looked} of {name}\'s {len(paths)} counties"} looked up, from county records and news reports.</p>{legend}'
             f'<p><a href="{screen_words()["address"]}">Look up a county</a></p></div>'
             f'<div><svg class="flmap" viewBox="{d["box"]}" role="img" aria-label="Map of {name}\'s {len(paths)} counties; the {looked} looked up are colored by status, and the counts are in the list beside it.">{pats}{body}</svg>'
-            f'<p class="small muted">Colored counties are the ones looked up.</p></div>')
+            + ('' if looked == len(paths) else '<p class="small muted">Colored counties are the ones looked up.</p>') + '</div>'
+            + '<div class="by-status">' + ''.join(f'<p><b>{t}:</b> {listed(sorted(c.removesuffix(" County") for c, s in st["counties"] if s == k))}.</p>' for k, t in STATUS_NAMES if by[k]) + '</div>')
 
 
 MAKERS = {'star': lambda r, i: star('petals'), 'star8': lambda r, i: star('petals', colored=True), 'state-cards': state_cards, 'state-lists': lambda r, i: state_doors(r, i, 'See the list'),
@@ -746,7 +769,7 @@ MAKERS = {'star': lambda r, i: star('petals'), 'star8': lambda r, i: star('petal
           'editions-records': editions_records, 'home-homes': home_homes, 'home-diagram': home_diagram, 'guide-steps': guide_steps, 'releases': releases_table, 'home-labels': home_labels,
           'releases-heading': releases_heading, 'cr-caution': cr_caution, 'cr-groups': cr_groups, 'cr-not': cr_not}
 # What a place's page is made of; each takes the place's key.
-PLACE_MAKERS = {'shape': lambda r, i, k: state_shape(k), 'kinds': lambda r, i, k: kind_cards(r, i, PLACE[k]['name']), 'list': allowed_list, 'screen-list': screen_list, 'map': county_map,
+PLACE_MAKERS = {'items-mfg': lambda r, i, k: carried_list('automated-manufacturing'), 'items-log': lambda r, i, k: carried_list('logistics'), 'head-dc': lambda r, i, k: kind_head('data-centers'), 'shape': lambda r, i, k: state_shape(k), 'kinds': lambda r, i, k: kind_cards(r, i, PLACE[k]['name']), 'list': allowed_list, 'screen-list': screen_list, 'map': county_map,
                 'count': lambda r, i, k: str(allowed_count(k)[0]), 'unsettled': lambda r, i, k: str(allowed_count(k)[1] - allowed_count(k)[0]),
                 'screen-count': lambda r, i, k: str(sum(len(g) for _, g in cr_allowed())), 'checked': lambda r, i, k: data_of('places', k, 'items.json')['checked'],
                 'items-allowed': lambda r, i, k: state_items(k, True), 'items-open': lambda r, i, k: state_items(k, False)}

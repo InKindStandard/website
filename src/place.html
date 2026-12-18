@@ -4,8 +4,8 @@ tab: What communities could receive in {{p:name}}
 path: could-receive/{{p:key}}/
 description: {{p:description}}
 updated: {{p:updated}}
-budget: 900
-ceiling: 3100
+budget: 2300
+ceiling: 4200
 ---
 <section class="band cream first one-state">
 <div>
@@ -23,11 +23,17 @@ ceiling: 3100
 
 <section class="band tray" id="items">
 <h2>What a community could receive</h2>
+<p class="lead">From each kind of project, as the model documents and this project's reading of the law have it. None is promised. No lawyer has reviewed either, and the law on some items is still open.</p>
+<div class="kind-set">
+{{place:items-mfg:{{p:key}}}}
+</div>
+<div class="kind-set">
+{{place:head-dc:{{p:key}}}}
 {{has:screen}}
-<p class="lead">{{place:screen-count:{{p:key}}}} items allowed in at least one place, as this project reads the law. No lawyer has reviewed that reading. They are for data centers.</p>
+<p class="read">{{place:screen-count:{{p:key}}}} items allowed in at least one place, as this project reads the law.</p>
 {{place:screen-list:{{p:key}}}}
 <details class="full" open data-fold>
-<summary>Every item in full</summary>
+<summary>Each data center item in full</summary>
 {{make:cr-caution}}
 <div class="where">
 {{make:home-diagram}}
@@ -42,10 +48,10 @@ ceiling: 3100
 </details>
 {{end:screen}}
 {{has:items}}
-<p class="lead">{{place:count:{{p:key}}}} items allowed in at least one place, as this project reads the law. No lawyer has reviewed that reading. An item that uses a facility's computing fits a data center only.</p>
+<p class="read">{{place:count:{{p:key}}}} items allowed in at least one place, as this project reads the law.</p>
 {{place:list:{{p:key}}}}
 <details class="full" open data-fold>
-<summary>Every item in full</summary>
+<summary>Each data center item in full</summary>
 <p class="read">These are the items this project has checked against {{p:name}}'s law, with the law as read by {{place:checked:{{p:key}}}}. No lawyer has reviewed them. "Allowed" means that, as this project reads it, the law permits the item there. It does not mean a developer would agree to it, or that it is worth having. This page does not weigh the benefits against costs. This page shows each item and its status. The working record behind it, with its reasons and sources, is not published.</p>
 <h3>The places an item can go</h3>
 <ul class="list">
@@ -65,6 +71,10 @@ ceiling: 3100
 <p class="read">An item that uses a facility's computing fits a data center only. The law and the questions behind each answer are in {{p:name}}'s Open Legal Questions, {{set-links}}. {{see-also}}</p>
 </details>
 {{end:items}}
+</div>
+<div class="kind-set">
+{{place:items-log:{{p:key}}}}
+</div>
 {{has:none}}
 <p class="lead">No list for {{p:name}} yet. It is published once this project has read {{p:name}}'s own law.</p>
 {{end:none}}
