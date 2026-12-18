@@ -66,8 +66,8 @@ def zenodo_list(name):
     return z
 # The menu, in the frame's order (frame v0.6, section 4). A page is listed here only once it is live. "@screen" is the Screen's own page,
 # at the address in src/screen.json ("Public records" in the menu). The reader links stand above the menu, and the footer has three lists.
-NAV = [('materials/', 'Model documents'), ('could-receive/', 'What communities could receive'), ('records/', 'Public records'), ('how-it-works/', 'How we work'), ('governance/', 'Governance'), ('plans/', 'What comes next')]   # frame v0.6, section 4; the whole menu since the founder's request of 18 November 2026, 16:03
-READERS = [('sponsors/', 'For sponsors and funders'), ('press/', 'Press'), ('contact/', 'Contact')]
+NAV = [('materials/', 'Model documents'), ('could-receive/', 'What communities could receive'), ('records/', 'Public records'), ('how-it-works/', 'How we work'), ('sponsors/', 'For sponsors')]   # the approved design of 17 December 2026; the rest of the menu is in the footer and in the phone menu. Before it: frame v0.6, section 4; the whole menu since the founder's request of 18 November 2026, 16:03
+READERS = [('governance/', 'Governance'), ('plans/', 'What comes next'), ('press/', 'Press'), ('contact/', 'Contact')]
 FOOT = {'The work': [('materials/', 'Model documents'), ('could-receive/', 'What communities could receive'), ('records/', 'Public records')],
         'The project': [('how-it-works/', 'How we work'), ('governance/', 'Governance'), ('plans/', 'What comes next'), ('funding/', 'Who pays for the work'), ('updates/', 'Updates and corrections')],
         'This site': [('sponsors/', 'For sponsors and funders'), ('press/', 'Press and citation'), ('contact/', 'Contact'), ('privacy/', 'Privacy statement'), ('accessibility/', 'Accessibility statement')]}
@@ -533,7 +533,224 @@ def cr_not(root, index):
             f'<p class="theirs"><strong>{e(d["title"])}.</strong> {e(d["text"])}</p><p>No benefits under these model instruments have been delivered anywhere yet.</p></div>')
 
 
-MAKERS = {**{f'checked-{k}': (lambda r, i, k=k: json.loads((SRC / 'state_items.json').read_text(encoding='utf-8'))['states'][k]['checked']) for k in ('georgia', 'south-carolina')}, **{f'items-{k}-{w}': (lambda r, i, k=k, w=w: state_items(k, w == 'allowed')) for k in ('georgia', 'south-carolina') for w in ('allowed', 'open')}, 'ledger-screen': ledger_screen, 'home-release': home_release, 'editions-table': editions_table, 'editions-records': editions_records, 'guides-data-centers': lambda r, i: guide_links(r, i)(''), 'guides-logistics': lambda r, i: guide_links(r, i)('logistics'), 'guides-manufacturing': lambda r, i: guide_links(r, i)('manufacturing'), 'home-homes': home_homes, 'home-diagram': home_diagram,
+# The design of December 2026 (the founder's approval of 17 December 2026): the pieces its pages share. No state and no kind of project leads: states, then kinds, each in alphabetical order.
+PETAL = 'M62.27 -163.35L0 -320.97L-62.27 -163.35L-8.65 -27.64L0 -46.18L8.65 -27.64Z'   # one petal of the mark, as in the brand kit
+KINDS = [('Automated manufacturing', 'FACTORY', '#manufacturing'), ('Data centers', 'CHIP', ''), ('Logistics', 'TRUCK', '#logistics')]
+STATES = [(s, s.lower().replace(' ', '-')) for s in dict.fromkeys(s for _, s, _ in EDITIONS)]
+
+
+def shapes():
+    return json.loads((SRC / 'shapes.json').read_text(encoding='utf-8'))
+
+
+def star(cls, colored=False):
+    """The eight petals: each in its own brand color on the home page's opening, in the text color elsewhere. The colors carry no meaning."""
+    return f'<svg class="{cls}" viewBox="-325 -325 650 650" aria-hidden="true" focusable="false">' + ''.join(
+        f'<path{f""" class="c{i + 1}" """.rstrip() if colored else ""} d="{PETAL}" transform="rotate({i * 45})"/>' for i in range(8)) + '</svg>'
+
+
+def state_shape(slug):
+    s = shapes()['states'][slug]
+    return f'<svg class="shape" viewBox="{s["box"]}" aria-hidden="true" focusable="false"><path d="{"".join(s["paths"])}"/></svg>'
+
+
+def set_key(state, kind):
+    want = 'data' if kind == 'Data centers' else 'automated'
+    return next(k for k, s, n in EDITIONS if s == state and n.startswith(want))
+
+
+def set_link(root, index, state, kind, anchor, text=None, cls=''):
+    """A link to one state's set for one kind of project. Automated manufacturing and logistics share a set, each at its own heading."""
+    say = text or kind
+    more = f', {state}' if not text else f': {kind}, {state}'
+    return f'<a{f""" class="{cls}" """.rstrip() if cls else ""} href="{root}materials/{set_key(state, kind)}/{index}{anchor}">{say}<span class="vh">{more}</span></a>'
+
+
+def state_cards(root, index):
+    return '<div class="g3">' + '\n'.join(
+        f'<div class="pane">{state_shape(slug)}<h3>{state}</h3>' + ''.join(set_link(root, index, state, k, a) for k, _, a in KINDS)
+        + f'<a class="last" href="{root}could-receive/{slug}/{index}">What a community could receive<span class="vh"> in {state}</span></a></div>' for state, slug in STATES) + '</div>'
+
+
+def state_doors(root, index, word):
+    return '<div class="g3 doors">' + '\n'.join(
+        f'<a class="pane" href="{root}could-receive/{slug}/{index}">{state_shape(slug)}<b>{state}</b><span>{word}</span></a>' for state, slug in STATES) + '</div>'
+
+
+SHARES = [('A share of the plant\'s capacity', 'Held in reserve each year for public and nonprofit recipients: food, other essential goods, or parts for their own programs.'),
+          ('A share of the computing', 'For residents, schools, libraries, researchers, nonprofits and small businesses, hosted by an institution that already runs computing. Or money in its place.'),
+          ('A share of storage and deliveries', 'Space, delivery runs and loads, held in reserve each year for public and nonprofit recipients: food and other essential goods.')]
+
+
+def share_cards(root, index):
+    """One example for each kind of project. The model text for each is in all three states' sets (the note to the Core of 17 December 2026)."""
+    return '<ul class="g3 share">' + '\n'.join(f'<li>{icon(ic)}<em>{k}</em><h3>{a}</h3><p>{b}</p></li>' for (k, ic, _), (a, b) in zip(KINDS, SHARES)) + '</ul>'
+
+
+PLACES = [('STD', 'Standards', 'Rules every project must meet. Never traded for anything.'), ('ITEM', 'Fee or agreement', 'Pays for an impact that the county\'s own study measures.'),
+          ('LEASE', 'Public land lease', 'Full cash rent first. Some rent in kind can come on top.'), ('PRIV', 'Private agreement', 'Between a developer and a community group. The county is not a party.')]
+
+
+def places(root, index):
+    return '<ul class="places">' + '\n'.join(f'<li><span>{icon(k)}</span><h3>{a}</h3><p>{b}</p></li>' for k, a, b in PLACES) + '</ul>'
+
+
+# One passage from each state and each kind of project, cut from the hosted files word for word: the file, its heading, its first words and its last.
+SAMPLES = [('Model Data Center Standards Ordinance, Florida', 'florida-data-centers/instruments/Model_Data_Center_Standards_Ordinance_v3_16_clean.txt', 'Sec. 10(a) Testing hours.',
+            'Except during an Emergency, no standby or emergency generator, turbine, or engine at a Covered Facility shall be operated,', 'excluding holidays on which County offices are closed.'),
+           ('Model Ground Lease, Logistics Edition, Georgia', 'georgia-logistics-manufacturing/instruments/Model_Ground_Lease_Logistics_Edition_Georgia_v0_16.md', 'Section 4.7A Standing Share.',
+            'Where the Board elects it in the minimum lease terms of the solicitation, the Tenant shall deliver,', 'states, on its terms.'),
+           ('Model Community Benefits Agreement, Manufacturing Edition, South Carolina', 'south-carolina-logistics-manufacturing/instruments/Model_Community_Benefits_Agreement_Manufacturing_Edition_South_Carolina_v0_13.md', 'Section 7.4 Training equipment.',
+            'Not later than [__] months after vertical construction of the first building of the Project commences, the Developer shall deliver to', 'for [__] years.')]
+
+
+def samples(root, index):
+    out = []
+    for title, file, head, first, last in SAMPLES:
+        t = (PUB_FILES / CURRENT / file).read_text(encoding='utf-8')
+        assert t.count(first) == 1, f'{file}: the sample\'s first words are there {t.count(first)} times'
+        i = t.index(first); j = t.index(last, i) + len(last)
+        assert j - i < 900, f'{file}: the sample runs {j - i} characters'
+        words = re.sub(r'(\[[^\]]*\])', r'<mark>\1</mark>', html.escape(' '.join(t[i:j].split()), quote=False))
+        out.append(f'<div class="sheet"><h3>{title}</h3><p><b>{head}</b> <span>{words}</span></p></div>')
+    return '<div class="g3">' + '\n'.join(out) + '</div>'
+
+
+def pick_table(root, index):
+    """Three states by three kinds of project, each cell a link."""
+    def cell(state, kind, anchor):
+        n = versions_in(set_key(state, kind))
+        return f'<td>{set_link(root, index, state, kind, anchor)}<span>{n} documents{"" if kind == "Data centers" else ", one set for both"}</span></td>'
+    return ('<table class="pick"><thead><tr><th scope="col">State</th>' + ''.join(f'<th scope="col">{k}</th>' for k, _, _ in KINDS) + '</tr></thead><tbody>'
+            + '\n'.join(f'<tr><th scope="row">{state_shape(slug)}{state}</th>' + ''.join(cell(state, k, a) for k, _, a in KINDS) + '</tr>' for state, slug in STATES) + '</tbody></table>')
+
+
+# What each set holds, by kind of project: checked against every set's own list when the page is made.
+IN_SET = [('Standards Ordinance', 'Rules every project of a given size must meet', 'Standards Ordinance', 0, 1, 1),
+          ('Procedure and Records Kit', 'The forms staff use', 'Procedure and Records Kit', 0, 1, 1),
+          ('Impact Fee Ordinance', 'A fee only for what a study supports', 'Impact Fee Ordinance', 0, 1, 0),
+          ('Incentive Conditions Agreement', 'Conditions on an incentive a county has already decided to grant', 'Incentive Conditions', 1, 0, 1),
+          ('Development Agreement', 'Between county and developer, for mitigation only', 'Development Agreement', 1, 1, 1),
+          ('Ground Lease', 'For land the county or city owns', 'Ground Lease', 1, 1, 1),
+          ('Community Benefits Agreement', 'Private. No county or city is a party', 'Community Benefits Agreement', 1, 1, 1),
+          ('Impact Study Outline', 'What the study measures, and how', 'Outline', 1, 1, 1),
+          ('Plain Language Guide', 'What each document does, without the legal wording', 'Plain Language Guide', 1, 1, 1)]
+
+
+def set_table(root, index):
+    """Stops if a set's own list does not hold what the table says it holds, or holds what the table says it does not."""
+    for key, _, name in EDITIONS:
+        have = ' | '.join(d['name'] for d in versioned(release_json(key)))
+        dc = name == 'data centers'
+        for a, _, word, am, d_, lo in IN_SET:
+            want = bool(d_) if dc else bool(am or lo)
+            assert (word in have) == want, f'{key}: the table of what is in each set says {a!r} is {"in" if want else "not in"} it'
+    yes = star('yes') + '<span class="vh">Yes</span>'
+    rows = ''.join(f'<tr><th scope="row">{a.replace("Development", "Develop&shy;ment")}<span>{d}</span></th>' + ''.join(f'<td>{yes if v else "None"}</td>' for v in vs) + '</tr>' for a, d, _, *vs in IN_SET)
+    return ('<table class="inset"><thead><tr><th scope="col">Document</th>' + ''.join(f'<th scope="col">{k.replace("Automated manufacturing", "Auto&shy;mated manu&shy;facturing")}</th>' for k, _, _ in KINDS)
+            + f'</tr></thead><tbody>{rows}</tbody></table>')
+
+
+def releases_list(root, index):
+    days = [(CURRENT, current_day())] + [(r['release'], f'{day_short(r["published"])} {r["published"][:4]}') for r in sorted(earlier_json(), key=lambda r: r['published'], reverse=True)]
+    return '<dl class="rels">' + ''.join(f'<dt>{a}</dt><dd>{b}</dd>' for a, b in days) + '</dl>'
+
+
+def big_numbers(root, index):
+    """The same for every state and kind: what exists, in four figures, each with its source."""
+    n = sum(versions_in(k) for k, _, _ in EDITIONS)
+    figs = [(n, f'documents in Release {CURRENT}, published {current_day()}', f'materials/{index}'), (len(STATES), 'states: Florida, Georgia and South Carolina', f'materials/{index}'),
+            (len(KINDS), 'kinds of project: automated manufacturing, data centers and logistics', f'materials/{index}'), (0, 'gifts, grants or fees received so far', f'funding/{index}')]
+    return '<ul class="big">' + ''.join(f'<li><b>{n}</b><a href="{root}{h}">{t}</a></li>' for n, t, h in figs) + '</ul>'
+
+
+def kind_cards(root, index, state):
+    def line(kind):
+        n = versions_in(set_key(state, kind))
+        other = {'Automated manufacturing': 'logistics', 'Logistics': 'automated manufacturing'}.get(kind)
+        what = 'Agreements and leases' if kind == 'Automated manufacturing' else 'Standards, agreements and leases'
+        return f'{what}, in a set of {n} documents{f" shared with {other}" if other else ""}.'
+    return '<ul class="g3 kinds">' + '\n'.join(f'<li>{icon(ic)}<h3>{k}</h3><p>{line(k)}</p>{set_link(root, index, state, k, a, "Open the set")}</li>' for k, ic, a in KINDS) + '</ul>'
+
+
+PLACE_OF = {'A private agreement': ('p4', 'Private agreement'), 'A lease of public land': ('p3', 'Public land lease'), 'Mitigation': ('p2', 'Mitigation'),
+            'Mitigation (a one-time contribution only)': ('p2', 'Mitigation, one time only')}
+
+
+def place_tags(pairs):
+    return '<p class="where-to">' + ''.join(f'<span class="{c}">{t}</span>' for c, t in pairs) + '</p>'
+
+
+def allowed_list(root, index, slug):
+    """One state's items allowed in at least one place, each with the places, from src/state_items.json."""
+    s = json.loads((SRC / 'state_items.json').read_text(encoding='utf-8'))['states'][slug]
+    rows = [i for i in s['items'] if i['allowed']]
+    def tags(i):
+        return place_tags([PLACE_OF[p[0].upper() + p[1:]] for p in i['allowed'].split('; ')])
+    return '<ul class="could">' + '\n'.join(f'<li><h3 class="theirs">{html.escape(i["item"])}</h3>{tags(i)}</li>' for i in rows) + '</ul>'
+
+
+def allowed_count(slug):
+    s = json.loads((SRC / 'state_items.json').read_text(encoding='utf-8'))['states'][slug]
+    return sum(bool(i['allowed']) for i in s['items']), len(s['items'])
+
+
+# Florida's items in short, in the Screen's order: its name for each, this site's own short name and line, and where it goes. The full card of each is under them, in the Screen's words.
+FL_SHORT = [('Emergency power for county facilities', 'Emergency power for county facilities', "Lights, cooling and radios at emergency facilities the county's study names, if the grid goes down for days.", 'c'),
+            ('Dark fiber to schools, colleges and clinics', 'Dark fiber to schools, colleges and clinics', 'For a school, college or clinic near the route. Not internet service to homes.', 'p'),
+            ('Civic Compute Allocation', 'Civic Compute Allocation', 'Computing time, hosted by an institution that already runs computing.', 'pl'),
+            ('Right to take recovered heat', 'Recovered heat', 'Little on day one. It could help if a heat user moves in close by.', 'p'),
+            ('Waste heat for a community greenhouse', 'Heat for a community greenhouse', 'Locally grown produce or seedlings, and possibly jobs or training.', 'p'),
+            ('Descendant access to a burial ground on the site', 'Access to a burial ground on the site', 'For relatives, at set hours or at other times with notice.', 'p'),
+            ('Public access to a historic resource on the site', 'Visits to a historic place on the site', 'Set days to see a historic building, site or landscape.', 'p'),
+            ('Shade trees beyond the tree code', 'Shade trees beyond the tree code', 'Shadier, cooler schoolyards and community grounds.', 'p'),
+            ('Invasive plant control on neighboring public conservation land', 'Invasive plant control on public conservation land', 'More of a neighboring preserve treated each year.', 'p'),
+            ('Habitat restoration beyond required mitigation', 'Habitat restoration beyond required mitigation', 'Damaged wetlands or woods restored, then protected.', 'p'),
+            ('Backup power and communications at schools and community facilities', 'Backup power at schools and community facilities', 'Power for critical needs, for a set time during an outage.', 'p'),
+            ('Efficiency and storm hardening of public buildings', 'Stronger public buildings', 'A school or other public building better protected from storms, and cheaper to run.', 'p'),
+            ('Site, power and data line for public environmental sensors', 'A site for public environmental sensors', 'Rain, flood, weather or air readings open to the public.', 'p'),
+            ('Harvested stormwater for irrigation', 'Stormwater for irrigation', "A school field or park watered from the project's pond.", 'pb'),
+            ('Fire break and burn-crew access next to a preserve', 'Fire breaks beside a preserve', 'Burns stay on schedule, which lowers the risk of a large wildfire nearby.', 'p'),
+            ('Conservation easement beyond required buffers', 'Land conserved beyond required buffers', 'Woods, wetlands or fields near the site kept undeveloped.', 'p'),
+            ('Free space and connections for a nonprofit internet exchange', 'Space for a nonprofit internet exchange', "Local traffic can stay local, which can lower networks' costs.", 'p')]
+FL_PLACE = {'p': ('p4', 'Private agreement'), 'c': ('p2', 'County fee or agreement'), 'l': ('p3', 'Public land lease'), 'b': ('p2', 'County purchase, for a county site')}
+
+
+def florida_list(root, index):
+    names = [i['name'] for _, g in cr_allowed() for i in g]
+    assert [x[0] for x in FL_SHORT] == names, f'build.py: FL_SHORT does not name the Screen\'s allowed items in its order: {names}'
+    return '<ul class="could">' + '\n'.join(f'<li><h3>{html.escape(n)}</h3><p>{html.escape(d)}</p>{place_tags([FL_PLACE[x] for x in k])}</li>' for _, n, d, k in FL_SHORT) + '</ul>'
+
+
+STATUS_NAMES = [('paused', 'Paused'), ('ban', 'Bans data centers'), ('pending', 'Vote pending'), ('none', 'No pause or ban found'), ('unchecked', 'Not yet checked')]
+
+
+def florida_map(root, index):
+    """Each Florida county by its status on data centers, as the Screen had it on the day read (src/shapes.json): told apart by pattern as well as color."""
+    d = shapes(); st = d['florida_status']; paths = d['states']['florida']['paths']
+    assert len(paths) == len(st['counties']) == 67
+    ver = re.search(r'(Version \d+ \w+ \d{4})', saved_screen()['version_line']).group(1)
+    assert ver == st['screen_version'], f'src/shapes.json holds the map of {st["screen_version"]}, and the saved words are of {ver}; run tools/save_screen_map.py'
+    by = {k: [p for p, (_, s) in zip(paths, st['counties']) if s == k] for k, _ in STATUS_NAMES}
+    pats = ('<defs><pattern id="pt-paused" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V8" stroke-width="2"/></pattern>'
+            '<pattern id="pt-pending" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.3"/></pattern>'
+            '<pattern id="pt-ban" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 0L8 8M8 0L0 8" stroke-width="1.4"/></pattern>'
+            '<pattern id="pt-unchecked" width="8" height="6" patternUnits="userSpaceOnUse"><path d="M1 3H5" stroke-width="1.4"/></pattern></defs>')
+    over = lambda k, shape: '' if k == 'none' else shape.replace('/>', f' fill="url(#pt-{k})"/>')
+    body = ''.join(f'<path class="s-{k}" d="{"".join(by[k])}"/>' + over(k, f'<path d="{"".join(by[k])}"/>') for k, _ in STATUS_NAMES)
+    box = '<rect width="26" height="26"/>'
+    legend = '<ul class="legend">' + ''.join(f'<li><svg viewBox="0 0 26 26" aria-hidden="true" focusable="false">{box.replace("<rect", f"""<rect class="s-{k}" """.rstrip())}{over(k, box)}</svg><b>{len(by[k])}</b> {t}</li>' for k, t in STATUS_NAMES) + '</ul>'
+    return (f'<div><h2>What each Florida county has done on data centers</h2><p>Unincorporated areas only. County status as of {st["status_as_of"]}.</p>{legend}'
+            f'<p><a href="{screen_words()["address"]}">Look up a county</a></p></div>'
+            f'<svg class="flmap" viewBox="{d["states"]["florida"]["box"]}" role="img" aria-label="Map of Florida\'s 67 counties by status; the counts are in the list beside it.">{pats}{body}</svg>')
+
+
+MAKERS = {'star': lambda r, i: star('petals'), 'star8': lambda r, i: star('petals', colored=True), 'state-cards': state_cards, 'state-lists': lambda r, i: state_doors(r, i, 'See the list'), 'state-pages': lambda r, i: state_doors(r, i, 'Open the page'),
+          'share-cards': share_cards, 'places': places, 'samples': samples, 'pick-table': pick_table, 'set-table': set_table, 'releases-list': releases_list, 'big-numbers': big_numbers,
+          'florida-list': florida_list, 'florida-map': florida_map, **{f'shape-{k}': (lambda r, i, k=k: state_shape(k)) for _, k in STATES}, **{f'kinds-{k}': (lambda r, i, s=s: kind_cards(r, i, s)) for s, k in STATES},
+          **{f'list-{k}': (lambda r, i, k=k: allowed_list(r, i, k)) for k in ('georgia', 'south-carolina')}, **{f'count-{k}': (lambda r, i, k=k: str(allowed_count(k)[0])) for k in ('georgia', 'south-carolina')},
+          **{f'unsettled-{k}': (lambda r, i, k=k: str(allowed_count(k)[1] - allowed_count(k)[0])) for k in ('georgia', 'south-carolina')},
+          **{f'checked-{k}': (lambda r, i, k=k: json.loads((SRC / 'state_items.json').read_text(encoding='utf-8'))['states'][k]['checked']) for k in ('georgia', 'south-carolina')}, **{f'items-{k}-{w}': (lambda r, i, k=k, w=w: state_items(k, w == 'allowed')) for k in ('georgia', 'south-carolina') for w in ('allowed', 'open')}, 'ledger-screen': ledger_screen, 'home-release': home_release, 'editions-table': editions_table, 'editions-records': editions_records, 'guides-data-centers': lambda r, i: guide_links(r, i)(''), 'guides-logistics': lambda r, i: guide_links(r, i)('logistics'), 'guides-manufacturing': lambda r, i: guide_links(r, i)('manufacturing'), 'home-homes': home_homes, 'home-diagram': home_diagram,
           'home-items': home_items, 'home-numbers': home_numbers, 'guide-steps': guide_steps,
           'releases': releases_table,
           'home-items-heading': home_items_heading, 'home-law-line': home_law_line, 'home-items-note': home_items_note, 'home-labels': home_labels, 'releases-heading': releases_heading,

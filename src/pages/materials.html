@@ -3,34 +3,73 @@ title: Model documents
 tab: Model documents
 path: materials/
 description: Free model documents for automated manufacturing, data centers and logistics, for counties and cities in Florida, Georgia and South Carolina, with every release and how to cite it.
-updated: 17 December 2026
-budget: 435
-ceiling: 480
+updated: 18 December 2026
+budget: 800
+ceiling: 900
 ---
-<section class="phead">
-{{wm}}
-<div class="wrap">
-<p class="eyebrow">Free to use</p>
-<h1>Model documents</h1>
-<p class="lead">Ordinances, agreements and forms that a county or city in Florida, Georgia or South Carolina can adapt when an automated manufacturing plant, a large data center or a logistics facility seeks to locate there. Choose your state and kind of project.</p>
+<section class="top-docs">
+<div class="say">
+<p class="crumbs"><a href="../{{index}}">Home</a> / Model documents</p>
+<h1>Take the document. Change what you need.</h1>
+<p class="lead">Free ordinances, agreements and leases for counties and cities in Florida, Georgia and South Carolina.</p>
+<a class="btn" href="#choose">Choose your state</a>
+</div>
+<div class="covers" aria-hidden="true">
+<div><p><b>Community Benefits Agreement</b>Manufacturing, South Carolina</p>{{make:star}}</div>
+<div><p><b>Data Center Standards Ordinance</b>Florida</p>{{make:star}}</div>
+<div><p><b>Ground Lease</b>Logistics, Georgia</p>{{make:star}}</div>
 </div>
 </section>
 
-<section class="sec" id="choose">
-<div class="wrap">
-<h2>Release {{current}}, by state and kind of project</h2>
-<div id="begin">{{make:editions-table}}</div>
-<p class="muted">Logistics and automated manufacturing share one edition in each state. A plant of any kind is covered, whatever the degree to which it is automated.</p>
-<div class="actions"><a class="btn" href="../guide/{{index}}">What the documents do, in plain words</a></div>
-{{gaps}}
+<section class="band cream" id="choose">
+<h2 id="begin">Choose your state and kind of project</h2>
+{{make:pick-table}}
+<p class="after">Automated manufacturing and logistics share one set in each state. A plant of any kind is covered, whatever the degree to which it is automated. Most documents come in a county text and a city edition.</p>
+</section>
+
+<section class="band tray">
+<h2>What is in each set</h2>
+<p class="lead">The same in all three states.</p>
+{{make:set-table}}
+</section>
+
+<section class="band">
+<h2>Where to begin</h2>
+<ol class="order">
+<li><h3>Plain Language Guide</h3><p>Start here if you are not a lawyer. <a href="../guide/{{index}}">Read the guides</a></p></li>
+<li><h3>The model documents</h3><p>Ordinances, agreements and leases, ready to change.</p></li>
+<li><h3>Drafter's Notes</h3><p>Each blank, what sets it, and the statute behind it.</p></li>
+<li><h3>Open Legal Questions</h3><p>What is unsettled, and how firm each answer is.</p></li>
+</ol>
+</section>
+
+<section class="undone" id="gaps">
+<h2>What is not done yet</h2>
+<ul class="theirs">
+<li>No county or city has adopted the model documents, and no lawyer has reviewed them.</li>
+<li>The model documents' fees and mitigation amounts stay blank until studies for the county or city that uses them supply them, and none of those studies has been done.</li>
+<li>The project has no organization of its own yet, and no fiscal sponsor (an established nonprofit that would oversee the work and hold its money) or board.</li>
+<li>Release 2026.5 was published before the founder had finished reading it in full. The reading is under way.</li>
+</ul>
+</section>
+
+<section class="band two">
+<div>
+<h2>Every release</h2>
+{{make:releases-list}}
+</div>
+<div id="cite">
+<h2>Use it and cite it</h2>
+<p>The ordinances, agreements and leases are free to use without credit (CC0 1.0). The guides and tests are free to use with credit and a note of any changes (CC BY 4.0).</p>
+<p>Every file is also kept at Zenodo, a public archive where anyone may deposit work. Cite the record you used, by its own DOI, and name the document and its version. A record there is not a review.</p>
 </div>
 </section>
 
 <section class="sec tray" id="editions">
 <div class="wrap">
-<div class="sec-head" data-reveal>
-<h2>The six editions, and their records</h2>
-<p>Every file is hosted here and kept at Zenodo, a public archive where anyone may deposit work; a record there is not a review.</p>
+<div class="sec-head">
+<h2>The six sets, and their permanent records</h2>
+<p>Each set's page also gives two DOIs that always lead to its newest release.</p>
 </div>
 <div id="all">{{make:editions-records}}</div>
 </div>
@@ -38,7 +77,7 @@ ceiling: 480
 
 <section class="sec" id="releases">
 <div class="wrap">
-<div class="sec-head" data-reveal>
+<div class="sec-head">
 {{make:releases-heading}}
 <p><a href="2026.4/{{index}}">Release 2026.4</a>, for data centers in Florida counties, stays on this site, with two corrections. Earlier releases are kept at Zenodo only. Releases 2026.1 and 2026.2 were published as the Automation Resilience and Community Benefit Framework.</p>
 </div>
@@ -46,11 +85,3 @@ ceiling: 480
 </div>
 </section>
 
-<section class="sec tray" id="cite">
-<div class="wrap">
-<div class="sec-head" data-reveal>
-<h2>How to cite</h2>
-<p>Cite the record you used, by its own DOI, and name the document and its version. Each edition's page also gives two DOIs that always lead to its newest release.</p>
-</div>
-</div>
-</section>

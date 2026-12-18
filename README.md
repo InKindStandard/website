@@ -20,7 +20,7 @@ Known gaps: no county or city has adopted the model documents, no lawyer has rev
 
 ## How the site is built and checked
 
-The site is a small set of plain files. It works without JavaScript, which adds color buttons, reader tabs, some motion and closed disclosures on screen, and has no forms, cookies or analytics; nothing on it is loaded from another host. To build it, run `python3 build.py`. To read it locally, run `python3 build.py --local` and open `local/index.html`.
+The site is a small set of plain files. It works without JavaScript, which adds color buttons, some motion and closed disclosures on screen, and has no forms, cookies or analytics; nothing on it is loaded from another host. To build it, run `python3 build.py`. To read it locally, run `python3 build.py --local` and open `local/index.html`.
 
 Every change passes the site's checks before it is published: `python3 build.py --check`, which confirms the published files match the script; `python3 checks/check_site.py`, for links, page structure, required words, color contrast and every hosted file's checksum; and `python3 checks/look_check.py`, which opens each page in a browser at phone and desktop widths and, given axe-core, runs that accessibility checker (`RUNBOOK.md`, section 2). New words also pass the Neutrality Test of the project's Political Neutrality Policy (section 3.13) and a second check by an AI tool, in a session that did not draft them. AI tools help build and check this site, and the founder decides what is published.
 
