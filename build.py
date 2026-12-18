@@ -626,21 +626,10 @@ def set_names(key):
     return 'the set for ' + listed(lower(k['name']) for k in ks)
 
 
-def in_full(root, index, slug, key):
-    """Each item of one kind of project with words from its model text in this place's documents, word for word (src/items/full/, made by tools/items_full.py), and where to read the rest. The same for every kind."""
-    name = lower(next(x for x in ALL_KINDS if x['key'] == key)['name']).removesuffix('s') if key == 'data-centers' else lower(next(x for x in ALL_KINDS if x['key'] == key)['name'])
-    def one(x):
-        t = re.sub(r'(\[[^\[\]]*\])', r'<mark>\1</mark>', html.escape(x['text'], quote=False))
-        return f'<li><h4>{html.escape(x["name"])}</h4><p class="theirs">{t}{"" if x["text"].endswith((".", ".]")) else " ..."}</p><p class="more"><a href="{root}{x["page"]}{index}">Read the rest: {x["doc"]}<span class="vh">, for {html.escape(x["name"])}</span></a></p></li>'
-    rows = data_of('items', 'full', f'{slug}.json')[key]
-    return (f'<details class="full" open data-fold>\n<summary>Each {name} item, with its text</summary>\n<p class="read">Words from the model text of each item, with a link to the rest. The parts in brackets are for the parties to settle.</p>\n'
-            '<ul class="could texts">' + '\n'.join(one(x) for x in rows) + '</ul>\n</details>')
-
-
-def carried_list(root, index, slug, key):
+def carried_list(key):
     """The items the released documents carry for one kind of project (src/items/). tools/items_in_documents.py checks each against every place's documents."""
     rows = data_of('items', f'{key}.json')
-    return f'{kind_head(key)}\n<p class="read">{len(rows)} items. The text is in {set_names(key)}.</p>\n' + item_list([(x['name'], x['line'], [CARRIED[c] for c in x['places']]) for x in rows]) + '\n' + in_full(root, index, slug, key)
+    return f'{kind_head(key)}\n<p class="read">{len(rows)} items. The text is in {set_names(key)}.</p>\n' + item_list([(x['name'], x['line'], [CARRIED[c] for c in x['places']]) for x in rows])
 
 
 STATUS_NAMES = [('paused', 'Paused'), ('ban', 'Bans data centers'), ('pending', 'Action pending'), ('none', 'No pause or ban found')]   # the counties looked up; any other county is drawn plain and not counted
@@ -674,7 +663,7 @@ MAKERS = {'star': lambda r, i: star('petals'), 'star8': lambda r, i: star('petal
           'editions-records': editions_records, 'guide-steps': guide_steps, 'releases': releases_table,
           'releases-heading': releases_heading}
 # What a place's page is made of; each takes the place's key.
-PLACE_MAKERS = {'items-mfg': lambda r, i, k: carried_list(r, i, k, 'automated-manufacturing'), 'items-log': lambda r, i, k: carried_list(r, i, k, 'logistics'), 'items-dc': lambda r, i, k: carried_list(r, i, k, 'data-centers'), 'shape': lambda r, i, k: state_shape(k), 'kinds': lambda r, i, k: kind_cards(r, i, PLACE[k]['name']), 'map': county_map}
+PLACE_MAKERS = {'items-mfg': lambda r, i, k: carried_list('automated-manufacturing'), 'items-log': lambda r, i, k: carried_list('logistics'), 'items-dc': lambda r, i, k: carried_list('data-centers'), 'shape': lambda r, i, k: state_shape(k), 'kinds': lambda r, i, k: kind_cards(r, i, PLACE[k]['name']), 'map': county_map}
 
 
 def link_href(target, root, index):
