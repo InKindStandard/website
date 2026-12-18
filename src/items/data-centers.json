@@ -156,7 +156,7 @@
  },
  {
   "name": "Burial grounds and historic places on the site",
-  "line": "Access for relatives and visitors, where the place is already public.",
+  "line": "Access for relatives to graves, and for visitors to a historic place that is already public.",
   "places": "p",
   "in": [
    [
@@ -199,8 +199,8 @@
   ]
  },
  {
-  "name": "Stronger public buildings",
-  "line": "A school or other public building better protected from storms.",
+  "name": "Stronger school and community buildings",
+  "line": "Such as a school's, college's or nonprofit's, better protected from storms.",
   "places": "p",
   "in": [
    [
@@ -222,7 +222,7 @@
  },
  {
   "name": "Stormwater for irrigation",
-  "line": "A school field or park watered from the project's pond.",
+  "line": "A school's or nonprofit's field watered from the project's pond.",
   "places": "p",
   "in": [
    [
