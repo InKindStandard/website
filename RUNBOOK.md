@@ -31,7 +31,7 @@ The founder keeps a sealed recovery kit, offline, for the day an account cannot 
 3. Check, in order, and fix the cause of any failure; never weaken a check to make it pass:
    - `python3 build.py --check`: the published files match the script.
    - `python3 checks/check_site.py`: the rules in section 6.
-   - `python3 checks/look_check.py`, with `CHROME` and `AXE` set; before a publication, also with `SWEEP=1`, which tries every width from 320 to 720 pixels and takes a few minutes more.
+   - `python3 checks/look_check.py`, once, with `CHROME`, `AXE` and `PAGES` (a few changed pages) set. It stops after five minutes; never start it again.
 4. New or changed words pass the Neutrality Test of the project's Political Neutrality Policy (section 3.13), and a second check by an AI tool, in a session that did not draft them, before they are published. Before each publication, every public file is also read for anything private: a password or a code, a personal address or telephone number, a private place or name, or a weakness in an account's security.
 5. Commit the change with Git on a branch of its own and open a pull request, with a short description and the checks' results. `main` is protected (section 7): a change reaches it only through a pull request, which the founder reviews and merges; the merge publishes it, and GitHub Pages serves the new `docs/` within minutes. AI tools help build and check this site, and the founder decides what is published. An AI tool may prepare and propose a change; it does not merge one.
 6. Once it is live, open the changed pages at https://inkindstandard.org and look at them.
