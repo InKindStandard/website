@@ -509,10 +509,16 @@ for p in pages:
             parts_.append(b_.decode('utf-8', 'replace').replace('<table>', '<div class="scroll"><table class="ledger">').replace('</table>', '</table></div>').replace('<th>', '<th scope="col">'))   # a released table in the site's frame, its words as released
         block = '<div class="theirs released">\n' + ''.join(parts_) + '</div>'
         t = re.sub(r' data-label="[^"]*"', '', t)   # a column's own name, carried by its cell for phone width; no word of the text
+        # Sections that open and close (the founder, 18 December 2026): the marks the build puts around a section are taken off, and what is left must be the released file, unchanged.
+        folded_ = t
+        def unfold_(m_):
+            x_ = m_.group(0).replace('<details class="fold run" open data-fold><summary>', '<p>').replace('</summary><p class="run">', '').replace('</summary><section class="run">', '</p>').replace('</section></details>', '')
+            return x_.replace('<details class="fold" open data-fold><summary>', '').replace('</summary>', '').replace('</details>', '')
+        t = re.sub(r'<main\b.*?</main>', unfold_, t, flags=re.S)
         main_ = re.search(r'<main\b[^>]*>(.*?)</main>', t, flags=re.S)
         if not main_ or re.sub(r' data-label="[^"]*"', '', main_.group(1)).count(block) != 1: bad(f'{rel}: the released pages are not in the main text once, whole and unchanged, in order')
     own_html = t.replace(block, '') if block else t   # the page without another project's released words
-    pg = Page(); pg.feed(t); pg.close()
+    pg = Page(); pg.feed(folded_ if block else t); pg.close()
     released_words = None   # on a page of another project's released pages, the words of those pages are its ceiling (decision sheet 5, A)
     if block:
         pb_ = Page(); pb_.feed('<main>' + block + '</main>'); pb_.close()
@@ -1196,6 +1202,7 @@ HELD_PAINT = {
     ('', '.mail a', 'text-decoration-thickness'): '3px',
     ('', '.where-to span::before', 'content'): '""',
     ('', '.full>summary::after', 'content'): '""',
+    ('', '.fold>summary::after', 'content'): '""',
     ('@media print', '.fx-wait', 'opacity'): '1!important',
     ('@media print', 'main a[href^="http"]:not(.doi)::after', 'content'): '" (" attr(href) ")"',
     ('@media print', 'main a[data-url]::after', 'content'): '" (" attr(data-url) ")"',

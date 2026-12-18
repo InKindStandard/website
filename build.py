@@ -902,7 +902,7 @@ def reader_pages(rel, local):
                     f'</div>\n</section>\n'
                     f'<section class="sec">\n<div class="wrap">\n'
                     f'<article class="doc theirs{" has-toc" if len([h for h in heads if h[0] <= top + 1]) >= 2 else ""}" data-source="files/{rel}/{record}/{e(name)}">\n'
-                    f'{doc_contents(heads, top)}<section class="doc-body">\n{body_html}\n</section>\n</article>\n</div>\n</section>')
+                    f'{doc_contents(heads, top)}<section class="doc-body">\n{fold_sections(body_html, deep=True) if word_count(body_html) > 1200 else body_html}\n</section>\n</article>\n</div>\n</section>')
             shared_title = rel in EDITION and (doc.startswith('About ') or name in {f_['file'] for d_ in release_json(rel)['shared'] for f_ in d_['files']})   # a file that both of a state's editions hold, under one name
             meta = {'title': f'{doc}' + (f', {label.lower()}' if label else ''), 'tab': doc + (f' ({label.lower()})' if label else '') + (f', {EDITION[rel][0]}' + (f': {EDITION[rel][1]}' if shared_title else '') if rel in EDITION else ''), 'path': path,
                     'description': f'{doc}, from {release_name(rel)}, of In-Kind Standard\'s model documents, to read here or download.',
@@ -916,6 +916,43 @@ def funding_version(name='funding-statement.html'):
     m = re.search(r'<em>[^<]*· Version (\d+\.\d+) · (\d{1,2} [A-Z][a-z]+ 20\d\d) ·[^<]*</em>', t)
     assert m, "the funding statement's first line is not in the form this build reads"
     return f'Version {m.group(1)}, {m.group(2)}'
+
+
+FOLD = '<details class="fold" open data-fold><summary>'            # a section under its own heading; the script starts it closed, and without the script, or on paper, it is open
+FOLD_RUN = '<details class="fold run" open data-fold><summary>'    # a passage under the words it opens with, set in bold
+STAYS_OPEN = re.compile(r'known gaps|known limitations|cannot do|does not settle|relying on|not known|not read|risks to weigh', re.I)   # what is not done, not known or not possible is never put away
+
+
+def word_count(h):
+    return len(re.sub(r'<[^>]+>', ' ', h).split())
+
+
+def fold_sections(text, deep=False):
+    """Puts each section of a long text under its own heading, to open and close. No word is added, left out or moved. The sections are those of the first heading level used three
+    times or more; a very long section's own parts fold inside it (deep). A section of a few words stays as it is, and so does one that says what is not done or not known."""
+    chunks = re.split(r'(?=<h[2-6]\b)', text)
+    level_of = lambda c: int(c[2]) if re.match(r'<h[2-6]\b', c) else 0
+    levels = [level_of(c) for c in chunks]
+    level = next((l for l in range(2, 7) if levels.count(l) >= 3), None)
+    if level is None: return text
+    out, i = [], 0
+    while i < len(chunks):
+        if levels[i] != level: out.append(chunks[i]); i += 1; continue
+        j = i + 1
+        while j < len(chunks) and levels[j] > level: j += 1
+        whole = ''.join(chunks[i:j]); i = j
+        head, rest = re.match(r'(<h\d\b.*?</h\d>)(.*)', whole, re.S).groups()
+        if word_count(rest) < 8 or STAYS_OPEN.search(doc_text(head)): out.append(whole); continue
+        if deep and word_count(rest) > 2500: rest = fold_sections(rest)
+        out.append(f'{FOLD}{head}</summary>{rest}</details>')
+    return ''.join(out)
+
+
+def fold_released(part):
+    """The same for another project's released text, with two passages that every policy opens with: what the project is, and the words the policy defines."""
+    part = fold_sections(part)
+    part = re.sub(r'<p>(<strong>About this project\.</strong>)(.*?</p>)', lambda m: f'{FOLD_RUN}{m.group(1)}</summary><p class="run">{m.group(2)}</details>', part, count=1, flags=re.S)
+    return re.sub(r'<p>(<strong>Words used here\.</strong>)</p>(\s*<ul>(?:(?!</?ul\b).|<ul\b(?:(?!</?ul\b).)*</ul>)*</ul>)', lambda m: f'{FOLD_RUN}{m.group(1)}</summary><section class="run">{m.group(2)}</section></details>', part, count=1, flags=re.S)
 
 
 def released(names):
@@ -935,7 +972,7 @@ def released(names):
         part = data.decode('utf-8')
         # A table gets the site's frame, so that it scrolls on a phone and a screen reader can tie each cell to its column; its words stay as released.
         part = part.replace('<table>', '<div class="scroll"><table class="ledger">').replace('</table>', '</table></div>').replace('<th>', '<th scope="col">')
-        parts.append(part)
+        parts.append(fold_released(part) if '<h2' in part else part)
     return '<div class="theirs released">\n' + ''.join(parts) + '</div>'
 
 

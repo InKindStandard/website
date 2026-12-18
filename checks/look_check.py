@@ -272,7 +272,8 @@ PAPER_ANIMATIONS = """() => document.getAnimations().map(a => { const t = a.effe
 WORDS = """() => ['header', 'main', 'footer'].map(s => { const e = document.querySelector(s); if (!e) return ''; const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT), out = []; let n; while ((n = w.nextNode())) out.push(n.nodeValue); return out.join(' ').replace(/\\s+/g, ' ').trim(); })"""
 EXTRA_WORDS = """() => ({
   tabs: [...document.querySelectorAll('[data-tab] h3')].map(h => h.textContent.replace(/\\s+/g, ' ').trim()).join(' '),
-  switches: document.querySelectorAll('.util, .mnav').length })"""
+  switches: document.querySelectorAll('.util, .mnav').length,
+  opener: [...document.querySelectorAll('.fold-all')].map(b => b.textContent).join(' ') })"""
 STILL = """() => {
   const bad = [];
   for (const el of document.querySelectorAll('*')) {
@@ -445,7 +446,7 @@ async def look(base, addresses):
                 await measure(page, address, f'at {width} with the script off and every disclosure open', width in LINE_WIDTHS)
                 if width == 1280:
                     off = await page.evaluate(WORDS); on, extra = words_on[address]
-                    allowed = [collections.Counter(), collections.Counter(extra['tabs'].split()), collections.Counter()]
+                    allowed = [collections.Counter(), collections.Counter((extra['tabs'] + ' ' + extra['opener']).split()), collections.Counter()]
                     allowed[0].update({w_: extra['switches'] for w_ in ('Light', 'Dark', 'Device')})
                     for part, o_, n_, ok_ in zip(('header', 'main', 'footer'), off, on, allowed):
                         co, cn = collections.Counter(o_.split()), collections.Counter(n_.split())
@@ -558,8 +559,9 @@ async def look(base, addresses):
             ctx, page = await fresh(browser, viewport={'width': width, 'height': 800}, color_scheme='light')
             for address in addresses:
                 await page.goto(base + address, wait_until='networkidle')
-                if width < 700 and await page.locator('details.mnav > summary').count(): await page.locator('details.mnav > summary').click()
-                group = page.locator('.mnav .theme' if width < 700 else '.util .theme')
+                menu = await page.locator('details.mnav > summary').is_visible()   # the header shows the Menu button up to 1,359 pixels (the December 2026 design)
+                if menu: await page.locator('details.mnav > summary').click()
+                group = page.locator('.mnav .theme' if menu else '.util .theme')
                 if not await group.count(): found.append(f'{address} at {width}: no theme buttons'); continue
                 for value, want in (('dark', 'dark'), ('light', 'light'), ('', None)):
                     await group.locator(f'button[data-theme="{value}"]').click()
