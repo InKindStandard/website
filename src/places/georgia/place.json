@@ -12,5 +12,54 @@
   "No such limit found",
   "No, and most likely not even as a condition of an incentive"
  ],
- "law_line": "Georgia bars counties and cities from setting wage or benefit terms in their own rules, agreements and leases, and most likely in incentives. A private agreement most likely may carry them."
+ "limits": [
+  {
+   "answer": "Most likely not.",
+   "why": "A condition must be tied to the project's impact and roughly in proportion to it, under decisions of the U.S. Supreme Court. Even for a measured impact, a county or city most likely may require a contribution to public facilities, beyond improvements for the project itself, only through an impact fee (O.C.G.A. § 36-71-3(a)).",
+   "questions": [
+    "dc:1"
+   ]
+  },
+  {
+   "answer": "No.",
+   "why": "It may not in its own rules, agreements or leases, and most likely not in incentives (O.C.G.A. § 34-4-3.1). A private agreement most likely may carry such terms.",
+   "questions": [
+    "lm:GL-7",
+    "dc:2"
+   ]
+  },
+  {
+   "answer": "No, for private homes.",
+   "why": "State law bars local rules on their rent (O.C.G.A. § 44-7-19). It most likely leaves room for agreements with private owners.",
+   "questions": [
+    "dc:8"
+   ]
+  },
+  {
+   "answer": "Most likely not,",
+   "why": "for withdrawals large enough to need a state permit, generally more than 100,000 gallons a day (O.C.G.A. §§ 12-5-31, 12-5-96).",
+   "questions": [
+    "dc:17"
+   ]
+  },
+  {
+   "answer": "Not settled.",
+   "why": "No state law on idling was found. Federal law on trucking may bar a local limit (49 U.S.C. 14501(c)(1)).",
+   "questions": [
+    "lm:GL-3"
+   ]
+  },
+  {
+   "answer": "Most likely not,",
+   "why": "where the airport is under federal grant terms, unless the rent goes to the airport itself. Airport rent must be used for the airport (49 U.S.C. 47107(b), 47133).",
+   "questions": [
+    "dc:42"
+   ]
+  },
+  {
+   "answer": "No such law was found.",
+   "why": "The Open Legal Questions do not cover this yet. Notice and hearing rules still apply.",
+   "questions": []
+  }
+ ]
 }

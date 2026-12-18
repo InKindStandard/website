@@ -12,5 +12,54 @@
   "No such limit found",
   "Most likely wage rates in a contract it is a party to; not benefits"
  ],
- "law_line": "South Carolina bars counties and cities from requiring wage rates or employee benefits of a private employer. A private agreement most likely may carry them, and a lease of public land most likely may set wage rates."
+ "limits": [
+  {
+   "answer": "Most likely not.",
+   "why": "A condition must be tied to the project's impact and roughly in proportion to it, under decisions of the U.S. Supreme Court. Payment for public facilities that serve more than the project may generally be required only through an impact fee or an agreement under the impact fee act (S.C. Code § 6-1-1060(A)).",
+   "questions": [
+    "dc:10"
+   ]
+  },
+  {
+   "answer": "No.",
+   "why": "It may not require a wage above the federal minimum, or any employee benefit (S.C. Code §§ 6-1-130(B), 41-1-25(B)). A lease of public land most likely may set wage rates, and a private agreement most likely may carry both.",
+   "questions": [
+    "dc:4",
+    "dc:1"
+   ]
+  },
+  {
+   "answer": "No, for private homes and commercial property.",
+   "why": "State law bars local rules on their rent (S.C. Code § 27-39-60). It allows agreements with private owners.",
+   "questions": [
+    "dc:14"
+   ]
+  },
+  {
+   "answer": "Not settled.",
+   "why": "No state law that bars a local rule on a project's source of water was found.",
+   "questions": [
+    "dc:16"
+   ]
+  },
+  {
+   "answer": "No, where the state idling law applies:",
+   "why": "it sets its own limit for commercial diesel trucks and bars local ones (S.C. Code §§ 56-35-20, 56-35-70). Not settled for loading areas at least 500 feet from a church, school, playground, daycare or hospital, which the state limit does not cover (§ 56-35-50(A)).",
+   "questions": [
+    "lm:SL-4"
+   ]
+  },
+  {
+   "answer": "Most likely not,",
+   "why": "where the airport is under federal grant terms, unless the rent goes to the airport itself. Airport rent must be used for the airport (49 U.S.C. 47107(b), 47133).",
+   "questions": [
+    "dc:29"
+   ]
+  },
+  {
+   "answer": "No such law was found.",
+   "why": "The Open Legal Questions do not cover this yet. Notice and hearing rules still apply.",
+   "questions": []
+  }
+ ]
 }

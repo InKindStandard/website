@@ -129,7 +129,7 @@ p{margin:0 0 1rem}
 .ledger td{padding:1rem 1.2rem;border-bottom:1px solid var(--rule);vertical-align:top}
 .ledger tr:last-child td{border-bottom:0}
 .ledger td:first-child{width:10.5rem}
-.ledger .what{font-weight:700}
+.ledger .what{font-weight:700}#limits .ledger{max-width:60rem}@media(min-width:760px){#limits .ledger td:first-child{width:22rem}}
 .ledger .note{color:var(--ink2);font-size:.94rem;display:block;margin-top:.15rem;font-weight:400}
 .scroll{overflow-x:auto}
 /* Known gaps: a full border and a gold top rule */

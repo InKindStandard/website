@@ -9,8 +9,59 @@
  "guide_answers": [
   "The county, under state law, both for conditions and for impact fees",
   "A development agreement under state law",
-  "Most likely, where the rule is more restrictive or burdensome. Until 1 October 2027 in every county and city, since the federal declarations for Hurricanes Debby, Helene and Milton together list all 67 counties (Ch. 2025-190, s. 28). Also for one year after a later hurricane, in each county listed in a federal disaster declaration and at least partly within 100 miles of its track while it was a hurricane, and its cities (s. 252.422)",
+  "Yes, where the rule is more restrictive or burdensome. Until 1 October 2027 in every county and city, since the federal declarations for Hurricanes Debby, Helene and Milton together list all 67 counties (Ch. 2025-190, s. 28). Also for one year after a later hurricane, in each county listed in a federal disaster declaration and at least partly within 100 miles of its track while it was a hurricane, and its cities (s. 252.422)",
   "Only in narrow cases, chiefly as a condition of a direct tax abatement or subsidy"
  ],
- "law_line": "Florida bars counties and cities from setting wage or benefit terms for private employers, except chiefly as a condition of a direct tax abatement or subsidy. A private agreement may carry them."
+ "limits": [
+  {
+   "answer": "Most likely not.",
+   "why": "A condition must be tied to the project's impact and roughly in proportion to it, under decisions of the U.S. Supreme Court. The county or city must prove both (s. 70.45(4), Florida Statutes).",
+   "questions": [
+    "dc:73"
+   ]
+  },
+  {
+   "answer": "No, with a narrow exception:",
+   "why": "as a condition of a direct tax abatement or subsidy (s. 218.077(3)(a)2.). It may not do so through its contracting. A private agreement may carry such terms.",
+   "questions": [
+    "lm:L6"
+   ]
+  },
+  {
+   "answer": "No, with an exception",
+   "why": "for local affordable housing programs, such as inclusionary housing ordinances (s. 125.0103(2), (3); for cities, s. 166.043(2), (3)). A developer may still promise low rent in a private agreement.",
+   "questions": [
+    "lm:L35"
+   ]
+  },
+  {
+   "answer": "No.",
+   "why": "Only the State and its water management districts require permits for it (s. 373.217).",
+   "questions": [
+    "dc:52"
+   ]
+  },
+  {
+   "answer": "Not settled.",
+   "why": "Federal law on trucking may bar it (49 U.S.C. 14501(c)(1)).",
+   "questions": [
+    "lm:L8"
+   ]
+  },
+  {
+   "answer": "Most likely not,",
+   "why": "where the airport is under federal grant terms, unless the rent goes to the airport itself. Airport rent must be used for the airport (49 U.S.C. 47107(b), 47133).",
+   "questions": [
+    "dc:23"
+   ]
+  },
+  {
+   "answer": "Yes.",
+   "why": "Until 1 October 2027, no county or city may propose or adopt land development rules or review procedures that are more restrictive or burdensome (Chapter 2025-190, section 28). An approval that a landowner applies for on its own land most likely is not barred. A later hurricane can extend the wait in the counties it affects (s. 252.422).",
+   "questions": [
+    "dc:3",
+    "lm:L1"
+   ]
+  }
+ ]
 }

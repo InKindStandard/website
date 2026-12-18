@@ -1,4 +1,4 @@
-"""Check src/items/law_open.json: each mark "Law not settled" names an item of src/items/, a place the item goes, and published questions that are rated Open or Mixed, at least in part, in that state's Open Legal Questions. Where a question's rating in the summary does not show its open part, the mark gives the words of the answer that do.
+"""Check src/items/law_open.json and each place's limits (src/places/<place>/place.json): each mark "Law not settled" names an item of src/items/, a place the item goes, and published questions that are rated Open or Mixed, at least in part, in that state's Open Legal Questions. Where a question's rating in the summary does not show its open part, the mark gives the words of the answer that do.
 
     python3 tools/law_open.py            check, and print how many items each page marks
     python3 tools/law_open.py --list     each mark with its questions and their ratings
@@ -52,4 +52,17 @@ if __name__ == '__main__':
                     elif not re.search(r'\b(Open|Mixed)\b', hit[1], re.I): bad.append(f'{place}: {name}: {q} is rated {hit[1]!r}, not open')
                     if '--list' in sys.argv and hit: print(place, '|', name, '|', m['route'], '|', q, '|', hit[0][:90], '|', hit[1][:110])
         print(place, *(f'{k}: {len(n[k])} of {len(items[k])} marked' for k in KINDS), sep=' | ')
+    asks = json.loads((R / 'src/places/limit_questions.json').read_text(encoding='utf-8'))
+    for pf in sorted((R / 'src/places').glob('*/place.json')):
+        pl = pf.parent.name; said = json.loads(pf.read_text(encoding='utf-8'))['limits']
+        if len(said) != len(asks): bad.append(f'{pl}: {len(said)} limits for {len(asks)} questions')
+        for a in said:   # the answer is worded no more firmly than its questions are rated
+            rates = []
+            for q in a['questions']:
+                ed, no = q.split(':'); hit = cache.setdefault((pl, ed), questions(pl, ed)).get(no)
+                if hit: rates.append(hit[1])
+                else: bad.append(f'{pl}: limits: no question {q}')
+            need = r'Mostly|Settled' if a['answer'].startswith('Most likely') else r'Open|Mixed' if a['answer'].startswith('Not settled') else r'Settled|Mostly|Mixed' if a['answer'].startswith('No,') or a['answer'] == 'No.' else r'Settled' if a['answer'].startswith('Yes') else ''
+            if need and not any(re.search(need, r) for r in rates): bad.append(f'{pl}: limits: "{a["answer"]} {a["why"][:50]}" against {rates}')
+            if '--list' in sys.argv: print(pl, '|', a['answer'], '|', a['why'][:70], '|', a['questions'], '|', [r[:120] for r in rates])
     print('\n'.join(bad) if bad else 'PASS'); sys.exit(bool(bad))
