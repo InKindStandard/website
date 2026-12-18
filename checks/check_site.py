@@ -810,52 +810,15 @@ for want_ in ('<span class="note theirs">The project\'s policies are drafts the 
               '<span class="what theirs">Open designs and kits</span></td><td class="theirs">At first, each would need, among other conditions, a gift for that purpose and a fiscal sponsor that agrees to run it before it could start, and would be dropped if an independent evaluation found that it does not lower costs</td>',
               '<span class="what theirs">One paid course: a live online course of about a day on the model documents</span></td><td class="theirs">At one published price, set before the first run, for county and city staff and officials and anyone else without a direct financial stake in how the documents are written or applied, with a free recording of each run published for everyone</td>'):
     if want_ not in plans_page: bad(f'plans/index.html: the ledger does not carry the nonprofit project\'s sentence whole: {want_[want_.index(">") + 1:][:90]}... (run 21, Should fix 1 and 2; run 22, Should fix 1)')
-# Run 19, S1 and S2: after the cards' heading, the Screen's own lines on what a label means ("Passing the test only means an item is not ruled out. ...", with the link to its "What the colored labels mean"),
-# and under the cards the State-law label with the Screen's line, preceded only by the count, which is this page's own.
-lg_ = sv_['legend']; c_ = sv_['counts']
-labels_ = re.findall(r'<p class="labels theirs">(.*?)</p>', (PUB / 'could-receive' / 'florida' / 'index.html').read_text(encoding='utf-8'), flags=re.S)
-if len(labels_) != 1 or pieces_(labels_[0]) != [lg_['passing'], lg_['heading']] or f'<a href="{screen["address"]}#{lg_["anchor"]}">' not in labels_[0]:
-    bad(f'could-receive/florida/index.html: the note on what the labels mean is {[pieces_(x_) for x_ in labels_]!r}; the Screen\'s lines are {[lg_["passing"], lg_["heading"]]!r}, with the heading linked to {screen["address"]}#{lg_["anchor"]} (run 19, S1)')
 if '<p class="law">' in home_page: bad('index.html: the line on what State law does not allow is back; the site shows what is allowed (the founder\'s request of 18 November 2026, 16:03)')
-# Decision sheet 17, T4 (frame v0.6, section 6.1): the page What communities could receive holds the Screen's words as saved under "page" in src/screen_saved.json
-# (tools/save_screen_words.py): every card of the items allowed in Florida, in the Screen's groups and order, with all of its words and only them; the standards
-# by their names, as the Screen opens their list; the items State law does not allow, in the words of the Screen's section on them; and the Screen's lines on
-# what the page is not. The count after each group's title is the page's own.
-cr_file_ = PUB / 'could-receive' / 'florida' / 'index.html'
-cr_html_ = cr_file_.read_text(encoding='utf-8') if cr_file_.is_file() else ''
-pg_ = sv_.get('page')
-if not pg_ or not cr_html_:
-    bad('could-receive/florida/index.html: the page, or its saved words under "page" in src/screen_saved.json, is missing (decision sheet 17, T4)')
-else:
-    def sec_(id_=None, n_=None):
-        secs_ = re.findall(r'<section class="([^"]*)"(?: id="([^"]*)")?>(.*?)</section>', cr_html_, flags=re.S)
-        hit_ = [b_ for c_, i_, b_ in secs_ if (id_ is not None and i_ == id_)] if id_ is not None else [secs_[n_][2]]
-        return pieces_(hit_[0]) if len(hit_) == 1 else None
-    # The founder's request of 18 November 2026, 16:03: the page shows the items allowed and only them, in two groups that fold, the Screen's items drafted in the model
-    # instruments and its other items allowed, each card with all of its words and only them; what was set aside, what fails and what State law does not allow are left to the Screen.
-    cl_ = re.findall(r'<p class="county-line theirs">(.*?)</p>', cr_html_, flags=re.S)
-    if [pieces_(x_) for x_ in cl_] != [[sv_['county_line']]]: bad(f'could-receive/florida/index.html: the county line is {[pieces_(x_) for x_ in cl_]!r}; the Screen gives {sv_["county_line"]!r}')
-    def card_want_(i_):
-        w_ = [i_['sec'], i_['name'], i_['verdict'], *i_['chips'], *[x_ for x_ in (i_['vsub'], i_['hnote']) if x_], 'What it would do', i_['lead']]
-        w_ += [f'{i_["evLabel"]} {i_["evStatus"]}', i_['evText']] if i_['evStatus'] else []
-        return w_ + ([i_['tried']] if i_.get('tried') else [])
-    PASS_ = ('Works', 'Works with a condition', 'Fits provisionally')
-    groups_want_ = [(pg_['groups'][0]['title'], [i_ for i_ in pg_['groups'][0]['items'] if i_['verdict'] in PASS_]), ('Other items allowed', [i_ for i_ in pg_['groups'][2]['items'] if i_['verdict'] in PASS_])]
-    items_ = re.search(r'<section class="band tray" id="items">(.*?)</section>', cr_html_, flags=re.S)
-    chunks_ = re.split(r'(?=<details class="grp" id="g\d" open data-fold>)', items_.group(1) if items_ else '')[1:]
-    if len(chunks_) != 2: bad(f'could-receive/florida/index.html: {len(chunks_)} groups of cards that fold; the page has 2 (the founder\'s request of 18 November 2026, 16:03)')
-    for k_, (ch_, (t_, its_)) in enumerate(zip(chunks_, groups_want_), 1):
-        head_ = re.match(r'<details class="grp" id="g\d" open data-fold><summary>(.*?)</summary>', ch_, flags=re.S)
-        if not head_ or pieces_(head_.group(1)) != [t_, f'({len(its_)})']: bad(f'could-receive/florida/index.html: group {k_} is headed {pieces_(head_.group(1)) if head_ else None!r}; it is "{t_}" and its count')
-        got_ = [pieces_(c_) for c_ in re.findall(r'<article class="item"[^>]*>(.*?)</article>', ch_, flags=re.S)]
-        if got_ != [card_want_(i_) for i_ in its_]: bad(f'could-receive/florida/index.html: group {k_} has {len(got_)} cards; the saved record\'s allowed items in it are {len(its_)}, and each card holds the record\'s words')
-    if cr_html_.count('<article class="item"') != sum(len(i_) for _, i_ in groups_want_): bad('could-receive/florida/index.html: a card outside the two groups of items allowed')
-    if 'id="law"' in cr_html_: bad('could-receive/florida/index.html: the section on what State law does not allow is back; it is left to the Screen')
-    nt_ = re.findall(r'<div class="gaps">(.*?)</div>', cr_html_, flags=re.S)
-    d_ = pg_['descriptions']
-    if [pieces_(x_) for x_ in nt_] != [[pg_['not_this']['title'], pg_['not_this']['text'], d_['title'] + '.', d_['text'], 'No benefits under these model instruments have been delivered anywhere yet.']]:
-        bad('could-receive/florida/index.html: "What this is not" is not the Screen\'s lines, with "About the descriptions" and the page\'s line that nothing has been delivered')
-    if cr_html_.count(f'<p class="muted read theirs">{html.escape(pg_["caution"])}</p>') != 1: bad('could-receive/florida/index.html: the Screen\'s line on county staff is not there once (frame v0.6, section 6.1)')
+# No kind of project is shown in another way than the others (the founder, 18 December 2026): on each state's page every kind has the same parts, in alphabetical order, and its items come from src/items/.
+for _, p_ in PLACES:
+    h_ = (PUB / 'could-receive' / p_ / 'index.html').read_text(encoding='utf-8')
+    sets_k = re.findall(r'<div class="kind-set">(.*?)\n</div>', h_, flags=re.S)
+    heads_ = [squash_(re.sub(r'<[^>]+>', '', re.search(r'<h3 class="kind-h">(.*?)</h3>', s_, flags=re.S).group(1))) for s_ in sets_k]
+    if heads_ != sorted(heads_) or len(heads_) != 3: bad(f'could-receive/{p_}/index.html: the kinds of project shown are {heads_}')
+    shape_ = [re.findall(r'<(h3|ul|details|table|svg|div|section)\b', s_) for s_ in sets_k]
+    if any(x_ != shape_[0] for x_ in shape_): bad(f'could-receive/{p_}/index.html: the kinds of project do not have the same parts: {shape_}')
 # Run 19, M1 (Neutrality Test, gate 3, for items built on the 3.18 template): the headline says what the page shows; the page says that it does not weigh the benefits against costs, and that the
 # project chose the three cards as examples, not as a ranking. Run 22 (gate 3 passed) asked that it also say that all three pass the test, and where the model documents' standards
 # are; the founder chose those words on 18 November 2026, 08:46 (decision sheet 16, S3 C), and at 09:41 that the line name the test, as run 24 asked,

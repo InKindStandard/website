@@ -6,9 +6,8 @@
 
 What a new place needs, in src/places/<key>/ (the key is its name in lower case, with hyphens):
   place.json          name; type ("state" or another word); words (what its local governments are called); updated; description; law_line, the sentence on what its law bars;
-                      guide_answers, one for each question in src/places/guide_questions.json. "items_from": "screen" only where the Screen is its record. "steps": a set's key, where that set has the eight steps
+                      guide_answers, one for each question in src/places/guide_questions.json. "steps": a set's key, where that set has the eight steps
   outline.json        its map: box and paths
-  items.json          source, the date checked, and the items with their status; left out until its own law has been read, and its page then says so
   county_status.json  the kind of project it is about, the day read and each county's status; left out until its counties have been checked
 What a new kind needs, in src/kinds/<key>.json:
   name; one and many, as in a sentence; icon; set, the key its documents are released under; part, its heading's anchor where it shares a set; guide_suffix; holds_in_words; edition_note;
@@ -45,7 +44,6 @@ def main():
         p |= {'name': name, 'description': f'A made-up place, to try the site: {name}.', 'law_line': 'This place is made up.', 'guide_answers': ['Made up.'] * 4}
         (here / 'place.json').write_text(json.dumps(p), encoding='utf-8')
         shutil.copy(to / 'src' / 'places' / ('south-carolina', 'georgia', 'florida')[n % 3] / 'outline.json', here)   # a real place's map, under a made-up name
-        if n % 2: shutil.copy(to / 'src' / 'places' / 'georgia' / 'items.json', here)   # every other one has no list yet
         copy_set(to, 'georgia-data-centers', f'{key}-data-centers')
     if names:
         k = json.loads((to / 'src' / 'kinds' / 'data-centers.json').read_text(encoding='utf-8'))

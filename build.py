@@ -248,38 +248,6 @@ def editions_records(root, index):
             f'<p class="muted">Record 1 is under {a}, {GLOSS[a]}; Record 2 is under {b}, {GLOSS[b]}. The copies on this site are checked against Zenodo\'s own list, read on {zenodo_read(EDITIONS[0][0])}.</p>')
 
 
-def home_homes(root, index):
-    s = saved_screen(); e = html.escape
-    out = ['<div class="homes">']
-    for h in s['homes']:
-        out.append(f'<div class="home" data-h="{h["key"]}"><h3><span class="ico">{icon(HOME_ICON[h["key"]])}</span><span class="theirs">{e(h["name"])}</span></h3>'
-                   f'<p class="theirs">{e(h["line"])}</p></div>')
-    return '\n'.join(out + ['</div>'])
-
-
-def home_diagram(root, index):
-    """A drawing of who is party to what, made from the four homes' names. It repeats the four lines under it, so a screen reader skips it, and it is left out on a narrow page."""
-    def card(x, name, key):
-        return (f'<g class="dg-card"><rect x="{x + 1}" y="45" width="182" height="146" rx="14"/>'
-                f'<g class="dg-ico" transform="translate({x + 77} 88) scale(1.25)">{ICONS[key]}</g>'
-                f'<text x="{x + 92}" y="143" text-anchor="middle">{name}</text></g>')
-
-    def line(h, x1, x2, y, w=2, arrow=False):
-        head = f'<path class="ah" d="M{x2 - 7} {y - 4}L{x2} {y}L{x2 - 7} {y + 4}Z"/>' if arrow else ''
-        return f'<g class="dg-line" data-h="{h}"><path class="ln" pathLength="1" d="M{x1} {y}H{x2 - (6 if arrow else 0)}" stroke-width="{w}"/>{head}</g>'
-
-    def lab(h, x, y, text, cls=''):
-        return f'<text class="dg-lab{cls}" data-h="{h}" x="{x}" y="{y}" text-anchor="middle">{text}</text>'
-    names = {h['key']: h['name'] for h in saved_screen()['homes']}
-    return ('<div class="dg-box"><svg class="dg" viewBox="0 0 984 200" aria-hidden="true" focusable="false">'
-            '<text class="dg-cap" x="0" y="17">Who is party to what</text>'
-            + card(0, 'County', 'COUNTY') + card(400, 'Developer', 'DEV') + card(800, 'Community group', 'GROUP')
-            + line('std', 185, 399, 81, arrow=True) + line('item', 185, 400, 118) + line('lease', 185, 400, 155) + line('priv', 584, 800, 118, 3)
-            + f'<g class="theirs">{lab("std", 292, 65, names["std"])}{lab("item", 292, 102, names["item"])}{lab("lease", 292, 139, names["lease"])}{lab("priv", 692, 102, names["priv"])}</g>'
-            + f'<g class="theirs">{lab("priv", 692, 142, "The county is not a party", " dg-note")}</g>'
-            + '</svg></div>')
-
-
 def item_card(it, page=False):
     """One of the Screen's cards, closed to its section, name, verdict, homes and condition, with what it would do in a fold and how far its model text has got
     under it (decision sheet 15, X2 A and X3 A). On the page What communities could receive (page=True), the fold's title is marked as the Screen's own label,
@@ -370,22 +338,6 @@ NUMWORD = {1: 'One', 2: 'Two', 3: 'Three', 4: 'Four', 5: 'Five', 6: 'Six', 7: 'S
 PASSING = ('Works', 'Works with a condition', 'Fits provisionally')   # the Screen's labels for an item that passes its test (in its source, "Passes" and "Passes with proviso"); Home's line on its cards says all of them pass
 
 
-def state_items(key, settled):
-    """One place's options, from its items.json: those its law allows in at least one place, or those whose every place is still an open question."""
-    s = data_of('places', key, 'items.json'); e = html.escape
-    rows = [i for i in s['items'] if bool(i['allowed']) == settled]
-    heads = ['Item'] + (['Allowed through'] if settled else []) + ['Not settled', 'Barred by law as']
-    cells = lambda i: ''.join(f'<td class="theirs">{e(i[k]) or "&#8203;"}</td>' for k in (('allowed',) if settled else ()) + ('open', 'barred'))
-    return (f'<p class="muted">{len(rows)} items</p><div class="scroll wide"><table class="ledger"><thead><tr>' + ''.join(f'<th scope="col">{h}</th>' for h in heads) + '</tr></thead><tbody>'
-            + ''.join(f'<tr><td><span class="what theirs">{e(i["item"])}</span></td>{cells(i)}</tr>' for i in rows) + '</tbody></table></div>')
-
-
-def home_labels(root, index):
-    """The Screen's own lines on what passing its test means, with a link to its explanation of the labels (run 19, S1; frame v0.6, section 6.1)."""
-    s = saved_screen(); lg = s['legend']; e = html.escape
-    return f'<p class="labels theirs">{e(lg["passing"])} <a href="{e(s["source"]["page"])}#{lg["anchor"]}">{e(lg["heading"])}</a></p>'
-
-
 def releases_heading(root, index):
     days = sorted([r['published'] for r in earlier_json()] + [published_iso(EDITIONS[0][0])])
     return f'<h2>{NUMWORD[len(days)]} releases since {MONTHS[int(days[0].split("-")[1]) - 1]}</h2>'
@@ -413,42 +365,6 @@ def ledger_screen(root, index):
 
 # The page What communities could receive (frame v0.6, sections 4 and 6.1; decision sheet 17, T4): the Screen's words as saved by tools/save_screen_words.py
 # under the key "page" of src/screen_saved.json, in the Screen's own order. The check holds every quoted word to that copy.
-def cr_page():
-    p = saved_screen()['page']
-    if [i['name'] for i in p['groups'][3]['items']] != [i['name'] for i in p['law']['groups'][0]['items']]:
-        sys.exit('src/screen_saved.json: the cards State law does not allow are not the items of the law section\'s first group; the page shows them there only')
-    return p
-
-
-def cr_caution(root, index):
-    return f'<p class="muted read theirs">{html.escape(cr_page()["caution"])}</p>'
-
-
-def cr_allowed():
-    """The items the page shows: those that pass the In-Kind test, in the Screen's group of drafted items and in its other items allowed (the founder's request of
-    18 November 2026, 16:03: the page shows what is allowed; what was set aside, what fails and what State law does not allow are left to the Screen)."""
-    g = cr_page()['groups']
-    return [(g[0]['title'], [i for i in g[0]['items'] if i['verdict'] in PASSING]), ('Other items allowed', [i for i in g[2]['items'] if i['verdict'] in PASSING])]
-
-
-def cr_groups(root, index):
-    """The cards of the items allowed in Florida, in the Screen's groups and order. The items State law does not allow are under the law (cr_law), in its words."""
-    e = html.escape; out = []
-    for n, (title, items) in enumerate(cr_allowed(), 1):   # each group folds, to help with scrolling (the founder's request of 18 November 2026, 16:03)
-        mark = ' class="theirs"' if n == 1 else ''
-        out.append(f'<details class="grp" id="g{n}" open data-fold><summary><h3><span{mark}>{e(title)}</span> ({len(items)})</h3></summary>'
-                   '<div class="items">' + '\n'.join(item_card(it, page=True) for it in items) + '</div></details>')
-    return '\n'.join(out)
-
-
-def cr_not(root, index):
-    s = saved_screen(); n = cr_page()['not_this']; e = html.escape
-    d = cr_page()['descriptions']
-    return (f'<div class="gaps"><h2 class="theirs">{e(n["title"])}</h2><p class="theirs">{e(n["text"])}</p>'
-            f'<p class="theirs"><strong>{e(d["title"])}.</strong> {e(d["text"])}</p><p>No benefits under these model instruments have been delivered anywhere yet.</p></div>')
-
-
-# The design of December 2026 (the founder's approval of 17 December 2026): the pieces its pages share. No state and no kind of project leads: states, then kinds, each in alphabetical order.
 PETAL = 'M62.27 -163.35L0 -320.97L-62.27 -163.35L-8.65 -27.64L0 -46.18L8.65 -27.64Z'   # one petal of the mark, as in the brand kit
 STATES = [(p['name'], key) for key, p in ALL_PLACES if any(s == p['name'] for _, s, _ in EDITIONS)]   # the places the current release covers
 KINDS = [k for k in ALL_KINDS if any(e.endswith('-' + k['set']) for e, _, _ in EDITIONS)]
@@ -702,40 +618,18 @@ def kind_head(key):
     return f'<h3 class="kind-h">{kind_icon(k)}{k["name"]}</h3>'
 
 
-CARRIED = {'p': ('p4', 'Private agreement'), 'l': ('p3', 'Public land lease'), 'm': ('p2', 'Mitigation')}
+CARRIED = {'p': ('p4', 'Private agreement'), 'l': ('p3', 'Public land lease'), 'm': ('p2', 'Fee or agreement')}
+
+
+def set_names(key):
+    ks = next(v for v in SETS.values() if any(k['key'] == key for k in v))
+    return 'the set for ' + listed(lower(k['name']) for k in ks)
 
 
 def carried_list(key):
     """The items the released documents carry for one kind of project (src/items/). tools/items_in_documents.py checks each against every place's documents."""
     rows = data_of('items', f'{key}.json')
-    return f'{kind_head(key)}\n<p class="read">{len(rows)} items with model text in Release {CURRENT}.</p>\n' + item_list([(x['name'], x['line'], [CARRIED[c] for c in x['places']]) for x in rows])
-
-
-def allowed_list(root, index, slug):
-    """One place's items allowed in at least one place, in short (items_short.json): this site's own short name and line, as on every place's page. Where each goes comes from its items.json, whose full words are under them."""
-    s = data_of('places', slug, 'items.json')
-    rows = [i for i in s['items'] if i['allowed']]
-    short = data_of('places', slug, 'items_short.json')
-    assert [x['id'] for x in short] == [i['id'] for i in rows], f'src/places/{slug}/items_short.json does not name the allowed items of items.json in their order'
-    def tags(i):
-        return [PLACE_OF[p[0].upper() + p[1:]] for p in i['allowed'].split('; ')]
-    return item_list([(x['name'], x['line'], tags(i)) for x, i in zip(short, rows)])
-
-
-def allowed_count(slug):
-    s = data_of('places', slug, 'items.json')
-    return sum(bool(i['allowed']) for i in s['items']), len(s['items'])
-
-
-FL_PLACE = {'p': ('p4', 'Private agreement'), 'c': ('p2', 'Mitigation'), 'l': ('p3', 'Public land lease'), 'b': ('p2', 'County purchase, for a county site')}
-
-
-def screen_list(root, index, slug):
-    """The items of a place whose record is the Screen, in short, in the Screen's order (items_short.json): this site's own short name and line, and where each goes. The full card of each is under them, in the Screen's words."""
-    short = data_of('places', slug, 'items_short.json')
-    names = [i['name'] for _, g in cr_allowed() for i in g]
-    assert [x['screen_name'] for x in short] == names, f'src/places/{slug}/items_short.json does not name the Screen\'s allowed items in its order: {names}'
-    return item_list([(x['name'], x['line'], [FL_PLACE[c] for c in x['places']]) for x in short])
+    return f'{kind_head(key)}\n<p class="read">{len(rows)} items. The text is in {set_names(key)}.</p>\n' + item_list([(x['name'], x['line'], [CARRIED[c] for c in x['places']]) for x in rows])
 
 
 STATUS_NAMES = [('paused', 'Paused'), ('ban', 'Bans data centers'), ('pending', 'Action pending'), ('none', 'No pause or ban found')]   # the counties looked up; any other county is drawn plain and not counted
@@ -766,13 +660,10 @@ def county_map(root, index, slug):
 MAKERS = {'star': lambda r, i: star('petals'), 'star8': lambda r, i: star('petals', colored=True), 'state-cards': state_cards, 'state-lists': lambda r, i: state_doors(r, i, 'See the list'),
           'state-pages': lambda r, i: state_doors(r, i, 'Open the page'), 'share-cards': share_cards, 'places': places, 'samples': samples, 'pick-table': pick_table, 'set-table': set_table,
           'releases-list': releases_list, 'big-numbers': big_numbers, 'kind-rows': kind_rows, 'guide-kinds': guide_kinds, 'guide-states': guide_states, 'ledger-screen': ledger_screen,
-          'editions-records': editions_records, 'home-homes': home_homes, 'home-diagram': home_diagram, 'guide-steps': guide_steps, 'releases': releases_table, 'home-labels': home_labels,
-          'releases-heading': releases_heading, 'cr-caution': cr_caution, 'cr-groups': cr_groups, 'cr-not': cr_not}
+          'editions-records': editions_records, 'guide-steps': guide_steps, 'releases': releases_table,
+          'releases-heading': releases_heading}
 # What a place's page is made of; each takes the place's key.
-PLACE_MAKERS = {'items-mfg': lambda r, i, k: carried_list('automated-manufacturing'), 'items-log': lambda r, i, k: carried_list('logistics'), 'head-dc': lambda r, i, k: kind_head('data-centers'), 'shape': lambda r, i, k: state_shape(k), 'kinds': lambda r, i, k: kind_cards(r, i, PLACE[k]['name']), 'list': allowed_list, 'screen-list': screen_list, 'map': county_map,
-                'count': lambda r, i, k: str(allowed_count(k)[0]), 'unsettled': lambda r, i, k: str(allowed_count(k)[1] - allowed_count(k)[0]),
-                'screen-count': lambda r, i, k: str(sum(len(g) for _, g in cr_allowed())), 'checked': lambda r, i, k: data_of('places', k, 'items.json')['checked'],
-                'items-allowed': lambda r, i, k: state_items(k, True), 'items-open': lambda r, i, k: state_items(k, False)}
+PLACE_MAKERS = {'items-mfg': lambda r, i, k: carried_list('automated-manufacturing'), 'items-log': lambda r, i, k: carried_list('logistics'), 'items-dc': lambda r, i, k: carried_list('data-centers'), 'shape': lambda r, i, k: state_shape(k), 'kinds': lambda r, i, k: kind_cards(r, i, PLACE[k]['name']), 'map': county_map}
 
 
 def link_href(target, root, index):
@@ -1202,9 +1093,8 @@ def place_pages():
     """The page of each place the current release covers, from one text (src/place.html) and the place's own files. A part shows only where its file exists."""
     for state, slug in STATES:
         meta, body = read_page(SRC / 'place.html')
-        p = PLACE[slug]; here = SRC / 'places' / slug; screen = p.get('items_from') == 'screen'
-        has = {'screen': screen, 'items': (here / 'items.json').is_file(), 'map': (here / 'county_status.json').is_file(), 'law': bool(p.get('law_line'))}
-        has['none'] = not has['screen'] and not has['items']
+        p = PLACE[slug]; here = SRC / 'places' / slug
+        has = {'map': (here / 'county_status.json').is_file(), 'law': bool(p.get('law_line'))}
         for _ in range(2):   # one part can sit inside another
             body = re.sub(r'\{\{has:(\w+)\}\}\n(.*?)\{\{end:\1\}\}\n', lambda m: m.group(2) if has[m.group(1)] else '', body, flags=re.S)
         if '{{set-links}}' in body:

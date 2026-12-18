@@ -5,13 +5,13 @@
   "governments": "counties and cities"
  },
  "updated": "18 December 2026",
- "description": "What a large data center in Florida could provide to communities, and where each item would go, in the words of the project's public record.",
+ "description": "What a large project in Florida could provide to communities, item by item, for each kind of project.",
  "guide_answers": [
   "The county, under state law, both for conditions and for impact fees",
   "A development agreement under state law",
   "Most likely, where the rule is more restrictive or burdensome. Until 1 October 2027 in every county and city, since the federal declarations for Hurricanes Debby, Helene and Milton together list all 67 counties (Ch. 2025-190, s. 28). Also for one year after a later hurricane, in each county listed in a federal disaster declaration and at least partly within 100 miles of its track while it was a hurricane, and its cities (s. 252.422)",
   "Only in narrow cases, chiefly as a condition of a direct tax abatement or subsidy"
  ],
- "items_from": "screen",
- "steps": "data-centers"
+ "steps": "data-centers",
+ "law_line": "Florida bars counties and cities from setting wage or benefit terms for private employers, except chiefly as a condition of a direct tax abatement or subsidy. A private agreement may carry them."
 }
