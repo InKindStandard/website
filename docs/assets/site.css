@@ -260,7 +260,8 @@ main :is(p,dd,td,blockquote),main .steps>li>div,main :is(ul,ol):not(.stepper,.st
 .prose ul,.prose ol{padding-left:1.4rem;margin:0 0 1.1rem}
 .prose li{margin-bottom:.4rem}
 .prose .quote{border-left:4px solid var(--mark);padding:.2rem 0 .2rem 1.2rem}
-.prose .released a[href^="http"],.prose .released a[href^="mailto"]{overflow-wrap:anywhere;word-break:break-all}
+.prose .released a[href^="http"]{overflow-wrap:anywhere;word-break:break-all}.prose .released a[href^="mailto"]{overflow-wrap:anywhere}
+@media (min-width:64rem){.twocol .released{columns:2;column-gap:4rem}.twocol h1{column-span:all;margin-bottom:1.6rem}.twocol p{max-width:none;break-inside:avoid}.names-wide .ledger td:first-child{width:18rem}}
 .labels{margin:0 0 1.4rem;max-width:34rem;font-size:1rem;color:var(--ink2)}
 .county-line{margin:2rem 0 0;font-size:1.2rem;font-weight:700;max-width:42rem}
 .grid-2>div>h3{margin-bottom:.7rem;font-size:1.2rem}
