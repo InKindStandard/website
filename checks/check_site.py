@@ -143,9 +143,19 @@ for f_ in sorted((ROOT / 'src' / 'pages').glob('*.html')):
     if 'ceiling' in head_: CEILING[path_ if path_.endswith('.html') else path_ + 'index.html'] = int(head_['ceiling'])
     if 'release' in head_: RELEASE_OF[path_ + 'index.html'] = head_['release'].strip()
     if 'theirs' in head_: THEIRS_OF[path_ + 'index.html'] = head_['theirs'].split()
-# Release 2026.5 has six editions, each named by its release and its own key, "2026.5/florida-data-centers" (the frame of 17 December 2026). Their pages are made from one text, src/edition.html.
-EDITIONS = [(f'2026.5/{s_.lower().replace(" ", "-")}-{k_}', s_, n_) for s_ in ('Florida', 'Georgia', 'South Carolina')
-            for k_, n_ in (('logistics-manufacturing', 'automated manufacturing and logistics'), ('data-centers', 'data centers'))]
+# The places and the kinds of project come from their files, read here apart from the build: a folder in src/places/ for each place and a file in src/kinds/ for each kind, in alphabetical order by name
+# (the founder's approval of 18 December 2026). Each edition of a release is named by its release and its own key, "2026.5/florida-data-centers", and exists where its data file does; a place's page where it has an edition.
+def own_json_(f_): return json.loads(f_.read_text(encoding='utf-8'))
+EVERY_PLACE = sorted(((own_json_(f_)['name'], f_.parent.name) for f_ in (ROOT / 'src' / 'places').glob('*/place.json')))
+EVERY_KIND = sorted(((k_['name'], k_['set'], k_['part']) for k_ in (own_json_(f_) for f_ in (ROOT / 'src' / 'kinds').glob('*.json') if f_.name != 'documents.json')))
+SET_NAME = {}
+for n_, s_, _ in EVERY_KIND: SET_NAME[s_] = SET_NAME.get(s_, []) + [n_[0].lower() + n_[1:]]
+EDITIONS = [(f'2026.5/{p_}-{k_}', s_, n_[0] if len(n_) == 1 else ', '.join(n_[:-1]) + ' and ' + n_[-1]) for s_, p_ in EVERY_PLACE for k_, n_ in SET_NAME.items() if (ROOT / 'src' / 'releases' / '2026.5' / f'{p_}-{k_}.json').is_file()]
+PLACES = [(s_, p_) for s_, p_ in EVERY_PLACE if any(e_ == s_ for _, e_, _ in EDITIONS)]
+KINDS = [x_ for x_ in EVERY_KIND if any(k_.endswith('-' + x_[1]) for k_, _, _ in EDITIONS)]
+# A place's page has one of two lengths: the full cards of a place whose record is the Screen, or this site's own list.
+PLACE_BUDGET = {f'could-receive/{p_}/index.html': (900, 3100) if own_json_(ROOT / 'src' / 'places' / p_ / 'place.json').get('items_from') == 'screen' else (600, 2100) for _, p_ in PLACES}
+for k_, (b_, c_) in PLACE_BUDGET.items(): BUDGET[k_], CEILING[k_] = b_, c_
 EDITION = {k_: (s_, n_) for k_, s_, n_ in EDITIONS}
 HOSTED_ = ['2026.4'] + [k_ for k_, _, _ in EDITIONS]
 NOTICES = json.loads((ROOT / 'src' / 'notices.json').read_text(encoding='utf-8'))
@@ -209,10 +219,11 @@ APPROVED = {'index.html': (640, 1600), 'materials/index.html': (800, 900), 'cont
             'policies/gift-acceptance-policy/index.html': (35, None),
             'policies/political-neutrality-policy/index.html': (35, None),
             'policies/records-and-privacy-policy/index.html': (35, None),
-            'could-receive/index.html': (420, 480), 'could-receive/florida/index.html': (900, 3100),
+            'could-receive/index.html': (420, 480),
             'how-it-works/index.html': (1030, 1400), 'governance/index.html': (565, 590), 'plans/index.html': (850, 900), 'sponsors/index.html': (1150, 1250),
-            'records/index.html': (260, 300), 'press/index.html': (220, 220), 'updates/index.html': (420, 430), 'could-receive/georgia/index.html': (600, 2100), 'could-receive/south-carolina/index.html': (600, 2100), 'guide/index.html': (1040, 1060),
+            'records/index.html': (260, 300), 'press/index.html': (220, 220), 'updates/index.html': (420, 430), 'guide/index.html': (1040, 1060),
             'working-toward/index.html': (840, 850), 'materials/2026.5/florida-data-centers/steps/index.html': (120, 2740), 'complaints/index.html': (60, 110)}
+APPROVED.update(PLACE_BUDGET)
 
 # The limits of the pages drawn anew in December 2026 are set to the pages the founder approved as pictures on 17 December 2026; his reset of that day withdrew the earlier ones.
 # The ceilings of Stage 1 are each page's measured words of 18 November 2026, rounded up to ten (decision sheet 5, A); the founder approved them with the pages (decision sheet 16, S2 A, 18 November 2026).
@@ -267,9 +278,9 @@ MARK_SHA = '9aca9bd910f141b4b772a8c19b8f2d4f60f23b0d0e2af4a54036d8f42b0c9ae5'
 ICON_SHA = 'fe3d018754c7d158cf1093b294276f3abe275be206e772f3fbb61202cfa85b99'
 LOGO_FILES = {'assets/logo.svg': '47bf522435e93b54bad8cda09f89203e22540ea1aa20b6d31c50f9ad1a44171c',            # the mark on navy
               'assets/logo-on-cream.svg': 'e8f66e53aedc4f53c16376efbcbd9828726e2df8763189c1b05639c7beccaf93'}   # and on cream: the only image files on the site
-# The six edition pages share one text, so their own ceilings are held here, not in its heading block.
+# The edition pages share one text, so their own ceilings are held here, not in its heading block. A new edition has the longest of them until its own is measured and approved.
 RELEASE_CEILING = {'2026.4': 1750, '2026.5/florida-data-centers': 2080, '2026.5/florida-logistics-manufacturing': 2600, '2026.5/georgia-data-centers': 1620, '2026.5/georgia-logistics-manufacturing': 2370, '2026.5/south-carolina-data-centers': 1620, '2026.5/south-carolina-logistics-manufacturing': 2390}
-for k_ in EDITION: CEILING[f'materials/{k_}/index.html'] = RELEASE_CEILING[k_]
+for k_ in EDITION: CEILING[f'materials/{k_}/index.html'] = RELEASE_CEILING.setdefault(k_, 2600)
 VOID = {'meta', 'link', 'img', 'br', 'hr', 'input', 'source', 'path', 'wbr'}
 # The 41 elements whose start tag ends an open paragraph (the HTML standard's parsing rules), so none may sit inside one.
 BLOCKS = {'address', 'article', 'aside', 'blockquote', 'center', 'dd', 'details', 'dialog', 'dir', 'div', 'dl', 'dt', 'fieldset', 'figcaption',
@@ -470,7 +481,7 @@ pages = sorted(PUB.rglob('*.html'))
 if sorted(p.relative_to(PUB).as_posix() for p in pages) != sorted(BUDGET): bad(f'pages are not the expected set: {[p.relative_to(PUB).as_posix() for p in pages]}')
 def release_page(rel):
     """A release's own page: at materials/<number>/, its heading block naming that release, with Zenodo's list of it saved."""
-    m = re.fullmatch(r'materials/(\d{4}\.\d+(?:/[a-z-]+)?)/index\.html', rel)
+    m = re.fullmatch(r'materials/(\d{4}\.\d+(?:/[a-z0-9-]+)?)/index\.html', rel)
     return bool(m) and RELEASE_OF.get(rel) == m.group(1) and m.group(1) in zlists
 for rel_ in sorted(BUDGET):
     want_ = (290 if RELEASE_OF.get(rel_) == '2026.4' else RELEASE_PAGE, RELEASE_CEILING.get(RELEASE_OF.get(rel_))) if release_page(rel_) else reader_budget_(rel_) if rel_ in READER_OF else APPROVED.get(rel_)
@@ -705,6 +716,10 @@ if PRIVACY_SAYS_TWO_STEP and TWO_STEP not in texts.get('privacy/index.html', '')
 # Each edition is named by its public title on its own page (section 6), and Home and Model documents link to each edition's page.
 for rel in ('index.html', 'materials/index.html'):
     h_ = (PUB / rel).read_text(encoding='utf-8') if (PUB / rel).is_file() else ''
+    if rel == 'index.html' and max(len(PLACES), len(KINDS)) > 6:   # past six of either, Home links each place's page, which lists its sets
+        for s_, p_ in PLACES:
+            if f'could-receive/{p_}/' not in h_: bad(f'{rel}: no link to {s_}')
+        continue
     for k_ in EDITION:
         if f'materials/{k_}/' not in h_.replace('href="2026.5/', 'href="materials/2026.5/'): bad(f'{rel}: no link to the edition {k_}')
 # The home page's quotes from the funding statement are in the statement the site hosts, word for word (run 7, S4).
@@ -719,6 +734,8 @@ for d_ in sorted({f_.parent for f_ in (ROOT / 'src' / 'released').rglob('*') if 
 # The home page states what the project is and its known gaps in the nonprofit project's released words.
 home_text = texts.get('index.html', '')
 RECORDS_SO_FAR = ' Its public records so far cover data centers in Florida.'   # left out of Home: no state or kind of project leads on a shared page, and this gap is said once, on Public records (the founder, 17 December 2026)
+# The nonprofit project's sentence names the places itself. Once there is another place, it needs that project's new version before anything is published.
+if len(PLACES) <= 6 and not all(s_ in WORKS_WHAT for s_, _ in PLACES): bad(f'the nonprofit project\'s released sentence on what the project is does not name every place: {[s_ for s_, _ in PLACES if s_ not in WORKS_WHAT]}')
 if not WORKS_WHAT.endswith(RECORDS_SO_FAR): bad('the released words on what the project is no longer end as Home\'s cut expects')
 for need in [WORKS_WHAT.removesuffix(RECORDS_SO_FAR), WORKS_WHO + ' ' + NOT_A, AI_FULL, PAYS] + HOME_GAPS:
     if need not in home_text: bad(f'index.html: not word for word as released: "{need[:50]}"')
@@ -771,7 +788,7 @@ sv_ = json_of(ROOT / 'src' / 'screen_saved.json')
 corpus_ += [squash_(x_) for x_ in strings_of_(sv_)] + [squash_(sv_['labels'][k_].format(**sv_['counts'])) for k_ in sv_['labels']] + [squash_(x_) for x_ in strings_of_(screen)]     + [squash_(f'{i_["evLabel"]} {i_["evStatus"]}') for i_ in sv_['items'] + [c_ for g_ in sv_.get('page', {}).get('groups', []) for c_ in g_['items']] if i_['evStatus']]
 for f_ in sorted((ROOT / 'src' / 'releases').rglob('*.json')):
     if not f_.name.endswith('.zenodo.json'): corpus_ += [squash_(x_) for x_ in strings_of_(json_of(f_))]
-corpus_ += [squash_(x_) for x_ in strings_of_(json_of(ROOT / 'src' / 'state_items.json'))]   # Georgia's and South Carolina's items, from their registers
+for f_ in sorted((ROOT / 'src' / 'places').glob('*/items.json')): corpus_ += [squash_(x_) for x_ in strings_of_(json_of(f_))]   # a place's items, from its register
 for f_ in sorted((PUB / 'files').rglob('*')):
     if f_.is_file() and f_.suffix in ('.md', '.txt'): corpus_.append(md_plain_(f_.read_text(encoding='utf-8')))
 corpus_ += [squash_(x_) for x_ in [WORKS_WHAT, NOT_A, PAYS, AI_FULL, REVIEW, REVIEW_AFTER, COMPLAINTS_GAP, GAPS, 'Known gaps: ' + GAPS, FURTHER] + HOME_GAPS]
@@ -849,10 +866,12 @@ EVEN_OUT = (screen['title'], 'The County Record and the Screen cover data center
 for rel_ in EVEN:
     m_ = re.search(r'<main\b.*?</main>', (PUB / rel_).read_text(encoding='utf-8'), flags=re.S)
     b_ = re.sub(r'<div class="sheet">.*?</div>|<div class="covers"[^>]*>.*?</div>\n</div>', ' ', m_.group(0).replace('&shy;', ''), flags=re.S)   # a document's own title and text
+    if len(EDITIONS) < len(PLACES) * len(SET_NAME):   # a place has fewer sets than another, so the lists of sets name it less often; the words around them are still held
+        b_ = re.sub(r'<table class="pick">.*?</table>|<div class="pane">.*?</div>|<li\b(?:(?!</li>).)*?\bmaterials/2026\.5/.*?</li>|<table\b(?:(?!</table>).)*?doi.*?</table>', ' ', b_, flags=re.S)
     t_ = squash_(re.sub(r'<[^>]+>', ' ', re.sub(r'<(?:script|style)\b.*?</(?:script|style)>', ' ', b_, flags=re.S)))
     for x_ in EVEN_OUT: t_ = t_.replace(x_, ' ')
     t_ = re.sub(r'County records are published for data centers in Florida ?\.', ' ', t_).lower()
-    for what_, names_ in (('state', ('florida', 'georgia', 'south carolina')), ('kind of project', ('automated manufacturing', 'data center', 'logistics'))):
+    for what_, names_ in (('state', [s_.lower() for s_, _ in PLACES]), ('kind of project', [n_.lower().removesuffix('s') if n_.endswith('ers') else n_.lower() for n_, _, _ in KINDS])):
         n_ = {x_: t_.count(x_) for x_ in names_}
         if max(n_.values()) - min(n_.values()) > 1: bad(f'{rel_}: one {what_} is named more than another: {n_}')
 HOME_H1 = 'See what a community could receive from a large project'
@@ -861,7 +880,7 @@ if [squash_(re.sub(r'<[^>]+>', '', x_)) for x_ in h1s_] != [HOME_H1]: bad(f'inde
 # The four figures on the page for sponsors each carry a link to where they come from.
 sponsors_page = (PUB / 'sponsors' / 'index.html').read_text(encoding='utf-8') if (PUB / 'sponsors' / 'index.html').is_file() else ''
 figs_ = re.findall(r'<li><b>(\d+)</b><a href="[^"]+"[^>]*>([^<]+)</a></li>', sponsors_page)
-figs_want_ = [str(sum(count_docs_ for count_docs_ in (sum(1 for r_ in ('instruments', 'guide') for d_ in json_of(ROOT / 'src' / 'releases' / f'{k_}.json')[r_] if d_['version']) for k_, _, _ in EDITIONS))), '3', '3', '0']
+figs_want_ = [str(sum(count_docs_ for count_docs_ in (sum(1 for r_ in ('instruments', 'guide') for d_ in json_of(ROOT / 'src' / 'releases' / f'{k_}.json')[r_] if d_['version']) for k_, _, _ in EDITIONS))), str(len(PLACES)), str(len(KINDS)), '0']
 if [n_ for n_, _ in figs_] != figs_want_: bad(f'sponsors/index.html: the figures are {[n_ for n_, _ in figs_]}; they are {figs_want_}')
 # The samples on Home are the model documents' own words, whole and unchanged: each is found in a hosted file of the current release.
 hosted_text_ = [squash_(f_.read_text(encoding='utf-8')) for f_ in sorted((PUB / 'files' / '2026.5').rglob('*')) if f_.suffix in ('.md', '.txt')]
@@ -997,8 +1016,13 @@ def table_(id_): return [tuple(block_text(c_) for c_ in re.findall(r'<td\b[^>]*>
 def count_(k_): return sum(1 for r_ in ('instruments', 'guide') for d_ in json_of(ROOT / 'src' / 'releases' / f'{k_}.json')[r_] if d_['version'])
 eds_want_ = [(f'{s_}: {n_} {count_(k_)} documents', *(f'doi:{zlists[k_]["records"][r_]["doi"]}' for r_ in ('instruments', 'guide'))) for k_, s_, n_ in EDITIONS if k_ in zlists]
 if table_('editions') != eds_want_: bad(f'materials: the table of editions reads {table_("editions")}; it must read {eds_want_}')
-grid_ = re.findall(r'href="(?:\.\./materials/)?(2026\.5/[a-z-]+)/(?:index\.html)?(#\w+)?"', (re.search(r'<section class="band cream" id="choose">.*?</section>', materials_html_, flags=re.S) or [''])[0])
-if grid_ != [(f'2026.5/{s_}-{k_}', a_) for s_ in ('florida', 'georgia', 'south-carolina') for k_, a_ in (('logistics-manufacturing', '#manufacturing'), ('data-centers', ''), ('logistics-manufacturing', '#logistics'))]: bad(f'materials: the table of states and kinds links {grid_}')
+choose_ = (re.search(r'<section class="band cream" id="choose">.*?</section>', materials_html_, flags=re.S) or [''])[0]
+if max(len(PLACES), len(KINDS)) <= 6:   # the table of places by kinds; past six of either, a link to each place's page
+    grid_ = re.findall(r'href="(?:\.\./materials/)?(2026\.5/[a-z0-9-]+)/(?:index\.html)?(#[\w-]+)?"', choose_)
+    grid_want_ = [(f'2026.5/{p_}-{s_}', '#' + a_ if a_ else '') for _, p_ in PLACES for _, s_, a_ in KINDS if any(k_ == f'2026.5/{p_}-{s_}' for k_, _, _ in EDITIONS)]
+else:
+    grid_ = re.findall(r'href="\.\./could-receive/([a-z0-9-]+)/', choose_); grid_want_ = [p_ for _, p_ in PLACES]
+if grid_ != grid_want_: bad(f'materials: the table of states and kinds links {grid_}')
 # The mark and the icon are the approved ones, and no built page carries a comment (run 9, the build check, Should fix 2).
 if '-->\n' not in (ROOT / 'src' / 'logo.inc').read_text(encoding='utf-8'): bad('src/logo.inc: its note at the top is missing; the build takes the mark from after it')
 elif hashlib.sha256((ROOT / 'src' / 'logo.inc').read_text(encoding='utf-8').split('-->\n', 1)[1].strip().encode('utf-8')).hexdigest() != MARK_SHA:
