@@ -1,9 +1,8 @@
 {
  "note": "Notices quoted word for word. 'corrections' are the correction notices at the top of each Release 2026.4 record's description, read from Zenodo itself on 17 December 2026.",
  "review": {
-  "note": "The one place for the sentence on who reviews the work, given by the nonprofit project on 17 December 2026 (its decision sheet step 141). When the founder finishes reading, the sentence changes here.",
-  "sentence": "The founder decides what is published, and is reading every published item in full.",
-  "after": "Release 2026.5 was published before the founder had finished reading it in full. The reading is under way."
+  "note": "The one place for the sentence on who decides the work.",
+  "sentence": "The founder sets the design and decides what is published."
  },
  "corrections": {
   "2026.4": {

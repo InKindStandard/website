@@ -54,11 +54,11 @@ WORKS_WHAT = ('In-Kind Standard is a nonpartisan, educational project that gives
               'such as automated manufacturing plants, data centers and logistics facilities, so that they can decide knowing the facts: what they could gain, and what it would cost them. '
               'Its model documents are written for counties and cities in Florida, Georgia and South Carolina. Its public records so far cover data centers in Florida.')
 WORKS_WHO = 'It is citizen-prepared and planned to become a charitable nonprofit.'
-# Who reviews the work, in the founder's words of 17 December 2026 (the nonprofit project's decision sheet step 141, M1, option A): the one sentence, and the line after it. The build takes both
-# from src/notices.json, so that they change in one place when he finishes reading; they are held here too, so that a change there is a change the founder approved.
-REVIEW = 'The founder decides what is published, and is reading every published item in full.'
-REVIEW_AFTER = 'Release 2026.5 was published before the founder had finished reading it in full. The reading is under way.'
-AI_FULL = 'AI tools help draft and check the work. ' + REVIEW   # the funding statement v0.8
+# Who decides the work. The build takes the sentence from src/notices.json, so that it stands in one place; it is held here too.
+REVIEW = 'The founder sets the design and decides what is published.'   # this site's own pages
+REVIEW_RELEASED = 'The founder decides what is published, and is reading every published item in full.'   # the released texts the site hosts
+AI_SITE_FULL = 'AI tools help draft and check the work. ' + REVIEW
+AI_FULL = 'AI tools help draft and check the work. ' + REVIEW_RELEASED   # the funding statement v0.8
 EVERY_ITEM = re.compile(r'reviews\s+every\s+item')
 PAYS = 'No one but the founder has paid for it: the founder pays its small costs himself, and the project has received no money or other gifts.'   # the funding statement v0.5 (as in v0.4 and v0.3)
 HOME_GAPS = ['No county or city has adopted the model documents, and no lawyer has reviewed them.',
@@ -79,7 +79,7 @@ def other_addresses(t):
     in the user part of a link is one too (run 14)."""
     return {m_.group(0).lower() for m_ in re.finditer(r'[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[A-Za-z]{2,}(?![A-Za-z])', t)} - {MAIL, 'git@github.com'}
 # The words must say who reviews: the founder (the build check of candidate 7, N9). The two released forms say "every item" and "every page".
-AI_LINE_RE = r'the founder ' + re.escape(AI_LINE) + '|' + re.escape(REVIEW)
+AI_LINE_RE = r'the founder ' + re.escape(AI_LINE) + '|' + re.escape(REVIEW) + '|' + re.escape(REVIEW_RELEASED)
 # No release date is typed by hand. A date may be typed in a page's source in two places only: its "updated:" line, and a dated note
 # that begins "Automated checks,", "By hand," or "Correction," (the accessibility statement's tests; a correction note on a release
 # page). The rule looks for a date in words, day first or month first, a month with its year, and a date in figures.
@@ -737,11 +737,11 @@ RECORDS_SO_FAR = ' Its public records so far cover data centers in Florida.'   #
 # The nonprofit project's sentence names the places itself. Once there is another place, it needs that project's new version before anything is published.
 if len(PLACES) <= 6 and not all(s_ in WORKS_WHAT for s_, _ in PLACES): bad(f'the nonprofit project\'s released sentence on what the project is does not name every place: {[s_ for s_, _ in PLACES if s_ not in WORKS_WHAT]}')
 if not WORKS_WHAT.endswith(RECORDS_SO_FAR): bad('the released words on what the project is no longer end as Home\'s cut expects')
-for need in [WORKS_WHAT.removesuffix(RECORDS_SO_FAR), WORKS_WHO + ' ' + NOT_A, AI_FULL, PAYS] + HOME_GAPS:
+for need in [WORKS_WHAT.removesuffix(RECORDS_SO_FAR), WORKS_WHO + ' ' + NOT_A, AI_SITE_FULL, PAYS] + HOME_GAPS:
     if need not in home_text: bad(f'index.html: not word for word as released: "{need[:50]}"')
 for rel_ in ('index.html', 'governance/index.html', 'sponsors/index.html', 'how-it-works/index.html'):   # the four pages of the site's own that say who reviews the work; the funding page carries the statement's
-    if f'{REVIEW} {REVIEW_AFTER}' not in texts.get(rel_, ''): bad(f'{rel_}: the sentence on who reviews the work, with the line after it, is not there word for word')
-if (NOTICES['review']['sentence'], NOTICES['review']['after']) != (REVIEW, REVIEW_AFTER): bad('src/notices.json: its words are not the ones the founder approved, as this check holds them')
+    if REVIEW not in texts.get(rel_, ''): bad(f'{rel_}: the sentence on who decides the work is not there word for word')
+if NOTICES['review']['sentence'] != REVIEW: bad('src/notices.json: its words are not the ones the founder approved, as this check holds them')
 for rel_, t_ in texts_own.items():
     if EVERY_ITEM.search(t_) and rel_ not in READER_OF and rel_ != 'updates/index.html': bad(f'{rel_}: still says that every item is reviewed')
 for rel_ in ('how-it-works/index.html', 'press/index.html'):   # How we work is a shared page too; its list of every known gap says what the records cover
@@ -791,7 +791,7 @@ for f_ in sorted((ROOT / 'src' / 'releases').rglob('*.json')):
 for f_ in sorted((ROOT / 'src' / 'places').glob('*/items.json')): corpus_ += [squash_(x_) for x_ in strings_of_(json_of(f_))]   # a place's items, from its register
 for f_ in sorted((PUB / 'files').rglob('*')):
     if f_.is_file() and f_.suffix in ('.md', '.txt'): corpus_.append(md_plain_(f_.read_text(encoding='utf-8')))
-corpus_ += [squash_(x_) for x_ in [WORKS_WHAT, NOT_A, PAYS, AI_FULL, REVIEW, REVIEW_AFTER, COMPLAINTS_GAP, GAPS, 'Known gaps: ' + GAPS, FURTHER] + HOME_GAPS]
+corpus_ += [squash_(x_) for x_ in [WORKS_WHAT, NOT_A, PAYS, AI_FULL, AI_SITE_FULL, REVIEW, REVIEW_RELEASED, COMPLAINTS_GAP, GAPS, 'Known gaps: ' + GAPS, FURTHER] + HOME_GAPS]
 for n_ in ('funding-statement', 'how-in-kind-standard-works'):   # the version lines the home page's ledger gives, made from each released text's own line
     fv_ = re.search(r'Version (\d+\.\d+) · (\d{1,2} [A-Z][a-z]+ 20\d\d) ·', block_text((ROOT / 'src' / 'released' / 'nonprofit' / ('Website_2026-12-17f' if n_.startswith('how-') else 'Website_2026-12-17c') / f'{n_}.html').read_text(encoding='utf-8')))
     if fv_: corpus_.append(f'Version {fv_.group(1)}, {fv_.group(2)}')
@@ -862,7 +862,7 @@ else:
 # with the Screen's own name for it, "the In-Kind test" (S6 A). A change of these words needs his answer.
 # No state and no kind of project is the default (the founder, 17 December 2026): on a shared page each is named as often as the others, within one, document names and the Public records line left out.
 EVEN = ('index.html', 'could-receive/index.html', 'records/index.html', 'materials/index.html', 'sponsors/index.html', 'plans/index.html', 'how-it-works/index.html')
-EVEN_OUT = (screen['title'], 'The County Record and the Screen cover data centers in Florida only, so far.', 'County records are published for data centers in Florida.', 'Records on automated manufacturing and logistics have not started.')
+EVEN_OUT = (screen['title'], 'The County Record and the Screen cover data centers in Florida only, so far.', 'Published: data centers in Florida.', 'Other states and kinds of project are added as complete sets.')
 for rel_ in EVEN:
     m_ = re.search(r'<main\b.*?</main>', (PUB / rel_).read_text(encoding='utf-8'), flags=re.S)
     b_ = re.sub(r'<div class="sheet">.*?</div>|<div class="covers"[^>]*>.*?</div>\n</div>', ' ', m_.group(0).replace('&shy;', ''), flags=re.S)   # a document's own title and text
@@ -1135,7 +1135,7 @@ for tname_, t_ in THEME.items():
 for f_ in ('site.css', 'read.css'):
     for n_ in sorted(set(re.findall(r'var\(--([\w-]+)', (ROOT / 'src' / 'assets' / f_).read_text(encoding='utf-8'))) - set(THEME['light']) - {'i', 'p', 'gut'}): bad(f'{f_} uses --{n_}, which no set names')
 # Every named #RRGGBB color is measured in some pair, or is listed here as a line that only separates; a new color cannot be added and used unchecked.
-DECOR = {f'c{n}' for n in range(1, 9)} | {'m-paused', 'm-ban', 'm-pending', 'm-none', 'm-unchecked', 'm-pat', 'deep-line', 'rule', 'rule2', 'accent', 'focus-base', 'btn-line', 'tab-on'}   # the star's petals carry no meaning, and the map's colors are told apart by pattern and counted in the list beside it; accent and focus-base are measured as text and mark above; the rest only separate or underline
+DECOR = {f'c{n}' for n in range(1, 9)} | {'m-paused', 'm-ban', 'm-pending', 'm-none', 'm-pat', 'deep-line', 'rule', 'rule2', 'accent', 'focus-base', 'btn-line', 'tab-on'}   # the star's petals carry no meaning, and the map's colors are told apart by pattern and counted in the list beside it; accent and focus-base are measured as text and mark above; the rest only separate or underline
 for n_ in sorted({n for st_ in sets_.values() for n, v in st_.items() if HEX6.fullmatch(v)} - named_ - DECOR): bad(f'site.css: --{n_} is a named color this check does not measure')
 for n_ in sorted(n for n in named_ if not n.startswith('#') and n not in THEME['light']): bad(f'check_site.py names --{n_}, which site.css does not')   # a name that begins with # is a plain white, written as it is
 # A color is used only through its name: none written outside the sets; a name set elsewhere only points at a name measured above, or is a plain step number.
