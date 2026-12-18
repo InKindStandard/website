@@ -71,7 +71,7 @@ def release_name(rel):
 
 
 NOTICES = json.loads((SRC / 'notices.json').read_text(encoding='utf-8'))
-REVIEW = NOTICES['review']   # who reviews the work, in one place (decision sheet step 141 of the nonprofit project, 17 December 2026)
+REVIEW = NOTICES['review']   # who decides the work, in one place
 
 
 def day_words(iso):
@@ -712,7 +712,7 @@ def screen_list(root, index, slug):
     return '<ul class="could">' + '\n'.join(f'<li><h3>{html.escape(x["name"])}</h3><p>{html.escape(x["line"])}</p>{place_tags([FL_PLACE[c] for c in x["places"]])}</li>' for x in short) + '</ul>'
 
 
-STATUS_NAMES = [('paused', 'Paused'), ('ban', 'Bans data centers'), ('pending', 'Vote pending'), ('none', 'No pause or ban found'), ('unchecked', 'Not yet checked')]
+STATUS_NAMES = [('paused', 'Paused'), ('ban', 'Bans data centers'), ('pending', 'Vote pending'), ('none', 'No pause or ban found')]   # the counties looked up; any other county is drawn plain and not counted
 
 
 def county_map(root, index, slug):
@@ -721,18 +721,21 @@ def county_map(root, index, slug):
     assert len(paths) == len(st['counties']), f'src/places/{slug}: {len(paths)} outlines and {len(st["counties"])} counties'
     ver = re.search(r'(Version \d+ \w+ \d{4})', saved_screen()['version_line']).group(1)
     assert ver == st['screen_version'], f'src/places/{slug}/county_status.json holds the map of {st["screen_version"]}, and the saved words are of {ver}; run tools/save_screen_map.py'
-    by = {k: [p for p, (_, s) in zip(paths, st['counties']) if s == k] for k, _ in STATUS_NAMES}
+    assert {s for _, s in st['counties']} <= {k for k, _ in STATUS_NAMES} | {'unchecked'}, f'src/places/{slug}/county_status.json: a status this page does not know'
+    by = {k: [p for p, (_, s) in zip(paths, st['counties']) if s == k] for k, _ in STATUS_NAMES + [('unchecked', '')]}
+    looked = sum(len(by[k]) for k, _ in STATUS_NAMES)
     pats = ('<defs><pattern id="pt-paused" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V8" stroke-width="2"/></pattern>'
             '<pattern id="pt-pending" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.3"/></pattern>'
             '<pattern id="pt-ban" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 0L8 8M8 0L0 8" stroke-width="1.4"/></pattern>'
-            '<pattern id="pt-unchecked" width="8" height="6" patternUnits="userSpaceOnUse"><path d="M1 3H5" stroke-width="1.4"/></pattern></defs>')
+            '</defs>')
     over = lambda k, shape: '' if k == 'none' else shape.replace('/>', f' fill="url(#pt-{k})"/>')
-    body = ''.join(f'<path class="s-{k}" d="{"".join(by[k])}"/>' + over(k, f'<path d="{"".join(by[k])}"/>') for k, _ in STATUS_NAMES)
+    body = ''.join(f'<path class="s-{k}" d="{"".join(by[k])}"/>' + over(k, f'<path d="{"".join(by[k])}"/>') for k, _ in STATUS_NAMES + [('unchecked', '')])
     box = '<rect width="26" height="26"/>'
     legend = '<ul class="legend">' + ''.join(f'<li><svg viewBox="0 0 26 26" aria-hidden="true" focusable="false">{box.replace("<rect", f"""<rect class="s-{k}" """.rstrip())}{over(k, box)}</svg><b>{len(by[k])}</b> {t}</li>' for k, t in STATUS_NAMES) + '</ul>'
-    return (f'<div><h2>What each {name} county has done on {kind}</h2><p>Unincorporated areas only. County status as of {st["status_as_of"]}.</p>{legend}'
+    return (f'<div><h2>What each {name} county has done on {kind}</h2><p>Unincorporated areas only. County status as of {st["status_as_of"]}.</p><p class="looked">{looked} of {name}\'s {len(paths)} counties looked up.</p>{legend}'
             f'<p><a href="{screen_words()["address"]}">Look up a county</a></p></div>'
-            f'<svg class="flmap" viewBox="{d["box"]}" role="img" aria-label="Map of {name}\'s {len(paths)} counties by status; the counts are in the list beside it.">{pats}{body}</svg>')
+            f'<div><svg class="flmap" viewBox="{d["box"]}" role="img" aria-label="Map of {name}\'s {len(paths)} counties; the {looked} looked up are colored by status, and the counts are in the list beside it.">{pats}{body}</svg>'
+            f'<p class="small muted">Colored counties are the ones looked up.</p></div>')
 
 
 MAKERS = {'star': lambda r, i: star('petals'), 'star8': lambda r, i: star('petals', colored=True), 'state-cards': state_cards, 'state-lists': lambda r, i: state_doors(r, i, 'See the list'),
@@ -1098,7 +1101,7 @@ def render(meta, body, layout, local):
     phone = ''.join(f'<li><a href="{link_href(t_, root, index)}"{current_attrs(t_, path)}>{e(l)}</a></li>' for t_, l in NAV) + \
         ''.join(f'<li class="sub"><a href="{link_href(t_, root, index)}"{current_attrs(t_, path)}>{e(l)}</a></li>' for t_, l in READERS)
     readers = ''.join(f'<a href="{link_href(t_, root, index)}"{current_attrs(t_, path)}>{e(l)}</a>' for t_, l in READERS)
-    body = body.replace('{{gaps}}', GAPS_NOTICE).replace('{{review}}', REVIEW['sentence']).replace('{{review:after}}', REVIEW['after'])
+    body = body.replace('{{gaps}}', GAPS_NOTICE).replace('{{review}}', REVIEW['sentence'])
     words = screen_words()
     body = re.sub(r'\{\{screen:(title|opening|address)\}\}', lambda m: e(words[m.group(1)]), body)
     # The note stays on one line where there is room, and a mark of punctuation that follows it stays with it.

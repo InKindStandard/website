@@ -17,7 +17,7 @@
 --v-ok:#20234D;--v-ok-bg:#52F179;--v-ok-line:#20234D;--v-prov:#20234D;--v-prov-bg:#07C7DC;--v-cond:#5700B3;--v-cond-bg:#EBE5FF;--v-no:#7A1E12;--v-no-bg:#F8DED9;--v-na:#383B66;--v-na-bg:#F6F5E9;
 --sans:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
 --mono:"Atkinson Hyperlegible Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
---a1:#7A2DE5;--a1-ink:#FFFFFF;--a2:#07C7DC;--a2-ink:#15173A;--a3:#52F179;--a3-ink:#15173A;--a4:#EC544B;--a4-ink:#15173A;--st:#52F179;--st-ink:#15173A;--deep:#20234D;--deep-ink:#FFFFFF;--deep-line:#5C629F;--page:#FFFFFF;--page-ink:#20234D;--hl:#FFD700;--hl-ink:#15173A;--pane:#FFFFFF;--m-paused:#7A2DE5;--m-ban:#EC544B;--m-pending:#07C7DC;--m-none:#8B8FB8;--m-unchecked:#C9CFD8;--m-pat:#15173A;
+--a1:#7A2DE5;--a1-ink:#FFFFFF;--a2:#07C7DC;--a2-ink:#15173A;--a3:#52F179;--a3-ink:#15173A;--a4:#EC544B;--a4-ink:#15173A;--st:#52F179;--st-ink:#15173A;--deep:#20234D;--deep-ink:#FFFFFF;--deep-line:#5C629F;--page:#FFFFFF;--page-ink:#20234D;--hl:#FFD700;--hl-ink:#15173A;--pane:#FFFFFF;--m-paused:#7A2DE5;--m-ban:#EC544B;--m-pending:#07C7DC;--m-none:#8B8FB8;--m-pat:#15173A;
 --c1:#7A2DE5;--c2:#0069E8;--c3:#07C7DC;--c4:#52F179;--c5:#FFD700;--c6:#FA8300;--c7:#EC544B;--c8:#DB39A1;
 --link:var(--accent);--focus:var(--focus-base);
 }
@@ -29,7 +29,7 @@
 --btn:#FFD700;--btn-hover:#FFE55C;--btn-ink:#15173A;--btn-line:#FFD700;--focus-base:#FFD700;
 --pub-bg:#D3DBF2;--pub-ink:#181A3C;
 --v-ok:#3A2C00;--v-ok-bg:#FFD700;--v-ok-line:#FFD700;--v-prov:#D3DBF2;--v-prov-bg:#30356F;--v-cond:#FFB695;--v-cond-bg:#3E2517;--v-no:#F2B8BE;--v-no-bg:#3F2429;--v-na:#CDD5EA;--v-na-bg:#2B2F60;
---a1:#FFD700;--a1-ink:#15173A;--a2:#FA8300;--a2-ink:#15173A;--a3:#DB39A1;--a3-ink:#0D0E24;--a4:#0069E8;--a4-ink:#FFFFFF;--st:#0069E8;--st-ink:#FFFFFF;--deep:#15173A;--deep-ink:#FFFFFF;--deep-line:#5C629F;--page:#FFFFFF;--page-ink:#20234D;--hl:#FFD700;--hl-ink:#15173A;--pane:#20234D;--m-paused:#FA8300;--m-ban:#DB39A1;--m-pending:#FFD700;--m-none:#5C629F;--m-unchecked:#56606E;--m-pat:#15173A;
+--a1:#FFD700;--a1-ink:#15173A;--a2:#FA8300;--a2-ink:#15173A;--a3:#DB39A1;--a3-ink:#0D0E24;--a4:#0069E8;--a4-ink:#FFFFFF;--st:#0069E8;--st-ink:#FFFFFF;--deep:#15173A;--deep-ink:#FFFFFF;--deep-line:#5C629F;--page:#FFFFFF;--page-ink:#20234D;--hl:#FFD700;--hl-ink:#15173A;--pane:#20234D;--m-paused:#FA8300;--m-ban:#DB39A1;--m-pending:#FFD700;--m-none:#5C629F;--m-pat:#15173A;
 --link:var(--accent);--focus:var(--focus-base);
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
@@ -40,7 +40,7 @@
 --btn:#FFD700;--btn-hover:#FFE55C;--btn-ink:#15173A;--btn-line:#FFD700;--focus-base:#FFD700;
 --pub-bg:#D3DBF2;--pub-ink:#181A3C;
 --v-ok:#3A2C00;--v-ok-bg:#FFD700;--v-ok-line:#FFD700;--v-prov:#D3DBF2;--v-prov-bg:#30356F;--v-cond:#FFB695;--v-cond-bg:#3E2517;--v-no:#F2B8BE;--v-no-bg:#3F2429;--v-na:#CDD5EA;--v-na-bg:#2B2F60;
---a1:#FFD700;--a1-ink:#15173A;--a2:#FA8300;--a2-ink:#15173A;--a3:#DB39A1;--a3-ink:#0D0E24;--a4:#0069E8;--a4-ink:#FFFFFF;--st:#0069E8;--st-ink:#FFFFFF;--deep:#15173A;--deep-ink:#FFFFFF;--deep-line:#5C629F;--page:#FFFFFF;--page-ink:#20234D;--hl:#FFD700;--hl-ink:#15173A;--pane:#20234D;--m-paused:#FA8300;--m-ban:#DB39A1;--m-pending:#FFD700;--m-none:#5C629F;--m-unchecked:#56606E;--m-pat:#15173A;
+--a1:#FFD700;--a1-ink:#15173A;--a2:#FA8300;--a2-ink:#15173A;--a3:#DB39A1;--a3-ink:#0D0E24;--a4:#0069E8;--a4-ink:#FFFFFF;--st:#0069E8;--st-ink:#FFFFFF;--deep:#15173A;--deep-ink:#FFFFFF;--deep-line:#5C629F;--page:#FFFFFF;--page-ink:#20234D;--hl:#FFD700;--hl-ink:#15173A;--pane:#20234D;--m-paused:#FA8300;--m-ban:#DB39A1;--m-pending:#FFD700;--m-none:#5C629F;--m-pat:#15173A;
 --link:var(--accent);--focus:var(--focus-base);
 }}
 /* A picture drawn for one ground only: the mark with its navy line on cream, the plain mark on navy. */
@@ -496,7 +496,7 @@ main .could .where-to{display:flex;flex-wrap:wrap;gap:.25rem 1.1rem;font-size:1.
 .flmap{width:100%;height:auto;stroke:var(--bg);stroke-width:1.3}
 .flmap pattern{stroke:var(--m-pat);fill:var(--m-pat)}
 #pt-ban path,#pt-paused path,#pt-unchecked path{fill:none}
-.s-paused{fill:var(--m-paused)}.s-ban{fill:var(--m-ban)}.s-pending{fill:var(--m-pending)}.s-none{fill:var(--m-none)}.s-unchecked{fill:var(--m-unchecked)}
+.s-paused{fill:var(--m-paused)}.s-ban{fill:var(--m-ban)}.s-pending{fill:var(--m-pending)}.s-none{fill:var(--m-none)}.s-unchecked{fill:var(--tray);stroke:var(--ctl);stroke-width:.8}.looked{font-weight:800;margin:1rem 0 0}
 .full{margin-top:2.5rem}
 .full>summary{display:inline-flex;align-items:center;gap:.8rem;min-height:3.4rem;padding:.7rem 1.6rem;border:2px solid var(--ink);font-size:1.1875rem;font-weight:700;cursor:pointer;list-style:none}
 .full>summary::-webkit-details-marker{display:none}
@@ -607,7 +607,7 @@ main .names>li{font-size:1.0625rem}
 }
 .grp{margin-top:1.6rem}.grp>summary{cursor:pointer;min-height:2.75rem}.grp>summary h3{display:inline}
 @media print{
-:root,:root[data-theme],:root:not([data-theme="light"]){--bg:#FFFFFF;--card:#ECEAD0;--tray:#F6F5E9;--tint:#DFDCB2;--ink:#20234D;--ink2:#383B66;--rule:#C9C59B;--rule2:#C9C59B;--ctl:#63668F;--accent:#20234D;--mast:#20234D;--mast-ink:#FFFFFF;--mast-line:rgba(255,255,255,.3);--mast-ring:rgba(255,255,255,.6);--gold:#FFD700;--gold-hover:#FFE55C;--mark:#DA433C;--gaps-top:#DA433C;--ico-bg:#07C7DC;--ico-ink:#20234D;--h-std-bg:#7A2DE5;--h-std-ink:#FFFFFF;--h-item-bg:#07C7DC;--h-item-ink:#20234D;--h-lease-bg:#52F179;--h-lease-ink:#20234D;--h-priv-bg:#EC544B;--h-priv-ink:#15173A;--btn:#20234D;--btn-hover:#2E3268;--btn-ink:#FFFFFF;--btn-line:#20234D;--focus-base:#7A2DE5;--pub-bg:#20234D;--pub-ink:#FFFFFF;--v-ok:#20234D;--v-ok-bg:#52F179;--v-ok-line:#20234D;--v-prov:#20234D;--v-prov-bg:#07C7DC;--v-cond:#5700B3;--v-cond-bg:#EBE5FF;--v-no:#7A1E12;--v-no-bg:#F8DED9;--v-na:#383B66;--v-na-bg:#F6F5E9;--sans:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--mono:"Atkinson Hyperlegible Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;--a1:#7A2DE5;--a1-ink:#FFFFFF;--a2:#07C7DC;--a2-ink:#15173A;--a3:#52F179;--a3-ink:#15173A;--a4:#EC544B;--a4-ink:#15173A;--st:#52F179;--st-ink:#15173A;--deep:#20234D;--deep-ink:#FFFFFF;--deep-line:#5C629F;--page:#FFFFFF;--page-ink:#20234D;--hl:#FFD700;--hl-ink:#15173A;--pane:#FFFFFF;--m-paused:#7A2DE5;--m-ban:#EC544B;--m-pending:#07C7DC;--m-none:#8B8FB8;--m-unchecked:#C9CFD8;--m-pat:#15173A;--c1:#7A2DE5;--c2:#0069E8;--c3:#07C7DC;--c4:#52F179;--c5:#FFD700;--c6:#FA8300;--c7:#EC544B;--c8:#DB39A1;--link:var(--accent);--focus:var(--focus-base)}
+:root,:root[data-theme],:root:not([data-theme="light"]){--bg:#FFFFFF;--card:#ECEAD0;--tray:#F6F5E9;--tint:#DFDCB2;--ink:#20234D;--ink2:#383B66;--rule:#C9C59B;--rule2:#C9C59B;--ctl:#63668F;--accent:#20234D;--mast:#20234D;--mast-ink:#FFFFFF;--mast-line:rgba(255,255,255,.3);--mast-ring:rgba(255,255,255,.6);--gold:#FFD700;--gold-hover:#FFE55C;--mark:#DA433C;--gaps-top:#DA433C;--ico-bg:#07C7DC;--ico-ink:#20234D;--h-std-bg:#7A2DE5;--h-std-ink:#FFFFFF;--h-item-bg:#07C7DC;--h-item-ink:#20234D;--h-lease-bg:#52F179;--h-lease-ink:#20234D;--h-priv-bg:#EC544B;--h-priv-ink:#15173A;--btn:#20234D;--btn-hover:#2E3268;--btn-ink:#FFFFFF;--btn-line:#20234D;--focus-base:#7A2DE5;--pub-bg:#20234D;--pub-ink:#FFFFFF;--v-ok:#20234D;--v-ok-bg:#52F179;--v-ok-line:#20234D;--v-prov:#20234D;--v-prov-bg:#07C7DC;--v-cond:#5700B3;--v-cond-bg:#EBE5FF;--v-no:#7A1E12;--v-no-bg:#F8DED9;--v-na:#383B66;--v-na-bg:#F6F5E9;--sans:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--mono:"Atkinson Hyperlegible Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;--a1:#7A2DE5;--a1-ink:#FFFFFF;--a2:#07C7DC;--a2-ink:#15173A;--a3:#52F179;--a3-ink:#15173A;--a4:#EC544B;--a4-ink:#15173A;--st:#52F179;--st-ink:#15173A;--deep:#20234D;--deep-ink:#FFFFFF;--deep-line:#5C629F;--page:#FFFFFF;--page-ink:#20234D;--hl:#FFD700;--hl-ink:#15173A;--pane:#FFFFFF;--m-paused:#7A2DE5;--m-ban:#EC544B;--m-pending:#07C7DC;--m-none:#8B8FB8;--m-pat:#15173A;--c1:#7A2DE5;--c2:#0069E8;--c3:#07C7DC;--c4:#52F179;--c5:#FFD700;--c6:#FA8300;--c7:#EC544B;--c8:#DB39A1;--link:var(--accent);--focus:var(--focus-base)}
 html{font-size:11pt}
 body{--gut:0rem;background:var(--bg);color:var(--ink);font-size:1rem}
 .skip,.nav,.util,.mnav,.dg-box{display:none!important}
