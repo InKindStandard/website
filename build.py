@@ -925,17 +925,24 @@ def reader_pages(rel, local):
 
 def funding_version(name='funding-statement.html'):
     """The funding statement's version and date, as its own first line gives them (\"Working draft · Version 0.5 · 12 November 2026 · Released\"), so that no date of another project's release is typed on a page."""
-    t = (SRC / 'released' / 'nonprofit' / 'Website_2026-12-22f' / name).read_text(encoding='utf-8')
+    t = released_text(name)
     m = re.search(r'<em>[^<]*· Version (\d+\.\d+) · (\d{1,2} [A-Z][a-z]+ 20\d\d) ·[^<]*</em>', t)
     assert m, "the funding statement's first line is not in the form this build reads"
     return f'Version {m.group(1)}, {m.group(2)}'
 
 
+def released_text(name):
+    """One released text of the nonprofit project, from the folder that holds it; it must be in one folder only."""
+    found = list((SRC / 'released' / 'nonprofit').glob(f'*/{name}'))
+    assert len(found) == 1, f'{name}: in {len(found)} released folders, not one'
+    return found[0].read_text(encoding='utf-8')
+
+
 def policies_newest():
     """The date of the newest version among the released policies, from their own first lines."""
-    days = [funding_version(p.name).split(', ')[1] for p in sorted((SRC / 'released' / 'nonprofit' / 'Website_2026-12-22f').glob('*.html'))
-            if p.stem not in ('funding-statement', 'how-in-kind-standard-works', 'policies-page-note')]
-    assert len(days) == 7, 'the released folder does not hold the seven policies'
+    days = [funding_version(p.name).split(', ')[1] for p in sorted((SRC / 'released' / 'nonprofit').glob('*/*.html'))
+            if p.stem in ('code-of-conduct', 'editorial-guidelines') or (p.stem.endswith('-policy'))]
+    assert len(days) == 7, 'the released folders do not hold the seven policies, once each'
     return 'Newest version, ' + max(days, key=lambda d: datetime.datetime.strptime(d, '%d %B %Y'))
 
 
