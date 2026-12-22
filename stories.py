@@ -1,18 +1,21 @@
 """The two story pages: "When the machines do the work, what does your town get?" and "What is left after 20 years?".
-The words are in src/stories/, as the founder approved them on 19 December 2026; this file only sets them out. A change of words
+The words are in src/stories/, as the founder approved them on 22 December 2026; this file only sets them out. A change of words
 is made there, with its checksum in checks/check_site.py. Three things in those files are not shown here: the line that says who
-prepared the page and that it is a draft (the footer carries it on every page), and the brackets round the three links."""
+prepared the page and that it is a draft (the footer carries it on every page), and the brackets round the links."""
 import html, pathlib, re
 
 SRC = pathlib.Path(__file__).resolve().parent / 'src' / 'stories'
 UPDATED = '22 December 2026'
 TOWN, YEARS20 = 'what-your-town-gets', 'after-20-years'
+# The words in brackets inside a sentence, and where each leads. The three at the end of the first page are its buttons.
+LINKS = {'What is left after 20 years?': f'../{YEARS20}/{{{{index}}}}', 'explainers for residents': '../guide/{{index}}#explainers'}
 
 
 def inline(t):
     t = html.escape(t, quote=False)
     t = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', t)
-    return re.sub(r'\*(.+?)\*', r'<em>\1</em>', t)
+    t = re.sub(r'\*(.+?)\*', r'<em>\1</em>', t)
+    return re.sub(r'\[([^\]\d][^\]]*)\]', lambda m: f'<a href="{LINKS[m.group(1)]}">{m.group(1)}</a>', t)   # a name in brackets that LINKS does not know stops the build
 
 
 def blocks(t):
@@ -20,7 +23,8 @@ def blocks(t):
     out = []
     for b in re.split(r'\n\s*\n', t.strip()):
         lines = b.split('\n')
-        if lines[0].startswith('- '): out.append(('ul', lines))
+        if b.startswith('   ') and out and out[-1][0] == 'ol': out[-1][1][-1] += '\n' + ' '.join(x.strip() for x in lines)   # a further paragraph of the point before it
+        elif lines[0].startswith('- '): out.append(('ul', lines))
         elif re.match(r'\d+\. ', lines[0]): out.append(('ol', [re.sub(r'^\d+\. ', '', x) for x in lines]))
         elif lines[0].startswith('|'): out.append(('table', [[c.strip() for c in x.strip().strip('|').split('|')] for x in lines if not re.match(r'^\|[-|]+\|$', x)]))
         else: out.append(('p', ' '.join(lines)))
@@ -96,7 +100,7 @@ def body_of(bs):
     for k, v in bs:
         if k == 'p': out.append(para(v))
         elif k == 'table': out.append(table(v))
-        elif k == 'ol': out.append('<ol>' + ''.join(f'<li>{inline(x)}</li>' for x in v) + '</ol>')
+        elif k == 'ol': out.append('<ol>' + ''.join('<li>' + (inline(x) if '\n' not in x else ''.join(map(para, x.split('\n')))) + '</li>' for x in v) + '</ol>')
         else:
             s, deep = '<ul>', False
             for x in v:   # one level of points under a point
@@ -141,7 +145,7 @@ def town_page():
     o.append(band('cream', f'<div class="two">\n<div><h2>{inline(h_straight)}</h2>\n{para(ps[0], "lead")}</div>\n<ul class="rows">\n' + '\n'.join(f'<li>{inline(x)}</li>' for x in items(only(bs, 'ul')[0])) + '\n</ul>\n</div>', ' id="straight"'))
     to = ('../could-receive/{{index}}', '../materials/{{index}}', f'../{YEARS20}/{{{{index}}}}')
     o.append(band('st', para(ps[1], 'lead') + '\n<p class="actions">' + '\n'.join(f'<a class="btn" href="{u}">{inline(l)}</a>' for l, u in zip(links, to)) + f'</p>\n{para(ps[3], "after")}'))
-    return ({'title': title, 'tab': 'What does your town get?', 'path': f'{TOWN}/', 'updated': UPDATED, 'budget': '2170', 'ceiling': '2170',
+    return ({'title': title, 'tab': 'What does your town get?', 'path': f'{TOWN}/', 'updated': UPDATED, 'budget': '2330', 'ceiling': '2330',
              'description': 'What a share of the work of a factory, a data center or a warehouse could look like, told through a made-up county over 20 years.'}, '\n'.join(o))
 
 
@@ -156,7 +160,7 @@ def years_page():
         bs = blocks(b)
         if h.endswith('Sources'):
             src = only(bs, 'ol')[0]; ps = only(bs, 'p')
-            url = lambda t: re.sub(r'(https://[^\s,<]+?)(\.?)(?=[\s,<]|$)', lambda m: f'<a href="{m.group(1)}">' + m.group(1).replace('doi.org/', 'doi.org/<wbr>') + '</a>' + m.group(2), t)
+            url = lambda t: re.sub(r'(https://[^\s,<]+?)(\.?)(?=[\s,<]|$)', lambda m: f'<a href="{m.group(1)}">' + re.sub(r'(?<=[^/:])/(?=[^/])', '/<wbr>', m.group(1)) + '</a>' + m.group(2), t)
             inner = para(ps[0]) + '\n<ol class="sources">\n' + '\n'.join(f'<li id="source-{i}">{url(inline(x))}</li>' for i, x in enumerate(src, 1)) + '\n</ol>\n' + f'<p>{url(inline(ps[1]))}</p>\n' + para(ps[2]).replace('contact@inkindstandard.org', '<a href="mailto:contact@inkindstandard.org">contact@inkindstandard.org</a>')
         else:
             inner = re.sub(r'\[(\d+)\]', r'<a class="cite" href="#source-\1" aria-label="Source [\1]">[\1]</a>', body_of(bs))
@@ -165,7 +169,7 @@ def years_page():
     body = (f'<section class="phead">\n<div class="wrap">\n<p class="crumbs"><a href="../{{{{index}}}}">Home</a> / <a href="../{TOWN}/{{{{index}}}}">What your town gets</a> / After 20 years</p>\n<h1>{inline(title)}</h1>\n'
             f'<p class="lead">{inline(sub)}</p>\n{para(front[1][1].strip("*"), "front")}\n</div>\n</section>\n'
             f'<section class="sec">\n<div class="wrap evidence">\n<div class="side"><p><strong>On this page</strong></p>\n{toc}</div>\n<div class="prose">\n' + '\n'.join(out) + '\n</div>\n</div>\n</section>')
-    return ({'title': title, 'tab': title, 'path': f'{YEARS20}/', 'updated': UPDATED, 'budget': '2140', 'ceiling': '2140',
+    return ({'title': title, 'tab': title, 'path': f'{YEARS20}/', 'updated': UPDATED, 'budget': '3150', 'ceiling': '3150',
              'description': 'What studies find about large factories, data centers and warehouses: the gains, the costs, who bears them, and what is not known.'}, body)
 
 

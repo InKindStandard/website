@@ -243,16 +243,16 @@ APPROVED = {'index.html': (640, 700), 'about/index.html': (640, 1600), 'funders/
             'policies/records-and-privacy-policy/index.html': (35, None),
             'could-receive/index.html': (420, 480),
             'how-it-works/index.html': (1030, 1400), 'governance/index.html': (565, 590), 'plans/index.html': (930, 1000), 'sponsors/index.html': (1150, 1250),
-            'records/index.html': (260, 300), 'press/index.html': (220, 220), 'updates/index.html': (560, 560), 'guide/index.html': (1040, 1060),
+            'records/index.html': (260, 300), 'press/index.html': (220, 220), 'updates/index.html': (580, 580), 'guide/index.html': (1080, 1100),
             'working-toward/index.html': (840, 850), 'complaints/index.html': (60, 110)}
 APPROVED.update(PLACE_BUDGET)
 # The briefings (18 December 2026): one page for each reader, state and kind of project, all made from src/briefs/ by briefs.py, with one budget.
 BRIEF_READERS = ('community-groups', 'officials', 'residents', 'staff'); BRIEF_KINDS = ('automated-manufacturing', 'data-centers', 'logistics')
 BRIEFS = [f'briefings/{w_}/{p_}/{k_}/index.html' for w_ in BRIEF_READERS for _, p_ in PLACES for k_ in BRIEF_KINDS]
 for x_ in BRIEFS: BUDGET[x_], CEILING[x_] = APPROVED[x_] = (720, 760)
-# The two story pages (the founder's approval of 19 December 2026, W1 A and W2 A): made by stories.py from the words he approved, which these checksums hold. Each page is read against its file further down.
-STORIES = {'what-your-town-gets': 'c300990aa3514a8b09390ddc269bbf5e5f833e5213b34fad6becd6b16fc834ad', 'after-20-years': '06a00aa1672b24359dfbb21fe46dca406414971dfeb3018e97ac7b235493a4fa'}
-STORY_BUDGET = {'what-your-town-gets': (2170, 2170), 'after-20-years': (2140, 2140)}
+# The two story pages (the founder's approval of 22 December 2026, V1 A to V5 A and C1 A to C3 A): made by stories.py from the words he approved, which these checksums hold. Each page is read against its file further down.
+STORIES = {'what-your-town-gets': '3f3b3e8241d945442557d399aad481a7bc3941f379d24330dd58db11990f1a54', 'after-20-years': '62d40860bb9f766f44d1e5cfd6614249cbbfd9240ea18e13ee2d1de4354f71dd'}
+STORY_BUDGET = {'what-your-town-gets': (2330, 2330), 'after-20-years': (3150, 3150)}
 for x_ in STORIES: BUDGET[f'{x_}/index.html'], CEILING[f'{x_}/index.html'] = APPROVED[f'{x_}/index.html'] = STORY_BUDGET[x_]
 STUDIES = {u_.rstrip('.') for x_ in STORIES for u_ in re.findall(r'https://[^\s,<>|)]+', (ROOT / 'src' / 'stories' / f'{x_}.md').read_text(encoding='utf-8')) if not u_.startswith('https://doi.org/')}   # the studies' own pages, as the approved words cite them
 

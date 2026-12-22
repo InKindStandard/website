@@ -22,8 +22,16 @@ Suppose a company wants to build a factory, a data center or a warehouse in your
 
 ## 3. What it can cost, and who bears it
 
-- **Housing.** Home prices rose an estimated 2 to 5 percent in the first data center study above [3]. Owners may gain; people looking to buy pay more.
-- **Roads, water, power and noise.** Neighbors and other customers bear these for as long as the facility runs. Data centers can use large amounts of power and water [4]. Heavy trucks wear roads far more than cars do: a 1997 federal study tied 58 percent of federal highway costs for repaving and rebuilding to tractor-trailers [7]. It did not study county roads.
+- **Housing.** Home prices rose an estimated 2 to 5 percent in the first data center study above [3]. Owners may gain; people looking to buy pay more. We give no home price figure for factories or warehouses.
+- **Effects on the area.** Neighbors and other customers bear these for as long as the facility runs, unless a line says otherwise.
+  - *Traffic.* Published rates differ widely, as slides from San Diego County's air agency show. For a warehouse of 100,000 square feet, a national trip manual's rate gives about 19 truck trips a day and a Southern California agency's about 35. For a fulfillment center that size, two reports by the manual's publisher give about 72 and about 137 [22]. One battery plant in Michigan was projected to draw about 124 truck trips a day, for raw materials coming in and finished products going out [20]. We give no figure for data centers.
+  - *Roads.* Heavy trucks wear roads far more than cars do: a 1997 federal study tied 58 percent of federal highway costs for repaving and rebuilding to tractor-trailers [7]. It did not study county roads. The road's owner, often the county, pays for the wear, less what fuel taxes bring in.
+  - *Power.* Data centers used about 4.4 percent of the country's electricity in 2023. A federal laboratory's report expected about 6.7 to 12 percent by 2028 [18]. We give no figure for factories or warehouses.
+  - *Water.* The International Energy Agency estimates that a 100-megawatt data center may use about as much water on site as 2,600 households, or 6,500 counting the water used to make its power [19]. Factories differ widely. A federal program described a typical computer chip plant as using 2 to 10 million gallons of purified water a day [23], and a federal review projected 1.5 to 1.7 million for the Michigan battery plant [20]. We give no figure for warehouses.
+  - *Noise.* How loud a facility is next door depends on its design and the distance, and a sound study of the site would show it. As a yardstick, the U.S. Environmental Protection Agency in 1974 named 55 decibels outdoors, as a long-term average, as a level that prevents annoyance. It set no limit [24].
+  - *Health.* Trucks and some yard equipment give off diesel exhaust, and people near the site and its truck routes breathe it. In 2012 the World Health Organization's cancer agency classified diesel exhaust as a cause of cancer in people [25]. Federal standards for 2007 and later truck engines cut fine particles and many other pollutants by more than 90 percent [26]. An air study would show how much reaches a given home.
+  - *Fire and hazardous materials.* Firefighters, workers and neighbors bear this risk. Fire departments answered an estimated 10,500 building fires a year at industrial and manufacturing properties from 2003 to 2006 [27], and 1,544 a year at warehouses from 2020 to 2024, not counting refrigerated storage [28]. We give no figure for data centers.
+  - *Runoff, wastewater and light at night.* We give no figures here. Our [explainers for residents] cover runoff and light for factories and warehouses in each state, and wastewater for factories. We have none yet for data centers.
 - **Public money.** The 2003 study found no harm to local budgets [1]. The later one found no budget surplus, and higher tax rates and debt where incentives were large [2].
 - **Closing.** If the company leaves, its jobs go with it, and the building may sit empty. Workers, their families and local shops bear this, and small places may recover more slowly.
   - In Midwestern counties that lost a large food plant, total jobs were about 6 percent lower over the first year [15].
@@ -50,15 +58,15 @@ We have not put dollar figures on these paths. An outside economist should revie
 - **What automation does to jobs at a given site.** Tracking staffing at similar sites over time would show it.
 - **What your own county would gain or pay,** in revenue, traffic, noise, water and power. Studies of that county and that project would show it. This page is not one.
 
-We are planning a study that compares the four paths. If it shows little difference, we will say so.
+We are planning a study that compares the four paths. It has no date yet. If it shows little difference, we will say so.
 
 ## 6. The options
 
-- **No facility.** The land keeps its present use. Where zoning already allows the project, this may not be the county's choice to make.
+- **No facility.** The land keeps its present use. The county goes without the jobs and tax revenue the facility might have brought, and avoids the costs it might have brought. Where zoning already allows the project, this may not be the county's choice to make.
 - **Leave the rules as they are.** This costs nothing to adopt. Existing rules may not cover every effect.
 - **Use some or all of the documents.** Everyone knows the limits in advance. Adopting them takes staff time, studies and hearings, and a rule can be challenged in court. We have no estimate of what the rules would cost a company, how many sites they would rule out, or how much they would reduce noise, light or exhaust.
 
-**In Florida,** state law bars counties and cities from adopting stricter land development rules until 1 October 2027, except on a request a private owner starts for its own land [9]. The rules in our documents, and any new impact fee, most likely cannot be adopted there before then.
+**In Florida,** state law bars counties and cities from proposing or adopting stricter land development rules before 1 October 2027, except on a request a private owner starts for its own land [9]. The rules in our documents, and any new impact fee, most likely cannot be adopted in Florida before that date. A new hurricane can bring a similar limit, for one year after landfall, to counties near its track that a federal disaster declaration lists, and to their cities [21].
 
 People disagree about all of this.
 
@@ -73,7 +81,9 @@ We write them for counties and cities in Florida, Georgia and South Carolina. Th
 1. **Rules** that every large data center or large logistics facility must meet, if the county adopts them. They cannot be traded for money or gifts. For factories there is no set of rules yet; the county's own code applies.
 2. **Payment for measured harm.** A county may ask only for what its own study supports, and a company need not sign an agreement to be approved.
 3. **Rent for public land.** A county that leases its land can ask for at least the appraised market rent, and sometimes something useful on top, such as storage space for emergency supplies.
-4. **Private agreements** between a company and a community group. The county takes no part. Under our rules for data centers and logistics facilities, it may not weigh them in its decision. For a factory, that holds only if the company also signs our model agreement on measured harm.
+4. **Private agreements** between a company and a community group. The county takes no part in these agreements. Under our rules for data centers and logistics facilities, it may not weigh one in its decision. For a factory, that holds only if the company also signs our model agreement on measured harm.
+
+   In an agreement, the company can set aside part of what the facility makes or does for local groups: parts from some factories, computing or money from a data center, storage and deliveries from a warehouse. The company gives these at no charge. For factory parts, the group that asks brings the design and, unless the deal says otherwise, the metal or plastic. For computing, the company also pays the host's cost of running it, up to a set budget. The group that signs can hire outside reviewers, paid for by the company up to a yearly limit, to check that the share arrives. Today (Release 2026.5) it also writes letters supporting the project if the company asks; we plan to make that optional in the next release. We know of no study that shows how large a share should be, or what one is worth to a place.
 
 For factories and logistics facilities, there is also a model agreement that ties conditions, such as training seats, to a tax break the county or its development authority has already decided to give.
 
@@ -106,6 +116,17 @@ Read 19 December 2026, unless a source says otherwise.
 15. Hu, *Local Impacts of Food Manufacturing Plant Closures in the Midwest*, Agricultural Policy Review, Iowa State University, Winter 2026. https://agpolicyreview.card.iastate.edu/winter-2026/local-impacts-food-manufacturing-plant-closures-midwest
 16. McCoy, *Mass Layoffs Can Disproportionately Disrupt Small Communities*, Federal Reserve Bank of Kansas City, 18 February 2026. https://www.kansascityfed.org/research/economic-bulletin/mass-layoffs-can-disproportionately-disrupt-small-communities/
 17. Jofre-Monseny, Sanchez-Vidal and Viladecans-Marsal, *Big Plant Closures and Agglomeration Economies*, discussion paper, 2015 (summary); plants closed from 2001 to 2006. https://cep.lse.ac.uk/pubs/download/sercdp0179.pdf
+18. U.S. Department of Energy, 20 December 2024, on the Lawrence Berkeley National Laboratory's *2024 Report on U.S. Data Center Energy Use*; read 22 December 2026. https://www.energy.gov/articles/doe-releases-new-report-evaluating-increase-electricity-demand-data-centers
+19. Congressional Research Service, *Data Centers and Their Energy Consumption: Frequently Asked Questions*, R48646, 26 August 2025, page 8 and note 51, reporting the agency's estimate; averaged across cooling methods; read 22 December 2026. https://www.congress.gov/crs_external_products/R/PDF/R48646/R48646.3.pdf
+20. U.S. Department of Energy, *Supplemental Environmental Assessment, Construction and Tooling of Battery Cell Manufacturing Plant*, DOE/EA-2189-S1, November 2022, as read on 27 November 2026 for our South Carolina manufacturing explainer. https://www.energy.gov/sites/default/files/2023-01/LPO_Ultium_Lansing_EA_FONSI_Nov_2022_Update_v02.pdf
+21. Section 252.422, Florida Statutes (2026), read 4 November 2026. https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0200-0299/0252/Sections/0252.422.html
+22. San Diego County Air Pollution Control District, Warehouse Working Group slides, 3 June 2024, slides 18 to 20; read 22 December 2026. The totals are our own multiplication, rounded. https://www.sdapcd.org/content/dam/sdapcd/documents/rules/warehouse-work-group/060324/presentation-060324.pdf
+23. National Institute of Standards and Technology, CHIPS for America, *Water Quality and the Semiconductor Industry*, updated 21 January 2025, no longer on the agency's site; the Internet Archive's copy of 6 April 2025, as read on 27 November 2026 for our Florida manufacturing explainer. https://web.archive.org/web/20250406193359/https://www.nist.gov/chips/chips-incentives-funding-opportunities/environmental-division/water-quality-and-semiconductor
+24. U.S. Environmental Protection Agency, press release on noise levels affecting health and welfare, 2 April 1974; read 22 December 2026. https://epa.gov/archive/epa/aboutepa/epa-identifies-noise-levels-affecting-health-and-welfare.html
+25. International Agency for Research on Cancer, Press Release No. 213, 12 June 2012; read 22 December 2026. https://www.iarc.who.int/wp-content/uploads/2018/07/pr213_E.pdf
+26. Health Effects Institute, *Advanced Collaborative Emissions Study (ACES)*, on Research Report 184, 2015; read 22 December 2026. https://www.healtheffects.org/publication/advanced-collaborative-emissions-study-aces-lifetime-cancer-and-non-cancer-assessment
+27. National Fire Protection Association, *U.S. Structure Fires in Industrial and Manufacturing Properties*, October 2009 (summary); read 22 December 2026. https://firedoc.nist.gov/article/0HgzXYQBWEcjUZEYiT1Q
+28. National Fire Protection Association, *Warehouse Structure Fires Report*, 1 February 2026, as read on 18 November 2026 for our Florida logistics explainer. https://www.nfpa.org/education-and-research/research/nfpa-research/fire-statistical-reports/warehouse-structure-fires
 
 The model documents, Release 2026.5. Automated manufacturing and logistics: Florida https://doi.org/10.5281/zenodo.24345379, Georgia https://doi.org/10.5281/zenodo.25330489, South Carolina https://doi.org/10.5281/zenodo.25330507. Data centers: Florida https://doi.org/10.5281/zenodo.24809940, Georgia https://doi.org/10.5281/zenodo.24810317, South Carolina https://doi.org/10.5281/zenodo.24810260.
 

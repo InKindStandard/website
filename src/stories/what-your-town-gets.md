@@ -4,11 +4,11 @@
 
 For a long time the deal was simple. A plant came to town, it needed people, and the paychecks spread through everything else: the diner, the hardware store, the school.
 
-That deal may be wearing out. A modern factory, data center or warehouse can take up the same land, use the same roads and run all night with far fewer people inside. The building still comes. The paychecks may not.
+That deal may be wearing out. A modern factory, data center or warehouse can take up the same land, use the same roads and run all night with fewer people inside. The building still comes. The paychecks may not.
 
-So we started with a different question. If a place gives its land, roads and quiet to a facility that needs fewer workers, why should paychecks be the only thing it gets back?
+So we started with a different question. If a place gives its land, roads and quiet to a facility that may need fewer workers, why should paychecks and property taxes be the only things it gets back?
 
-**Our answer: a share of what the facility actually does.** Parts from the factory. Computing from the data center. Storage and deliveries from the warehouse. Skills that stay in town. That is what "in kind" means, and it is why we exist.
+**Our answer: a share of what the facility actually does.** Parts from the factory. Computing from the data center. Storage and deliveries from the warehouse. Skills that stay in town. That is what "in kind" means, and it is where our name comes from.
 
 ## Why a share, and not just a check
 
@@ -18,7 +18,7 @@ A one-time check is spent once, and a company can write one without changing any
 - **It can be worth more to the town than it costs to give.** A warehouse already has the docks, the coolers and the trucks. A food bank would have to raise the money to build them.
 - **It grows with the facility.** The share can be tied to floor area, or to computing power at a data center, so when the facility expands, the town's part expands too.
 
-Money still has a place. A factory or warehouse agreement can add a yearly payment on top. With a data center, the community group picks computing, money or some of each, and gets money if it does not pick or no host is ready. We think the share is the part worth asking for.
+Money still has a place. A factory or warehouse agreement can add a yearly payment on top. With a data center, the community group picks computing, money or some of each, and gets money if it does not pick or no host is ready. What a share is worth to your town is for your town to weigh.
 
 ## What the three shares look like
 
@@ -37,7 +37,7 @@ Towns have heard promises before. So the model text spells out what happens afte
 - **Misses get made up.** If the company falls short, it makes up the difference in kind. If it cannot, it pays, and the money is held for the groups the share serves.
 - **Everyone can see.** What was delivered, and what it was worth, is recorded and published each year.
 - **It is written to survive a sale.** The company may not sell unless the buyer signs on to the share. If a bank forecloses, or a buyer never signs, the law is less certain.
-- **It never buys the vote.** No approval, lower standard or tax break comes with it. The community group that signs does write a letter supporting the project, and the letter must say it has a deal. Its members can still speak against it.
+- **It never buys the vote.** No approval, lower standard or tax break comes with it. In the documents as they stand today (Release 2026.5), the community group that signs writes a letter supporting the project for each public hearing, if the company asks, and the letter must say it has a deal. We plan to make that letter optional in the next release. Either way, the group's members can speak against the project.
 
 ## Picture one county, 20 years on
 
@@ -114,7 +114,7 @@ Same county, same three buildings, each deal made alone and in a hurry. The tax 
 | | What they can do | What they cannot do |
 |---|---|---|
 | **The county or city** | Set rules every large facility must meet. Charge for harm its own study measures. Bargain as a landlord on its own land | Demand gifts, or trade an approval for them |
-| **A community group** | Sign its own agreement with the company, support the project in writing as that agreement asks, and hold the company to it | Speak for the county, or promise an approval |
+| **A community group** | Sign its own agreement with the company, write a letter of support where that agreement asks, and hold the company to it | Speak for the county, or promise an approval |
 | **The company** | Agree to a share, or not | Buy its way out of a rule |
 | **Colleges, food banks, schools** | Say what they need, and report what actually arrived | Be made to take something they do not want |
 | **You** | Read it all. Speak when the county adopts its rules, and at any hearing on a project. Say yes, no or not like this | Cast the deciding vote. Some projects that meet the rules can be approved by staff without a hearing, which is why the rules matter |
@@ -130,9 +130,11 @@ Same county, same three buildings, each deal made alone and in a hurry. The tax 
 Fairhollow is where we are headed, not something we have done.
 
 - **Nobody has used these documents yet** that we know of, and no lawyer has reviewed them.
+- **This page leaves things out.** It does not weigh the costs, such as traffic, noise, health, housing prices, power and water, or the case for having no facility at all. [What is left after 20 years?] sets those costs beside the gains, and says where it has no figure. For factories and warehouses, our [explainers for residents] go further, state by state. We have none yet for data centers. Nothing here is about a real county or a real project.
 - **The sharing is voluntary.** A county can require the protections. The share takes a company willing to sign, or a lease on public land. A share in a lease can cover storage, parts or computing, but not deliveries.
-- **The distances and times are our starting figures.** Each county sets its own. No study has worked out how big a share should be.
-- **Some of the law is not settled,** including whether a share always binds a later owner, and parts of the training and lease terms. In Florida, state law bars counties from even proposing stricter land rules like these before 1 October 2027, and a new hurricane can extend that.
+- **The distances and times are our starting figures.** Each county sets its own. We know of no study of how big a share should be.
+- **Some of the law is not settled,** including whether a share always binds a later owner, and parts of the training and lease terms. In Florida, state law bars counties from even proposing stricter land rules like these before 1 October 2027, and a new hurricane can bring a similar one-year limit to the counties it affects.
+- **How automation changes the jobs at one site is not known.** We found no official or peer-reviewed figure for factories or warehouses. Tracking staffing at similar sites over time would show it.
 - **Studies disagree** on how much these facilities help a local economy. Some towns will get less than this story, and some will be right to say no.
 
 We think it is worth building anyway. When a facility does come, the terms are hard to change later, and the town should not have to write them from scratch.

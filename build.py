@@ -548,6 +548,14 @@ def guide_kinds(root, index):
                      + f'<p class="small">Full guides: {guide_links(root, index, k)}</p>\n</div>' for k in KINDS)
 
 
+def explainers(root, index):
+    """Every explainer for residents, by kind of project and place; a kind that has none says so."""
+    def of(k):
+        found = [(s, set_key(s, k), n) for s, _ in STATES if set_key(s, k) for (r, n), (doc, _, _) in reader_docs(set_key(s, k)).items() if r == 'guide' and doc.startswith('Explainer for Residents') and doc.endswith(k['guide_suffix'] or 'Residents')]
+        return ' · '.join(f'<a href="{root}{reader_path(key, "guide", n)}{index}">{s}<span class="vh">: {lower(k["name"])}</span></a>' for s, key, n in found) or 'None yet.'
+    return '<ul class="list">\n' + '\n'.join(f'<li><strong>{k["name"]}:</strong> {of(k)}</li>' for k in KINDS) + '\n</ul>'
+
+
 def limits(root, index, slug):
     """What the law does not let a place's local governments do: the same questions for every place (limit_questions.json), each with the place's own answer. tools/law_open.py checks each against its Open Legal Questions."""
     asks = data_of('places', 'limit_questions.json'); said = PLACE[slug]['limits']; e = html.escape
@@ -637,7 +645,7 @@ def usa(root, index):
 
 MAKERS = {'usa': usa, 'picker': lambda r, i: briefs.picker(STATES), 'star': lambda r, i: star('petals'), 'star8': lambda r, i: star('petals', colored=True), 'state-cards': state_cards, 'state-lists': lambda r, i: state_doors(r, i, 'See the list'),
           'state-pages': lambda r, i: state_doors(r, i, 'Open the page'), 'share-cards': share_cards, 'places': places, 'samples': samples, 'pick-table': pick_table, 'set-table': set_table,
-          'releases-list': releases_list, 'big-numbers': big_numbers, 'kind-rows': kind_rows, 'next': next_in_line, 'guide-kinds': guide_kinds, 'guide-states': guide_states, 'ledger-screen': ledger_screen,
+          'releases-list': releases_list, 'big-numbers': big_numbers, 'kind-rows': kind_rows, 'next': next_in_line, 'guide-kinds': guide_kinds, 'explainers': explainers, 'guide-states': guide_states, 'ledger-screen': ledger_screen,
           'editions-records': editions_records, 'releases': releases_table,
           'releases-heading': releases_heading}
 # What a place's page is made of; each takes the place's key.
