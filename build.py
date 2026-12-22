@@ -643,6 +643,18 @@ def usa(root, index):
     return (SRC / 'usa.inc').read_text(encoding='utf-8').split('-->\n', 1)[1].strip()
 
 
+# The pages that say what the model documents cover today and do not themselves say what comes next; each ends with the same band (the founder, 22 December 2026).
+AHEAD = {'about/', 'after-20-years/', 'could-receive/', 'guide/', 'how-it-works/', 'materials/', 'press/', 'records/', 'what-your-town-gets/'} | {f'could-receive/{p}/' for _, p in STATES}
+
+
+def ahead(root, index):
+    """Where the work goes after today's places: the same words on every page, from the lists of what is published and what is next."""
+    d = data_of('next.json'); n = len(STATES)
+    return (f'<section class="ahead">\n<div>\n<h2>{n} states down. {50 - n} to go.</h2>\n<p>The model documents are written for {listed(s for s, _ in STATES)} so far. {listed(d["places"])} are next in line. '
+            f'Then come more kinds of project: {(lambda x: ", ".join(x[:-1]) + ", and " + x[-1])([lower(k["name"]) for k in d["kinds"]])}.</p>\n<p>Each set waits until its state\'s law has been read at the source and the checks are done, so no date is set.</p>\n'
+            f'<p><a href="{root}plans/{index}">What comes next</a></p>\n</div>\n{usa(root, index)}\n</section>')
+
+
 MAKERS = {'usa': usa, 'picker': lambda r, i: briefs.picker(STATES), 'star': lambda r, i: star('petals'), 'star8': lambda r, i: star('petals', colored=True), 'state-cards': state_cards, 'state-lists': lambda r, i: state_doors(r, i, 'See the list'),
           'state-pages': lambda r, i: state_doors(r, i, 'Open the page'), 'share-cards': share_cards, 'places': places, 'samples': samples, 'pick-table': pick_table, 'set-table': set_table,
           'releases-list': releases_list, 'big-numbers': big_numbers, 'kind-rows': kind_rows, 'next': next_in_line, 'guide-kinds': guide_kinds, 'explainers': explainers, 'guide-states': guide_states, 'ledger-screen': ledger_screen,
@@ -1102,6 +1114,7 @@ def render(meta, body, layout, local):
     if '{{byline}}' in body:
         assert path == 'about/' and body.count('{{byline}}') == 1, f'{path!r}: the byline is placed once, on the About page only'
         body = body.replace('{{byline}}', unbroken(BYLINE))
+    if path in AHEAD: body = body.rstrip('\n') + '\n' + ahead(root, index)
     body = reader_links(body.replace('{{root}}', root).replace('{{index}}', index), local)
     title = filled(meta['title'])
     fill = {

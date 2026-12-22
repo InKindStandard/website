@@ -195,6 +195,21 @@ for c_ in NOTICES['reader_corrections']:
         if r_.startswith('files/'): continue
         n_ = q_.read_text(encoding='utf-8').count(html.escape(c_['text'], quote=False)); want_ = 1 if r_ == 'updates/index.html' or READER_FIX.get(r_) is c_ else 0
         if n_ != want_: bad(f'{r_}: the correction {c_["key"]} is there {n_} times, not {want_}')
+# What comes after today's places (the founder, 22 December 2026: the pages must not look as if the project stops at the states it covers). Every page that says what is covered either says itself what comes
+# next, or ends with the site's one band, the same words on each, made from the published places and src/next.json.
+AHEAD_RE = re.compile(r'<section class="ahead">.*?</section>', re.S)
+AHEAD_WORDS, AHEAD_SAID = {}, set()
+NEXT_ = json.loads((ROOT / 'src' / 'next.json').read_text(encoding='utf-8'))
+SAYS_NEXT = {'index.html', 'funders/index.html', 'plans/index.html', 'sponsors/index.html', 'working-toward/index.html', 'updates/index.html'}   # these say it in their own words, or list what has changed
+for q_ in PUB.rglob('*.html'):
+    r_ = q_.relative_to(PUB).as_posix(); t_ = q_.read_text(encoding='utf-8'); found_a = AHEAD_RE.findall(t_)
+    if len(found_a) > 1: bad(f'{r_}: the band on what comes next is there {len(found_a)} times')
+    if found_a:
+        w_ = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', found_a[0]))).strip(); AHEAD_SAID.add(w_); AHEAD_WORDS[r_] = len(re.findall(r"[A-Za-z0-9][\w'’.-]*", w_))
+    elif r_ not in SAYS_NEXT and not r_.startswith(('files/', 'read/', 'materials/2026', 'briefings/')) and r_ not in ('funding/index.html', 'how-it-works/full/index.html') and not r_.startswith('policies/'):   # released texts, editions and briefings, each about its own place
+        main_a = re.sub(r'<[^>]+>', ' ', t_[t_.index('<main'):t_.index('</main')])
+        if all(s_ in main_a for s_, _ in PLACES): bad(f'{r_}: names every state covered today and does not say what comes next')
+if len(AHEAD_SAID) != 1 or not all(x_ in next(iter(AHEAD_SAID)) for x_ in NEXT_['places'] + [s_ for s_, _ in PLACES] + [k_['name'].lower() for k_ in NEXT_['kinds']]): bad(f'the band on what comes next is not in one form, naming today\'s places and what is next: {AHEAD_SAID}')
 def reader_budget_(r_):   # a few of the release's document names are longer; a correction's words, with "Correction" and its date
     more_ = len(READER_FIX[r_]['text'].split()) + 4 if r_ in READER_FIX else 0
     return (READER_PAGE[0] + more_, (75 if r_.startswith('read/2026.5/') else READER_PAGE[1]) + more_)
@@ -720,6 +735,7 @@ for p in pages:
         if own_line_ != POLICIES_GAP + (' All the policies' if rel.startswith('policies/') else ''): bad(f'{rel}: the site\'s own words here are "{own_line_[:90]}"; decision sheet 6 approved only the line "{POLICIES_GAP}"')
     n = len(re.findall(r"[A-Za-z0-9][\w'’.-]*", own)); counts[rel] = n
     every[rel] = len(re.findall(r"[A-Za-z0-9][\w'’.-]*", re.sub(r'\s+', ' ', ' '.join(pg.main_text))))
+    if rel in AHEAD_WORDS: n -= AHEAD_WORDS[rel]; every[rel] -= AHEAD_WORDS[rel]; counts[rel] = n   # the band on what comes next is the same on every page and held once, above
     if rel in BUDGET and n > BUDGET[rel] * ROOM: bad(f'{rel}: {n} words of its own, budget {BUDGET[rel]}')
     if rel in CEILING and every[rel] > CEILING[rel]: bad(f'{rel}: {every[rel]} words in all, ceiling {CEILING[rel]}')
     if released_words is not None:
@@ -857,7 +873,7 @@ for x_, sha_ in STORIES.items():
     f_ = ROOT / 'src' / 'stories' / f'{x_}.md'
     if hashlib.sha256(f_.read_bytes()).hexdigest() != sha_: bad(f'src/stories/{x_}.md: not the words the founder approved; a new version also needs its checksum in STORIES')
     m_ = re.sub(r'^\*Prepared by In-Kind Standard .*$|^\|[-|]+\|$|^\| This \| makes this easier \|$', '', f_.read_text(encoding='utf-8'), flags=re.M); m_ = re.sub(r'^\d+\. ', '', m_, flags=re.M)
-    h_ = (PUB / x_ / 'index.html').read_text(encoding='utf-8'); h_ = h_[h_.index('<main'):h_.index('</main')]
+    h_ = (PUB / x_ / 'index.html').read_text(encoding='utf-8'); h_ = AHEAD_RE.sub('', h_[h_.index('<main'):h_.index('</main')])   # the site's own band on what comes next stands after the approved words
     h_ = re.sub(r'<p class="crumbs">.*?</p>|<div class="side">.*?</div>|<th scope="col">Who</th>|<b>\d</b>|<svg\b.*?</svg>', ' ', h_, flags=re.S)
     want_, got_ = story_words_(m_), story_words_(re.sub(r'<[^>]+>', ' ', re.sub(r'</?(?:strong|em|a|wbr)\b[^>]*>', '', h_)))
     if want_ != got_:
