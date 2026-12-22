@@ -12,6 +12,7 @@
   "name": "A share of storage and deliveries",
   "line": "Space, delivery runs and loads, held in reserve each year for public and nonprofit recipients: food and other essential goods."
  },
+ "cost": {"name": "Truck traffic", "line": "For a warehouse of 100,000 square feet, one published rate gives about 19 truck trips a day and another about 35. Rates for fulfillment centers are higher."},
  "documents": [
   "Standards Ordinance",
   "Procedure and Records Kit",

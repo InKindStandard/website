@@ -2,7 +2,7 @@
 
 Prepared by In-Kind Standard · Citizen-prepared working draft · Not legal advice
 
-This repository holds the source of the website of In-Kind Standard, https://inkindstandard.org. In the project's own words: "In-Kind Standard is a nonpartisan, educational project that gives communities and their local governments free model documents, plain explanations and public records about large projects, such as automated manufacturing plants, data centers and logistics facilities, so that they can decide knowing the facts: what they could gain, and what it could cost them. Its model documents are written for counties and cities in Florida, Georgia and South Carolina. Its public records so far cover data centers in Florida."
+This repository holds the source of the website of In-Kind Standard, https://inkindstandard.org. In the project's own words: "In-Kind Standard is a nonpartisan, educational project. It gives communities and their local governments free model documents, plain explanations and public records about large projects, so that they can decide knowing the facts: what they could gain, and what it could cost them. The plan is to do this in every state and for 18 kinds of project. So far, three states and three kinds are published. No date is set for the rest, which has no funding yet, and parts of it may not go ahead. The project's public records so far cover data centers in Florida."
 
 Known gaps: no county or city has adopted the model documents, no lawyer has reviewed them, and there is no organization yet.
 
