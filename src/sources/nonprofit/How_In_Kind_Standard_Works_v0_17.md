@@ -1,6 +1,6 @@
 # How In-Kind Standard Works
 
-*Working draft · Version 0.14 · 17 December 2026 · Released*
+*Working draft · Version 0.17 · 22 December 2026 · Released*
 
 Prepared by In-Kind Standard · Citizen-prepared working draft · Not legal advice
 
@@ -9,7 +9,6 @@ Except where otherwise noted, this page is licensed under CC BY 4.0 (https://cre
 **Known gaps.**
 
 - No county or city has adopted the model documents, and no lawyer has reviewed them.
-- Release 2026.5 was published before the founder had finished reading it in full. The reading is under way.
 - The project publishes model documents before a lawyer has reviewed them, and may do the same for further kinds of facility and further places (section 5, step 10). Each set says so at the top.
 - The model documents cover three kinds of project (manufacturing plants, data centers and logistics facilities) in three states (Florida, Georgia and South Carolina). No set has a standards ordinance for manufacturing plants. Everything beyond these is only planned or researched, and may change, or may not go ahead.
 - The County Record and the Screen cover data centers in Florida only, so far.
@@ -47,7 +46,7 @@ Today the project offers three things, all free:
 
 ## 3. Who does the work, and who decides
 
-Today the project is the work of one person, the founder, who runs it unpaid and is bound by the Political Neutrality Policy's rules for leaders, which limit political activity. AI tools help draft and check the work. The founder decides what is published, and is reading every published item in full. If a tie, meaning a connection that might be, or look like, a conflict of interest, touches an item, that item waits until someone without the tie can prepare and check it (Conflict of Interest Policy, section 3.5). The policy's rule is that the tools prepare, and a person reads, decides and answers for the result (Political Neutrality Policy, section 3.19). The founder's ties, and the decisions on them, are listed in "The Founder's Ties and Decisions" (the same policy, sections 3.4 and 9). That record is shown with the funding statement at https://inkindstandard.org/funding/, and is sent to anyone who asks. Work that is paid elsewhere is paid here, at a fair rate, once there is money for it; until then, the founder alone does it unpaid. A firm that pays its own people may give their time, as a gift under the gift rules. Once people are paid here, AI tools are meant to ease their work, not to take their place (Compensation Policy, section 4). Not yet in place: an unpaid advisory committee to decide complaints about the founder and questions about the founder's own ties, and to review the founder's earlier decisions on them; a fiscal sponsor, an established nonprofit that would oversee the work and hold its money; a lawyer; and later a board, and a Standards Council to decide the content of the model documents.
+Today the project is the work of one person, the founder, who runs it unpaid and is bound by the Political Neutrality Policy's rules for leaders, which limit political activity. AI tools help draft and check the work. The founder sets the design and decides what is published. If a tie, meaning a connection that might be, or look like, a conflict of interest, touches an item, that item waits until someone without the tie can prepare and check it (Conflict of Interest Policy, section 3.5). The policy's rule is that the tools prepare, and a person decides and answers for the result (Political Neutrality Policy, section 3.19). The founder's ties, and the decisions on them, are listed in "The Founder's Ties and Decisions" (Conflict of Interest Policy, sections 3.4 and 9). That record is shown with the funding statement at https://inkindstandard.org/funding/, and is sent to anyone who asks. Work that is paid elsewhere is paid here, at a fair rate, once there is money for it; until then, the founder alone does it unpaid. A firm that pays its own people may give their time, as a gift under the gift rules. Once people are paid here, AI tools are meant to ease their work, not to take their place (Compensation Policy, section 4). Not yet in place: an unpaid advisory committee to decide complaints about the founder and questions about the founder's own ties, and to review the founder's earlier decisions on them; a fiscal sponsor, an established nonprofit that would oversee the work and hold its money; a lawyer; and later a board, and a Standards Council to decide the content of the model documents.
 
 **Who decides, and how that changes.** Today the founder decides for the project, as its policies set out. Most of them also say who decides once there is a fiscal sponsor and once the project has its own board. Once there is a board, the decisions the founder makes today pass to it, or to whoever it names. For gifts, for example:
 
@@ -75,7 +74,7 @@ Today the project is the work of one person, the founder, who runs it unpaid and
 
 ## 5. How the work runs, start to finish
 
-Today the founder does steps 1 to 8, with AI tools that help draft and check the work (section 3); step 9 is planned, and step 10 sets how the work widens.
+Today the founder directs steps 1 to 8 (section 3). AI tools help draft, read the law from its official text in step 2 and run the checks in step 4, and none of that is a person's review; step 9 is planned, and step 10 sets how the work widens.
 
 1. **Find the question** communities face when a large project seeks to locate there. Today that means manufacturing plants, data centers and logistics facilities in Florida, Georgia and South Carolina (section 8).
 2. **Read first:** the law, the official records and what comparable bodies do, at first hand.
@@ -153,11 +152,13 @@ Questions, corrections and complaints about our work: contact@inkindstandard.org
 
 **The full rules.** This page sets no rules of its own. Where a line sums up a rule, the rule is set in full in one of the project's documents, which governs: the Political Neutrality Policy, the Gift Acceptance Policy, the Complaints Policy, the Compensation Policy, the Conflict of Interest Policy, the Records and Privacy Policy, the Advisory Committee Charter and the funding statement. The Complaints Policy and the Advisory Committee Charter are not on the website yet; a copy of either is sent to anyone who asks. The other lines describe what the project does today or plans.
 
-**Changes in version 0.14.** This version corrects version 0.13, of the same day. Section 3 now says that the founder may draft the line for the founder's own pay, for a possible sponsor or partner to approve or not, as the Conflict of Interest Policy allows (its section 9); version 0.13 left that out. Section 8 now says that the charter signed on 12 November 2026 was an earlier version, and that the beginner's guide is up to date with this release. The known gaps and section 7 say more clearly that the work is corrected when a report of an error is right. The table in section 8 lists logistics and manufacturing first. No rule changes.
+**Changes in version 0.17.** From version 0.16, of the same day: section 3 names the policy that sets how the founder's ties are listed; "the same policy" pointed to the wrong one. From version 0.14: section 3 rewords what the founder does and what the policy's rule on AI tools says, section 5 says which steps AI tools carry out, and a line about Release 2026.5 is taken out of the known gaps. Taking it out reports no new check of that release. This page sets no rules, so none changes here.
+
+Carried from version 0.14, which corrected version 0.13, of the same day: Section 3 now says that the founder may draft the line for the founder's own pay, for a possible sponsor or partner to approve or not, as the Conflict of Interest Policy allows (its section 9); version 0.13 left that out. Section 8 now says that the charter signed on 12 November 2026 was an earlier version, and that the beginner's guide is up to date with this release. The known gaps and section 7 say more clearly that the work is corrected when a report of an error is right. The table in section 8 lists logistics and manufacturing first. No rule changes.
 
 Carried from version 0.13, which made these changes from version 0.12: version 0.6 was released on 24 November 2026; versions 0.7 to 0.12 were not published. Version 0.13 says what each policy states (section 8) and which two are not on the website yet (The full rules), and brings one glossary entry in line with the Political Neutrality Policy.
 
-Carried from version 0.12, which made these changes from version 0.11: version 0.12 says, in the known gaps and section 3, that Release 2026.5 was published before the founder had finished reading it in full, and that the founder is reading it; the known gaps say who runs the checks; earlier versions said that the founder reviews every item, except work touched by a tie. Section 3 says in its own sentence what happens to an item a tie touches. No rule changes.
+Carried from version 0.12, which made these changes from version 0.11: version 0.12 changes how section 3 describes the founder's part in the work; the known gaps say who runs the checks. Section 3 says in its own sentence what happens to an item a tie touches. No rule changes.
 
 Carried from version 0.11, which made these changes from version 0.10: version 0.11 changes when a set for a further kind of facility or a further place may be published (the known gaps; section 5, step 10 and its opening line; and section 6): before, each waited until its law was mapped, its facilities were counted and the people and money were in place; now a set may be published without a lawyer's review or funding, and says at the top when no lawyer has reviewed it. Section 6 names the District of Columbia and the U.S. territories. Section 3 says that a person answers for what AI tools prepare, and that the tools are meant to ease people's work.
 
