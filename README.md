@@ -2,7 +2,7 @@
 
 Prepared by In-Kind Standard · Citizen-prepared working draft · Not legal advice
 
-This repository holds the source of the website of In-Kind Standard, https://inkindstandard.org. In the project's own words: "In-Kind Standard is a nonpartisan, educational project that gives communities and their local governments free model documents, plain explanations and public records about large projects, such as automated manufacturing plants, data centers and logistics facilities, so that they can decide knowing the facts: what they could gain, and what it would cost them. Its model documents are written for counties and cities in Florida, Georgia and South Carolina. Its public records so far cover data centers in Florida."
+This repository holds the source of the website of In-Kind Standard, https://inkindstandard.org. In the project's own words: "In-Kind Standard is a nonpartisan, educational project that gives communities and their local governments free model documents, plain explanations and public records about large projects, such as automated manufacturing plants, data centers and logistics facilities, so that they can decide knowing the facts: what they could gain, and what it could cost them. Its model documents are written for counties and cities in Florida, Georgia and South Carolina. Its public records so far cover data centers in Florida."
 
 Known gaps: no county or city has adopted the model documents, no lawyer has reviewed them, and there is no organization yet.
 
@@ -33,4 +33,4 @@ To report a mistake or an accessibility barrier, write to contact@inkindstandard
 
 The site's code is under CC0 1.0 (`LICENSE`). The site's own text is under CC BY 4.0. The hosted model documents and guide keep the licenses their release gives them. The name In-Kind Standard and its logo are not licensed. `NOTICE.md` says which license covers which files.
 
-Updated 17 December 2026.
+Updated 22 December 2026.

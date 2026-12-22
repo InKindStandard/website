@@ -14,7 +14,7 @@ which GitHub Pages adds to the published folder for a custom domain.
 The pages are written to a temporary folder first and put in place only when every page has been made,
 so an error in one page leaves docs/ as it was.
 """
-import filecmp, hashlib, html, json, pathlib, re, shutil, sys, tempfile, urllib.parse
+import datetime, filecmp, hashlib, html, json, pathlib, re, shutil, sys, tempfile, urllib.parse
 import briefs
 def _stopped(kind, value, tb, _here=str(pathlib.Path(__file__).resolve())):   # the file's path, kept: Python 3.13 removes __file__ before the hook runs
     """When the build refuses or breaks, say why in one plain line, not a traceback (the build check of candidate 4, C4-22)."""
@@ -925,10 +925,21 @@ def reader_pages(rel, local):
 
 def funding_version(name='funding-statement.html'):
     """The funding statement's version and date, as its own first line gives them (\"Working draft · Version 0.5 · 12 November 2026 · Released\"), so that no date of another project's release is typed on a page."""
-    t = (SRC / 'released' / 'nonprofit' / 'Website_2026-12-22c' / name).read_text(encoding='utf-8')
+    t = (SRC / 'released' / 'nonprofit' / 'Website_2026-12-22f' / name).read_text(encoding='utf-8')
     m = re.search(r'<em>[^<]*· Version (\d+\.\d+) · (\d{1,2} [A-Z][a-z]+ 20\d\d) ·[^<]*</em>', t)
     assert m, "the funding statement's first line is not in the form this build reads"
     return f'Version {m.group(1)}, {m.group(2)}'
+
+
+def policies_newest():
+    """The date of the newest version among the released policies, from their own first lines."""
+    days = [funding_version(p.name).split(', ')[1] for p in sorted((SRC / 'released' / 'nonprofit' / 'Website_2026-12-22f').glob('*.html'))
+            if p.stem not in ('funding-statement', 'how-in-kind-standard-works', 'policies-page-note')]
+    assert len(days) == 7, 'the released folder does not hold the seven policies'
+    return 'Newest version, ' + max(days, key=lambda d: datetime.datetime.strptime(d, '%d %B %Y'))
+
+
+SITE_DAYS = {'new-design': '18 December 2026'}   # the days of changes to the site itself, which the Updates page lists; a release's own date is never here
 
 
 FOLD = '<details class="fold" open data-fold><summary>'            # a section under its own heading; the script starts it closed, and without the script, or on paper, it is open
@@ -1052,6 +1063,7 @@ def render(meta, body, layout, local):
     body = re.sub(r'\{\{alldoi:(' + REL + r')/(instruments|guide)\}\}', lambda m: record_doi(m.group(1), m.group(2), 'conceptdoi'), body)
     body = re.sub(r'\{\{published:(' + REL + r')\}\}', lambda m: published(m.group(1)), body)
     body = re.sub(r'\{\{zenodoread:(' + REL + r')\}\}', lambda m: zenodo_read(m.group(1)), body)
+    body = re.sub(r'\{\{site:([\w-]+)\}\}', lambda m: SITE_DAYS[m.group(1)], body).replace('{{policies:newest}}', policies_newest() if '{{policies:newest}}' in body else '')
     body = body.replace('{{funding:version}}', funding_version()).replace('{{works:version}}', funding_version('how-in-kind-standard-works.html'))
     body = re.sub(r'\{\{place:([\w-]+):([\w-]+)\}\}', lambda m: PLACE_MAKERS[m.group(1)](root, index, m.group(2)), body)
     body = filled(body).replace('{{current:day}}', current_day())
