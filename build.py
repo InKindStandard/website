@@ -510,7 +510,7 @@ def big_numbers(root, index):
     """The same for every state and kind: what exists, in four figures, each with its source."""
     n = sum(versions_in(k) for k, _, _ in EDITIONS)
     figs = [(n, f'documents in Release {CURRENT}, published {current_day()}', f'materials/{index}'), (len(STATES), in_words('places', 'counted').split(' ', 1)[1], f'materials/{index}'),
-            (len(KINDS), 'kinds of project' + ('' if len(KINDS) > CARDS else ': ' + in_words('kinds', 'and')), f'materials/{index}'), (0, 'gifts, grants or fees received so far', f'funding/{index}')]
+            (len(KINDS), 'kinds of project so far' + ('' if len(KINDS) > CARDS else ': ' + in_words('kinds', 'and')), f'materials/{index}'), (0, 'gifts, grants or fees received so far', f'funding/{index}')]
     return '<ul class="big">' + ''.join(f'<li><b>{n}</b><a href="{root}{h}">{t}</a></li>' for n, t, h in figs) + '</ul>'
 
 
@@ -647,15 +647,28 @@ def usa(root, index):
 AHEAD = {'about/', 'after-20-years/', 'could-receive/', 'guide/', 'how-it-works/', 'materials/', 'press/', 'records/', 'what-your-town-gets/'} | {f'could-receive/{p}/' for _, p in STATES}
 
 
+def to_go(root, index):
+    """How far the work has come and how far it goes: states and kinds of project side by side, at the same size (the founder, 22 December 2026). The counts come from what is published, src/next.json and the
+    plan's 18 kinds of project (decision sheet step 122, N3); only the next three of each are named, since the order after them may change."""
+    d = data_of('next.json'); n, k = len(STATES), len(KINDS); e = html.escape
+    and_ = lambda x: listed(x) if not any(' and ' in y for y in x) else ', '.join(x[:-1]) + ', and ' + x[-1]
+    cap = lambda s: s[0].upper() + s[1:]
+    tiles = ''.join(f'<li class="k{(i - 1) % 3 + 1}"><svg viewBox="0 0 24 24" aria-hidden="true">{x["icon"]}</svg>{e(x["name"])}</li>' for i, x in enumerate(KINDS, 1)) \
+        + ''.join(f'<li class="k-next">{e(x["name"])}</li>' for x in d['kinds']) + '</ul>' + '<span></span>' * (d['all_kinds'] - k - len(d['kinds']))
+    return (f'<div class="to-go">\n<div>\n<h2>{n} states down. {50 - n} to go.</h2>\n{usa(root, index)}\n<p>{listed(s for s, _ in STATES)} so far. Next in line: {and_(d["places"])}.</p>\n</div>\n'
+            f'<div>\n<h2>{k} kinds of project down. {d["all_kinds"] - k} to go.</h2>\n<div class="kinds-all"><ul>{tiles}</div>\n<p>{cap(listed(lower(x["name"]) for x in KINDS))} so far. Next in line: {and_([lower(x["name"]) for x in d["kinds"]])}.</p>\n</div>\n</div>\n'
+            f'<p class="to-go-end">Each set waits until the state\'s law has been read at the source and the checks are done, so no date is set. <a href="{root}plans/{index}">What comes next, and what it waits on</a></p>')
+
+
 def ahead(root, index):
-    """Where the work goes after today's places: the same words on every page, from the lists of what is published and what is next."""
-    d = data_of('next.json'); n = len(STATES)
-    return (f'<section class="ahead">\n<div>\n<h2>{n} states down. {50 - n} to go.</h2>\n<p>The model documents are written for {listed(s for s, _ in STATES)} so far. {listed(d["places"])} are next in line. '
-            f'Then come more kinds of project: {(lambda x: ", ".join(x[:-1]) + ", and " + x[-1])([lower(k["name"]) for k in d["kinds"]])}.</p>\n<p>Each set waits until its state\'s law has been read at the source and the checks are done, so no date is set.</p>\n'
-            f'<p><a href="{root}plans/{index}">What comes next</a></p>\n</div>\n{usa(root, index)}\n</section>')
+    return f'<section class="ahead">\n{to_go(root, index)}\n</section>'
 
 
-MAKERS = {'usa': usa, 'picker': lambda r, i: briefs.picker(STATES), 'star': lambda r, i: star('petals'), 'star8': lambda r, i: star('petals', colored=True), 'state-cards': state_cards, 'state-lists': lambda r, i: state_doors(r, i, 'See the list'),
+def not_here(root, index):
+    """Beside each place where a visitor picks a state or a kind of project."""
+    return f'<p class="not-here">Your {place_word()[:-1]} or kind of project isn\'t here yet? <a href="{root}plans/{index}">See what comes next</a>.</p>'
+
+MAKERS = {'to-go': to_go, 'not-here': not_here, 'picker': lambda r, i: briefs.picker(STATES), 'star': lambda r, i: star('petals'), 'star8': lambda r, i: star('petals', colored=True), 'state-cards': state_cards, 'state-lists': lambda r, i: state_doors(r, i, 'See the list'),
           'state-pages': lambda r, i: state_doors(r, i, 'Open the page'), 'share-cards': share_cards, 'places': places, 'samples': samples, 'pick-table': pick_table, 'set-table': set_table,
           'releases-list': releases_list, 'big-numbers': big_numbers, 'kind-rows': kind_rows, 'next': next_in_line, 'guide-kinds': guide_kinds, 'explainers': explainers, 'guide-states': guide_states, 'ledger-screen': ledger_screen,
           'editions-records': editions_records, 'releases': releases_table,
@@ -1143,6 +1156,8 @@ def render(meta, body, layout, local):
     if kept:
         assert out.count(STAND_IN) == 1, f'{path}: the released text is not placed once'
         out = out.replace(STAND_IN, kept)
+    if 'class="to-go"' in out:   # the states and kinds of project done and to go, with its own style sheet
+        out = out.replace('assets/site.css">', 'assets/site.css">\n<link rel="stylesheet" href="' + root + 'assets/ahead.css">', 1)
     assert STAND_IN not in out and '{{' not in out, f'{path}: unfilled placeholder'
     if not path.startswith('read/'): out = column_labels(out)
     return out

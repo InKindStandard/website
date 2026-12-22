@@ -1,4 +1,5 @@
 {
+ "all_kinds": 18,
  "places": ["California", "Ohio", "Texas"],
  "kinds": [
   {"name": "Automated agriculture", "line": "Greenhouses and indoor farms"},

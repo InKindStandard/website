@@ -649,17 +649,3 @@ main .released a[href]::after{content:none}
 h2,h3{break-after:avoid}
 .ledger{box-shadow:none}
 }
-/* What comes after today's places, at the end of each main page; the map is Home's. */
-.usa{display:block;width:100%;max-width:68rem;height:auto;margin:2rem 0;stroke:var(--deep);stroke-width:1.5}
-.u0{fill:var(--deep-line)}
-.u1{fill:var(--deep-ink)}
-.u2{fill:var(--c5)}
-.u3{fill:var(--c3)}
-.u4{fill:var(--c4)}
-.ahead{background:var(--deep);color:var(--deep-ink);--link:var(--deep-ink);--focus:var(--gold);padding:4.5rem var(--gut);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem 4rem;align-items:center}
-.ahead h2{font-size:clamp(2.2rem,4.4vw,3.8rem);line-height:1.02;margin:0 0 1.2rem;color:inherit}
-.ahead p{max-width:32em;font-size:1.15rem}
-.ahead p:last-child{margin-bottom:0;font-weight:700}
-.ahead .usa{margin:0}
-@media (max-width:56rem){.ahead{grid-template-columns:minmax(0,1fr);padding-block:3.25rem}}
-@media print{.ahead{display:block;background:none;color:var(--ink);padding:1rem 0}.ahead .usa{display:none}}

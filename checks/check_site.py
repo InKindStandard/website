@@ -209,7 +209,7 @@ for q_ in PUB.rglob('*.html'):
     elif r_ not in SAYS_NEXT and not r_.startswith(('files/', 'read/', 'materials/2026', 'briefings/')) and r_ not in ('funding/index.html', 'how-it-works/full/index.html') and not r_.startswith('policies/'):   # released texts, editions and briefings, each about its own place
         main_a = re.sub(r'<[^>]+>', ' ', t_[t_.index('<main'):t_.index('</main')])
         if all(s_ in main_a for s_, _ in PLACES): bad(f'{r_}: names every state covered today and does not say what comes next')
-if len(AHEAD_SAID) != 1 or not all(x_ in next(iter(AHEAD_SAID)) for x_ in NEXT_['places'] + [s_ for s_, _ in PLACES] + [k_['name'].lower() for k_ in NEXT_['kinds']]): bad(f'the band on what comes next is not in one form, naming today\'s places and what is next: {AHEAD_SAID}')
+if len(AHEAD_SAID) != 1 or not all(x_ in next(iter(AHEAD_SAID)) for x_ in NEXT_['places'] + [s_ for s_, _ in PLACES] + [k_['name'].lower() for k_ in NEXT_['kinds']] + [f'{len(PLACES)} states down. {50 - len(PLACES)} to go.', f'{len(KINDS)} kinds of project down. {NEXT_["all_kinds"] - len(KINDS)} to go.']): bad(f'the band on what comes next is not in one form, naming today\'s places and what is next: {AHEAD_SAID}')
 def reader_budget_(r_):   # a few of the release's document names are longer; a correction's words, with "Correction" and its date
     more_ = len(READER_FIX[r_]['text'].split()) + 4 if r_ in READER_FIX else 0
     return (READER_PAGE[0] + more_, (75 if r_.startswith('read/2026.5/') else READER_PAGE[1]) + more_)
@@ -367,7 +367,7 @@ def sums_of(path):
 ASK = [r'\bdonat(?:e|es|ed|ing|ion|ions)\b', r'\bgive to\b', r'\bsupport us\b', r'\bsupport (?:the|our) (?:project|work)\b', r'\bmake a gift\b',
        r'\bcontribute to (?:the|our) (?:project|work)\b', r'\bsponsor us\b', r'\bbecome a (?:donor|sponsor|member)\b', r'\bfund (?:us|our work|the project)\b']
 # The asset files, by name: every file in src/assets/ is published, so nothing else may be there (run 7, N1).
-ASSETS = {'site.css', 'read.css', 'brief.css', 'story.css', 'site.js', 'favicon.ico', 'logo.svg', 'logo-on-cream.svg', 'fonts/AtkinsonHyperlegibleNext-wght.woff2', 'fonts/AtkinsonHyperlegibleNext-Italic-wght.woff2', 'fonts/OFL-AtkinsonHyperlegibleNext.txt',
+ASSETS = {'site.css', 'read.css', 'brief.css', 'story.css', 'ahead.css', 'site.js', 'favicon.ico', 'logo.svg', 'logo-on-cream.svg', 'fonts/AtkinsonHyperlegibleNext-wght.woff2', 'fonts/AtkinsonHyperlegibleNext-Italic-wght.woff2', 'fonts/OFL-AtkinsonHyperlegibleNext.txt',
           'fonts/AtkinsonHyperlegibleMono-wght.woff',
           'fonts/OFL-AtkinsonHyperlegible.txt', 'fonts/OFL-AtkinsonHyperlegibleMono.txt'}
 
@@ -1190,7 +1190,7 @@ for tname_, t_ in THEME.items():
             c_ = ratio(fa_, fb_); lowest[floor_] = min(lowest[floor_], c_)
             if c_ < floor_: bad(f'{tname_}: {a_} on {b_} is {c_:.2f} to 1, under {floor_:g}')
 # Every name the two style sheets use is one the sheet gives; a name that is not given would show no color at all.
-for f_ in ('site.css', 'read.css', 'brief.css', 'story.css'):
+for f_ in ('site.css', 'read.css', 'brief.css', 'story.css', 'ahead.css'):
     for n_ in sorted(set(re.findall(r'var\(--([\w-]+)', (ROOT / 'src' / 'assets' / f_).read_text(encoding='utf-8'))) - set(THEME['light']) - {'i', 'p', 'gut'}): bad(f'{f_} uses --{n_}, which no set names')
 # Every named #RRGGBB color is measured in some pair, or is listed here as a line that only separates; a new color cannot be added and used unchecked.
 DECOR = {f'c{n}' for n in range(1, 9)} | {'m-paused', 'm-ban', 'm-pending', 'm-none', 'm-pat', 'deep-line', 'rule', 'rule2', 'accent', 'focus-base', 'btn-line', 'tab-on'}   # the star's petals carry no meaning, and the map's colors are told apart by pattern and counted in the list beside it; accent and focus-base are measured as text and mark above; the rest only separate or underline
