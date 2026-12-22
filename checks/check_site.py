@@ -233,6 +233,11 @@ APPROVED.update(PLACE_BUDGET)
 BRIEF_READERS = ('community-groups', 'officials', 'residents', 'staff'); BRIEF_KINDS = ('automated-manufacturing', 'data-centers', 'logistics')
 BRIEFS = [f'briefings/{w_}/{p_}/{k_}/index.html' for w_ in BRIEF_READERS for _, p_ in PLACES for k_ in BRIEF_KINDS]
 for x_ in BRIEFS: BUDGET[x_], CEILING[x_] = APPROVED[x_] = (720, 760)
+# The two story pages (the founder's approval of 19 December 2026, W1 A and W2 A): made by stories.py from the words he approved, which these checksums hold. Each page is read against its file further down.
+STORIES = {'what-your-town-gets': 'c300990aa3514a8b09390ddc269bbf5e5f833e5213b34fad6becd6b16fc834ad', 'after-20-years': '06a00aa1672b24359dfbb21fe46dca406414971dfeb3018e97ac7b235493a4fa'}
+STORY_BUDGET = {'what-your-town-gets': (2170, 2170), 'after-20-years': (2140, 2140)}
+for x_ in STORIES: BUDGET[f'{x_}/index.html'], CEILING[f'{x_}/index.html'] = APPROVED[f'{x_}/index.html'] = STORY_BUDGET[x_]
+STUDIES = {u_.rstrip('.') for x_ in STORIES for u_ in re.findall(r'https://[^\s,<>|)]+', (ROOT / 'src' / 'stories' / f'{x_}.md').read_text(encoding='utf-8')) if not u_.startswith('https://doi.org/')}   # the studies' own pages, as the approved words cite them
 
 # The limits of the pages drawn anew in December 2026 are set to the pages the founder approved as pictures on 17 December 2026; his reset of that day withdrew the earlier ones.
 # The ceilings of Stage 1 are each page's measured words of 18 November 2026, rounded up to ten (decision sheet 5, A); the founder approved them with the pages (decision sheet 16, S2 A, 18 November 2026).
@@ -330,7 +335,7 @@ def sums_of(path):
 ASK = [r'\bdonat(?:e|es|ed|ing|ion|ions)\b', r'\bgive to\b', r'\bsupport us\b', r'\bsupport (?:the|our) (?:project|work)\b', r'\bmake a gift\b',
        r'\bcontribute to (?:the|our) (?:project|work)\b', r'\bsponsor us\b', r'\bbecome a (?:donor|sponsor|member)\b', r'\bfund (?:us|our work|the project)\b']
 # The asset files, by name: every file in src/assets/ is published, so nothing else may be there (run 7, N1).
-ASSETS = {'site.css', 'read.css', 'brief.css', 'site.js', 'favicon.ico', 'logo.svg', 'logo-on-cream.svg', 'fonts/AtkinsonHyperlegibleNext-wght.woff2', 'fonts/AtkinsonHyperlegibleNext-Italic-wght.woff2', 'fonts/OFL-AtkinsonHyperlegibleNext.txt',
+ASSETS = {'site.css', 'read.css', 'brief.css', 'story.css', 'site.js', 'favicon.ico', 'logo.svg', 'logo-on-cream.svg', 'fonts/AtkinsonHyperlegibleNext-wght.woff2', 'fonts/AtkinsonHyperlegibleNext-Italic-wght.woff2', 'fonts/OFL-AtkinsonHyperlegibleNext.txt',
           'fonts/AtkinsonHyperlegibleMono-wght.woff',
           'fonts/OFL-AtkinsonHyperlegible.txt', 'fonts/OFL-AtkinsonHyperlegibleMono.txt'}
 
@@ -454,7 +459,7 @@ if PUB == ROOT / 'docs':
     with tempfile.TemporaryDirectory() as tmp_:
         s_ = pathlib.Path(tmp_) / 'site'; (s_ / 'docs').mkdir(parents=True)
         shutil.copytree(ROOT / 'docs' / 'files', s_ / 'docs' / 'files')   # the build reads the hosted Plain Language Guide (the eight steps on Materials), so a clean copy needs the hosted files
-        shutil.copy2(ROOT / 'build.py', s_ / 'build.py'); shutil.copy2(ROOT / 'briefs.py', s_ / 'briefs.py'); shutil.copytree(ROOT / 'src', s_ / 'src', ignore=shutil.ignore_patterns('desktop.ini'))
+        shutil.copy2(ROOT / 'build.py', s_ / 'build.py'); shutil.copy2(ROOT / 'briefs.py', s_ / 'briefs.py'); shutil.copy2(ROOT / 'stories.py', s_ / 'stories.py'); shutil.copytree(ROOT / 'src', s_ / 'src', ignore=shutil.ignore_patterns('desktop.ini'))
         (s_ / 'docs' / 'CNAME').write_text('inkindstandard.org\n', encoding='utf-8'); (s_ / 'docs' / 'files' / 'kept.txt').write_text('a hosted file\n', encoding='utf-8')
         (s_ / 'docs' / 'stray.txt').write_text('not part of the site\n', encoding='utf-8')
         r_ = subprocess.run([sys.executable, '-B', str(s_ / 'build.py')], capture_output=True, text=True)
@@ -644,7 +649,7 @@ for p in pages:
             elif re.match(r'[a-z]+:|//', u):
                 host = re.sub(r'^https://([^/]+).*$', r'\1', u)
                 if loads: bad(f'{rel}: loads from another host: {u}')
-                elif u in ALSO: pass
+                elif u in ALSO or (u in STUDIES and rel == 'after-20-years/index.html'): pass
                 elif not u.startswith('https://') or host not in OUTSIDE: bad(f'{rel}: link to a host not on the list: {u}')
                 elif host == 'doi.org' and u.removeprefix('https://doi.org/') not in dois: bad(f'{rel}: a DOI that is not in the saved lists: {u}')
             else:
@@ -686,8 +691,10 @@ for p in pages:
     if not PRIVACY_SAYS_TWO_STEP and re.search(r'two[- ]step|two[- ]factor|2[- ]step|\b2FA\b|multi[- ]factor|second factor', heard_, flags=re.I): bad(f'{rel}: speaks of two-step sign-in; only the privacy statement\'s own sentence may, once PRIVACY_SAYS_TWO_STEP is True')
     # 4. Word budgets: the site's own words in the main text, without the date line. Pieces of text are joined with a space,
     # so that the last word of one element and the first of the next count as two.
+    asked_ = own_text_ + ' ' + said_ + ' ' + ('' if rel.startswith('policies/') else ' '.join(pg.their_text))
+    if rel == 'what-your-town-gets/index.html': asked_ = asked_.replace('support the project in writing as that agreement asks', '')   # the company's project, which a community group may support in its own agreement: the approved words, and no gift to this project
     for pat in ASK:
-        if re.search(pat, own_text_ + ' ' + said_ + ' ' + ('' if rel.startswith('policies/') else ' '.join(pg.their_text)), flags=re.I): bad(f'{rel}: asks for gifts ({pat}): no page asks until the organization or its fiscal sponsor is registered (Gift Acceptance Policy, section 4.3)')
+        if re.search(pat, asked_, flags=re.I): bad(f'{rel}: asks for gifts ({pat}): no page asks until the organization or its fiscal sponsor is registered (Gift Acceptance Policy, section 4.3)')
     if len(re.findall(r'Page updated', text)) != 1: bad(f'{rel}: "Page updated" is on the page {len(re.findall(r"Page updated", text))} times; only the date line says it (run 7, S2)')
     own = re.sub(DATE_LINE, '', re.sub(r'\s+', ' ', ' '.join(pg.own_text)), count=1)
     if rel in RELEASED_PAGES and rel != 'policies/index.html':   # the policies page has its own list, within its own budget
@@ -826,6 +833,26 @@ for want_ in ('<span class="note theirs">The project\'s policies are drafts the 
               '<span class="what theirs">One paid course: a live online course of about a day on the model documents</span></td><td class="theirs">At one published price, set before the first run, for county and city staff and officials and anyone else without a direct financial stake in how the documents are written or applied, with a free recording of each run published for everyone</td>'):
     if want_ not in plans_page: bad(f'plans/index.html: the ledger does not carry the nonprofit project\'s sentence whole: {want_[want_.index(">") + 1:][:90]}... (run 21, Should fix 1 and 2; run 22, Should fix 1)')
 if '<p class="law">' in home_page: bad('index.html: the line on what State law does not allow is back; the site shows what is allowed (the founder\'s request of 18 November 2026, 16:03)')
+# The two story pages carry the approved words, all of them and only them, in their order. Set aside: the line on who prepared the page (the footer has it), the page's trail and list of contents, the word
+# "Who" over the first column, the numbers beside a list, and the words "makes this easier", which name the arrow in the drawing's own label.
+def story_words_(t_): return re.findall(r'[a-z0-9]+|[$%£€]', html.unescape(t_).lower())
+for x_, sha_ in STORIES.items():
+    f_ = ROOT / 'src' / 'stories' / f'{x_}.md'
+    if hashlib.sha256(f_.read_bytes()).hexdigest() != sha_: bad(f'src/stories/{x_}.md: not the words the founder approved; a new version also needs its checksum in STORIES')
+    m_ = re.sub(r'^\*Prepared by In-Kind Standard .*$|^\|[-|]+\|$|^\| This \| makes this easier \|$', '', f_.read_text(encoding='utf-8'), flags=re.M); m_ = re.sub(r'^\d+\. ', '', m_, flags=re.M)
+    h_ = (PUB / x_ / 'index.html').read_text(encoding='utf-8'); h_ = h_[h_.index('<main'):h_.index('</main')]
+    h_ = re.sub(r'<p class="crumbs">.*?</p>|<div class="side">.*?</div>|<th scope="col">Who</th>|<b>\d</b>|<svg\b.*?</svg>', ' ', h_, flags=re.S)
+    want_, got_ = story_words_(m_), story_words_(re.sub(r'<[^>]+>', ' ', re.sub(r'</?(?:strong|em|a|wbr)\b[^>]*>', '', h_)))
+    if want_ != got_:
+        i_ = next((n_ for n_, (a_, b_) in enumerate(zip(want_, got_)) if a_ != b_), min(len(want_), len(got_)))
+        bad(f'{x_}/index.html: not the approved words, in their order: "{" ".join(want_[i_:i_ + 8])}" against "{" ".join(got_[i_:i_ + 8])}"')
+    # Each number in brackets leads to its own source, each address shown is the address it opens, and each arrow is named as the approved table names it.
+    for n_, l_, w_ in re.findall(r'<a class="cite" href="#source-(\d+)" aria-label="([^"]*)">(.*?)</a>', h_):
+        if w_ != f'[{n_}]' or l_ != f'Source [{n_}]': bad(f'{x_}/index.html: the note {w_} leads to source {n_}')
+    if len(re.findall(r'class="cite"', h_)) != len(re.findall(r'\[\d+\]', f_.read_text(encoding='utf-8'))): bad(f'{x_}/index.html: a note in brackets is not a link to its source')
+    for u_, w_ in re.findall(r'<a href="(https://[^"]+)"[^>]*>(.*?)</a>', h_):
+        if html.unescape(u_) != html.unescape(w_.replace('<wbr>', '')): bad(f'{x_}/index.html: the address shown is not the address linked: {u_}')
+    if x_ == 'what-your-town-gets' and set(re.findall(r'<svg class="to"[^>]*aria-label="([^"]*)"', (PUB / x_ / 'index.html').read_text(encoding='utf-8'))) != {'makes this easier:'}: bad(f'{x_}/index.html: an arrow is not named "makes this easier"')
 # No kind of project is shown in another way than the others (the founder, 18 December 2026): on each state's page every kind has the same parts, in alphabetical order, and its items come from src/items/.
 for _, p_ in PLACES:
     h_ = (PUB / 'could-receive' / p_ / 'index.html').read_text(encoding='utf-8')
@@ -1130,7 +1157,7 @@ for tname_, t_ in THEME.items():
             c_ = ratio(fa_, fb_); lowest[floor_] = min(lowest[floor_], c_)
             if c_ < floor_: bad(f'{tname_}: {a_} on {b_} is {c_:.2f} to 1, under {floor_:g}')
 # Every name the two style sheets use is one the sheet gives; a name that is not given would show no color at all.
-for f_ in ('site.css', 'read.css', 'brief.css'):
+for f_ in ('site.css', 'read.css', 'brief.css', 'story.css'):
     for n_ in sorted(set(re.findall(r'var\(--([\w-]+)', (ROOT / 'src' / 'assets' / f_).read_text(encoding='utf-8'))) - set(THEME['light']) - {'i', 'p', 'gut'}): bad(f'{f_} uses --{n_}, which no set names')
 # Every named #RRGGBB color is measured in some pair, or is listed here as a line that only separates; a new color cannot be added and used unchecked.
 DECOR = {f'c{n}' for n in range(1, 9)} | {'m-paused', 'm-ban', 'm-pending', 'm-none', 'm-pat', 'deep-line', 'rule', 'rule2', 'accent', 'focus-base', 'btn-line', 'tab-on'}   # the star's petals carry no meaning, and the map's colors are told apart by pattern and counted in the list beside it; accent and focus-base are measured as text and mark above; the rest only separate or underline
@@ -1296,6 +1323,7 @@ for q in pages:
     if rel_ == 'materials/index.html' or rel_ in RELEASED_PAGES: continue
     h_ = reader_text_(rel_, q.read_text(encoding='utf-8')) if rel_ in READER_OF else q.read_text(encoding='utf-8')
     for n_ in NOTICES['corrections'].get('2026.4', {}).values() if rel_ == 'materials/2026.4/index.html' else (): h_ = h_.replace(html.escape(n_, quote=False), '')
+    if rel_ == 'after-20-years/index.html' and all(any(r_['doi'] in h_ for r_ in recs_.values()) for recs_ in cur.values()): continue   # the evidence page's approved words cite every edition, so that no state or kind is put first
     for k_, recs_ in cur.items():
         if rel_ == f'materials/{k_}/index.html': continue
         for rec_ in recs_.values():

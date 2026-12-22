@@ -16,6 +16,7 @@ so an error in one page leaves docs/ as it was.
 """
 import filecmp, hashlib, html, json, pathlib, re, shutil, sys, tempfile, urllib.parse
 import briefs
+import stories
 def _stopped(kind, value, tb, _here=str(pathlib.Path(__file__).resolve())):   # the file's path, kept: Python 3.13 removes __file__ before the hook runs
     """When the build refuses or breaks, say why in one plain line, not a traceback (the build check of candidate 4, C4-22)."""
     import traceback, os.path
@@ -992,7 +993,8 @@ def released(names):
 STAND_IN = '\x00released text\x00'   # stands in for another project's released text while the page's own links are given their addresses
 
 
-LABELED = tuple(p['name'] for _, p in ALL_PLACES) + ('Place', 'Answer', 'What we offer', 'What we never do', 'Data centers', 'Logistics and manufacturing', 'When', 'Next', 'Allowed through', 'Not settled', 'Barred by law as')
+LABELED = tuple(p['name'] for _, p in ALL_PLACES) + ('Place', 'Answer', 'What we offer', 'What we never do', 'Data centers', 'Logistics and manufacturing', 'When', 'Next', 'Allowed through', 'Not settled', 'Barred by law as',
+           'What they can do', 'What they cannot do', 'What the county has to work with', 'What could be left after 20 years')
 
 
 def column_labels(page):
@@ -1092,6 +1094,8 @@ def render(meta, body, layout, local):
     out = print_addresses(out, path)
     if path in ('', 'funders/') or path.startswith('briefings/'):   # these pages' own style sheet, after the site's
         out = out.replace('assets/site.css">', 'assets/site.css">\n<link rel="stylesheet" href="' + root + 'assets/brief.css">', 1)
+    if path in (f'{stories.TOWN}/', f'{stories.YEARS20}/'):   # the two story pages' own style sheet, after the site's
+        out = out.replace('assets/site.css">', 'assets/site.css">\n<link rel="stylesheet" href="' + root + 'assets/story.css">', 1)
     if kept:
         assert out.count(STAND_IN) == 1, f'{path}: the released text is not placed once'
         out = out.replace(STAND_IN, kept)
@@ -1161,7 +1165,7 @@ def build(dest, local=False):
             target = new / path if path.endswith('.html') else new / path / 'index.html'
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(render(meta, body, layout, local), encoding='utf-8', newline='\n')
-        for made_pages in [briefs.pages(release_json, STATES, CURRENT), place_pages(), edition_pages()] + [reader_pages(rel, local) for rel in HOSTED]:
+        for made_pages in [briefs.pages(release_json, STATES, CURRENT), stories.pages(), place_pages(), edition_pages()] + [reader_pages(rel, local) for rel in HOSTED]:
             for meta, body in made_pages:
                 path = meta['path']
                 assert path not in seen, f'two pages at {path!r}'
