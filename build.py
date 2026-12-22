@@ -341,7 +341,7 @@ def in_words(what, how):
         if how == 'n': return number(n)
         if how == 'N': return number(n).capitalize()
         if how == 'one-or': return 'a large project' if many else listed((k['one'] for k in KINDS), 'or')
-        return f'{n} kinds of project' if many else listed(k['many'] if how == 'many' else lower(k['name']) for k in KINDS)
+        return f'{n} kinds of project' if many else listed(k['many'] if how == 'many' else lower(k['name']) for k in KINDS)   # {{kinds:many}} in a sentence that says what the documents cover; {{kinds:and}} where the kinds are only named (the Core's note of 18 December 2026)
     if how == 'figure': return str(len(STATES))
     if how in ('one', 'One'): return place_word()[:-1] if how == 'one' else place_word()[:-1].capitalize()
     n, many, word = len(STATES), len(STATES) > CARDS, place_word()
@@ -1125,7 +1125,7 @@ def edition_pages():
     for key, state, kinds in ALL_EDITIONS:
         meta, body = read_page(page)
         data = release_json(key); fill = {'state': state, 'kinds': kinds, 'kinds_cap': kinds[0].upper() + kinds[1:], 'key': key, 'title': html.escape(data['title'])}
-        ks = next(v for s, v in SETS.items() if key.endswith('-' + s)); two = len(ks) > 1
+        ks = next(v for s, v in SETS.items() if key.endswith('-' + s)); fill['many'] = (', and ' if ',' in ks[0]['many'] else ' and ').join(k['many'] for k in ks); two = len(ks) > 1
         body = re.sub(r'\{\{if:(two|one)\}\}(.*?)\{\{end\}\}', lambda m: m.group(2) if {'two': two, 'one': not two}[m.group(1)] else '', body, flags=re.S)
         body = re.sub(r'\{\{each:kind\}\}\n(.*?)\{\{end:kind\}\}\n', lambda m: '\n'.join(
             m.group(1).replace('{{tray}}', '' if n % 2 else ' tray').replace('{{part}}', k['part']).replace('{{kind}}', k['name']).replace('{{note}}', f'<p>{k["edition_note"]}</p>\n' if k['edition_note'] else '')
