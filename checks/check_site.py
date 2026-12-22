@@ -859,7 +859,7 @@ for base_ in (PUB / 'could-receive', PUB / 'materials' / EDITIONS[0][0].split('/
 EVEN = ('index.html', 'about/index.html', 'funders/index.html', 'could-receive/index.html', 'records/index.html', 'materials/index.html', 'sponsors/index.html', 'plans/index.html', 'how-it-works/index.html')
 EVEN_OUT = (screen['title'], 'The County Record and the Screen cover data centers in Florida only, so far.', 'Published: data centers in Florida.', 'Other states and kinds of project are added as complete sets.',
             'Public records of what counties have done cover data centers in Florida so far.', 'Review of the Florida data center documents, and nonprofit and tax advice.')   # the funders' page: what exists and what the budget pays for, so far one state's and one kind's
-PLAIN_ = {'automated manufacturing': ('a factory', 'factories'), 'logistics': ('a warehouse', 'warehouses')}   # the plain names the home page, the briefings and the funders' page use
+PLAIN_ = {'automated manufacturing': ('a factory', 'factories', 'manufacturing plant'), 'logistics': ('a warehouse', 'warehouses')}   # the plain names the home page, the briefings and the funders' page use, and the words for what the documents cover, "manufacturing plants, automated or not"
 for rel_ in EVEN:
     m_ = re.search(r'<main\b.*?</main>', (PUB / rel_).read_text(encoding='utf-8'), flags=re.S)
     b_ = re.sub(r'<div class="sheet">.*?</div>|<div class="covers"[^>]*>.*?</div>\n</div>', ' ', m_.group(0).replace('&shy;', ''), flags=re.S)   # a document's own title and text
@@ -867,7 +867,7 @@ for rel_ in EVEN:
         b_ = re.sub(r'<table class="pick">.*?</table>|<div class="pane">.*?</div>|<li\b(?:(?!</li>).)*?\bmaterials/2026\.5/.*?</li>|<table\b(?:(?!</table>).)*?doi.*?</table>', ' ', b_, flags=re.S)
     t_ = squash_(re.sub(r'<[^>]+>', ' ', re.sub(r'<(?:script|style)\b.*?</(?:script|style)>', ' ', b_, flags=re.S)))
     for x_ in EVEN_OUT: t_ = t_.replace(x_, ' ')
-    t_ = re.sub(r'County records are published for data centers in Florida ?\.', ' ', t_).lower()
+    t_ = re.sub(r'County records are published for data centers in Florida ?\.', ' ', t_).lower().replace('automated manufacturing plant', 'automated manufacturing')   # one name, counted once
     for what_, names_ in (('state', [s_.lower() for s_, _ in PLACES]), ('kind of project', [n_.lower().removesuffix('s') if n_.endswith('ers') else n_.lower() for n_, _, _ in KINDS])):
         n_ = {x_: t_.count(x_) + sum(t_.count(w_) for w_ in PLAIN_.get(x_, ())) for x_ in names_}
         if max(n_.values()) - min(n_.values()) > 1: bad(f'{rel_}: one {what_} is named more than another: {n_}')
