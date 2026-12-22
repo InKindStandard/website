@@ -14,7 +14,7 @@ which GitHub Pages adds to the published folder for a custom domain.
 The pages are written to a temporary folder first and put in place only when every page has been made,
 so an error in one page leaves docs/ as it was.
 """
-import filecmp, hashlib, html, json, pathlib, re, shutil, sys, tempfile, urllib.parse
+import datetime, filecmp, hashlib, html, json, pathlib, re, shutil, sys, tempfile, urllib.parse
 import briefs
 import stories
 def _stopped(kind, value, tb, _here=str(pathlib.Path(__file__).resolve())):   # the file's path, kept: Python 3.13 removes __file__ before the hook runs
@@ -342,7 +342,7 @@ def in_words(what, how):
         if how == 'n': return number(n)
         if how == 'N': return number(n).capitalize()
         if how == 'one-or': return 'a large project' if many else listed((k['one'] for k in KINDS), 'or')
-        return f'{n} kinds of project' if many else listed(k['many'] if how == 'many' else lower(k['name']) for k in KINDS)
+        return f'{n} kinds of project' if many else listed(k['many'] if how == 'many' else lower(k['name']) for k in KINDS)   # {{kinds:many}} in a sentence that says what the documents cover; {{kinds:and}} where the kinds are only named (the Core's note of 18 December 2026)
     if how == 'figure': return str(len(STATES))
     if how in ('one', 'One'): return place_word()[:-1] if how == 'one' else place_word()[:-1].capitalize()
     n, many, word = len(STATES), len(STATES) > CARDS, place_word()
@@ -926,10 +926,28 @@ def reader_pages(rel, local):
 
 def funding_version(name='funding-statement.html'):
     """The funding statement's version and date, as its own first line gives them (\"Working draft · Version 0.5 · 12 November 2026 · Released\"), so that no date of another project's release is typed on a page."""
-    t = (SRC / 'released' / 'nonprofit' / 'Website_2026-12-22c' / name).read_text(encoding='utf-8')
+    t = released_text(name)
     m = re.search(r'<em>[^<]*· Version (\d+\.\d+) · (\d{1,2} [A-Z][a-z]+ 20\d\d) ·[^<]*</em>', t)
     assert m, "the funding statement's first line is not in the form this build reads"
     return f'Version {m.group(1)}, {m.group(2)}'
+
+
+def released_text(name):
+    """One released text of the nonprofit project, from the folder that holds it; it must be in one folder only."""
+    found = list((SRC / 'released' / 'nonprofit').glob(f'*/{name}'))
+    assert len(found) == 1, f'{name}: in {len(found)} released folders, not one'
+    return found[0].read_text(encoding='utf-8')
+
+
+def policies_newest():
+    """The date of the newest version among the released policies, from their own first lines."""
+    days = [funding_version(p.name).split(', ')[1] for p in sorted((SRC / 'released' / 'nonprofit').glob('*/*.html'))
+            if p.stem in ('code-of-conduct', 'editorial-guidelines') or (p.stem.endswith('-policy'))]
+    assert len(days) == 7, 'the released folders do not hold the seven policies, once each'
+    return 'Newest version, ' + max(days, key=lambda d: datetime.datetime.strptime(d, '%d %B %Y'))
+
+
+SITE_DAYS = {'new-design': '18 December 2026'}   # the days of changes to the site itself, which the Updates page lists; a release's own date is never here
 
 
 FOLD = '<details class="fold" open data-fold><summary>'            # a section under its own heading; the script starts it closed, and without the script, or on paper, it is open
@@ -1054,6 +1072,7 @@ def render(meta, body, layout, local):
     body = re.sub(r'\{\{alldoi:(' + REL + r')/(instruments|guide)\}\}', lambda m: record_doi(m.group(1), m.group(2), 'conceptdoi'), body)
     body = re.sub(r'\{\{published:(' + REL + r')\}\}', lambda m: published(m.group(1)), body)
     body = re.sub(r'\{\{zenodoread:(' + REL + r')\}\}', lambda m: zenodo_read(m.group(1)), body)
+    body = re.sub(r'\{\{site:([\w-]+)\}\}', lambda m: SITE_DAYS[m.group(1)], body).replace('{{policies:newest}}', policies_newest() if '{{policies:newest}}' in body else '')
     body = body.replace('{{funding:version}}', funding_version()).replace('{{works:version}}', funding_version('how-in-kind-standard-works.html'))
     body = re.sub(r'\{\{place:([\w-]+):([\w-]+)\}\}', lambda m: PLACE_MAKERS[m.group(1)](root, index, m.group(2)), body)
     body = filled(body).replace('{{current:day}}', current_day())
@@ -1110,7 +1129,7 @@ def edition_pages():
     for key, state, kinds in ALL_EDITIONS:
         meta, body = read_page(page)
         data = release_json(key); fill = {'state': state, 'kinds': kinds, 'kinds_cap': kinds[0].upper() + kinds[1:], 'key': key, 'title': html.escape(data['title'])}
-        ks = next(v for s, v in SETS.items() if key.endswith('-' + s)); two = len(ks) > 1
+        ks = next(v for s, v in SETS.items() if key.endswith('-' + s)); fill['many'] = (', and ' if ',' in ks[0]['many'] else ' and ').join(k['many'] for k in ks); two = len(ks) > 1
         body = re.sub(r'\{\{if:(two|one)\}\}(.*?)\{\{end\}\}', lambda m: m.group(2) if {'two': two, 'one': not two}[m.group(1)] else '', body, flags=re.S)
         body = re.sub(r'\{\{each:kind\}\}\n(.*?)\{\{end:kind\}\}\n', lambda m: '\n'.join(
             m.group(1).replace('{{tray}}', '' if n % 2 else ' tray').replace('{{part}}', k['part']).replace('{{kind}}', k['name']).replace('{{note}}', f'<p>{k["edition_note"]}</p>\n' if k['edition_note'] else '')

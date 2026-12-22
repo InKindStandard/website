@@ -51,24 +51,24 @@ LICENSE_HTML = ('<p class="lic">Except where otherwise noted, this page is licen
 GLOSS = {'CC0 1.0': 'free to use without credit', 'CC BY 4.0': 'free to use with credit and a note of any changes'}
 # Words the home page takes from the nonprofit project's released pages, word for word (Website_2026-12-17c, released 17 December 2026).
 # Since 12 November 2026 the site hosts the funding statement: AI_FULL and PAYS must also be in it, word for word (run 7, S4).
-NOT_A = ('It is not a government body, a law firm, an advocacy group or a developer, and it enforces nothing. It does not say whether any '
-         'project should be approved or built, and never urges a county or city to decide a particular way.')   # How In-Kind Standard Works v0.6, section 1 (as in v0.5, v0.4 and v0.3)
+NOT_A = ('It is not a government body, a law firm, an advocacy group or a developer, and it enforces nothing. It takes no side on whether any '
+         'project should be approved or built. It wants its documents used, but never asks a county or city to adopt one or to vote for or against anything.')   # How In-Kind Standard Works v0.21, section 1, without its pointer "(section 7)", which leads nowhere on another page
 # Home's opening, the README, How we work and Press quote the three sentences that say what the project is, together (How In-Kind Standard Works v0.12, section 1; the nonprofit project's note of
 # 17 December 2026, section 2).
 WORKS_WHAT = ('In-Kind Standard is a nonpartisan, educational project that gives communities and their local governments free model documents, plain explanations and public records about large projects, '
-              'such as automated manufacturing plants, data centers and logistics facilities, so that they can decide knowing the facts: what they could gain, and what it would cost them. '
+              'such as automated manufacturing plants, data centers and logistics facilities, so that they can decide knowing the facts: what they could gain, and what it could cost them. '
               'Its model documents are written for counties and cities in Florida, Georgia and South Carolina. Its public records so far cover data centers in Florida.')
 WORKS_WHO = 'It is citizen-prepared and planned to become a charitable nonprofit.'
 # Who decides the work. The build takes the sentence from src/notices.json, so that it stands in one place; it is held here too.
 REVIEW = 'The founder sets the design and decides what is published.'   # this site's own pages
 REVIEW_RELEASED = 'The founder sets the design and decides what is published.'   # the released texts the site hosts
 AI_SITE_FULL = 'AI tools help draft and check the work. ' + REVIEW
-AI_FULL = 'AI tools help draft and check the work. ' + REVIEW_RELEASED   # the funding statement v0.10
+AI_FULL = 'AI tools help draft and check the work. ' + REVIEW_RELEASED   # the funding statement v0.13
 EVERY_ITEM = re.compile(r'reviews\s+every\s+item')
 PAYS = 'No one but the founder has paid for it: the founder pays its small costs himself, and the project has received no money or other gifts.'   # the funding statement v0.5 (as in v0.4 and v0.3)
-HOME_GAPS = ['No county or city has adopted the model documents, and no lawyer has reviewed them.',
-             'The model documents\' fees and mitigation amounts stay blank until studies for the county or city that uses them supply them, and none of those studies has been done.',
-             'The project has no organization of its own yet, and no fiscal sponsor (an established nonprofit that would oversee the work and hold its money) or board.']   # How In-Kind Standard Works v0.6, "Known gaps" (as in v0.5 and v0.4)
+HOME_GAPS = ['No county or city has adopted the model documents yet, as far as we know, and no lawyer has reviewed them.',
+             'Fees and mitigation amounts are blank until studies for the county or city that uses the documents supply them. None of those studies has been done.',
+             'The project has no organization of its own yet, no fiscal sponsor (an established nonprofit that would oversee the work and hold its money) and no board.']   # How In-Kind Standard Works v0.21, "Known gaps"
 # The line on AI tools (Political Neutrality Policy v0.20, section 3.19, which reads as in v0.19 and v0.18): a page that mentions AI tools carries
 # these words. The two pages that say how the work is made carry their whole sentence, word for word: the home page the funding
 # statement's (AI_FULL), the accessibility statement the site's own (AI_SITE).
@@ -113,8 +113,8 @@ MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', '
 # When a set for a further state or kind of project is published (the nonprofit project's note of 17 December 2026, section 2, its own words for the site).
 FURTHER = ('a set is published only once the law it relies on has been read from its official text, it has passed its checks, and the founder decides to release it. '
            'Until a lawyer has reviewed a set, it says so at the top. No date is set.')
-COMPLAINTS_GAP = ('Because the founder prepared and approved all the published work, every complaint about it waits, with no date set, for an '
-                  'advisory committee not yet formed; the founder is looking for its members. Reports of factual errors that show the official record '
+COMPLAINTS_GAP = ('Complaints about published work wait, with no date set, for an '
+                  'advisory committee not yet formed. Reports of factual errors that show the official record '
                   'or text are checked now, and the work is corrected if the report is right.')
 META = ['<meta name="viewport" content="width=device-width, initial-scale=1">',
         '<meta name="color-scheme" content="light dark">',
@@ -226,7 +226,7 @@ APPROVED = {'index.html': (640, 700), 'about/index.html': (640, 1600), 'funders/
             'policies/records-and-privacy-policy/index.html': (35, None),
             'could-receive/index.html': (420, 480),
             'how-it-works/index.html': (1030, 1400), 'governance/index.html': (565, 590), 'plans/index.html': (930, 1000), 'sponsors/index.html': (1150, 1250),
-            'records/index.html': (260, 300), 'press/index.html': (220, 220), 'updates/index.html': (420, 430), 'guide/index.html': (1040, 1060),
+            'records/index.html': (260, 300), 'press/index.html': (220, 220), 'updates/index.html': (500, 500), 'guide/index.html': (1040, 1060),
             'working-toward/index.html': (840, 850), 'complaints/index.html': (60, 110)}
 APPROVED.update(PLACE_BUDGET)
 # The briefings (18 December 2026): one page for each reader, state and kind of project, all made from src/briefs/ by briefs.py, with one budget.
@@ -242,31 +242,31 @@ STUDIES = {u_.rstrip('.') for x_ in STORIES for u_ in re.findall(r'https://[^\s,
 # The limits of the pages drawn anew in December 2026 are set to the pages the founder approved as pictures on 17 December 2026; his reset of that day withdrew the earlier ones.
 # The ceilings of Stage 1 are each page's measured words of 18 November 2026, rounded up to ten (decision sheet 5, A); the founder approved them with the pages (decision sheet 16, S2 A, 18 November 2026).
 # Another project's released pages: each page's fragments, in order, and each fragment's SHA-256 as that project released it
-# (the nonprofit project's folder Website_2026-12-17c: the record of ties; Website_2026-12-17d: three policies and the policies page's text; Website_2026-12-17f: When we publish, all released 17 December 2026; and Website_2026-12-22c: the funding statement v0.10, How In-Kind Standard Works v0.17 and four policies, released 22 December 2026).
+# (the nonprofit project's folder Website_2026-12-17c: the record of ties; Website_2026-12-17f: When we publish, both released 17 December 2026; and Website_2026-12-22f: the funding statement v0.13, How In-Kind Standard Works v0.20, seven policies and the policies page's text, released 22 December 2026).
 # The build places them unchanged; a new version comes in a new dated folder, and is added here when the founder approves the change.
-RELEASED_PAGES = {'funding/index.html': ['nonprofit/Website_2026-12-22c/funding-statement.html', 'nonprofit/Website_2026-12-17c/founder-ties.html'],
-                  'how-it-works/full/index.html': ['nonprofit/Website_2026-12-22c/how-in-kind-standard-works.html'],
-                  'policies/index.html': ['nonprofit/Website_2026-12-17d/policies-page-note.html'],
-                  'policies/code-of-conduct/index.html': ['nonprofit/Website_2026-12-17d/code-of-conduct.html'],
-                  'policies/compensation-policy/index.html': ['nonprofit/Website_2026-12-17d/compensation-policy.html'],
-                  'policies/conflict-of-interest-policy/index.html': ['nonprofit/Website_2026-12-22c/conflict-of-interest-policy.html'],
-                  'policies/editorial-guidelines/index.html': ['nonprofit/Website_2026-12-22c/editorial-guidelines.html'],
-                  'policies/gift-acceptance-policy/index.html': ['nonprofit/Website_2026-12-17d/gift-acceptance-policy.html'],
-                  'policies/political-neutrality-policy/index.html': ['nonprofit/Website_2026-12-22c/political-neutrality-policy.html'],
+RELEASED_PAGES = {'funding/index.html': ['nonprofit/Website_2026-12-22f/funding-statement.html', 'nonprofit/Website_2026-12-17c/founder-ties.html'],
+                  'how-it-works/full/index.html': ['nonprofit/Website_2026-12-22g/how-in-kind-standard-works.html'],
+                  'policies/index.html': ['nonprofit/Website_2026-12-22f/policies-page-note.html'],
+                  'policies/code-of-conduct/index.html': ['nonprofit/Website_2026-12-22f/code-of-conduct.html'],
+                  'policies/compensation-policy/index.html': ['nonprofit/Website_2026-12-22f/compensation-policy.html'],
+                  'policies/conflict-of-interest-policy/index.html': ['nonprofit/Website_2026-12-22f/conflict-of-interest-policy.html'],
+                  'policies/editorial-guidelines/index.html': ['nonprofit/Website_2026-12-22f/editorial-guidelines.html'],
+                  'policies/gift-acceptance-policy/index.html': ['nonprofit/Website_2026-12-22f/gift-acceptance-policy.html'],
+                  'policies/political-neutrality-policy/index.html': ['nonprofit/Website_2026-12-22g/political-neutrality-policy.html'],
                   'when-we-publish/index.html': ['nonprofit/Website_2026-12-17f/publishing-schedule.html'],
-                  'policies/records-and-privacy-policy/index.html': ['nonprofit/Website_2026-12-22c/records-and-privacy-policy.html']}
-RELEASED_SHA = {'nonprofit/Website_2026-12-22c/funding-statement.html': '9213286b212569e5ca2be1bdbf438b1f1078eb96f0e4527a8eccc89f98036a36',
+                  'policies/records-and-privacy-policy/index.html': ['nonprofit/Website_2026-12-22f/records-and-privacy-policy.html']}
+RELEASED_SHA = {'nonprofit/Website_2026-12-22f/funding-statement.html': 'db3835dc1c1f7d018333c4ff6140defdda0edbfe1a08c996fd762a4097fadac1',
                 'nonprofit/Website_2026-12-17c/founder-ties.html': '8af5c987caf2b591aeccbe89f5031928a62d585debc821a64012fb08813e9df3',
-                'nonprofit/Website_2026-12-17d/code-of-conduct.html': 'f5f5cffd84760e06ee4b4a8a877ad02b406e7659c9ba56fd31d45d36c0285b81',
-                'nonprofit/Website_2026-12-17d/compensation-policy.html': '97752cd726cd8cdd4378d5989a9c735c4a25c7ff430d9dc7ffa07bd21cab526c',
-                'nonprofit/Website_2026-12-22c/conflict-of-interest-policy.html': 'e611d9fdb0216acb0467af3c070934df6d75f69a1aba2405f289a312b3508a4a',
-                'nonprofit/Website_2026-12-22c/editorial-guidelines.html': '7f1a02a5edd8368ed6a58c5f5c60a6c6000ce0c6ec4fd7135735d2df16479353',
-                'nonprofit/Website_2026-12-17d/gift-acceptance-policy.html': 'c9ea44513251235550bd39eaf4965d7c9bb24d4168f5d340b093dc8ea73a8730',
-                'nonprofit/Website_2026-12-22c/how-in-kind-standard-works.html': 'fa00c65a537b43b6f124e1627a8ef12588aa228a1554f3433b844f6bb599b2e5',
-                'nonprofit/Website_2026-12-17d/policies-page-note.html': 'aa6357797057de072d1dfce760efc4a9edc4419a82d6447cf3041885c989dda1',
-                'nonprofit/Website_2026-12-22c/political-neutrality-policy.html': 'f61c1d2f7e4e3309eca705088528bee67324e04c80397369380b30c47117177a',
+                'nonprofit/Website_2026-12-22f/code-of-conduct.html': 'bd091f5e6fec0dfd75f6b26c35dc879ed246fc90c9ca1cf12b941a78847779ec',
+                'nonprofit/Website_2026-12-22f/compensation-policy.html': '8d0e16a63f252cc9b904d8e70a65b841af854d560cec91b97dbdff85ec4133dd',
+                'nonprofit/Website_2026-12-22f/conflict-of-interest-policy.html': 'f8bc6232fef7126da89fcdcdad50a5a25b1f7fc241a95acb889c9bb23b1c4700',
+                'nonprofit/Website_2026-12-22f/editorial-guidelines.html': 'fdad54ec5175f80616027b7b54517d742646d5fd3b617291db85f8e9d379d01c',
+                'nonprofit/Website_2026-12-22f/gift-acceptance-policy.html': '71a6c8362a952cb595a636b5e85153e71103f3ffe8ef430c41bfbab32caf4e4b',
+                'nonprofit/Website_2026-12-22g/how-in-kind-standard-works.html': '8d5abe7292801295be59c7dc293f5cdb56102ef31b2d4e87522d120ddc20b652',
+                'nonprofit/Website_2026-12-22f/policies-page-note.html': '967c78170f0691e2504b0b9d5c4b5a79c1771df7127ad2206a53d0a96e9078b1',
+                'nonprofit/Website_2026-12-22g/political-neutrality-policy.html': '1d4d8fba6b3f6e1a855291b42a3916a9fd0f4f35ef6f6fb7353682cb3664dcee',
                 'nonprofit/Website_2026-12-17f/publishing-schedule.html': '96308be944f1942251a03b7e5f7703c70bf1b5d5568bb9ed7919bbc2fa4c01ee',
-                'nonprofit/Website_2026-12-22c/records-and-privacy-policy.html': 'e2ea359dc214cb04fcfb07be17474c0c151c21c3a50298140e63863bcf506059'}
+                'nonprofit/Website_2026-12-22f/records-and-privacy-policy.html': '483b0f8aa1ded76ca46c02a6f40c377475518cde8bfffec6b1bef0e23031f42b'}
 SCREEN = 'https://screen.inkindstandard.org/'
 SITE = 'https://inkindstandard.org/'
 def printed_address_(href_, rel_):
@@ -785,7 +785,7 @@ if f'<a href="{screen["address"]}">{html.escape(screen["title"])}</a>' not in pl
 # Words marked as another project's are not counted against a budget, so each run of them must really be another project's: found, word for word, in what that project released, in
 # what the site hosts of it, or in the saved data the build reads (frame v0.6, section 6; decision sheet 16). A sentence marked as theirs that is in none of these would let the page's
 # own words go uncounted. A run ends at a block, a table cell, a list item or a line break; a capital that begins a sentence may be a small letter where it is quoted mid-sentence.
-HIKSW_SHA = 'a73a0ccca7f4e133052a234c887b0925c573fe03042913f2d83e8e096fe085ed'   # the nonprofit project's How In-Kind Standard Works v0.17 (22 December 2026), as saved in src/sources/nonprofit/
+HIKSW_SHA = 'aeeb2c0856af69032aac06067e3477da7db3c2c5b88342ed74ac23ab392114cf'   # the nonprofit project's How In-Kind Standard Works v0.21 (22 December 2026), as saved in src/sources/nonprofit/
 def squash_(s_): return re.sub(r'\s+', ' ', html.unescape(s_).replace('\u00a0', ' ').replace('\u202f', ' ').replace('\u200b', '')).strip()
 def md_plain_(md_):
     md_ = re.sub(r'!\[([^\]]*)\]\([^)]*\)', r'\1', md_); md_ = re.sub(r'\[([^\]]*)\]\([^)]*\)', r'\1', md_)
@@ -800,9 +800,9 @@ def strings_of_(o_):
     elif isinstance(o_, list):
         for v_ in o_: yield from strings_of_(v_)
     elif isinstance(o_, int) and not isinstance(o_, bool): yield str(o_)
-hik_ = ROOT / 'src' / 'sources' / 'nonprofit' / 'How_In_Kind_Standard_Works_v0_17.md'
+hik_ = ROOT / 'src' / 'sources' / 'nonprofit' / 'How_In_Kind_Standard_Works_v0_21.md'
 if not hik_.is_file() or hashlib.sha256(hik_.read_bytes()).hexdigest() != HIKSW_SHA:
-    bad('src/sources/nonprofit/How_In_Kind_Standard_Works_v0_17.md: missing, or not the nonprofit project\'s released text; a new version also needs its checksum in HIKSW_SHA, with the founder\'s approval')
+    bad('src/sources/nonprofit/How_In_Kind_Standard_Works_v0_21.md: missing, or not the nonprofit project\'s released text; a new version also needs its checksum in HIKSW_SHA, with the founder\'s approval')
 corpus_ = [md_plain_(hik_.read_text(encoding='utf-8'))] if hik_.is_file() else []
 for names_ in RELEASED_PAGES.values():
     for n_ in names_: corpus_.append(block_text((ROOT / 'src' / 'released' / n_).read_text(encoding='utf-8')))
@@ -815,7 +815,7 @@ for f_ in sorted((PUB / 'files').rglob('*')):
     if f_.is_file() and f_.suffix in ('.md', '.txt'): corpus_.append(md_plain_(f_.read_text(encoding='utf-8')))
 corpus_ += [squash_(x_) for x_ in [WORKS_WHAT, NOT_A, PAYS, AI_FULL, AI_SITE_FULL, REVIEW, REVIEW_RELEASED, COMPLAINTS_GAP, GAPS, 'Known gaps: ' + GAPS, FURTHER] + HOME_GAPS]
 for n_ in ('funding-statement', 'how-in-kind-standard-works'):   # the version lines the home page's ledger gives, made from each released text's own line
-    fv_ = re.search(r'Version (\d+\.\d+) · (\d{1,2} [A-Z][a-z]+ 20\d\d) ·', block_text((ROOT / 'src' / 'released' / 'nonprofit' / 'Website_2026-12-22c' / f'{n_}.html').read_text(encoding='utf-8')))
+    fv_ = re.search(r'Version (\d+\.\d+) · (\d{1,2} [A-Z][a-z]+ 20\d\d) ·', block_text((ROOT / 'src' / 'released' / 'nonprofit' / ('Website_2026-12-22g' if n_.startswith('how-') else 'Website_2026-12-22f') / f'{n_}.html').read_text(encoding='utf-8')))
     if fv_: corpus_.append(f'Version {fv_.group(1)}, {fv_.group(2)}')
 corpus_text_ = ' | '.join(corpus_)
 # Run 19, M2 and N1 (decision sheet 15, X2 A and X3 A: each card is closed to its name, verdict, home and condition; "a label and its note sit on separate lines, exactly as the record has them";
@@ -826,10 +826,10 @@ if '<article class="item"' in home_page: bad('index.html: a card from one state\
 # Run 21, Should fix 1 and 2, and run 22, Should fix 1 and Note 1: rows of the ledger had cut the nonprofit project's sentence short ("drafts the founder has approved", without "; no organization has adopted
 # them, and no lawyer has reviewed them"; "A live online course", without "paid", beside "Not yet scheduled", which is not that project's wording; the course without who may attend and the free recording;
 # the committee without "and to review the founder's earlier decisions on them"; the open designs without "and would be dropped if an independent evaluation found that it does not lower costs"). A run of
-# another project's words is held to be found word for word in its source, and a cut sentence is still found there, so these cells are held to the whole sentence the source gives.
-for want_ in ('<span class="note theirs">The project\'s policies are drafts the founder has approved; no organization has adopted them, and no lawyer has reviewed them</span>',
+# another project's words is held  to be found word for word in its source, and a cut sentence is still found there, so these cells are held to the whole sentence the source gives (the open designs' cell in the site's own words since v0.21, whose sentence now also speaks of a cost measure).
+for want_ in ('<span class="note theirs">Its policies are drafts that only the founder has approved, and no lawyer has reviewed them</span>',
               '<span class="what theirs">An unpaid advisory committee</span><span class="note theirs">to decide complaints about the founder and questions about the founder\'s own ties, and to review the founder\'s earlier decisions on them</span>',
-              '<span class="what theirs">Open designs and kits</span></td><td class="theirs">At first, each would need, among other conditions, a gift for that purpose and a fiscal sponsor that agrees to run it before it could start, and would be dropped if an independent evaluation found that it does not lower costs</td>',
+              '<span class="what theirs">Open designs and kits</span></td><td>At first, each would need, among other conditions, a gift for that purpose and a fiscal sponsor that agrees to run it before it could start, and would be dropped if an independent evaluation found that it does not lower costs</td>',
               '<span class="what theirs">One paid course: a live online course of about a day on the model documents</span></td><td class="theirs">At one published price, set before the first run, for county and city staff and officials and anyone else without a direct financial stake in how the documents are written or applied, with a free recording of each run published for everyone</td>'):
     if want_ not in plans_page: bad(f'plans/index.html: the ledger does not carry the nonprofit project\'s sentence whole: {want_[want_.index(">") + 1:][:90]}... (run 21, Should fix 1 and 2; run 22, Should fix 1)')
 if '<p class="law">' in home_page: bad('index.html: the line on what State law does not allow is back; the site shows what is allowed (the founder\'s request of 18 November 2026, 16:03)')
@@ -886,7 +886,7 @@ for base_ in (PUB / 'could-receive', PUB / 'materials' / EDITIONS[0][0].split('/
 EVEN = ('index.html', 'about/index.html', 'funders/index.html', 'could-receive/index.html', 'records/index.html', 'materials/index.html', 'sponsors/index.html', 'plans/index.html', 'how-it-works/index.html')
 EVEN_OUT = (screen['title'], 'The County Record and the Screen cover data centers in Florida only, so far.', 'Published: data centers in Florida.', 'Other states and kinds of project are added as complete sets.',
             'Public records of what counties have done cover data centers in Florida so far.', 'Review of the Florida data center documents, and nonprofit and tax advice.')   # the funders' page: what exists and what the budget pays for, so far one state's and one kind's
-PLAIN_ = {'automated manufacturing': ('a factory', 'factories'), 'logistics': ('a warehouse', 'warehouses')}   # the plain names the home page, the briefings and the funders' page use
+PLAIN_ = {'automated manufacturing': ('a factory', 'factories', 'manufacturing plant'), 'logistics': ('a warehouse', 'warehouses')}   # the plain names the home page, the briefings and the funders' page use, and the words for what the documents cover, "manufacturing plants, automated or not"
 for rel_ in EVEN:
     m_ = re.search(r'<main\b.*?</main>', (PUB / rel_).read_text(encoding='utf-8'), flags=re.S)
     b_ = re.sub(r'<div class="sheet">.*?</div>|<div class="covers"[^>]*>.*?</div>\n</div>', ' ', m_.group(0).replace('&shy;', ''), flags=re.S)   # a document's own title and text
@@ -894,7 +894,7 @@ for rel_ in EVEN:
         b_ = re.sub(r'<table class="pick">.*?</table>|<div class="pane">.*?</div>|<li\b(?:(?!</li>).)*?\bmaterials/2026\.5/.*?</li>|<table\b(?:(?!</table>).)*?doi.*?</table>', ' ', b_, flags=re.S)
     t_ = squash_(re.sub(r'<[^>]+>', ' ', re.sub(r'<(?:script|style)\b.*?</(?:script|style)>', ' ', b_, flags=re.S)))
     for x_ in EVEN_OUT: t_ = t_.replace(x_, ' ')
-    t_ = re.sub(r'County records are published for data centers in Florida ?\.', ' ', t_).lower()
+    t_ = re.sub(r'County records are published for data centers in Florida ?\.', ' ', t_).lower().replace('automated manufacturing plant', 'automated manufacturing')   # one name, counted once
     for what_, names_ in (('state', [s_.lower() for s_, _ in PLACES]), ('kind of project', [n_.lower().removesuffix('s') if n_.endswith('ers') else n_.lower() for n_, _, _ in KINDS])):
         n_ = {x_: t_.count(x_) + sum(t_.count(w_) for w_ in PLAIN_.get(x_, ())) for x_ in names_}
         if max(n_.values()) - min(n_.values()) > 1: bad(f'{rel_}: one {what_} is named more than another: {n_}')

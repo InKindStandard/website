@@ -1,7 +1,7 @@
 {
  "name": "Automated manufacturing",
- "one": "an automated manufacturing plant",
- "many": "manufacturing plants",
+ "one": "a manufacturing plant, automated or not",
+ "many": "manufacturing plants, automated or not",
  "icon": "<path d=\"M3 21V9l6 4V9l6 4V4h5v17zM7 17h2M12 17h2M17 17h1\"/>",
  "set": "logistics-manufacturing",
  "part": "manufacturing",
