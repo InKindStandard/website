@@ -1,6 +1,6 @@
 # How In-Kind Standard Works
 
-*Working draft · Version 0.21 · 22 December 2026 · Released*
+*Working draft · Version 0.22 · 22 December 2026 · Released*
 
 Prepared by In-Kind Standard · Citizen-prepared working draft · Not legal advice
 
@@ -10,7 +10,9 @@ Except where otherwise noted, this page is licensed under CC BY 4.0 (https://cre
 
 ## 1. What we are
 
-In-Kind Standard is a nonpartisan, educational project that gives communities and their local governments free model documents, plain explanations and public records about large projects, such as automated manufacturing plants, data centers and logistics facilities, so that they can decide knowing the facts: what they could gain, and what it could cost them. Its model documents are written for counties and cities in Florida, Georgia and South Carolina. Its public records so far cover data centers in Florida.
+In-Kind Standard is a nonpartisan, educational project. It gives communities and their local governments free model documents, plain explanations and public records about large projects, so that they can decide knowing the facts: what they could gain, and what it could cost them.
+
+The plan is to do this in every state and for 18 kinds of project. So far, three states and three kinds are published. No date is set for the rest, which has no funding yet, and parts of it may not go ahead (section 6). The project's public records so far cover data centers in Florida.
 
 It is citizen-prepared and planned to become a charitable nonprofit. It is not a government body, a law firm, an advocacy group or a developer, and it enforces nothing. It takes no side on whether any project should be approved or built. It wants its documents used (section 7), but never asks a county or city to adopt one or to vote for or against anything. It takes no money or help from anyone with a direct financial stake in how its documents are written or applied, and nothing it does, funds or recommends may let the public be watched.
 
@@ -85,11 +87,11 @@ Today the founder directs steps 1 to 8 (section 3). AI tools help draft, read th
 
 - **three more kinds of facility to research:** automated agriculture, water and treatment facilities, and solar and battery facilities;
 - **one candidate:** recycling and materials recovery facilities;
-- **twelve broad groups of facilities under research,** from transportation and residential development to hospitals and broadcast towers, looking so far at what a community could receive from each and how much say Florida law leaves a county, and not yet, beyond a few examples, at what one could cost it. The plan is to draft model documents for each of them in time.
+- **twelve broad groups of facilities under research,** from transportation and residential development to hospitals and broadcast towers, looking so far at what a community could receive from each and how much say Florida law leaves a county, and not yet, beyond a few examples, at what one could cost it. Two of these groups repeat kinds named above: recycling, and utilities apart from its landfills. With each kind counted once, the twelve groups add eleven to the three published, the three to research and the one candidate, which makes 18. The plan is to draft model documents in time for all fifteen not yet published.
 
-No model documents have been drafted for any of these as a group, though the manufacturing and logistics documents in section 8 already reach some of the facilities in them, such as food processing plants. The research on the twelve groups has not yet been checked against the full text of the law, and no lawyer has reviewed any of this research. None is published before it meets section 5, step 10, and any of them may not go ahead. The aim is to cover every state, the District of Columbia and the five inhabited U.S. territories in time, on the same terms. In some places the law may not give counties and cities the authority a set relies on. No date is set, and the work has no funding yet.
+Apart from early drafts for automated agriculture, no model documents have been drafted for any of these as a group, though the manufacturing and logistics documents in section 8 already reach some of the facilities in them, such as food processing plants. The research on the twelve groups has not yet been checked against the full text of the law, and no lawyer has reviewed any of this research. None is published before it meets section 5, step 10, and any of them may not go ahead. The aim is to cover every state, the District of Columbia and the five inhabited U.S. territories in time, on the same terms. In some places the law may not give counties and cities the authority a set relies on. No date is set, and the work has no funding yet.
 
-"The In-Kind Standard: A Beginner's Guide" names each kind and group (its section 9). For the three kinds, it also sets out what the project has read of Florida law so far, which no lawyer has reviewed.
+"The In-Kind Standard: A Beginner's Guide" names each kind and group (its section 9). For the three kinds to research, it also sets out what the project has read of Florida law so far, which no lawyer has reviewed.
 
 **Programs to lower costs.** Beyond the model documents, the project plans programs to lower the cost of essentials such as food, housing, water and energy:
 
@@ -153,7 +155,7 @@ Questions, corrections and complaints about our work: contact@inkindstandard.org
 - How can anyone check that it works? Section 7.
 - What have we done, and not done? Section 8 and "Known gaps".
 
-**What changed.** Version 0.21 (22 December 2026) rewords and widens the project's long-term aim (section 1). Section 7 now says that the project wants its documents used and counts adoptions; before, it said that it did not count them. The known gaps are shorter, stand after section 2 and add one on Florida law. Section 6 names two later plans that this page had left out. The rule behind section 7 changed the same day (Political Neutrality Policy, section 3.6, in its version 0.44). Earlier versions, with their change notes, are sent to anyone who asks: contact@inkindstandard.org.
+**What changed.** Version 0.22 (22 December 2026) gives the plan, every state and 18 kinds of project, beside what is published so far (section 1), and section 6 shows how the kinds add up to 18. Section 6 also corrects an error: version 0.21 said that no model documents had been drafted for any of the further kinds, but early drafts exist for automated agriculture. Version 0.21, of the same day, reworded and widened the project's long-term aim (section 1). Section 7 now says that the project wants its documents used and counts adoptions; before, it said that it did not count them. The known gaps are shorter, stand after section 2 and add one on Florida law. Section 6 names two later plans that this page had left out. The rule behind section 7 changed the same day (Political Neutrality Policy, section 3.6, in its version 0.44). Earlier versions, with their change notes, are sent to anyone who asks: contact@inkindstandard.org.
 
 ## Glossary
 

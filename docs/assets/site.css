@@ -364,6 +364,7 @@ main .readers3 p{max-width:18em}
 .share>li{border-top:10px solid var(--a1)}.share>li:nth-child(2){border-top-color:var(--a2)}.share>li:nth-child(3){border-top-color:var(--a3)}
 .share svg,.kinds svg{display:block;width:3.4rem;height:3.4rem;margin-bottom:1.1rem;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .share em{display:block;font-style:normal;color:var(--ink2);margin-bottom:.5rem}
+.plan3 .after,.cost .after{max-width:52ch}.plan3{padding-top:0}.plan3 .g3>li{background:var(--bg)}
 .g3>li h3{font-size:1.8rem;line-height:1.1;margin:0}
 .g3>li p{margin:.75rem 0 0}
 .kinds a{display:inline-block;margin-top:1.1rem;font-weight:700}

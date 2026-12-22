@@ -12,6 +12,7 @@
   "name": "A share of the plant's capacity",
   "line": "Held in reserve each year for public and nonprofit recipients: food, other essential goods, or parts for their own programs."
  },
+ "cost": {"name": "Water", "line": "A federal review projected 1.5 to 1.7 million gallons a day for one battery plant in Michigan. Factories differ widely."},
  "documents": [
   "Incentive Conditions Agreement",
   "Development Agreement",
