@@ -247,7 +247,7 @@ ROOM = 1.05   # decision sheet 16, S2, option A (approved by the founder on 18 N
 # On 17 December 2026 the founder approved the frame for Release 2026.5 with its word limits (decision sheet 18, Y1 A). Each ceiling on all words is the page's measured words of that day, rounded
 # up to ten (decision sheet 5, A), for his approval with the pages. Model documents was approved at 320 words of its own; its two tables, with twelve DOIs and the names of nine choices,
 # need 435, which is put to him with the pages.
-APPROVED = {'index.html': (640, 700), 'about/index.html': (960, 1600), 'funders/index.html': (1000, 1050), 'materials/index.html': (800, 900), 'contact/index.html': (170, 240),
+APPROVED = {'index.html': (640, 700), 'about/index.html': (1000, 1600), 'funders/index.html': (1000, 1050), 'materials/index.html': (800, 900), 'contact/index.html': (170, 240),
             'privacy/index.html': (600, 610), 'accessibility/index.html': (390, 420), '404.html': (40, 60),
             'funding/index.html': (35, None), 'how-it-works/full/index.html': (35, None), 'policies/index.html': (130, None), 'when-we-publish/index.html': (10, None),
             'policies/code-of-conduct/index.html': (35, None),

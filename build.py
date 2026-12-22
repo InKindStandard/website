@@ -998,7 +998,7 @@ def policies_newest():
     return 'Newest version, ' + max(days, key=lambda d: datetime.datetime.strptime(d, '%d %B %Y'))
 
 
-SITE_DAYS = {'new-design': '18 December 2026'}   # the days of changes to the site itself, which the Updates page lists; a release's own date is never here
+SITE_DAYS = {'new-design': '18 December 2026', 'new-pages': '22 December 2026'}   # the days of changes to the site itself, which the Updates page lists; a release's own date is never here
 
 
 FOLD = '<details class="fold" open data-fold><summary>'            # a section under its own heading; the script starts it closed, and without the script, or on paper, it is open
