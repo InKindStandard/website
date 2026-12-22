@@ -74,6 +74,7 @@ def release_name(rel):
 
 NOTICES = json.loads((SRC / 'notices.json').read_text(encoding='utf-8'))
 REVIEW = NOTICES['review']   # who decides the work, in one place
+READ_FIXES = {p: c for c in NOTICES['reader_corrections'] for p in c['pages']}   # a correction shown above a released text, which stays as it was released
 
 
 def day_words(iso):
@@ -904,6 +905,7 @@ def reader_pages(rel, local):
             sub = ' · '.join(x for x in (label, ver) if x)
             kb = max(1, round(f['size'] / 1000))
             fmt = FORMATS[pathlib.PurePosixPath(name).suffix]
+            fix = READ_FIXES.get(f'{rel}/{record}/{name}')
             body = (f'<section class="phead">\n{mark_svg("wm")}\n<div class="wrap">\n'
                     f'<p class="crumbs"><a href="{root}{index}">Home</a> / <a href="{root}materials/{index}">Model documents</a> / '
                     f'<a href="{root}materials/{rel}/{index}">{release_name(rel)}</a></p>\n'
@@ -911,6 +913,7 @@ def reader_pages(rel, local):
                     f'<h1><span class="theirs">{e(doc)}</span></h1>\n'
                     + (f'<p class="lead">{e(sub)}</p>\n' if sub else '') +
                     f'<p class="muted read">The text below is the release\'s file, set out for reading{", with the project" + chr(39) + "s name in place of the founder" + chr(39) + "s in its byline" if named or rel not in EDITION else ""}. Not legal advice.</p>\n'
+                    + (f'<p class="notice"><strong>Correction, {fix["updated"]}.</strong> {e(fix["text"], quote=False)}</p>\n' if fix else '') +
                     f'<div class="actions"><a class="btn" download href="{root}files/{rel}/{record}/{e(name)}"><span>Download the file <span class="nb">({fmt}, {kb} KB)</span></span></a>'
                     f'<a class="btn btn-2" href="{root}materials/{rel}/{index}">Every document in {'Release ' + rel if rel not in EDITION else 'this edition'}</a></div>\n'
                     f'</div>\n</section>\n'
@@ -920,7 +923,7 @@ def reader_pages(rel, local):
             shared_title = rel in EDITION and (doc.startswith('About ') or name in {f_['file'] for d_ in release_json(rel)['shared'] for f_ in d_['files']})   # a file that both of a state's editions hold, under one name
             meta = {'title': f'{doc}' + (f', {label.lower()}' if label else ''), 'tab': doc + (f' ({label.lower()})' if label else '') + (f', {EDITION[rel][0]}' + (f': {EDITION[rel][1]}' if shared_title else '') if rel in EDITION else ''), 'path': path,
                     'description': f'{doc}, from {release_name(rel)}, of In-Kind Standard\'s model documents, to read here or download.',
-                    'updated': READER_UPDATED[rel.split('/')[0]], 'budget': '0'}
+                    'updated': fix['updated'] if fix else READER_UPDATED[rel.split('/')[0]], 'budget': '0'}
             yield meta, body
 
 
@@ -1078,6 +1081,7 @@ def render(meta, body, layout, local):
     body = filled(body).replace('{{current:day}}', current_day())
     body = re.sub(r'\{\{make:([\w-]+)\}\}', lambda m: MAKERS[m.group(1)](root, index), body)
     body = re.sub(r'\{\{icon:(\w+)\}\}', lambda m: icon(m.group(1)), body)
+    for c in NOTICES['reader_corrections']: body = body.replace('{{correction:' + c['key'] + '}}', html.escape(c['text'], quote=False))
     body = body.replace('{{page:updated}}', meta['updated'])   # a page whose own words give its date, such as the complaints log
     body = body.replace('{{wm}}', mark_svg('wm')).replace('{{current}}', CURRENT)
     if 'release' in meta:

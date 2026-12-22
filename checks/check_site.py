@@ -180,7 +180,24 @@ for rel_ in HOSTED_:
     for f_ in sorted(d_.rglob('*')) if d_.is_dir() else []:
         if f_.is_file() and f_.suffix in ('.md', '.txt') and len(f_.relative_to(d_).parts) == 2 and SHARED_IN_.get((rel_, f_.name), f_.parent.name) == f_.parent.name:
             READER_OF[f'read/{rel_}/{f_.parent.name}/{reader_slug_(f_.name)}/index.html'] = f_
-def reader_budget_(r_): return (READER_PAGE[0], 75) if r_.startswith('read/2026.5/') else READER_PAGE   # a few of the release's document names are longer
+# A correction shown above a released text (the founder, 22 December 2026): its words are held here, it adds their number to that page's allowance, and it stands word for word on each page it
+# names and on Updates and corrections, and on no other.
+READER_FIX_SHA = {'truck-figure': '1db2fbce4c6503cd356c946a37b4c0780492145e5ed5ec637a606b7e78c1e43a'}
+READER_FIX = {}
+for c_ in NOTICES['reader_corrections']:
+    if hashlib.sha256(c_['text'].encode()).hexdigest() != READER_FIX_SHA.get(c_['key']): bad(f'src/notices.json: the correction {c_["key"]} is not in the words the founder approved')
+    for p_ in c_['pages']:
+        at_ = [r_ for r_, f_ in READER_OF.items() if f_.relative_to(PUB / 'files').as_posix() == p_]
+        if len(at_) != 1: bad(f'src/notices.json: the correction {c_["key"]} names {p_}, which has {len(at_)} reading pages')
+        for r_ in at_: READER_FIX[r_] = c_
+    for q_ in PUB.rglob('*.html'):
+        r_ = q_.relative_to(PUB).as_posix()
+        if r_.startswith('files/'): continue
+        n_ = q_.read_text(encoding='utf-8').count(html.escape(c_['text'], quote=False)); want_ = 1 if r_ == 'updates/index.html' or READER_FIX.get(r_) is c_ else 0
+        if n_ != want_: bad(f'{r_}: the correction {c_["key"]} is there {n_} times, not {want_}')
+def reader_budget_(r_):   # a few of the release's document names are longer; a correction's words, with "Correction" and its date
+    more_ = len(READER_FIX[r_]['text'].split()) + 4 if r_ in READER_FIX else 0
+    return (READER_PAGE[0] + more_, (75 if r_.startswith('read/2026.5/') else READER_PAGE[1]) + more_)
 for r_ in READER_OF: BUDGET[r_], CEILING[r_] = reader_budget_(r_)
 def reader_text_(rel_, t_):
     """A reader page with the release's text set aside, once that text is shown to be its file's, word for word: the same words and figures in the same
@@ -226,7 +243,7 @@ APPROVED = {'index.html': (640, 700), 'about/index.html': (640, 1600), 'funders/
             'policies/records-and-privacy-policy/index.html': (35, None),
             'could-receive/index.html': (420, 480),
             'how-it-works/index.html': (1030, 1400), 'governance/index.html': (565, 590), 'plans/index.html': (930, 1000), 'sponsors/index.html': (1150, 1250),
-            'records/index.html': (260, 300), 'press/index.html': (220, 220), 'updates/index.html': (500, 500), 'guide/index.html': (1040, 1060),
+            'records/index.html': (260, 300), 'press/index.html': (220, 220), 'updates/index.html': (560, 560), 'guide/index.html': (1040, 1060),
             'working-toward/index.html': (840, 850), 'complaints/index.html': (60, 110)}
 APPROVED.update(PLACE_BUDGET)
 # The briefings (18 December 2026): one page for each reader, state and kind of project, all made from src/briefs/ by briefs.py, with one budget.

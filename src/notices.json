@@ -4,6 +4,19 @@
   "note": "The one place for the sentence on who decides the work.",
   "sentence": "The founder sets the design and decides what is published."
  },
+ "reader_corrections": [
+  {
+   "note": "Shown on Updates and corrections and at the top of each reading page it names; the released file itself is unchanged. Words approved by the founder, 22 December 2026.",
+   "key": "truck-figure",
+   "updated": "22 December 2026",
+   "text": "Our explainers for residents on manufacturing plants in Florida, Georgia and South Carolina (Release 2026.5, part 3) said that a battery plant in Michigan was projected to draw about 124 truck trips a day for raw materials. The source counts trucks bringing raw materials in and trucks taking finished products out. The number does not change. We will correct the text in the next release.",
+   "pages": [
+    "2026.5/florida-logistics-manufacturing/guide/Explainer_Manufacturing_Residents_v0_14.md",
+    "2026.5/georgia-logistics-manufacturing/guide/Explainer_Manufacturing_Residents_Georgia_v0_13.md",
+    "2026.5/south-carolina-logistics-manufacturing/guide/Explainer_Manufacturing_Residents_South_Carolina_v0_14.md"
+   ]
+  }
+ ],
  "corrections": {
   "2026.4": {
    "instruments": "Correction, 17 December 2026: In the Model Ground Lease in this record, Exhibit \"B,\" Part 1(e), asks for the Board's reasons where only one proposal offered Base Rent at or below the appraised fair market rental value. It should read at or above: under Recital C and Section 4.1, Base Rent is not less than that value. Release 2026.5 \"(10.5281/zenodo.24809940)\" corrects it.",
