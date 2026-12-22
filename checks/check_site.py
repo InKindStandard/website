@@ -259,7 +259,7 @@ APPROVED = {'index.html': (640, 700), 'about/index.html': (1000, 1600), 'funders
             'policies/records-and-privacy-policy/index.html': (35, None),
             'could-receive/index.html': (420, 480),
             'how-it-works/index.html': (1030, 1450), 'governance/index.html': (565, 590), 'plans/index.html': (930, 1000), 'sponsors/index.html': (1150, 1250),
-            'records/index.html': (260, 300), 'press/index.html': (260, 260), 'updates/index.html': (680, 680), 'guide/index.html': (1080, 1100),
+            'records/index.html': (260, 300), 'press/index.html': (260, 260), 'updates/index.html': (700, 700), 'guide/index.html': (1080, 1100),
             'working-toward/index.html': (840, 850), 'complaints/index.html': (60, 110)}
 APPROVED.update(PLACE_BUDGET)
 # The briefings (18 December 2026): one page for each reader, state and kind of project, all made from src/briefs/ by briefs.py, with one budget.
