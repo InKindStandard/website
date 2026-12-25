@@ -429,11 +429,11 @@ main .say-it p{max-width:36em}
 .covers>div{background:var(--a1);padding:9.4rem 1.1rem 0;overflow:hidden}
 .covers>div:nth-child(2){background:var(--a2);padding-top:5.75rem}
 .covers>div:nth-child(3){background:var(--st);padding-top:11.9rem}
-.covers p,.covers svg{background:var(--page);color:var(--page-ink)}
+.covers p,.covers svg{background:var(--bg);color:var(--ink)}
 .covers p{margin:0;padding:1.25rem 1.05rem 0;font-size:.9375rem;line-height:1.4;min-height:11.5rem}
 .covers b{display:block;font-size:1.3125rem;line-height:1.08;margin-bottom:.4rem;hyphens:manual}
-.covers svg{display:block;width:100%;height:11rem;padding:0 .7rem;fill:var(--page-ink)}
-.covers>div::after{content:"";display:block;height:30rem;background:var(--page)}
+.covers svg{display:block;width:100%;height:11rem;padding:0 .7rem;fill:var(--ink)}
+.covers>div::after{content:"";display:block;height:30rem;background:var(--bg)}
 .pick,.inset{width:100%;border-collapse:collapse;margin-top:2.5rem}
 .pick th,.pick td{text-align:left;vertical-align:top;padding:1.5rem 1.5rem 1.5rem 0;border-top:3px solid var(--ink)}
 .pick thead th{border:0;font-size:1.25rem;padding-bottom:.75rem}
