@@ -94,3 +94,15 @@ main ol.years>li,main ul.six>li,main ul.feeds>li,main ul.steps3>li,main ul.onpag
 .yr,.six>li,.steps3>li{break-inside:avoid;margin-bottom:.8rem}
 .pic{min-height:0}
 }
+/* The pictures at night: a dark ground, light lines. */
+:root[data-theme="dark"] .story-top .town{color:var(--deep-line)}
+:root[data-theme="dark"] .pic{color:var(--ink)}
+:root[data-theme="dark"] .pic-cream{background:var(--card)}
+:root[data-theme="dark"] .pic-teal{background:color-mix(in srgb,var(--c3) 22%,var(--bg))}
+:root[data-theme="dark"] .pic-violet{background:color-mix(in srgb,var(--c1) 34%,var(--bg))}
+:root[data-theme="dark"] .pic-gold{background:color-mix(in srgb,var(--c2) 34%,var(--bg))}
+:root[data-theme="dark"] .pic-green{background:color-mix(in srgb,var(--c4) 18%,var(--bg))}
+:root[data-theme="dark"] .pic-coral{background:color-mix(in srgb,var(--c7) 24%,var(--bg))}
+:root[data-theme="dark"] .pic-sand{background:var(--card)}
+:root[data-theme="dark"] .pic-storm{background:var(--deep);color:var(--c5)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .story-top .town{color:var(--deep-line)}:root:not([data-theme="light"]) .pic{color:var(--ink)}:root:not([data-theme="light"]) .pic-cream{background:var(--card)}:root:not([data-theme="light"]) .pic-teal{background:color-mix(in srgb,var(--c3) 22%,var(--bg))}:root:not([data-theme="light"]) .pic-violet{background:color-mix(in srgb,var(--c1) 34%,var(--bg))}:root:not([data-theme="light"]) .pic-gold{background:color-mix(in srgb,var(--c2) 34%,var(--bg))}:root:not([data-theme="light"]) .pic-green{background:color-mix(in srgb,var(--c4) 18%,var(--bg))}:root:not([data-theme="light"]) .pic-coral{background:color-mix(in srgb,var(--c7) 24%,var(--bg))}:root:not([data-theme="light"]) .pic-sand{background:var(--card)}:root:not([data-theme="light"]) .pic-storm{background:var(--deep);color:var(--c5)}}
