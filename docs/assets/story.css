@@ -1,9 +1,9 @@
 /* In-Kind Standard: the style sheet of the two story pages, "What does your town get?" and "What is left after 20 years?" (the design the founder approved on 19 December 2026).
    Loaded after site.css, on those pages only, and uses only site.css's color names. The pictures' grounds are mixed from those names and stay the same in the dark theme, as the pictures do. */
-.story-top{background:var(--c3);color:var(--a2-ink);--link:var(--a2-ink);--focus:var(--a2-ink);overflow:hidden}
+.story-top{background:var(--g2);color:var(--gi);border-top:.6rem solid var(--c3);--link:var(--gi);--focus:var(--gi);overflow:hidden}
 .story-top .in{padding:3.5rem var(--gut) 0}
 .story-top h1{max-width:14em;margin:0;font-size:clamp(2.6rem,5.6vw,4.75rem);line-height:1}
-.story-top .crumbs,.story-top .crumbs a{color:var(--a2-ink)}
+.story-top .crumbs,.story-top .crumbs a{color:var(--gi)}
 .town{display:block;width:100%;height:auto}
 .story-top .town{margin-top:.5rem;color:var(--page-ink)}
 .opening{padding-block:4.5rem}
@@ -11,11 +11,9 @@
 .band .lead{max-width:31em}
 .band .after{max-width:32em}
 .opening .lead:last-child{margin:0}
-.band.st{background:var(--st);color:var(--st-ink);--focus:var(--st-ink);--link:var(--st-ink)}
-:root[data-theme="dark"] .band.st{background:color-mix(in srgb,var(--st) 72%,var(--a2-ink))}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .band.st{background:color-mix(in srgb,var(--st) 72%,var(--a2-ink))}}
-.band.st h2{max-width:22em}
-.band.st .btn{background:var(--a2-ink);border-color:var(--a2-ink);color:var(--page)}
+.band.st{background:var(--g3);color:var(--gi);--focus:var(--gi);--link:var(--gi);border-top:.6rem solid var(--st)}
+.band.st h2{max-width:22em;color:var(--e4)}
+.band.st .btn{background:var(--btn);border-color:var(--btn);color:var(--btn-ink)}
 .g3.plain>li{background:var(--bg)}
 .six{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.4rem 3rem;margin:2.6rem 0 0;padding:0;list-style:none}
 .six>li{border-top:4px solid var(--gold);padding-top:1rem}
@@ -49,10 +47,10 @@ main ol.years>li,main ul.six>li,main ul.feeds>li,main ul.steps3>li,main ul.onpag
 .who-does .ledger th,.who-does .ledger td{padding:1.15rem 1.4rem}
 .built{padding-bottom:1.75rem}
 .steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;padding:0;list-style:none}
-.steps3>li{padding:2.4rem 2.5rem 3rem;background:color-mix(in srgb,var(--a1) 84%,var(--a2-ink));color:var(--a1-ink)}
+.steps3>li{padding:2.4rem 2.5rem 3rem;background:var(--g1);color:var(--page);border-top:.6rem solid var(--a1)}
 .steps3>li:first-child{padding-left:var(--gut)}
-.steps3>li:nth-child(2){background:color-mix(in srgb,var(--a2) 90%,var(--page));color:var(--a2-ink)}
-.steps3>li:nth-child(3){background:color-mix(in srgb,var(--a3) 68%,var(--page));color:var(--a3-ink)}
+.steps3>li:nth-child(2){background:var(--g2);color:var(--gi);border-color:var(--a2)}
+.steps3>li:nth-child(3){background:var(--g3);color:var(--gi);border-color:var(--a3)}
 .steps3 b{display:block;font-size:4.5rem;line-height:.9;font-weight:800;margin-bottom:1rem}
 .steps3 p{margin:0}
 .rows>li{max-width:42em}

@@ -1,18 +1,18 @@
 /* In-Kind Standard: the style sheet of the home page, the briefings and the funders' page (the layout the founder approved on 18 December 2026).
    Loaded after site.css, on those pages only, and uses only site.css's color names, so light, dark and paper follow it. */
-.hero{position:relative;overflow:hidden;background:var(--deep);color:var(--deep-ink);--link:var(--deep-ink);--focus:var(--gold);padding:4.5rem var(--gut) 5rem}
+.hero{position:relative;overflow:hidden;background:var(--sec);color:var(--seci);--link:var(--seci);--focus:var(--focus-base);padding:4.5rem var(--gut) 5rem}
 .hero>svg{position:absolute;right:3vw;bottom:-19vw;width:38vw;height:38vw}
 .hero h1,.hero .briefs{position:relative}
 .pick-line{max-width:13em;font-size:clamp(2.6rem,7.6vw,7rem);line-height:1.12;text-wrap:wrap}
-.pk{border-bottom:.06em solid var(--hl)}
-.pk button{font:inherit;letter-spacing:inherit;text-align:left;color:var(--hl);background:none;border:0;padding:0;cursor:pointer}
-.pk-place{border-color:var(--c3)}
-.pk-place button{color:var(--c3)}
-.pk-kind{border-color:var(--c4)}
-.pk-kind button{color:var(--c4)}
+.pk{border-bottom:.06em solid var(--p1)}
+.pk button{font:inherit;letter-spacing:inherit;text-align:left;color:var(--p1);background:none;border:0;padding:0;cursor:pointer}
+.pk-place{border-color:var(--p2)}
+.pk-place button{color:var(--p2)}
+.pk-kind{border-color:var(--p3)}
+.pk-kind button{color:var(--p3)}
 .choose{position:relative;display:flex;flex-wrap:wrap;gap:.6rem;margin:0 0 1rem}
-.choose button{min-height:3rem;padding:.6rem 1.1rem;font:inherit;font-weight:700;color:var(--deep-ink);background:var(--deep);border:2px solid var(--deep-ink);cursor:pointer}
-.choose button[aria-pressed="true"]{color:var(--deep);background:var(--deep-ink)}
+.choose button{min-height:3rem;padding:.6rem 1.1rem;font:inherit;font-weight:700;color:var(--seci);background:var(--sec);border:2px solid var(--seci);cursor:pointer}
+.choose button[aria-pressed="true"]{color:var(--sec);background:var(--seci)}
 .choose[hidden]{display:none}
 .tap{position:relative;margin:0 0 1.2rem}
 .briefs ul{display:flex;flex-wrap:wrap;gap:.7rem;list-style:none;margin:0 0 1.6rem;padding:0}
@@ -22,12 +22,13 @@
 .picked .btn{min-height:4rem;font-size:1.4rem;font-weight:800}
 .picked .which{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-.trio>div{padding:2.8rem 2.6rem 3rem;background:var(--a1);color:var(--a1-ink);--link:var(--a1-ink);--focus:var(--a1-ink)}
+.trio>div{padding:2.8rem 2.6rem 3rem;background:var(--g1);color:var(--page);border-top:.6rem solid var(--a1);--link:var(--page);--focus:var(--page)}
 .trio>div:first-child{padding-left:var(--gut)}
-.trio>div:nth-child(2){background:var(--a2);color:var(--a2-ink);--link:var(--a2-ink);--focus:var(--a2-ink)}
-.trio>div:nth-child(3){background:var(--a3);color:var(--a3-ink);--link:var(--a3-ink);--focus:var(--a3-ink)}
+.trio>div:nth-child(2){background:var(--g2);color:var(--gi);border-top:.6rem solid var(--a2);--link:var(--gi);--focus:var(--gi)}
+.trio>div:nth-child(3){background:var(--g3);color:var(--gi);border-top:.6rem solid var(--a3);--link:var(--gi);--focus:var(--gi)}
 .trio h2{font-size:2.1rem;line-height:1.1}
 .trio p{margin:0}
+.bf-violet h2,.trio h2{color:var(--e1)}.bf-teal h2,.trio>div:nth-child(2) h2{color:var(--e2)}.bf-green h2,.trio>div:nth-child(3) h2{color:var(--e3)}.bf-gold h2{color:var(--e5)}
 .bf{padding:4.6rem var(--gut)}
 .bf h2{font-size:clamp(2.1rem,4.4vw,3.6rem);margin:0 0 1.6rem;max-width:18em}
 .bf h3{font-size:1.5rem;line-height:1.2;margin:0 0 .35rem}
@@ -37,16 +38,16 @@
 .bf .mid{font-size:1.8rem;margin:2rem 0 1rem}
 .bf .fine{max-width:38em;font-size:1.0625rem;margin:1.6rem 0 0}
 .bf .src{font-size:1.0625rem;margin:1.8rem 0 0}
-.bf-top,.bf-end,.bf-deep{background:var(--deep);color:var(--deep-ink);--link:var(--deep-ink);--focus:var(--gold)}
+.bf-top,.bf-end,.bf-deep{background:var(--sec);color:var(--seci);--link:var(--seci);--focus:var(--focus-base)}
 .bf-top{padding-top:2rem;padding-bottom:4rem}
 .bf-top .crumbs{margin:0 0 2.4rem}
-.bf-top .crumbs,.bf-top .crumbs a{color:var(--deep-ink)}
+.bf-top .crumbs,.bf-top .crumbs a{color:var(--seci)}
 .bf-top h1{max-width:12em;font-size:clamp(2.7rem,6.6vw,6rem);margin:0 0 1.2rem}
 .bf-top .lead{max-width:32em}
-.bf-gold{background:var(--hl);color:var(--hl-ink);--link:var(--hl-ink);--focus:var(--hl-ink)}
-.bf-teal{background:var(--a2);color:var(--a2-ink);--link:var(--a2-ink);--focus:var(--a2-ink)}
-.bf-green{background:var(--a3);color:var(--a3-ink);--link:var(--a3-ink);--focus:var(--a3-ink)}
-.bf-violet{background:var(--a1);color:var(--a1-ink);--link:var(--a1-ink);--focus:var(--a1-ink)}
+.bf-gold{background:var(--g5);color:var(--gi);border-top:.6rem solid var(--hl);--link:var(--gi);--focus:var(--gi)}
+.bf-teal{background:var(--g2);color:var(--gi);border-top:.6rem solid var(--a2);--link:var(--gi);--focus:var(--gi)}
+.bf-green{background:var(--g3);color:var(--gi);border-top:.6rem solid var(--a3);--link:var(--gi);--focus:var(--gi)}
+.bf-violet{background:var(--g1);color:var(--page);border-top:.6rem solid var(--a1);--link:var(--page);--focus:var(--page)}
 .bf ul,.bf ol{list-style:none;margin:0;padding:0}
 .bf .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(16.5rem,100%),1fr));gap:.6rem 2.6rem}
 .bf .g>li{border-top:3px solid currentColor;padding:.9rem 0 1.1rem}
@@ -60,7 +61,7 @@
 .pair .bf:first-child{padding-left:var(--gut)}
 .bf .huge{font-size:clamp(4.5rem,13vw,10rem);line-height:.95;letter-spacing:-.04em;font-weight:800}
 .bf .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(16.5rem,100%),1fr));gap:1.2rem}
-.bf .cards>li{background:var(--page);color:var(--page-ink);--link:var(--page-ink);padding:1.4rem}
+.bf .cards>li{background:var(--bg);color:var(--ink);--link:var(--ink);--focus:var(--focus-base);padding:1.4rem}
 .bf .rowsb>li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.3rem 2.5rem;border-top:3px solid currentColor;padding:1rem 0 1.1rem}
 main .bf .desk>li,main .bf .rowsb>li,main .bf .opts>li,main .bf .cards>li,main .bf .g>li{max-width:none}
 .bf .desk p{max-width:36em}

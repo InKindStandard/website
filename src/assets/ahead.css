@@ -1,11 +1,11 @@
 /* What comes after today's places, at the end of each main page; the map is Home's. */
 .usa{display:block;width:100%;max-width:68rem;height:auto;margin:2rem 0;stroke:var(--deep);stroke-width:1.5}
 .u0{fill:var(--deep-line)}
-.u1{fill:var(--deep-ink)}
+.u1{fill:var(--seci)}
 .u2{fill:var(--c5)}
 .u3{fill:var(--c3)}
 .u4{fill:var(--c4)}
-.ahead{background:var(--deep);color:var(--deep-ink);--link:var(--deep-ink);--focus:var(--gold);padding:4.5rem var(--gut)}
+.ahead{border-top:1px solid var(--rule);background:var(--sec);color:var(--seci);--link:var(--seci);--focus:var(--focus-base);padding:4.5rem var(--gut)}
 .to-go{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto auto;gap:1.6rem 4rem}
 .to-go>div{display:grid;grid-row:span 3;grid-template-rows:subgrid}
 main .to-go h2{font-size:clamp(2rem,3.7vw,3.4rem);line-height:1.02;margin:0;color:inherit;max-width:11em}
@@ -16,7 +16,7 @@ main .to-go h2{font-size:clamp(2rem,3.7vw,3.4rem);line-height:1.02;margin:0;colo
 main .kinds-all li,.kinds-all>span{margin:0;max-width:none;min-height:5.6rem;padding:.55rem;background:var(--deep-line);color:var(--a2-ink);font-size:.78rem;line-height:1.2;font-weight:700;display:flex;flex-direction:column;justify-content:flex-end;gap:.35rem;overflow-wrap:break-word;hyphens:auto}
 .kinds-all svg{width:1.6rem;height:1.6rem;fill:none;stroke:currentColor;stroke-width:1.6;margin-bottom:auto}
 main .kinds-all .k1{background:var(--c5)}main .kinds-all .k2{background:var(--c3)}main .kinds-all .k3{background:var(--c4)}
-main .kinds-all .k-next{background:var(--deep-ink)}
+main .kinds-all .k-next{background:var(--seci);color:var(--sec)}
 main .to-go-end{margin:2.2rem 0 0;max-width:46em}
 main .bf .to-go-end{margin-bottom:3rem}
 .to-go-end a{font-weight:700}
