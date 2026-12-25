@@ -1167,9 +1167,9 @@ def text_pairs(t):
     P += [(f'v-{v}', f'v-{v}-bg') for v in ('ok', 'prov', 'cond', 'no', 'na')]
     return tokens(t, *P)
 def page_pairs(t):
-    """The December 2026 design: words on a brand color, on the navy, on white paper. Measured at 4.5 to 1, WCAG 2.2 AA; the rest of the site keeps 7."""
+    """The December 2026 design: words on a brand color, on a section's ground, on white paper. Measured at 4.5 to 1, WCAG 2.2 AA; the rest of the site keeps 7."""
     P = [(f'a{n}-ink', f'a{n}') for n in (1, 2, 3, 4)] + [('st-ink', 'st'), ('deep-ink', 'deep'), ('page-ink', 'page'), ('hl-ink', 'hl'), ('hl-ink', 'gold-hover'), ('ink', 'pane'), ('bg', 'ink'), ('mast-ink', 'mast'),
-        ('hl', 'deep'), ('c3', 'deep'), ('c4', 'deep'), ('deep', 'deep-ink')]   # the colored words of the home page's sentence, and a choice that is pressed (18 December 2026)
+        ('seci', 'sec'), ('p1', 'sec'), ('p2', 'sec'), ('p3', 'sec'), ('gi', 'g2'), ('gi', 'g3'), ('gi', 'g5'), ('page', 'g1'), ('e1', 'g1'), ('e2', 'g2'), ('e3', 'g3'), ('e4', 'g3'), ('e5', 'g5'), ('focus-base', 'sec')]   # the colored words of the home page's sentence, and a choice that is pressed (18 December 2026)
     return tokens(t, *P)
 def mark_pairs(t):
     P = [('ctl', bg) for bg in ('bg', 'card', 'tray')] + [('focus-base', bg) for bg in ('bg', 'card', 'tray', 'tint')]
@@ -1196,7 +1196,7 @@ for n_ in sorted({n for st_ in sets_.values() for n, v in st_.items() if HEX6.fu
 for n_ in sorted(n for n in named_ if not n.startswith('#') and n not in THEME['light']): bad(f'check_site.py names --{n_}, which site.css does not')   # a name that begins with # is a plain white, written as it is
 # A color is used only through its name: none written outside the sets; a name set elsewhere only points at a name measured above, or is a plain step number.
 if re.search(r'#[0-9A-Fa-f]{3,8}\b|\brgba?\(|\bhsla?\(', re.sub(r':root[^{}]*\{[^{}]*\}', '', plain_)): bad('site.css: a color is written outside the named sets')
-POINTS = {'--gut': {'max(4rem,calc((100vw - 82rem)/2))', '2rem', '1.25rem', '0rem'}, '--link': {'var(--ink)', 'var(--ink)!important', 'var(--deep-ink)', 'var(--st-ink)', 'var(--a1-ink)', 'var(--a2-ink)', 'var(--accent)', 'var(--mast-ink)', 'var(--band-link)', 'var(--nums-link)'}, '--focus': {'var(--st-ink)', 'var(--a1-ink)', 'var(--a2-ink)', 'var(--focus-base)', 'var(--gold)', 'var(--band-focus)', 'var(--nums-focus)'},
+POINTS = {'--gut': {'max(4rem,calc((100vw - 82rem)/2))', '2rem', '1.25rem', '0rem'}, '--link': {'var(--gi)', 'var(--seci)', 'var(--page)', 'var(--ink)', 'var(--ink)!important', 'var(--deep-ink)', 'var(--st-ink)', 'var(--a1-ink)', 'var(--a2-ink)', 'var(--accent)', 'var(--mast-ink)', 'var(--band-link)', 'var(--nums-link)'}, '--focus': {'var(--gi)', 'var(--page)', 'var(--st-ink)', 'var(--a1-ink)', 'var(--a2-ink)', 'var(--focus-base)', 'var(--gold)', 'var(--band-focus)', 'var(--nums-focus)'},
           '--mark': {'var(--mark)', 'var(--band-mark)', 'var(--nums-mark)'}}
 for media_, sel_, decls_ in sheet_rules:
     if (media_, sel_) in SETS: continue
