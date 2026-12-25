@@ -1,0 +1,2 @@
+8bd5bcedb64c3b14e1c9d21d20e8af4f4f462ea52b4ed0f362deceb19f4f8b31  funding-statement.html
+d96e6899856b08356a26b4cd21f2c576834ea66a597308365cc98d4a88ff1eef  how-in-kind-standard-works.html

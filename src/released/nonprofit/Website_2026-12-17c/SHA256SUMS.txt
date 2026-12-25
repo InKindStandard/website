@@ -1,3 +1,0 @@
-8af5c987caf2b591aeccbe89f5031928a62d585debc821a64012fb08813e9df3  founder-ties.html
-7079a6ac704b2944bfe91716bb3c6a4bdcc5a5be488d0ced5ae37026546f1785  funding-statement.html
-7bfee3227ff1e507e220578e7339e02e9c648e686367c865a2b9665dd5e97f50  how-in-kind-standard-works.html

@@ -1,2 +1,0 @@
-a4bf0ddce1cd5f449d3d857910a402705cc7511726d0d1bfb5ffee8909cb57e0  how-in-kind-standard-works.html
-96308be944f1942251a03b7e5f7703c70bf1b5d5568bb9ed7919bbc2fa4c01ee  publishing-schedule.html

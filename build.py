@@ -304,11 +304,6 @@ def releases_table(root, index):
             f'<tbody>{body}</tbody></table></div>')
 
 
-def ledger_screen(root, index):
-    ver = re.search(r'(Version \d+ \w+ \d{4})', saved_screen()['version_line']).group(1)
-    return f'<span class="theirs">{html.escape(ver)}</span>'
-
-
 # The page What communities could receive (frame v0.6, sections 4 and 6.1; decision sheet 17, T4): the Screen's words as saved by tools/save_screen_words.py
 # under the key "page" of src/screen_saved.json, in the Screen's own order. The check holds every quoted word to that copy.
 PETAL = 'M62.27 -163.35L0 -320.97L-62.27 -163.35L-8.65 -27.64L0 -46.18L8.65 -27.64Z'   # one petal of the mark, as in the brand kit
@@ -443,7 +438,7 @@ def plan_cards(root, index):
     d = data_of('next.json'); low = lambda x: x[0].lower() + x[1:]
     and_ = lambda x: listed(x) if not any(' and ' in y for y in x) else ', '.join(x[:-1]) + ', and ' + x[-1]
     cards = [('So far', f'{len(STATES)} states, {len(KINDS)} kinds of project', f'Model documents for {listed(s for s, _ in STATES)}, for {listed(low(k["name"]) for k in KINDS)}.'),
-             ('Next', 'More states, then more kinds', f'First in line: {and_(d["places"])}, then others. New kinds after that: {and_([low(k["name"]) for k in d["kinds"]])}. Public records for the published states come first.'),
+             ('Next', 'More states, then more kinds', f'First in line: {and_(d["places"])}, then others. New kinds after that: {and_([low(k["name"]) for k in d["kinds"]])}. Before that, for the published states: updated and shorter documents, free starter pages, and more public records.'),
              ('The whole plan', f'Every state, {d["all_kinds"]} kinds of project', 'Also the District of Columbia and the five inhabited U.S. territories. Free designs and step-by-step kits, such as small homes and repair shops. More model terms for benefits that last, such as land held for homes.')]
     return '<ul class="g3 share">' + '\n'.join(f'<li><em>{a}</em><h3>{b}</h3><p>{c}</p></li>' for a, b, c in cards) + '</ul>'
 
@@ -685,7 +680,7 @@ def not_here(root, index):
 
 MAKERS = {'to-go': to_go, 'not-here': not_here, 'picker': lambda r, i: briefs.picker(STATES), 'star': lambda r, i: star('petals'), 'star8': lambda r, i: star('petals', colored=True), 'state-cards': state_cards, 'state-lists': lambda r, i: state_doors(r, i, 'See the list'),
           'state-pages': lambda r, i: state_doors(r, i, 'Open the page'), 'share-cards': share_cards, 'cost-cards': cost_cards, 'plan-cards': plan_cards, 'places': places, 'samples': samples, 'pick-table': pick_table, 'set-table': set_table,
-          'releases-list': releases_list, 'big-numbers': big_numbers, 'kind-rows': kind_rows, 'next': next_in_line, 'guide-kinds': guide_kinds, 'explainers': explainers, 'guide-states': guide_states, 'ledger-screen': ledger_screen,
+          'releases-list': releases_list, 'big-numbers': big_numbers, 'kind-rows': kind_rows, 'next': next_in_line, 'guide-kinds': guide_kinds, 'explainers': explainers, 'guide-states': guide_states,
           'editions-records': editions_records, 'releases': releases_table,
           'releases-heading': releases_heading}
 # What a place's page is made of; each takes the place's key.
@@ -975,12 +970,11 @@ def reader_pages(rel, local):
             yield meta, body
 
 
-def funding_version(name='funding-statement.html'):
-    """The funding statement's version and date, as its own first line gives them (\"Working draft · Version 0.5 · 12 November 2026 · Released\"), so that no date of another project's release is typed on a page."""
-    t = released_text(name)
-    m = re.search(r'<em>[^<]*· Version (\d+\.\d+) · (\d{1,2} [A-Z][a-z]+ 20\d\d) ·[^<]*</em>', t)
-    assert m, "the funding statement's first line is not in the form this build reads"
-    return f'Version {m.group(1)}, {m.group(2)}'
+def last_changed(name='funding-statement.html'):
+    """The day a released text last changed, as its own first line gives it, so that no date of another project's release is typed on a page."""
+    m = re.search(r'<em>[^<]*Last changed (\d{1,2} [A-Z][a-z]+ 20\d\d)[^<]*</em>', released_text(name))
+    assert m, f"{name}: no line on the day it last changed"
+    return m.group(1)
 
 
 def released_text(name):
@@ -991,14 +985,14 @@ def released_text(name):
 
 
 def policies_newest():
-    """The date of the newest version among the released policies, from their own first lines."""
-    days = [funding_version(p.name).split(', ')[1] for p in sorted((SRC / 'released' / 'nonprofit').glob('*/*.html'))
+    """The newest day on which one of the released policies changed, from their own first lines."""
+    days = [last_changed(p.name) for p in sorted((SRC / 'released' / 'nonprofit').glob('*/*.html'))
             if p.stem in ('code-of-conduct', 'editorial-guidelines') or (p.stem.endswith('-policy'))]
     assert len(days) == 7, 'the released folders do not hold the seven policies, once each'
-    return 'Newest version, ' + max(days, key=lambda d: datetime.datetime.strptime(d, '%d %B %Y'))
+    return 'Last changed ' + max(days, key=lambda d: datetime.datetime.strptime(d, '%d %B %Y'))
 
 
-SITE_DAYS = {'new-design': '18 December 2026', 'new-pages': '22 December 2026'}   # the days of changes to the site itself, which the Updates page lists; a release's own date is never here
+SITE_DAYS = {'new-design': '18 December 2026', 'new-pages': '22 December 2026', 'three-state-screen': '24 December 2026', 'texts-december-25': '25 December 2026', 'budget': 'December 2026'}   # the days of changes to the site itself, which the Updates page lists, and the budget's month; a release's own date is never here
 
 
 FOLD = '<details class="fold" open data-fold><summary>'            # a section under its own heading; the script starts it closed, and without the script, or on paper, it is open
@@ -1062,7 +1056,7 @@ def released(names):
 STAND_IN = '\x00released text\x00'   # stands in for another project's released text while the page's own links are given their addresses
 
 
-LABELED = tuple(p['name'] for _, p in ALL_PLACES) + ('Place', 'Answer', 'What we offer', 'What we never do', 'Data centers', 'Logistics and manufacturing', 'When', 'Next', 'Allowed through', 'Not settled', 'Barred by law as',
+LABELED = tuple(p['name'] for _, p in ALL_PLACES) + ('Place', 'Answer', 'What we offer', 'What we never do', 'Data centers', 'Logistics and manufacturing', 'When', 'Next', 'Last changed', 'Allowed through', 'Not settled', 'Barred by law as',
            'What they can do', 'What they cannot do', 'What the county has to work with', 'What could be left after 20 years')
 
 
@@ -1124,7 +1118,7 @@ def render(meta, body, layout, local):
     body = re.sub(r'\{\{published:(' + REL + r')\}\}', lambda m: published(m.group(1)), body)
     body = re.sub(r'\{\{zenodoread:(' + REL + r')\}\}', lambda m: zenodo_read(m.group(1)), body)
     body = re.sub(r'\{\{site:([\w-]+)\}\}', lambda m: SITE_DAYS[m.group(1)], body).replace('{{policies:newest}}', policies_newest() if '{{policies:newest}}' in body else '')
-    body = body.replace('{{funding:version}}', funding_version()).replace('{{works:version}}', funding_version('how-in-kind-standard-works.html'))
+    body = re.sub(r'\{\{changed:([\w-]+)\}\}', lambda m: last_changed(m.group(1) + '.html'), body)
     body = re.sub(r'\{\{place:([\w-]+):([\w-]+)\}\}', lambda m: PLACE_MAKERS[m.group(1)](root, index, m.group(2)), body)
     body = filled(body).replace('{{current:day}}', current_day())
     body = re.sub(r'\{\{make:([\w-]+)\}\}', lambda m: MAKERS[m.group(1)](root, index), body)
