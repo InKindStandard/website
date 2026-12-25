@@ -1,5 +1,5 @@
 """The check that needs a browser. The site builds, and its other checks run, without it; before anything is published,
-this one runs too (RUNBOOK.md, sections 2 and 3).
+this one runs too (the runbook, sections 2 and 3).
 
 It serves docs/ on this computer as GitHub Pages does (text files with charset=utf-8), opens every
 page at six widths, and fails if a page scrolls sideways or if anything is cut off or runs past
@@ -369,7 +369,7 @@ async def look(base, addresses):
     try:
         from playwright.async_api import async_playwright
     except ImportError:
-        sys.exit('look check not run: the playwright package is not installed (RUNBOOK.md, section 2, says how to install it)')
+        sys.exit('look check not run: the playwright package is not installed (the runbook, section 2, says how to install it)')
     import collections, re
     found, stats = [], {}
     stray = set()      # every address asked for that is not the site's own

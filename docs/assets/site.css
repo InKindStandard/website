@@ -316,8 +316,6 @@ main :is(p,dd,td,blockquote),main .steps>li>div,main :is(ul,ol):not(.stepper,.st
 @media (max-width:1080px){
 .dg-box{display:none}
 }
-/* The drawing itself crops the watermark's top, so no box of it lies over the masthead */
-.hero .wm{clip-path:inset(8rem 0 0 0)}
 @media (max-width:22.5rem){.btn{max-width:100%}.btn .nb{white-space:normal}}
 /* ---- The design of December 2026: full-width bands, and the pieces the shared pages and the state pages are made of ---- */
 .band{padding:5.5rem var(--gut)}
