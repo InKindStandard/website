@@ -19,7 +19,7 @@ sys.excepthook = _stopped
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PUB = pathlib.Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else ROOT / 'docs'
-NAME = 'Timothy Smith'
+NAME = re.search(r'\bby\s+([A-Z][a-z]+ [A-Z][a-z]+)\s+is\s+marked\s+CC0', (ROOT / 'docs' / 'files' / '2026.4' / 'instruments' / 'LICENSE_RECORD_1_CC0.txt').read_text(encoding='utf-8')).group(1)   # the name no page may show, read from a release's license file
 SURNAME = NAME.split()[-1]
 BYLINE = 'Prepared by In-Kind Standard · Citizen-prepared working draft · Not legal advice'   # the project's name in place of the founder's since 18 November 2026, 16:26 (the Core's sheet CO-6, decision 2, brought forward)   # once: the home page's "Who prepares this work"
 STATUS = 'Citizen-prepared working draft · Not legal advice'                               # on every page
@@ -170,7 +170,7 @@ for k_ in EDITION: BUDGET[f'materials/{k_}/index.html'], RELEASE_OF[f'materials/
 # release has a page at read/<release>/<record>/<name>/ that shows the file's text. The text is the release's, so it is held to the file word for word (reader_text_)
 # and then set aside, like another project's released pages, before the page's own words are checked. READER_PAGE is the budget and ceiling of each one's own words,
 # measured when they were made: 42 to 46 own words and at most 62 in all, so 46 and 70 (approved with them on merge).
-READER_PAGE = (54, 70)   # 46 until 24 November 2026, when the line on the byline added 8 words (approved with it on merge)
+READER_PAGE = (60, 76)   # 54 and 70 until 25 December 2026, when the line that says no personal name is shown added 6 words; 46 until 24 November 2026, when the line on the byline added 8 words (approved with it on merge)
 def reader_slug_(name_): return pathlib.PurePosixPath(name_).stem.lower().replace('_', '-')
 READER_OF = {}   # each reader page, by its address: the hosted file it shows. A file in both records has one page, under the record the release's data names for it.
 SHARED_IN_ = {}  # (release, file name): that record
@@ -183,19 +183,30 @@ for rel_ in HOSTED_:
             READER_OF[f'read/{rel_}/{f_.parent.name}/{reader_slug_(f_.name)}/index.html'] = f_
 # A correction shown above a released text (the founder, 22 December 2026): its words are held here, it adds their number to that page's allowance, and it stands word for word on each page it
 # names and on Updates and corrections, and on no other.
-READER_FIX_SHA = {'truck-figure': '1db2fbce4c6503cd356c946a37b4c0780492145e5ed5ec637a606b7e78c1e43a'}
+READER_FIX_SHA = {'truck-figure': '1db2fbce4c6503cd356c946a37b4c0780492145e5ed5ec637a606b7e78c1e43a',
+                  'florida-hurricane-limits': '63157e89482613f8833d67c1280fc89a31a756caae30c3d54952e9a6158a8fa4',
+                  'florida-data-centers-moratorium': 'd53c2b9c3c79b24ddb9529de55d91e560f2cef7d84691e648f4f98c651df1e91',
+                  'south-carolina-moratoriums': '442fe8765ee3cfcd80a4b9a1fed695db7252bd3862d3af66d851e64bc0e6ab21',
+                  'bar-report': '6aa4797a3a1485c98207ba1705111a9661c7028b6c1505034975774fa1aeba85',
+                  'payment-in-lieu': 'b2934531cda4faef980726e669729df1af4a1f901ca5843e809f983994f626c9',
+                  'two-model-forms': '17810a69d1dc52b973b3b112abbf9ebca9300905c749463eafd67f7ae33b96c1'}
 READER_FIX = {}
+def fix_words_(c_): return (c_['head'] + '\n' if 'head' in c_ else '') + c_['text']
+def fix_shown_(c_): return [html.escape(x_, quote=False) for x_ in ([c_['head']] if 'head' in c_ else []) + c_['text'].split('\n\n')]
 for c_ in NOTICES['reader_corrections']:
-    if hashlib.sha256(c_['text'].encode()).hexdigest() != READER_FIX_SHA.get(c_['key']): bad(f'src/notices.json: the correction {c_["key"]} is not in the words the founder approved')
+    if hashlib.sha256(fix_words_(c_).encode()).hexdigest() != READER_FIX_SHA.get(c_['key']): bad(f'src/notices.json: the correction {c_["key"]} is not in the words the founder approved')
     for p_ in c_['pages']:
         at_ = [r_ for r_, f_ in READER_OF.items() if f_.relative_to(PUB / 'files').as_posix() == p_]
         if len(at_) != 1: bad(f'src/notices.json: the correction {c_["key"]} names {p_}, which has {len(at_)} reading pages')
-        for r_ in at_: READER_FIX[r_] = c_
-    for q_ in PUB.rglob('*.html'):
-        r_ = q_.relative_to(PUB).as_posix()
-        if r_.startswith('files/'): continue
-        n_ = q_.read_text(encoding='utf-8').count(html.escape(c_['text'], quote=False)); want_ = 1 if r_ == 'updates/index.html' or READER_FIX.get(r_) is c_ else 0
-        if n_ != want_: bad(f'{r_}: the correction {c_["key"]} is there {n_} times, not {want_}')
+        for r_ in at_: READER_FIX.setdefault(r_, []).append(c_)
+for q_ in PUB.rglob('*.html'):
+    r_ = q_.relative_to(PUB).as_posix()
+    if r_.startswith('files/'): continue
+    page_ = q_.read_text(encoding='utf-8')
+    for c_ in NOTICES['reader_corrections']:
+        want_ = 1 if r_ == 'updates/index.html' or c_ in READER_FIX.get(r_, []) else 0
+        for x_ in fix_shown_(c_):
+            if page_.count(x_) != want_: bad(f'{r_}: words of the correction {c_["key"]} are there {page_.count(x_)} times, not {want_}: {x_[:50]}')
 # What comes after today's places (the founder, 22 December 2026: the pages must not look as if the project stops at the states it covers). Every page that says what is covered either says itself what comes
 # next, or ends with the site's one band, the same words on each, made from the published places and src/next.json.
 AHEAD_RE = re.compile(r'<section class="ahead">.*?</section>', re.S)
@@ -212,8 +223,8 @@ for q_ in PUB.rglob('*.html'):
         if all(s_ in main_a for s_, _ in PLACES): bad(f'{r_}: names every state covered today and does not say what comes next')
 if len(AHEAD_SAID) != 1 or not all(x_ in next(iter(AHEAD_SAID)) for x_ in NEXT_['places'] + [s_ for s_, _ in PLACES] + [k_['name'].lower() for k_ in NEXT_['kinds']] + [f'{len(PLACES)} states down. {50 - len(PLACES)} to go.', f'{len(KINDS)} kinds of project down. {NEXT_["all_kinds"] - len(KINDS)} to go.']): bad(f'the band on what comes next is not in one form, naming today\'s places and what is next: {AHEAD_SAID}')
 def reader_budget_(r_):   # a few of the release's document names are longer; a correction's words, with "Correction" and its date
-    more_ = len(READER_FIX[r_]['text'].split()) + 4 if r_ in READER_FIX else 0
-    return (READER_PAGE[0] + more_, (75 if r_.startswith('read/2026.5/') else READER_PAGE[1]) + more_)
+    more_ = sum(len(fix_words_(c_).split()) + 4 for c_ in READER_FIX.get(r_, []))
+    return (READER_PAGE[0] + more_, (81 if r_.startswith('read/2026.5/') else READER_PAGE[1]) + more_)
 for r_ in READER_OF: BUDGET[r_], CEILING[r_] = reader_budget_(r_)
 def reader_text_(rel_, t_):
     """A reader page with the release's text set aside, once that text is shown to be its file's, word for word: the same words and figures in the same
@@ -228,11 +239,15 @@ def reader_text_(rel_, t_):
     sq_ = lambda x_: re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', x_))).strip()
     words_ = lambda x_: re.findall(r'[A-Za-z0-9]+', x_)
     shown_ = words_(html.unescape(re.sub(r'<[^>]+>', ' ', body_)))
-    # The one change (the founder's choice of 24 November 2026, option 2): each byline shows the project's name in place of the founder's, and the page says so.
-    file_ = src_.read_text(encoding='utf-8')
-    if f'Prepared by {NAME} ·' in html.unescape(body_): bad(f'{rel_}: a byline still shows the founder\'s name')
-    if f'Prepared by {NAME} ·' in file_ and 'with the project\'s name in place of the founder\'s in its byline' not in t_: bad(f'{rel_}: shows the project\'s name in the byline without saying so')
-    if shown_ != words_(re.sub(r'<!--.*?-->', '', file_.replace(f'Prepared by {NAME} ·', 'Prepared by In-Kind Standard ·'), flags=re.S)): bad(f'{rel_}: its text is not {src_.name} word for word, but for its byline')
+    # The one change: no personal name is shown, in the byline, the license line, a license file or the attribution it asks for, and the page says so. The hosted file is unchanged.
+    file_ = src_.read_text(encoding='utf-8'); given_, sur_ = NAME.split(); flat_ = re.sub(r'\s+', ' ', re.sub(r'<!--.*?-->', '', file_, flags=re.S))
+    if re.search(rf'\b{given_}\b|\b{sur_}\b', html.unescape(body_)): bad(f'{rel_}: still shows the name')
+    for o_, n_ in ((f'Prepared by {NAME} ·', 'Prepared by In-Kind Standard ·'), (f'Attribute to {NAME}.', 'Attribute to In-Kind Standard.'), (f', by {NAME} is marked CC0', ' is marked CC0'), (f'by {NAME} is licensed', 'by In-Kind Standard is licensed'), (f'{sur_}, {given_}. "Model', 'In-Kind Standard. "Model'),
+                   *((f'law, {NAME} has waived all copyright and related or neighboring rights to this {w_}.', 'law, the person who applied CC0 to this document has waived all copyright and related or neighboring rights to it.') for w_ in ('instrument', 'document'))):
+        flat_ = flat_.replace(o_, n_)
+    says_ = 'set out for reading, with no personal name in it.' in t_
+    if says_ != (NAME in re.sub(r'\s+', ' ', re.sub(r'<!--.*?-->', '', file_, flags=re.S))): bad(f'{rel_}: says that no personal name is in it, or does not, against its file')
+    if shown_ != words_(flat_): bad(f'{rel_}: its text is not {src_.name} word for word, but for the name')
     heads_ = {sq_(re.sub(r'<[^>]+>', '', h_)) for h_ in re.findall(r'<h[2-6] id="[^"]+">(.*?)</h[2-6]>', body_)}
     for x_ in toc_:
         for e_ in re.findall(r'<a href="#[^"]+">(.*?)</a>', x_):
@@ -259,7 +274,7 @@ APPROVED = {'index.html': (640, 700), 'about/index.html': (1000, 1600), 'funders
             'policies/records-and-privacy-policy/index.html': (35, None),
             'could-receive/index.html': (420, 480),
             'how-it-works/index.html': (1030, 1450), 'governance/index.html': (565, 590), 'plans/index.html': (930, 1080), 'sponsors/index.html': (1150, 1250),
-            'records/index.html': (260, 300), 'press/index.html': (260, 300), 'updates/index.html': (1530, 1530), 'guide/index.html': (1080, 1100),
+            'records/index.html': (260, 300), 'press/index.html': (260, 300), 'updates/index.html': (2560, 2560), 'guide/index.html': (1080, 1100),
             'working-toward/index.html': (840, 850), 'complaints/index.html': (60, 110)}
 APPROVED.update(PLACE_BUDGET)
 # The briefings (18 December 2026): one page for each reader, state and kind of project, all made from src/briefs/ by briefs.py, with one budget.
@@ -319,7 +334,7 @@ FOOT = [('The work', [('materials/', 'Model documents'), ('could-receive/', 'Wha
         ('This site', [('funders/', 'For funders'), ('press/', 'Press and citation'), ('contact/', 'Contact'), ('privacy/', 'Privacy statement'), ('accessibility/', 'Accessibility statement')])]
 RELEASE_PAGE = 320   # every release page's budget (320 since every set links to its guides' section 2, 18 December 2026; before that decision sheet 2, E4 A gave 220; the page's own words are 268 since run 19, N4, so 270, approved on decision sheet 16, S2 A, 18 November 2026)
 # The logo's mark, the browser icon and the two full-colour files, held as approved (logo kit v2.3; decision sheet 15, X6 A, 17 November 2026). A new mark, icon or file
-# also needs its checksum here, with the founder's approval (RUNBOOK.md, section 6). The mark is src/logo.inc after its note, as the build takes it.
+# also needs its checksum here, with the founder's approval (the runbook, section 6). The mark is src/logo.inc after its note, as the build takes it.
 # The two full-colour files and the icon recolored to the founder's palette B on 24 November 2026 ("B. I think I'd rather it be true to the spectrum"), approved on merge.
 MARK_SHA = '9aca9bd910f141b4b772a8c19b8f2d4f60f23b0d0e2af4a54036d8f42b0c9ae5'
 ICON_SHA = 'fe3d018754c7d158cf1093b294276f3abe275be206e772f3fbb61202cfa85b99'
@@ -347,7 +362,7 @@ def json_of(path):
     rel_ = path.relative_to(ROOT).as_posix()
     try: return json.loads(path.read_bytes().decode('utf-8'))
     except FileNotFoundError:
-        tool_ = (f'; make it with python3 tools/make_release_data.py {path.name[:-len(".json")]} (RUNBOOK.md, section 4)'
+        tool_ = (f'; make it with python3 tools/make_release_data.py {path.name[:-len(".json")]} (the runbook, section 4)'
                  if path.parent.name == 'releases' and not path.name.endswith('.zenodo.json') else '')
         stop_now(f'{rel_}: missing{tool_}')
     except json.JSONDecodeError as e_:
@@ -512,15 +527,15 @@ def zenodo_list_ok_(z_):   # the keys this check reads from a saved list (run 20
                     and all(isinstance(f_, dict) and {'name', 'size'} <= set(f_) for f_ in r_['files']) for r_ in z_['records'].values()))
 for f_ in sorted((ROOT / 'src' / 'releases').rglob('*.zenodo.json')):
     if not zenodo_list_ok_(json_of(f_)):
-        stop_now(f'src/releases/{f_.name}: the saved list lacks "release" or "records", or a record in it lacks "doi", "conceptdoi", "total" or "files" with names and sizes; save Zenodo\'s list of the release\'s files there again (RUNBOOK.md, section 4)')
+        stop_now(f'src/releases/{f_.name}: the saved list lacks "release" or "records", or a record in it lacks "doi", "conceptdoi", "total" or "files" with names and sizes; save Zenodo\'s list of the release\'s files there again (the runbook, section 4)')
 zlists = {f.relative_to(ROOT / 'src' / 'releases').as_posix()[:-len('.zenodo.json')]: json_of(f) for f in sorted((ROOT / 'src' / 'releases').rglob('*.zenodo.json'))}
 if sorted(zlists) != sorted(HOSTED_): bad(f'src/releases: the saved Zenodo lists are {sorted(zlists)}; the site hosts {sorted(HOSTED_)}')
 for k_, z_ in zlists.items():
     if k_ != (z_['release'] + '/' + z_['edition'] if 'edition' in z_ else z_['release']): bad(f'src/releases/{k_}.zenodo.json: the list names another release or edition')
 for f_ in sorted((ROOT / 'src' / 'releases').rglob('*.json')):   # each release's data has the saved Zenodo list it is made from; without it the release pages cannot be checked
     if f_.name != 'earlier.json' and not f_.name.endswith('.zenodo.json') and not f_.with_name(f_.name[:-len('.json')] + '.zenodo.json').is_file():
-        stop_now(f'src/releases/{f_.name[:-len(".json")]}.zenodo.json: missing; save Zenodo\'s list of the release\'s files there (RUNBOOK.md, section 4)')
-if not zlists: stop_now('src/releases: no saved Zenodo list (*.zenodo.json), so the site has no release to show (RUNBOOK.md, section 4)')
+        stop_now(f'src/releases/{f_.name[:-len(".json")]}.zenodo.json: missing; save Zenodo\'s list of the release\'s files there (the runbook, section 4)')
+if not zlists: stop_now('src/releases: no saved Zenodo list (*.zenodo.json), so the site has no release to show (the runbook, section 4)')
 earlier = json_of((ROOT / 'src' / 'releases' / 'earlier.json'))['releases']
 dois = {r[k] for z in zlists.values() for r in z['records'].values() for k in ('doi', 'conceptdoi')} | {e[k] for e in earlier for k in ('instruments', 'guide')}
 
@@ -546,7 +561,7 @@ for p in pages:
     block = ''
     if rel in RELEASED_PAGES or rel in THEIRS_OF:
         names_ = RELEASED_PAGES.get(rel)
-        if THEIRS_OF.get(rel) != names_: bad(f'{rel}: its heading block names the released pages {THEIRS_OF.get(rel)}; the check holds {names_}. A new version also needs RELEASED_PAGES and RELEASED_SHA in this check, with the founder\'s approval (RUNBOOK.md, section 5)')
+        if THEIRS_OF.get(rel) != names_: bad(f'{rel}: its heading block names the released pages {THEIRS_OF.get(rel)}; the check holds {names_}. A new version also needs RELEASED_PAGES and RELEASED_SHA in this check, with the founder\'s approval (the runbook, section 5)')
         parts_ = []
         for name_ in names_ or []:
             f_ = ROOT / 'src' / 'released' / name_
@@ -783,10 +798,10 @@ hosted_ = ' '.join(theirs.get(r_, '') for r_ in RELEASED_PAGES)
 for need in (PAYS, AI_FULL):
     if need not in hosted_: bad(f'index.html quotes "{need[:50]}...", which the released pages the site hosts no longer say word for word')
 # Every folder of another project's released pages in src/released/ is one a page shows: an old version would be published
-# unchecked. An older version leaves src/released/ (RUNBOOK.md, section 5; run 7, the build check, N8).
+# unchecked. An older version leaves src/released/ (the runbook, section 5; run 7, the build check, N8).
 shown_ = {n_.rsplit('/', 1)[0] for names_ in RELEASED_PAGES.values() for n_ in names_}
 for d_ in sorted({f_.parent for f_ in (ROOT / 'src' / 'released').rglob('*') if f_.is_file() and f_.name != 'desktop.ini'}) if (ROOT / 'src' / 'released').is_dir() else []:   # at any depth (run 8, Note 6)
-    if d_.relative_to(ROOT / 'src' / 'released').as_posix() not in shown_: bad(f'src/released/{d_.relative_to(ROOT / "src" / "released").as_posix()}: no page shows it, so it would be published unchecked; move the older folder out of src/released/ (RUNBOOK.md, section 5)')
+    if d_.relative_to(ROOT / 'src' / 'released').as_posix() not in shown_: bad(f'src/released/{d_.relative_to(ROOT / "src" / "released").as_posix()}: no page shows it, so it would be published unchecked; move the older folder out of src/released/ (the runbook, section 5)')
 # The home page states what the project is and its known gaps in the nonprofit project's released words.
 home_text = texts.get('about/index.html', '')   # the words that say who prepares the work, moved to the About page on 18 December 2026
 # The released words count what is published and what is planned, so they need that project's new version before a further place or kind is published.
@@ -1082,10 +1097,10 @@ if grid_ != grid_want_: bad(f'materials: the table of states and kinds links {gr
 # The mark and the icon are the approved ones, and no built page carries a comment (run 9, the build check, Should fix 2).
 if '-->\n' not in (ROOT / 'src' / 'logo.inc').read_text(encoding='utf-8'): bad('src/logo.inc: its note at the top is missing; the build takes the mark from after it')
 elif hashlib.sha256((ROOT / 'src' / 'logo.inc').read_text(encoding='utf-8').split('-->\n', 1)[1].strip().encode('utf-8')).hexdigest() != MARK_SHA:
-    bad('src/logo.inc: the mark differs from the approved one; a new mark also needs MARK_SHA in this check, with the founder\'s approval (RUNBOOK.md, section 6)')
+    bad('src/logo.inc: the mark differs from the approved one; a new mark also needs MARK_SHA in this check, with the founder\'s approval (the runbook, section 6)')
 for p_ in (ROOT / 'src' / 'assets' / 'favicon.ico', PUB / 'favicon.ico', PUB / 'assets' / 'favicon.ico'):
     if not p_.is_file() or hashlib.sha256(p_.read_bytes()).hexdigest() != ICON_SHA:
-        bad(f'{p_.relative_to(ROOT).as_posix()}: the browser icon is missing or differs from the approved one; a new icon also needs ICON_SHA in this check, with the founder\'s approval (RUNBOOK.md, section 6)')
+        bad(f'{p_.relative_to(ROOT).as_posix()}: the browser icon is missing or differs from the approved one; a new icon also needs ICON_SHA in this check, with the founder\'s approval (the runbook, section 6)')
 for p_ in sorted(PUB.rglob('*.html')):
     if p_.relative_to(PUB).parts[0] != 'files' and '<!--' in p_.read_text(encoding='utf-8'):
         bad(f'{p_.relative_to(PUB).as_posix()}: a comment in a built page; a published page carries none, so take it out of src/')
@@ -1476,26 +1491,20 @@ for q in pages:   # a first visit: the page, the style sheet, the script, every 
     w_ = own_b_ + css_b_ + js_b_ + fonts_b_ + (logo_b_ if '<img ' in q.read_text(encoding='utf-8') else 0) + (PUB / 'favicon.ico').stat().st_size
     if w_ > 350000: bad(f'{q.relative_to(PUB).as_posix()}: a first visit loads up to {w_} bytes; the frame\'s limit is 350 KB (frame v0.6, section 7, "Speed")')
 
-# The repository's own documents, README.md, RUNBOOK.md and NOTICE.md (the frame for the repository's files, approved 13 November
+# The repository's own documents, README.md and NOTICE.md (the frame for the repository's files, approved 13 November
 # 2026; run 9, the build check, Should fix 6): the byline as the third line, the known gaps and a dated last line; the line on
 # AI tools wherever a document names AI tools (Political Neutrality Policy, section 3.19); no address but the contact address,
 # no telephone number, nothing hidden from readers and no key in a form services give; the site's word list; tables whose
 # rows agree; and the frame's word budgets. LICENSE is Creative Commons' CC0 1.0 legal code, held by its checksum.
-DOC_BUDGET = {'README.md': (451, 600), 'RUNBOOK.md': (2350, 2350), 'NOTICE.md': (340, 340)}   # (own words, all words); the runbook's was 2250 until run 20; the founder approved 2350 and the notice's 300 (decision sheet 16, S2 A, 18 November 2026); the README's 451 since the byline's "In-Kind Standard" counts one word more than the founder's name (18 November 2026, 16:26)
+DOC_BUDGET = {'README.md': (451, 600), 'NOTICE.md': (340, 340)}   # (own words, all words); the notice's 300 was approved on 18 November 2026 (decision sheet 16, S2 A); the README's 451 since the byline's "In-Kind Standard" counts one word more than the founder's name (18 November 2026, 16:26)
 LICENSE_SHA = 'a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499'
-# The runbook says how far over its word budget a page may go; it must say what ROOM is (run 21, Must fix 2: it said "a fifth" when ROOM was 5 percent).
-if (ROOT / 'RUNBOOK.md').is_file():   # a missing runbook is reported with the other documents below (this read once stopped the check with its general stop message, naming the exception, and not with "RUNBOOK.md: missing"; found when the whole planted set was re-run on the fourth freeze)
-    rb_room_ = re.search(r'within its word budget plus ([^(]+?) \(`ROOM`\)', (ROOT / 'RUNBOOK.md').read_text(encoding='utf-8'))
-    want_room_ = f'{round((ROOM - 1) * 100)} percent'
-    if not rb_room_ or rb_room_.group(1).strip() != want_room_:
-        bad(f'RUNBOOK.md, section 6: says a page may go over its word budget by "{rb_room_.group(1).strip() if rb_room_ else "(no such sentence)"}"; ROOM in this check is {want_room_}')
 def doc_words(t):
     t = re.sub(r'`[^`]*`', ' x ', t); t = re.sub(r'https?://\S+', ' x ', t); t = re.sub(r'[|#*>\-]+', ' ', t)   # a file name, a command or a link counts as one word
     return len(re.findall(r"[A-Za-z0-9][A-Za-z0-9'.,:;()/@?!\"]*", t))
 MONTHS_ = '(January|February|March|April|May|June|July|August|September|October|November|December)'
 # Only rules that test exact forms are kept here (decision sheet 10, A, 13 November 2026). Whether a sentence gives away a
 # secret, a private place or name, or a protection that is missing is for the privacy sweep, a full read of every public file
-# before each publication (RUNBOOK.md, section 3).
+# before each publication (the runbook, section 3).
 # A key in the form a service gives it: a GitHub token, a Google API key, a Porkbun key (pk1_ and sk1_: Porkbun's "Getting
 # Started with the Porkbun API", read 13 November 2026), or a private key's usual first line, PEM, OpenPGP, PuTTY or SSH2 (runs 13 and 14).
 TOKEN_ = (r'\b(?:gh[pousr]_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{22,}|AIza[0-9A-Za-z_-]{35}|[ps]k1_[A-Za-z0-9]{16,})'
@@ -1520,7 +1529,7 @@ def hidden(t):
     12 to 14. For HTML it takes any "<" before "!" or "?", which at a line's start can open a comment, a declaration or a
     processing instruction even where an autolink seems to begin (run 15, Must fix 1), and any "<" before a letter or "/"
     outside an autolink, such as <https://example.org>. So these documents use no HTML, no "<" before a letter, even in code,
-    and no footnotes. Other forms, such as a link's title, are for the read before each publication (RUNBOOK.md, section 3)."""
+    and no footnotes. Other forms, such as a link's title, are for the read before each publication (the runbook, section 3)."""
     if re.search(r'<[!?]', t): return 'a "<" before "!" or "?" (code included), which can open a comment that hides words'
     t = re.sub(r'<[A-Za-z][A-Za-z0-9+.-]{1,31}:[^\s<>]*>|<[A-Za-z0-9.!#$%&\'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?'
                r'(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)*>', ' ', t)   # autolinks
@@ -1556,7 +1565,7 @@ for name_, (own_max, all_max) in DOC_BUDGET.items():
 # checksums hold (decision sheet 10, A; runs 12 and 13): no email address but the contact address, and no key in a form a
 # service gives. A file with no mark of UTF-16 or UTF-32 that holds a zero byte is taken for a font, an icon or another file
 # that is not text. The check reads .gitignore for one thing only: that it keeps the released folders' READMEs, notes to this
-# project, out of the repository (RUNBOOK.md, section 5), in the one form readme_kept_out() knows. It then leaves those READMEs
+# project, out of the repository (the runbook, section 5), in the one form readme_kept_out() knows. It then leaves those READMEs
 # unread, and reads every other file, whatever .gitignore says: telling what Git leaves out is where its rules failed in runs 14
 # to 16.
 def readme_kept_out():
@@ -1574,7 +1583,7 @@ def readme_kept_out():
     below_ = [h_.relative_to(ROOT).as_posix() for h_ in sorted(ROOT.rglob('.gitignore')) if h_ != g_ and '.git' not in h_.relative_to(ROOT).parts]
     return f'{below_[0]}, a .gitignore below the top folder, which Git reads too' if below_ else ''
 WHY_ = readme_kept_out()
-if WHY_: bad(f'.gitignore: does not keep the released folders\' READMEs out of the repository in the one form the check knows (RUNBOOK.md, section 5): {WHY_}')
+if WHY_: bad(f'.gitignore: does not keep the released folders\' READMEs out of the repository in the one form the check knows (the runbook, section 5): {WHY_}')
 for f_ in sorted(ROOT.rglob('*')):
     rel_ = f_.relative_to(ROOT).as_posix()
     if not f_.is_file() or rel_.startswith(('docs/files/', '.git/')): continue

@@ -19,7 +19,8 @@ RATES = {'florida': [('Florida Public Service Commission', 'https://www.floridap
          'south-carolina': [('South Carolina Office of Regulatory Staff', 'https://ors.sc.gov/consumers/how-rate-case-process-works/who-involved-and-what-are-their-roles'),
                             ('the same office on Santee Cooper', 'https://ors.sc.gov/regulated-utilities/electric-natural-gas/electric/sc-public-service-authority-santee-cooper')]}
 UPDATED = '18 December 2026'
-UPDATED_STAFF = '25 December 2026'   # the staff briefings outside Florida's data centers, whose line on the County Record changed that day
+MORATORIUM = 'State law also bars counties and cities from proposing or adopting a moratorium on construction, reconstruction or redevelopment: from 1 August 2024 until 1 October 2027, on property that Hurricanes Debby, Helene or Milton damaged; and, for one year after a hurricane makes landfall, on any property in each county that a federal disaster declaration lists and that lies at least partly within 100 miles of its track while it was a hurricane, and in its cities.'   # words approved 25 December 2026; on the three Florida briefings on data centers that speak of the hold on stricter rules or of counties' pauses
+UPDATED_STAFF = '25 December 2026'   # the staff briefings, and Florida's on data centers for residents and officials, which changed that day
 e = lambda s: html.escape(s, quote=False)
 
 
@@ -86,6 +87,11 @@ def ideas(s, kind):
     return out + [('Manufacturing Clause Set', s.find('Manufacturing Clause Set')), ('Standing share module', s.find('Module L-1'))]
 
 
+def moratorium(place, kind):
+    """What Florida's law says of a moratorium after a hurricane, with the entry that names the two laws."""
+    return '' if (place, kind) != ('florida', 'data-centers') else f'\n<p class="fine">{e(MORATORIUM)}</p>\n' + src(('Updates and corrections', '{{root}}updates/{{index}}'))
+
+
 def residents(s, place, kind):
     p, k = DATA['residents']['places'][place], DATA['residents']['kinds'][kind]
     guide = ('Plain Language Guide', s.find('Plain Language Guide')); asked = ('Open Legal Questions', s.find('Open Legal Questions'))
@@ -102,7 +108,7 @@ def residents(s, place, kind):
         sec('bf-gold', "First, ask if there's a vote at all.", f'<p class="w">If the land is already zoned for it and the project meets the county\'s rules, your {e(p["board"])} may have nothing to decide. {e(p["decides"])}</p>\n' + src(*vote)),
         sec('', "If there is, here's when you get to speak", '<ol class="steps">' + ''.join(f'<li><h3>{e(x["t"])}</h3><p>{e(x["d"])}</p></li>' for x in p['steps']) + '</ol>\n' + src(guide, more=e(p['law'].rstrip('.')))),
         '<div class="pair">\n' + sec('bf-green', 'Your county can', grid([(t, e(d)) for t, d in can], 'l') + '\n' + src(guide)) + '\n'
-        + sec('bf-deep', "Where its power stops, or isn't clear", grid([(c['t'], f'<b>{e(c["a"])}</b> {e(c["d"])}') for c in p['cant']], 'l') + '\n' + src(*limits)) + '\n</div>',
+        + sec('bf-deep', "Where its power stops, or isn't clear", grid([(c['t'], f'<b>{e(c["a"])}</b> {e(c["d"])}') for c in p['cant']], 'l') + '\n' + src(*limits) + moratorium(place, kind)) + '\n</div>',
         sec('', 'What it takes. What it brings.', f'<p class="huge">{e(k["big"])}</p>\n<p class="say">{e(k["bigText"])}</p>\n' + grid([(f['t'], e(f['d'])) for f in k['facts']]) + '\n' + src(*facts)),
         sec('bf-teal', 'Three answers to get first', '<p class="w">These depend on the site. If no one has the answer yet, a study can get it.</p>\n' + grid(asks, 'cards') + '\n'
             + (src(('Model standards', s.find('Model Data Center Standards Ordinance', 'County')), *RATES[place]) if dc else src(*facts))),
@@ -127,7 +133,7 @@ def officials(s, place, kind):
     return ("You've got the vote. Here's the briefing.", [
         top("You've got the vote. Here's the briefing.", f'{k["noun"]} in {p["name"]}. Six options: what each gets you, and what it risks.'),
         sec('bf-gold', 'Is this even yours to decide?', grid([('Yes, if it needs you', e(p['yours'])), ("Probably not, if it doesn't", 'Where the zoning already allows it and it meets the rules, your own code decides.')], 'g two-up') + '\n' + src(*frame)),
-        sec('', "Your options. We don't have a favorite.", f'<p class="w">You can combine most of them.</p>\n<ul class="opts">{cards}</ul>\n' + src(*frame, asked)),
+        sec('', "Your options. We don't have a favorite.", f'<p class="w">You can combine most of them.</p>\n<ul class="opts">{cards}</ul>\n' + src(*frame, asked) + moratorium(place, kind)),
         sec('bf-deep', 'Three ways to hand someone a lawsuit', grid([('Trade a yes for a gift', "A condition has to answer harm the project causes, in rough proportion. A gift doesn't."), ('Charge first, study later', 'The study sets the range. You choose within it. No study, no number.'),
             ('Step into the private deal', 'A community group may make its own agreement with the developer. Stay out of the talks, and keep it out of your decision.')]) + '\n' + src(guide)),
         sec('bf-teal', 'Get these on the record', '<p class="w">If no one can answer yet, a study can.</p>\n<ul class="cards">' + ''.join(f'<li><h3>{e(q)}</h3></li>' for q in k['ask']) + '</ul>\n'
@@ -160,7 +166,7 @@ def staff(s, place, kind):
         for _, v in status['counties']: n[v] = n.get(v, 0) + 1
         assert sum(n.values()) == 67 and status['status_as_of'] == '11 December 2026', (n, status['status_as_of'])
         did = ('<ul class="nums">' + ''.join(f'<li><b>{n[key]}</b> {w}</li>' for key, w in (('paused', 'paused them'), ('ban', 'banned them'), ('pending', 'had action pending'), ('none', 'no pause or ban found'))) + '</ul>\n'
-               '<p class="w">All 67 Florida counties on data centers, unincorporated areas only except Duval, as of 11 December 2026. From county records and news reports. A count, not a ranking.</p>\n' + src(('the record for each Florida county', '{{screen:address}}florida/'), ('Public records', '{{root}}records/{{index}}')))
+               '<p class="w">All 67 Florida counties on data centers, unincorporated areas only except Duval, as of 11 December 2026. From county records and news reports. A count, not a ranking.</p>\n' + src(('the record for each Florida county', '{{screen:address}}florida/'), ('Public records', '{{root}}records/{{index}}')) + moratorium(place, kind))
     else:
         did = f'<p class="say">We don\'t have this for {many} in {p["name"]} yet. Our record of what counties and cities have done covers data centers only, and outside Florida it is still being built.</p>\n' + src(('Public records', '{{root}}records/{{index}}'))
     return ("Don't start from a blank page.", [
@@ -213,7 +219,7 @@ def pages(release, places, rel):
             for kind in KIND:
                 title, parts = MAKE[who](Set(release, place, kind, rel), place, kind)
                 what = KIND[kind][0]
-                yield {'title': title, 'tab': f'{NAMES[who]}: {what} in {name}', 'path': path_of(who, place, kind), 'updated': UPDATED_STAFF if who == 'staff' and (place, kind) != ('florida', 'data-centers') else UPDATED, 'budget': '0',
+                yield {'title': title, 'tab': f'{NAMES[who]}: {what} in {name}', 'path': path_of(who, place, kind), 'updated': UPDATED_STAFF if who == 'staff' or (who != 'community-groups' and (place, kind) == ('florida', 'data-centers')) else UPDATED, 'budget': '0',
                        'description': f'A briefing for {NAMES[who].lower()} on {what} proposed in {name}. {WHO[who][1]}'}, '\n\n'.join(parts)
 
 

@@ -12,7 +12,7 @@ What a new place needs, in src/places/<key>/ (the key is its name in lower case,
 What a new kind needs, in src/kinds/<key>.json:
   name; one and many, as in a sentence; icon; set, the key its documents are released under; part, its heading's anchor where it shares a set; guide_suffix; holds_in_words; edition_note;
   share, its example on Home; documents, from src/kinds/documents.json; guide, its paragraphs on the guide page
-And each set's data files in src/releases/<release>/, named <place>-<set> (RUNBOOK.md, section 4).
+And each set's data files in src/releases/<release>/, named <place>-<set> (the runbook, section 4).
 """
 import json, pathlib, re, shutil, subprocess, sys, tempfile, zlib
 

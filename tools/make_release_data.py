@@ -31,7 +31,7 @@ rel = sys.argv[1]
 files = ROOT / 'docs' / 'files' / rel
 if not files.is_dir(): sys.exit(f'Release {rel}: there is no folder docs/files/{rel}/. Put the release\'s files there first, unchanged.')
 if not (ROOT / 'src' / 'releases' / f'{rel}.zenodo.json').is_file():
-    sys.exit(f'Release {rel}: src/releases/{rel}.zenodo.json is missing. Save Zenodo\'s list of the release\'s files there first (see RUNBOOK.md, section 4).')
+    sys.exit(f'Release {rel}: src/releases/{rel}.zenodo.json is missing. Save Zenodo\'s list of the release\'s files there first (see the runbook, section 4).')
 zen = json.loads((ROOT / 'src' / 'releases' / f'{rel}.zenodo.json').read_text(encoding='utf-8'))
 have = {k: {f['name'] for f in r['files']} for k, r in zen['records'].items()}
 def read(p):

@@ -30,7 +30,7 @@ ROOT = pathlib.Path(__file__).resolve().parent
 SRC, PUB = ROOT / 'src', ROOT / 'docs'
 PUB_FILES = PUB / 'files'   # the hosted release files, which the reader pages show
 SITE = 'https://inkindstandard.org/'
-CURRENT = '2026.5'   # the release the pages show as current; a new release changes this line and the words that name it (RUNBOOK.md)
+CURRENT = '2026.5'   # the release the pages show as current; a new release changes this line and the words that name it (the runbook)
 # Since Release 2026.5 a release has editions, one for each state and kind of project it was deposited by, each in two records of its own. An edition is named everywhere by its
 # release and its own key, "2026.5/florida-data-centers": its files are in docs/files/2026.5/florida-data-centers/, its data in src/releases/2026.5/. Release 2026.4 has none and keeps its
 # name and every address. The order is the frame's (17 December 2026, section 3): states, then kinds of project, each in alphabetical order, so that no state or kind is put first.
@@ -74,7 +74,7 @@ def release_name(rel):
 
 NOTICES = json.loads((SRC / 'notices.json').read_text(encoding='utf-8'))
 REVIEW = NOTICES['review']   # who decides the work, in one place
-READ_FIXES = {p: c for c in NOTICES['reader_corrections'] for p in c['pages']}   # a correction shown above a released text, which stays as it was released
+READ_FIXES = {p: [c for c in reversed(NOTICES['reader_corrections']) if p in c['pages']] for q in NOTICES['reader_corrections'] for p in q['pages']}   # a correction shown above a released text, which stays as it was released
 
 
 def day_words(iso):
@@ -89,7 +89,7 @@ def zenodo_list(name):
           and all(isinstance(r, dict) and {'doi', 'conceptdoi', 'total', 'published', 'files'} <= set(r) and isinstance(r['files'], list)
                   and all(isinstance(f, dict) and {'name', 'size'} <= set(f) for f in r['files']) for r in z['records'].values()))
     if not ok:
-        sys.exit(f'src/releases/{name}.zenodo.json: the saved list lacks "release" or "records", or a record in it lacks "doi", "conceptdoi", "total", "published" or "files" with names and sizes; save Zenodo\'s list of the release\'s files there again (RUNBOOK.md, section 4)')
+        sys.exit(f'src/releases/{name}.zenodo.json: the saved list lacks "release" or "records", or a record in it lacks "doi", "conceptdoi", "total", "published" or "files" with names and sizes; save Zenodo\'s list of the release\'s files there again (the runbook, section 4)')
     return z
 # The menu, in the frame's order (frame v0.6, section 4). A page is listed here only once it is live. "@screen" is the Screen's own page,
 # at the address in src/screen.json ("Public records" in the menu). The reader links stand above the menu, and the footer has three lists.
@@ -929,7 +929,37 @@ def reader_docs(rel):
     return found
 
 
-BYLINE_FILE, BYLINE_SHOWN = 'Prepared by Timothy Smith · ', 'Prepared by In-Kind Standard · '   # a release file's byline, and as its reader page shows it
+# A release's file as its reading page shows it: no personal name in its byline, its license line, its license file or the attribution it asks for. The file itself is unchanged.
+NO_NAME_DAY = '25 December 2026'
+PERSON = r'(?!In-Kind)[A-Z][a-z]+\s+[A-Z][a-z]+'
+NO_NAME = [(rf'Prepared by {PERSON} · ', 'Prepared by In-Kind Standard · '),
+           (rf'To\s+the\s+extent\s+possible\s+under\s+law,\s+{PERSON}\s+has\s+waived\s+all\s+copyright\s+and\s+related\s+or\s+neighboring\s+rights\s+to\s+this\s+(?:instrument|document)\.',
+            'To the extent possible under law, the person who applied CC0 to this document has waived all copyright and related or neighboring rights to it.'),
+           (rf'Attribute\s+to\s+{PERSON}\.', 'Attribute to In-Kind Standard.'),
+           (rf',\s+by\s+{PERSON}\s+(is\s+marked\s+CC0)', r' \1'),   # no other name in its place: the project did not make the waiver
+           (rf'\bby\s+{PERSON}\s+(is\s+licensed\s+under)', r'by In-Kind Standard \1'),
+           (r'(?m)^(\s*)[A-Z][a-z]+, [A-Z][a-z]+\. "Model Instruments', r'\1In-Kind Standard. "Model Instruments')]
+
+
+def without_name(text):
+    for pattern, words in NO_NAME: text = re.sub(pattern, words, text)
+    return text
+
+
+def correction_boxes(fixes):
+    """The corrections above a released text, one box for each day, the newest first."""
+    out = ''
+    for day in dict.fromkeys(c['updated'] for c in fixes):
+        its = [c for c in NOTICES['reader_corrections'] if c in fixes and c['updated'] == day]
+        out += (f'<p class="notice"><strong>Correction, {day}.</strong> {html.escape(its[0]["text"], quote=False)}</p>\n' if 'head' not in its[0] else
+                f'<div class="notice"><p><strong>{"Corrections" if len(its) > 1 else "Correction"}, {day}</strong></p>\n' + '\n'.join(correction_text(c) for c in its) + '</div>\n')
+    return out
+
+
+def correction_text(c):
+    """A correction in its approved words, a paragraph for each of theirs, its title first, in bold."""
+    first, *rest = c['text'].split('\n\n')
+    return f'<p><strong>{html.escape(c["head"], quote=False)}</strong> {html.escape(first, quote=False)}</p>' + ''.join(f'<p>{html.escape(x, quote=False)}</p>' for x in rest)
 
 
 def reader_pages(rel, local):
@@ -945,24 +975,23 @@ def reader_pages(rel, local):
             if label == 'Open the file': label = ''
             path = reader_path(rel, record, name); root = '../' * path.count('/')
             if not path.startswith(f'read/{rel}/{record}/'): continue   # the other record's copy of a shared file
-            # The founder's choice of 24 November 2026 (option 2): each byline shows the project's name in place of his, and the page says so; the hosted file
-            # is unchanged, its license lines included. The next release of each document carries the project's name itself.
-            text = q.read_text(encoding='utf-8'); named = BYLINE_FILE in text
-            body_html, heads = doc_render(text.replace(BYLINE_FILE, BYLINE_SHOWN), plain=name in PLAIN_FILES)
+            # No personal name is shown, and the page says so; the hosted file is unchanged. The next release's files carry these words themselves.
+            text = q.read_text(encoding='utf-8'); shown = without_name(text); named = shown != text
+            body_html, heads = doc_render(shown, plain=name in PLAIN_FILES)
             top = min((l for l, _, _ in heads), default=2)
             ver = '' if not version else (f'{version}' if version.startswith('Release') else f'Version {version}')
             sub = ' · '.join(x for x in (label, ver) if x)
             kb = max(1, round(f['size'] / 1000))
             fmt = FORMATS[pathlib.PurePosixPath(name).suffix]
-            fix = READ_FIXES.get(f'{rel}/{record}/{name}')
-            body = (f'<section class="phead">\n{mark_svg("wm")}\n<div class="wrap">\n'
+            fix = READ_FIXES.get(f'{rel}/{record}/{name}', [])
+            body = (f'<section class="phead">\n<div class="wrap">\n'
                     f'<p class="crumbs"><a href="{root}{index}">Home</a> / <a href="{root}materials/{index}">Model documents</a> / '
                     f'<a href="{root}materials/{rel}/{index}">{release_name(rel)}</a></p>\n'
                     f'<p class="eyebrow">{release_name(rel)} · {RECORD_NAME.get(record, record)}</p>\n'
                     f'<h1><span class="theirs">{e(doc)}</span></h1>\n'
                     + (f'<p class="lead">{e(sub)}</p>\n' if sub else '') +
-                    f'<p class="muted read">The text below is the release\'s file, set out for reading{", with the project" + chr(39) + "s name in place of the founder" + chr(39) + "s in its byline" if named or rel not in EDITION else ""}. Not legal advice.</p>\n'
-                    + (f'<p class="notice"><strong>Correction, {fix["updated"]}.</strong> {e(fix["text"], quote=False)}</p>\n' if fix else '') +
+                    f'<p class="muted read">The text below is the release\'s file, set out for reading{", with no personal name in it" if named else ""}. Not legal advice.</p>\n'
+                    + correction_boxes(fix) +
                     f'<div class="actions"><a class="btn" download href="{root}files/{rel}/{record}/{e(name)}"><span>Download the file <span class="nb">({fmt}, {kb} KB)</span></span></a>'
                     f'<a class="btn btn-2" href="{root}materials/{rel}/{index}">Every document in {'Release ' + rel if rel not in EDITION else 'this edition'}</a></div>\n'
                     f'</div>\n</section>\n'
@@ -972,7 +1001,7 @@ def reader_pages(rel, local):
             shared_title = rel in EDITION and (doc.startswith('About ') or name in {f_['file'] for d_ in release_json(rel)['shared'] for f_ in d_['files']})   # a file that both of a state's editions hold, under one name
             meta = {'title': f'{doc}' + (f', {label.lower()}' if label else ''), 'tab': doc + (f' ({label.lower()})' if label else '') + (f', {EDITION[rel][0]}' + (f': {EDITION[rel][1]}' if shared_title else '') if rel in EDITION else ''), 'path': path,
                     'description': f'{doc}, from {release_name(rel)}, of In-Kind Standard\'s model documents, to read here or download.',
-                    'updated': fix['updated'] if fix else READER_UPDATED[rel.split('/')[0]], 'budget': '0'}
+                    'updated': fix[0]['updated'] if fix else NO_NAME_DAY if named else READER_UPDATED[rel.split('/')[0]], 'budget': '0'}
             yield meta, body
 
 
@@ -1129,7 +1158,7 @@ def render(meta, body, layout, local):
     body = filled(body).replace('{{current:day}}', current_day())
     body = re.sub(r'\{\{make:([\w-]+)\}\}', lambda m: MAKERS[m.group(1)](root, index), body)
     body = re.sub(r'\{\{icon:(\w+)\}\}', lambda m: icon(m.group(1)), body)
-    for c in NOTICES['reader_corrections']: body = body.replace('{{correction:' + c['key'] + '}}', html.escape(c['text'], quote=False))
+    for c in NOTICES['reader_corrections']: body = body.replace('{{correction:' + c['key'] + '}}', correction_text(c) if 'head' in c else html.escape(c['text'], quote=False))
     body = body.replace('{{page:updated}}', meta['updated'])   # a page whose own words give its date, such as the complaints log
     body = body.replace('{{wm}}', mark_svg('wm')).replace('{{current}}', CURRENT)
     if 'release' in meta:
