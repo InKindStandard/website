@@ -19,6 +19,7 @@ RATES = {'florida': [('Florida Public Service Commission', 'https://www.floridap
          'south-carolina': [('South Carolina Office of Regulatory Staff', 'https://ors.sc.gov/consumers/how-rate-case-process-works/who-involved-and-what-are-their-roles'),
                             ('the same office on Santee Cooper', 'https://ors.sc.gov/regulated-utilities/electric-natural-gas/electric/sc-public-service-authority-santee-cooper')]}
 UPDATED = '18 December 2026'
+UPDATED_STAFF = '25 December 2026'   # the staff briefings outside Florida's data centers, whose line on the County Record changed that day
 e = lambda s: html.escape(s, quote=False)
 
 
@@ -161,7 +162,7 @@ def staff(s, place, kind):
         did = ('<ul class="nums">' + ''.join(f'<li><b>{n[key]}</b> {w}</li>' for key, w in (('paused', 'paused them'), ('ban', 'banned them'), ('pending', 'had action pending'), ('none', 'no pause or ban found'))) + '</ul>\n'
                '<p class="w">All 67 Florida counties on data centers, unincorporated areas only except Duval, as of 11 December 2026. From county records and news reports. A count, not a ranking.</p>\n' + src(('the record for each Florida county', '{{screen:address}}'), ('Public records', '{{root}}records/{{index}}')))
     else:
-        did = f'<p class="say">We don\'t have this for {many} in {p["name"]} yet. Our records so far cover data centers in Florida.</p>\n' + src(('Public records', '{{root}}records/{{index}}'))
+        did = f'<p class="say">We don\'t have this for {many} in {p["name"]} yet. Our record of what counties and cities have done covers data centers only, and outside Florida it is still being built.</p>\n' + src(('Public records', '{{root}}records/{{index}}'))
     return ("Don't start from a blank page.", [
         top("Don't start from a blank page.", f"Model text for {many} in {p['name']}. Copy it, change it, cut it. It's free, and you don't have to credit us."),
         sec('', "What's on your desk?", f'<ul class="desk">{desk}</ul>\n<p class="fine">There\'s also a model private agreement between a developer and a community organization. Your county or city isn\'t a party to it, so it isn\'t in this list. Files are plain text; there are no Word versions yet.</p>'),
@@ -212,7 +213,7 @@ def pages(release, places, rel):
             for kind in KIND:
                 title, parts = MAKE[who](Set(release, place, kind, rel), place, kind)
                 what = KIND[kind][0]
-                yield {'title': title, 'tab': f'{NAMES[who]}: {what} in {name}', 'path': path_of(who, place, kind), 'updated': UPDATED, 'budget': '0',
+                yield {'title': title, 'tab': f'{NAMES[who]}: {what} in {name}', 'path': path_of(who, place, kind), 'updated': UPDATED_STAFF if who == 'staff' and (place, kind) != ('florida', 'data-centers') else UPDATED, 'budget': '0',
                        'description': f'A briefing for {NAMES[who].lower()} on {what} proposed in {name}. {WHO[who][1]}'}, '\n\n'.join(parts)
 
 

@@ -1,1 +1,1 @@
-6a4bc9308ed50a7d29566d374780eb3d70245360d125cd50f5cb241d99c07f70  How_In_Kind_Standard_Works_v0_22.md
+fbae879d1d398d67491bde797fa8fd4f41b12be9921962134f8ad26b555d6090  How_In_Kind_Standard_Works.md

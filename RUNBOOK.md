@@ -14,7 +14,7 @@ Known gaps: no county or city has adopted the model documents, no lawyer has rev
 | The address inkindstandard.org | Registered at Porkbun, which also keeps its DNS records | The founder's Porkbun account |
 | The contact address, contact@inkindstandard.org | Google Workspace | The project's Google Workspace account |
 | The permanent copies of the model documents | Zenodo, with a DOI for each part of each release | The account that deposits the project's releases |
-| The page "What Florida counties can do about a large data center", at https://screen.inkindstandard.org/ | GitHub Pages, from its own repository | The same GitHub organization |
+| The page "What a large project could bring, and what local governments can do", at https://screen.inkindstandard.org/ | GitHub Pages, from its own repository | The same GitHub organization |
 
 The founder keeps a sealed recovery kit, offline, for the day an account cannot be reached the usual way. Every account must use two-step sign-in.
 
@@ -113,4 +113,4 @@ Each year, check the renewal date and the payment details on file.
 - When the organization or a fiscal sponsor can hold them, the address, the GitHub organization, the email account and the account that deposits the releases at Zenodo move to its name.
 - Keep this runbook true: a change to an account, a setting or a step is written here in the same pull request.
 
-Updated 17 December 2026.
+Updated 25 December 2026.
