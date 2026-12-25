@@ -3,13 +3,13 @@
 .hero{position:relative;overflow:hidden;background:var(--sec);color:var(--seci);--link:var(--seci);--focus:var(--focus-base);padding:4.5rem var(--gut) 5rem}
 .hero>svg{position:absolute;right:3vw;bottom:-19vw;width:38vw;height:38vw}
 .hero h1,.hero .briefs{position:relative}
-.pick-line{max-width:13em;font-size:clamp(2.6rem,7.6vw,7rem);line-height:1.12;text-wrap:wrap}
-.pk{border-bottom:.06em solid var(--p1)}
-.pk button{font:inherit;letter-spacing:inherit;text-align:left;color:var(--p1);background:none;border:0;padding:0;cursor:pointer}
-.pk-place{border-color:var(--p2)}
-.pk-place button{color:var(--p2)}
-.pk-kind{border-color:var(--p3)}
-.pk-kind button{color:var(--p3)}
+.pick-line{max-width:13em;font-size:clamp(2.5rem,7vw,6.4rem);line-height:1.34;text-wrap:wrap}
+.pk{background:var(--a1);--focus:var(--focus-base);padding:0 .12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.pk button{font:inherit;letter-spacing:inherit;text-align:left;color:var(--a1-ink);background:none;border:0;padding:0;cursor:pointer}
+.pk-place{background:var(--a2)}
+.pk-place button{color:var(--a2-ink)}
+.pk-kind{background:var(--a3)}
+.pk-kind button{color:var(--a3-ink)}
 .choose{position:relative;display:flex;flex-wrap:wrap;gap:.6rem;margin:0 0 1rem}
 .choose button{min-height:3rem;padding:.6rem 1.1rem;font:inherit;font-weight:700;color:var(--seci);background:var(--sec);border:2px solid var(--seci);cursor:pointer}
 .choose button[aria-pressed="true"]{color:var(--sec);background:var(--seci)}

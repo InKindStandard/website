@@ -1169,7 +1169,7 @@ def text_pairs(t):
 def page_pairs(t):
     """The December 2026 design: words on a brand color, on a section's ground, on white paper. Measured at 4.5 to 1, WCAG 2.2 AA; the rest of the site keeps 7."""
     P = [(f'a{n}-ink', f'a{n}') for n in (1, 2, 3, 4)] + [('st-ink', 'st'), ('deep-ink', 'deep'), ('page-ink', 'page'), ('hl-ink', 'hl'), ('hl-ink', 'gold-hover'), ('ink', 'pane'), ('bg', 'ink'), ('mast-ink', 'mast'),
-        ('seci', 'sec'), ('p1', 'sec'), ('p2', 'sec'), ('p3', 'sec'), ('gi', 'g2'), ('gi', 'g3'), ('gi', 'g5'), ('page', 'g1'), ('e1', 'g1'), ('e2', 'g2'), ('e3', 'g3'), ('e4', 'g3'), ('e5', 'g5'), ('focus-base', 'sec')]   # the colored words of the home page's sentence, and a choice that is pressed (18 December 2026)
+        ('seci', 'sec'), ('gi', 'g2'), ('gi', 'g3'), ('gi', 'g5'), ('page', 'g1'), ('e1', 'g1'), ('e2', 'g2'), ('e3', 'g3'), ('e4', 'g3'), ('e5', 'g5'), ('focus-base', 'sec')]   # the colored words of the home page's sentence, and a choice that is pressed (18 December 2026)
     return tokens(t, *P)
 def mark_pairs(t):
     P = [('ctl', bg) for bg in ('bg', 'card', 'tray')] + [('focus-base', bg) for bg in ('bg', 'card', 'tray', 'tint')]
