@@ -94,8 +94,9 @@ def zenodo_list(name):
 # The menu, in the frame's order (frame v0.6, section 4). A page is listed here only once it is live. "@screen" is the Screen's own page,
 # at the address in src/screen.json ("Public records" in the menu). The reader links stand above the menu, and the footer has three lists.
 NAV = [('about/', 'About us')]   # everything about the project sits behind one link (the layout the founder approved on 18 December 2026); the rest is in the footer and the phone menu. Before it: the approved design of 17 December 2026; the rest of the menu is in the footer and in the phone menu. Before it: frame v0.6, section 4; the whole menu since the founder's request of 18 November 2026, 16:03
-READERS = [('materials/', 'Model documents'), ('could-receive/', 'What communities could receive'), ('records/', 'Public records'), ('how-it-works/', 'How we work'), ('funders/', 'For funders'), ('governance/', 'Governance'), ('plans/', 'What comes next'), ('press/', 'Press'), ('contact/', 'Contact')]
-FOOT = {'The work': [('materials/', 'Model documents'), ('could-receive/', 'What communities could receive'), ('records/', 'Public records')],
+READERS = [('materials/', 'Model documents'), ('could-receive/', 'What communities could receive'), ('@screen', 'What a large project could bring, by state'), ('records/', 'Public records'), ('what-your-town-gets/', 'When the machines do the work'), ('after-20-years/', 'What is left after 20 years?'), ('how-it-works/', 'How we work'), ('funders/', 'For funders'), ('governance/', 'Governance'), ('plans/', 'What comes next'), ('press/', 'Press'), ('contact/', 'Contact')]
+FOOT = {'The work': [('materials/', 'Model documents'), ('could-receive/', 'What communities could receive'), ('@screen', 'What a large project could bring, by state'), ('records/', 'Public records')],
+        'Why we do this': [('what-your-town-gets/', 'When the machines do the work'), ('after-20-years/', 'What is left after 20 years?')],
         'The project': [('how-it-works/', 'How we work'), ('governance/', 'Governance'), ('plans/', 'What comes next'), ('funding/', 'Who pays for the work'), ('updates/', 'Updates and corrections')],
         'This site': [('funders/', 'For funders'), ('press/', 'Press and citation'), ('contact/', 'Contact'), ('privacy/', 'Privacy statement'), ('accessibility/', 'Accessibility statement')]}
 KEYS = {'title', 'tab', 'path', 'description', 'updated', 'budget', 'ceiling', 'release', 'nav', 'theirs'}
@@ -433,6 +434,11 @@ def state_doors(root, index, word):
         f'<a class="pane" href="{root}could-receive/{slug}/{index}">{state_shape(slug)}<b>{state}</b><span>{word}</span></a>' for state, slug in STATES) + '</div>'
 
 
+def state_guides(root, index):
+    """A link to each state's own page on the Screen, all alike, in alphabetical order."""
+    return '<ul class="guides">' + ''.join(f'<li><a class="btn" href="{screen_words()["address"]}{slug}/">{state}</a></li>' for state, slug in STATES) + '</ul>'
+
+
 def plan_cards(root, index):
     """What is published, what is next and the whole plan, side by side (the founder, 22 December 2026). Counts and names come from what is published and src/next.json."""
     d = data_of('next.json'); low = lambda x: x[0].lower() + x[1:]
@@ -678,7 +684,7 @@ def not_here(root, index):
     """Beside each place where a visitor picks a state or a kind of project."""
     return f'<p class="not-here">Your {place_word()[:-1]} or kind of project isn\'t here yet? <a href="{root}plans/{index}">See what comes next</a>.</p>'
 
-MAKERS = {'to-go': to_go, 'not-here': not_here, 'picker': lambda r, i: briefs.picker(STATES), 'star': lambda r, i: star('petals'), 'star8': lambda r, i: star('petals', colored=True), 'state-cards': state_cards, 'state-lists': lambda r, i: state_doors(r, i, 'See the list'),
+MAKERS = {'state-guides': state_guides, 'to-go': to_go, 'not-here': not_here, 'picker': lambda r, i: briefs.picker(STATES), 'star': lambda r, i: star('petals'), 'star8': lambda r, i: star('petals', colored=True), 'state-cards': state_cards, 'state-lists': lambda r, i: state_doors(r, i, 'See the list'),
           'state-pages': lambda r, i: state_doors(r, i, 'Open the page'), 'share-cards': share_cards, 'cost-cards': cost_cards, 'plan-cards': plan_cards, 'places': places, 'samples': samples, 'pick-table': pick_table, 'set-table': set_table,
           'releases-list': releases_list, 'big-numbers': big_numbers, 'kind-rows': kind_rows, 'next': next_in_line, 'guide-kinds': guide_kinds, 'explainers': explainers, 'guide-states': guide_states,
           'editions-records': editions_records, 'releases': releases_table,

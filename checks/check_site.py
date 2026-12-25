@@ -307,13 +307,14 @@ def printed_address_(href_, rel_):
     full_ = urllib.parse.urljoin(SITE + own_, html.unescape(href_))
     return full_[:-len('index.html')] if full_.endswith('/index.html') else full_
 # The three lists of links in every page's header, each with its label and in order (frame v0.6, section 4, "On every page": the readers' links above the menu;
-# a page joins the menu only once it is live), and the footer's three columns (the same section; the funding page's link is in the footer, as the frame places it).
+# a page joins the menu only once it is live), and the footer's lists (the same section; the funding page's link is in the footer, as the frame places it).
 # Addresses are read from the site's root; the Screen is another site's page.
 # The whole menu since the founder's request of 18 November 2026, 16:03 ("I want this to look complete").
 # Since the design approved on 17 December 2026 the header has two lists: five links on a wide page, and the whole menu behind the Menu button.
 NAVS = [('Main', [('about/', 'About us')]),   # one link in the header since the layout approved on 18 December 2026
-        ('Main, at phone width', [('about/', 'About us'), ('materials/', 'Model documents'), ('could-receive/', 'What communities could receive'), ('records/', 'Public records'), ('how-it-works/', 'How we work'), ('funders/', 'For funders'), ('governance/', 'Governance'), ('plans/', 'What comes next'), ('press/', 'Press'), ('contact/', 'Contact')])]
-FOOT = [('The work', [('materials/', 'Model documents'), ('could-receive/', 'What communities could receive'), ('records/', 'Public records')]),
+        ('Main, at phone width', [('about/', 'About us'), ('materials/', 'Model documents'), ('could-receive/', 'What communities could receive'), ('https://screen.inkindstandard.org/', 'What a large project could bring, by state'), ('records/', 'Public records'), ('what-your-town-gets/', 'When the machines do the work'), ('after-20-years/', 'What is left after 20 years?'), ('how-it-works/', 'How we work'), ('funders/', 'For funders'), ('governance/', 'Governance'), ('plans/', 'What comes next'), ('press/', 'Press'), ('contact/', 'Contact')])]
+FOOT = [('The work', [('materials/', 'Model documents'), ('could-receive/', 'What communities could receive'), ('https://screen.inkindstandard.org/', 'What a large project could bring, by state'), ('records/', 'Public records')]),
+        ('Why we do this', [('what-your-town-gets/', 'When the machines do the work'), ('after-20-years/', 'What is left after 20 years?')]),
         ('The project', [('how-it-works/', 'How we work'), ('governance/', 'Governance'), ('plans/', 'What comes next'), ('funding/', 'Who pays for the work'), ('updates/', 'Updates and corrections')]),
         ('This site', [('funders/', 'For funders'), ('press/', 'Press and citation'), ('contact/', 'Contact'), ('privacy/', 'Privacy statement'), ('accessibility/', 'Accessibility statement')])]
 RELEASE_PAGE = 320   # every release page's budget (320 since every set links to its guides' section 2, 18 December 2026; before that decision sheet 2, E4 A gave 220; the page's own words are 268 since run 19, N4, so 270, approved on decision sheet 16, S2 A, 18 November 2026)
