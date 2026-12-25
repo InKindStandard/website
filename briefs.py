@@ -160,7 +160,7 @@ def staff(s, place, kind):
         for _, v in status['counties']: n[v] = n.get(v, 0) + 1
         assert sum(n.values()) == 67 and status['status_as_of'] == '11 December 2026', (n, status['status_as_of'])
         did = ('<ul class="nums">' + ''.join(f'<li><b>{n[key]}</b> {w}</li>' for key, w in (('paused', 'paused them'), ('ban', 'banned them'), ('pending', 'had action pending'), ('none', 'no pause or ban found'))) + '</ul>\n'
-               '<p class="w">All 67 Florida counties on data centers, unincorporated areas only except Duval, as of 11 December 2026. From county records and news reports. A count, not a ranking.</p>\n' + src(('the record for each Florida county', '{{screen:address}}'), ('Public records', '{{root}}records/{{index}}')))
+               '<p class="w">All 67 Florida counties on data centers, unincorporated areas only except Duval, as of 11 December 2026. From county records and news reports. A count, not a ranking.</p>\n' + src(('the record for each Florida county', '{{screen:address}}florida/'), ('Public records', '{{root}}records/{{index}}')))
     else:
         did = f'<p class="say">We don\'t have this for {many} in {p["name"]} yet. Our record of what counties and cities have done covers data centers only, and outside Florida it is still being built.</p>\n' + src(('Public records', '{{root}}records/{{index}}'))
     return ("Don't start from a blank page.", [
