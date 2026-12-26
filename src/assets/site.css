@@ -252,6 +252,8 @@ main{display:block}
 .notice>:last-child{margin-bottom:0}
 main>.sec:first-child{border-top:0}
 .read{max-width:44rem}
+/* The box grows with its side margins, so the text keeps its measure */
+.wrap.read{max-width:max(44rem,calc(36rem + 2*var(--gut)))}
 /* The measure (frame v0.6, section 3): a line holds at most 80 characters, so running text is set no wider than 32 em of its own type size.
    Lists that lay out cards, steps or rows keep their own width, and a class that sets a width of its own wins over this rule. */
 main :is(p,dd,td,blockquote),main .steps>li>div,main :is(ul,ol):not(.stepper,.steps,.ways,.copies,.docs,.rdocs)>li,.foot :is(p,li),p.read,li.read{max-width:32em}
@@ -508,6 +510,13 @@ main .rels dd{max-width:none}
 .full>:not(summary){margin-top:1.8rem}
 .could h4 a{color:inherit}
 main .copies>li{max-width:34em}
+@media (max-width:1080px){.pick .shape{width:4.4rem;height:3.5rem;margin-right:.8rem}}
+/* Rows that run to both edges: the outer cells get the side margin on top of their share */
+@media (min-width:90rem){
+main ul.big:not(.x,.stepper)>li{max-width:none}
+.big{grid-template-columns:calc(var(--gut) + 20.5rem) repeat(2,minmax(0,1fr)) calc(var(--gut) + 20.5rem)}
+.readers3{grid-template-columns:calc(var(--gut) + 82rem/3) minmax(0,1fr) calc(var(--gut) + 82rem/3)}
+}
 /* A section that opens and closes under its own heading */
 .fold{border-top:2px solid var(--rule)}
 .fold:last-of-type{border-bottom:2px solid var(--rule)}

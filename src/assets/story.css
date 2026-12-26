@@ -33,7 +33,7 @@ main ol.years>li,main ul.six>li,main ul.feeds>li,main ul.steps3>li,main ul.onpag
 .pic-storm{background:color-mix(in srgb,var(--page-ink) 93%,var(--page));color:var(--c5)}
 .pic-coral{background:color-mix(in srgb,var(--c7) 41%,var(--page))}
 .pic-sand{background:color-mix(in srgb,var(--c5) 8%,var(--page))}
-.say{padding:3.2rem 3.5rem;align-self:center;max-width:44rem}
+.say{padding:3.2rem 3.5rem;align-self:center;max-width:max(44rem,calc(40rem + var(--gut)))}
 .yr:nth-child(odd) .say{padding-right:var(--gut)}
 .yr:nth-child(even) .say{padding-left:var(--gut)}
 .say h3{font-size:2rem;margin-bottom:.8rem}
@@ -86,6 +86,7 @@ main ol.years>li,main ul.six>li,main ul.feeds>li,main ul.steps3>li,main ul.onpag
 .say h3{font-size:1.7rem}
 .who-does .ledger td:first-child{width:auto}
 }
+@media (min-width:90rem){.steps3{grid-template-columns:calc(var(--gut) + 82rem/3) minmax(0,1fr) calc(var(--gut) + 82rem/3)}}
 @media print{
 .story-top,.steps3>li,.pic,.yr:nth-child(even){background:none!important;color:var(--ink)!important}
 .story-top .in,.say,.yr:nth-child(n) .say,.steps3>li,.steps3>li:first-child{padding:.6rem 0!important}
