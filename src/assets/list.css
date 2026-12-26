@@ -1,0 +1,37 @@
+/* In-Kind Standard: the style sheet of the full lists of what a community could receive, one for each state and kind of project.
+   Loaded after site.css, on those pages only, and uses only site.css's color names. */
+.fullset{list-style:none;margin:2rem 0 0;padding:0;border-bottom:2px solid var(--rule)}
+main ul.fullset>li{border-top:2px solid var(--rule);max-width:none;margin:0;padding:0}
+.fullset summary{display:grid;grid-template-columns:1.2rem minmax(0,24rem) minmax(0,1fr);gap:0 1.2rem;padding:1.1rem 0;cursor:pointer;list-style:none;align-items:start}
+.fullset summary::-webkit-details-marker{display:none}
+.fullset summary::before{content:"";width:.6rem;height:.6rem;margin:.4rem 0 0 .2rem;border-right:3px solid currentColor;border-bottom:3px solid currentColor;transform:rotate(-45deg)}
+.fullset details[open]>summary::before{transform:rotate(45deg)}
+.fullset summary:hover .nm{color:var(--link)}
+.nm{font-weight:700;font-size:1.25rem;line-height:1.3}
+.lns{display:grid;gap:.45rem}
+.ln{display:flex;gap:.2rem .8rem;align-items:baseline;flex-wrap:wrap}
+.in{padding:0 0 2rem 2.4rem;max-width:66rem}
+.in .src{max-width:none;margin:.5rem 0 0}
+.ways{margin:1.2rem 0}
+.ways>div,.key>div{display:grid;grid-template-columns:15rem minmax(0,1fr);gap:0 1.5rem;padding:.75rem 0;border-top:1px solid var(--rule)}
+.ways dt{font-weight:700}
+.ways .vd{margin-bottom:.35rem}
+.ways dd,.key dd{margin:0}
+.ways dd p{margin:0 0 .5rem;max-width:46rem}
+.ways dd p:last-child{margin:0}
+.key{margin:1.4rem 0 1.6rem;max-width:66rem}
+.docs{list-style:none;margin:1.4rem 0 0;padding:0}
+@media (max-width:760px){
+.fullset summary{grid-template-columns:1.2rem minmax(0,1fr);gap:.6rem}
+.lns{grid-column:2}
+.in{padding-left:0}
+.ways>div,.key>div{grid-template-columns:minmax(0,1fr);gap:.35rem}
+}
+@media print{
+.fullset summary,.ways>div{break-inside:avoid}.fullset summary{break-after:avoid}
+.fullset summary::before{display:none}
+.fullset summary{grid-template-columns:minmax(0,15rem) minmax(0,1fr)}
+.lns{grid-column:auto}
+.in{padding-left:0}
+main .fullset li a[href^="http"]::after{content:none}
+}

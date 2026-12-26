@@ -16,6 +16,7 @@ so an error in one page leaves docs/ as it was.
 """
 import datetime, filecmp, hashlib, html, json, pathlib, re, shutil, sys, tempfile, urllib.parse
 import briefs
+import lists
 import stories
 def _stopped(kind, value, tb, _here=str(pathlib.Path(__file__).resolve())):   # the file's path, kept: Python 3.13 removes __file__ before the hook runs
     """When the build refuses or breaks, say why in one plain line, not a traceback (the build check of candidate 4, C4-22)."""
@@ -593,43 +594,14 @@ def guide_states(root, index):
             + '\n'.join(f'<tr><td class="what">{q}</td><td>{s}</td><td>{get(slug, i)}</td></tr>' for i, q in enumerate(asks) for s, slug in STATES) + '\n</tbody>\n</table>')
 
 
-PLACE_OF = {'A private agreement': ('p4', 'Private agreement'), 'A lease of public land': ('p3', 'Public land lease'), 'Mitigation': ('p2', 'Mitigation'),
-            'Mitigation (a one-time contribution only)': ('p2', 'Mitigation, one time only')}
-
-
-def place_tags(pairs):
-    """Where an item goes; a place where the state's law leaves it open carries a note."""
-    return '<p class="where-to">' + ''.join(f'<span class="{c}">{t}{" <i>(law not settled)</i>" if o else ""}</span>' for c, t, o in pairs) + '</p>'
-
-
-FIRST = 6   # how many of a kind's items show before its list unfolds: the same for every kind
-
-
-def item_list(rows):
-    """One kind's items: the first few, then the rest under a button. rows: (name, line, tags)."""
-    li = [f'<li><h4>{html.escape(n)}</h4><p>{html.escape(l)}</p>{place_tags(t)}</li>' for n, l, t in rows]
-    head = '<ul class="could">' + '\n'.join(li[:FIRST]) + '</ul>'
-    return head if len(li) <= FIRST else head + f'\n<details class="full" open data-fold>\n<summary>See all {len(li)} items</summary>\n<ul class="could">' + '\n'.join(li[FIRST:]) + '</ul>\n</details>'
-
-
 def kind_head(key):
     k = next(x for x in ALL_KINDS if x['key'] == key)
     return f'<h3 class="kind-h">{kind_icon(k)}{k["name"]}</h3>'
 
 
-CARRIED = {'p': ('p4', 'Private agreement'), 'l': ('p3', 'Public land lease'), 'm': ('p2', 'Fee or agreement')}
-
-
-def set_names(key):
-    ks = next(v for v in SETS.values() if any(k['key'] == key for k in v))
-    return 'the set for ' + listed(lower(k['name']) for k in ks)
-
-
-def carried_list(key, slug):
-    """The items the released documents carry for one kind of project (src/items/). tools/items_in_documents.py checks each against every place's documents, and tools/law_open.py checks each mark "law not settled" against the place's Open Legal Questions."""
-    rows = data_of('items', f'{key}.json'); marks = data_of('items', 'law_open.json')[slug]
-    is_open = lambda name, c: any(m['route'] == c and key in m.get('kinds', [key]) for m in marks.get(name, []))
-    return f'{kind_head(key)}\n<p class="read">{len(rows)} items. The text is in {set_names(key)}.</p>\n' + item_list([(x['name'], x['line'], [(*CARRIED[c], is_open(x['name'], c)) for c in x['places']]) for x in rows])
+def item_lists(root, index, slug):
+    """The short list of every kind of project a place has a set for, each in the same parts, in alphabetical order (lists.py)."""
+    return '\n'.join(x for x in (lists.short(slug, k['key'], PLACE[slug]['name'], kind_head(k['key'])) for k in kinds_in(PLACE[slug]['name'])) if x)
 
 
 STATUS_NAMES = [('paused', 'Paused'), ('ban', 'Bans data centers'), ('pending', 'Action pending'), ('none', 'No pause or ban found')]   # the counties looked up; any other county is drawn plain and not counted
@@ -663,7 +635,7 @@ def usa(root, index):
 
 
 # The pages that say what the model documents cover today and do not themselves say what comes next; each ends with the same band (the founder, 22 December 2026).
-AHEAD = {'about/', 'after-20-years/', 'could-receive/', 'guide/', 'how-it-works/', 'materials/', 'press/', 'records/', 'what-your-town-gets/'} | {f'could-receive/{p}/' for _, p in STATES}
+AHEAD = {'about/', 'after-20-years/', 'could-receive/', 'guide/', 'how-it-works/', 'materials/', 'press/', 'records/', 'what-your-town-gets/'}   # and every page under could-receive/
 
 
 def to_go(root, index):
@@ -693,7 +665,7 @@ MAKERS = {'state-guides': state_guides, 'to-go': to_go, 'not-here': not_here, 'p
           'editions-records': editions_records, 'releases': releases_table,
           'releases-heading': releases_heading}
 # What a place's page is made of; each takes the place's key.
-PLACE_MAKERS = {'limits': limits, 'items-mfg': lambda r, i, k: carried_list('automated-manufacturing', k), 'items-log': lambda r, i, k: carried_list('logistics', k), 'items-dc': lambda r, i, k: carried_list('data-centers', k), 'shape': lambda r, i, k: state_shape(k), 'kinds': lambda r, i, k: kind_cards(r, i, PLACE[k]['name']), 'map': county_map}
+PLACE_MAKERS = {'limits': limits, 'items': item_lists, 'shape': lambda r, i, k: state_shape(k), 'kinds': lambda r, i, k: kind_cards(r, i, PLACE[k]['name']), 'map': county_map}
 
 
 def link_href(target, root, index):
@@ -1131,7 +1103,8 @@ def print_addresses(page, path):
         full = urllib.parse.urljoin(SITE + path, href)
         if full.endswith('/index.html'): full = full[:-len('index.html')]
         return tag[:-1] + f' data-url="{html.escape(full, quote=True)}">'
-    return page[:span.start()] + re.sub(r'<a\b[^>]*>', one, span.group(0)) + page[span.end():]
+    parts = re.split(r'(<ul class="fullset">.*?\n</ul>)', span.group(0), flags=re.S)   # a full list names the same documents many times: their addresses print once, in the list of documents under it
+    return page[:span.start()] + ''.join(x if n % 2 else re.sub(r'<a\b[^>]*>', one, x) for n, x in enumerate(parts)) + page[span.end():]
 
 
 def render(meta, body, layout, local):
@@ -1174,7 +1147,7 @@ def render(meta, body, layout, local):
     if '{{byline}}' in body:
         assert path == 'about/' and body.count('{{byline}}') == 1, f'{path!r}: the byline is placed once, on the About page only'
         body = body.replace('{{byline}}', unbroken(BYLINE))
-    if path in AHEAD: body = body.rstrip('\n') + '\n' + ahead(root, index)
+    if path in AHEAD or path.startswith('could-receive/'): body = body.rstrip('\n') + '\n' + ahead(root, index)
     body = reader_links(body.replace('{{root}}', root).replace('{{index}}', index), local)
     title = filled(meta['title'])
     fill = {
@@ -1203,6 +1176,8 @@ def render(meta, body, layout, local):
     if kept:
         assert out.count(STAND_IN) == 1, f'{path}: the released text is not placed once'
         out = out.replace(STAND_IN, kept)
+    if 'class="fullset"' in out:   # a full list's own style sheet, after the site's
+        out = out.replace('assets/site.css">', 'assets/site.css">\n<link rel="stylesheet" href="' + root + 'assets/list.css">', 1)
     if 'class="to-go"' in out:   # the states and kinds of project done and to go, with its own style sheet
         out = out.replace('assets/site.css">', 'assets/site.css">\n<link rel="stylesheet" href="' + root + 'assets/ahead.css">', 1)
     assert STAND_IN not in out and '{{' not in out, f'{path}: unfilled placeholder'
@@ -1271,7 +1246,7 @@ def build(dest, local=False):
             target = new / path if path.endswith('.html') else new / path / 'index.html'
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(render(meta, body, layout, local), encoding='utf-8', newline='\n')
-        for made_pages in [briefs.pages(release_json, STATES, CURRENT), stories.pages(), place_pages(), edition_pages()] + [reader_pages(rel, local) for rel in HOSTED]:
+        for made_pages in [briefs.pages(release_json, STATES, CURRENT), stories.pages(), place_pages(), lists.pages(STATES, lambda s: [k['key'] for k in kinds_in(s)], PUB_FILES), edition_pages()] + [reader_pages(rel, local) for rel in HOSTED]:
             for meta, body in made_pages:
                 path = meta['path']
                 assert path not in seen, f'two pages at {path!r}'

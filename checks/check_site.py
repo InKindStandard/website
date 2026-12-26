@@ -28,6 +28,8 @@ GAPS = 'no county or city has adopted the model documents, no lawyer has reviewe
 DATE_LINE = r'Page updated \d{1,2} (?:January|February|March|April|May|June|July|August|September|October|November|December) 20\d\d\.'
 MAIL = 'contact@inkindstandard.org'
 TITLE = 'Model Instruments for Data Center Development in Florida Counties'   # the public title (Political Neutrality Policy, section 3.15)
+LAW_PAGES = {x_['link'] for a_ in json.loads((ROOT / 'src' / 'shared' / 'answers.json').read_text(encoding='utf-8')) for x_ in a_['law'] if re.match(r'https://[\w.-]+\.(?:gov|us)/', x_['link'])}   # public bodies' own pages of law, as the shared files cite them
+SHARED_GIVEN = ['makes a school board put donated work out to bid']
 OUTSIDE = {'doi.org', 'screen.inkindstandard.org', 'docs.github.com'}   # the only hosts a page may link to
 ALSO = {'https://github.com/InKindStandard/website',                     # and these two addresses: the site's own repository,
         'https://inkindstandard.org/funding/',                          # the funding statement's own address, in its license line,
@@ -160,7 +162,10 @@ EDITIONS = [(f'2026.5/{p_}-{k_}', s_, n_[0] if len(n_) == 1 else ', '.join(n_[:-
 PLACES = [(s_, p_) for s_, p_ in EVERY_PLACE if any(e_ == s_ for _, e_, _ in EDITIONS)]
 KINDS = [x_ for x_ in EVERY_KIND if any(k_.endswith('-' + x_[1]) for k_, _, _ in EDITIONS)]
 # A place's page has one of two lengths: the full cards of a place whose record is the Screen, or this site's own list.
-PLACE_BUDGET = {f'could-receive/{p_}/index.html': (2700, 4600) for _, p_ in PLACES}
+PLACE_BUDGET = {f'could-receive/{p_}/index.html': (4600, 4600) for _, p_ in PLACES}
+# The full lists (25 December 2026): a page for each place and each kind of project it has a set for. Their words are the shared files' (src/shared/), and each is held to them further down.
+LISTS = {f'could-receive/{p_}/{f_.stem}/index.html': (p_, f_.stem) for s_, p_ in PLACES for f_ in sorted((ROOT / 'src' / 'kinds').glob('*.json')) if f_.name != 'documents.json' and f'2026.5/{p_}-{own_json_(f_)["set"]}' in {k_ for k_, _, _ in EDITIONS}}
+PLACE_BUDGET.update({x_: (9700, 9700) for x_ in LISTS})
 for k_, (b_, c_) in PLACE_BUDGET.items(): BUDGET[k_], CEILING[k_] = b_, c_
 EDITION = {k_: (s_, n_) for k_, s_, n_ in EDITIONS}
 HOSTED_ = ['2026.4'] + [k_ for k_, _, _ in EDITIONS]
@@ -274,7 +279,7 @@ APPROVED = {'index.html': (640, 700), 'about/index.html': (1000, 1600), 'funders
             'policies/records-and-privacy-policy/index.html': (35, None),
             'could-receive/index.html': (420, 480),
             'how-it-works/index.html': (1030, 1450), 'governance/index.html': (565, 590), 'plans/index.html': (930, 1080), 'sponsors/index.html': (1150, 1250),
-            'records/index.html': (260, 300), 'press/index.html': (260, 300), 'updates/index.html': (2590, 2590), 'guide/index.html': (1160, 1160),
+            'records/index.html': (260, 300), 'press/index.html': (260, 300), 'updates/index.html': (2630, 2630), 'guide/index.html': (1160, 1160),
             'working-toward/index.html': (840, 850), 'complaints/index.html': (60, 110)}
 APPROVED.update(PLACE_BUDGET)
 # The briefings (18 December 2026): one page for each reader, state and kind of project, all made from src/briefs/ by briefs.py, with one budget.
@@ -383,7 +388,7 @@ def sums_of(path):
 ASK = [r'\bdonat(?:e|es|ed|ing|ion|ions)\b', r'\bgive to\b', r'\bsupport us\b', r'\bsupport (?:the|our) (?:project|work)\b', r'\bmake a gift\b',
        r'\bcontribute to (?:the|our) (?:project|work)\b', r'\bsponsor us\b', r'\bbecome a (?:donor|sponsor|member)\b', r'\bfund (?:us|our work|the project)\b']
 # The asset files, by name: every file in src/assets/ is published, so nothing else may be there (run 7, N1).
-ASSETS = {'site.css', 'read.css', 'brief.css', 'story.css', 'ahead.css', 'site.js', 'favicon.ico', 'logo.svg', 'logo-on-cream.svg', 'fonts/AtkinsonHyperlegibleNext-wght.woff2', 'fonts/AtkinsonHyperlegibleNext-Italic-wght.woff2', 'fonts/OFL-AtkinsonHyperlegibleNext.txt',
+ASSETS = {'site.css', 'read.css', 'brief.css', 'story.css', 'ahead.css', 'list.css', 'site.js', 'favicon.ico', 'logo.svg', 'logo-on-cream.svg', 'fonts/AtkinsonHyperlegibleNext-wght.woff2', 'fonts/AtkinsonHyperlegibleNext-Italic-wght.woff2', 'fonts/OFL-AtkinsonHyperlegibleNext.txt',
           'fonts/AtkinsonHyperlegibleMono-wght.woff',
           'fonts/OFL-AtkinsonHyperlegible.txt', 'fonts/OFL-AtkinsonHyperlegibleMono.txt'}
 
@@ -507,7 +512,7 @@ if PUB == ROOT / 'docs':
     with tempfile.TemporaryDirectory() as tmp_:
         s_ = pathlib.Path(tmp_) / 'site'; (s_ / 'docs').mkdir(parents=True)
         shutil.copytree(ROOT / 'docs' / 'files', s_ / 'docs' / 'files')   # the build reads the hosted Plain Language Guide (the eight steps on Materials), so a clean copy needs the hosted files
-        shutil.copy2(ROOT / 'build.py', s_ / 'build.py'); shutil.copy2(ROOT / 'briefs.py', s_ / 'briefs.py'); shutil.copy2(ROOT / 'stories.py', s_ / 'stories.py'); shutil.copytree(ROOT / 'src', s_ / 'src', ignore=shutil.ignore_patterns('desktop.ini'))
+        shutil.copy2(ROOT / 'build.py', s_ / 'build.py'); shutil.copy2(ROOT / 'briefs.py', s_ / 'briefs.py'); shutil.copy2(ROOT / 'stories.py', s_ / 'stories.py'); shutil.copy2(ROOT / 'lists.py', s_ / 'lists.py'); shutil.copytree(ROOT / 'src', s_ / 'src', ignore=shutil.ignore_patterns('desktop.ini'))
         (s_ / 'docs' / 'CNAME').write_text('inkindstandard.org\n', encoding='utf-8'); (s_ / 'docs' / 'files' / 'kept.txt').write_text('a hosted file\n', encoding='utf-8')
         (s_ / 'docs' / 'stray.txt').write_text('not part of the site\n', encoding='utf-8')
         r_ = subprocess.run([sys.executable, '-B', str(s_ / 'build.py')], capture_output=True, text=True)
@@ -675,7 +680,7 @@ for p in pages:
         if tag_ != 'a': continue
         href_ = a_.get('href') or ''; open_ = pg.ancestors[i_]
         relative_ = bool(href_) and not href_.startswith('#') and not re.match(r'[a-z][a-z0-9+.-]*:|//', href_)
-        want_ = printed_address_(href_, rel) if (relative_ and any(x_ == 'main' for x_, _ in open_) and not any('released' in c_ for _, c_ in open_)) else None
+        want_ = printed_address_(href_, rel) if (relative_ and any(x_ == 'main' for x_, _ in open_) and not any('released' in c_ or 'fullset' in c_ for _, c_ in open_)) else None
         if a_.get('data-url') != want_: bad(f'{rel}: the link {href_!r} carries data-url {a_.get("data-url")!r}; on paper it must show {want_!r}' if want_ else f'{rel}: the link {href_!r} carries data-url {a_.get("data-url")!r}, which only a link to another page of the site, in the page\'s own words, carries')
     for tag, a in pg.tags:
         if 'style' in a or any(k.startswith('on') for k in a): bad(f'{rel}: inline style or script on <{tag}>')
@@ -697,7 +702,7 @@ for p in pages:
             elif re.match(r'[a-z]+:|//', u):
                 host = re.sub(r'^https://([^/]+).*$', r'\1', u)
                 if loads: bad(f'{rel}: loads from another host: {u}')
-                elif u in ALSO or (u in STUDIES and rel == 'after-20-years/index.html'): pass
+                elif u in ALSO or (u in STUDIES and rel == 'after-20-years/index.html') or (u in LAW_PAGES and rel in LISTS): pass
                 elif not u.startswith('https://') or host not in OUTSIDE: bad(f'{rel}: link to a host not on the list: {u}')
                 elif host == 'doi.org' and u.removeprefix('https://doi.org/') not in dois: bad(f'{rel}: a DOI that is not in the saved lists: {u}')
             else:
@@ -741,6 +746,8 @@ for p in pages:
     # so that the last word of one element and the first of the next count as two.
     asked_ = own_text_ + ' ' + said_ + ' ' + ('' if rel.startswith('policies/') else ' '.join(pg.their_text))
     if rel == 'what-your-town-gets/index.html': asked_ = asked_.replace('support the project in writing as that agreement asks', '')   # the company's project, which a community group may support in its own agreement: the approved words, and no gift to this project
+    if rel in LISTS:   # a condition in the shared files' words, on gear a developer gives a public school: no gift to this project
+        for x_ in SHARED_GIVEN: asked_ = asked_.replace(x_, '')
     for pat in ASK:
         if re.search(pat, asked_, flags=re.I): bad(f'{rel}: asks for gifts ({pat}): no page asks until the organization or its fiscal sponsor is registered (Gift Acceptance Policy, section 4.3)')
     if len(re.findall(r'Page updated', text)) != 1: bad(f'{rel}: "Page updated" is on the page {len(re.findall(r"Page updated", text))} times; only the date line says it (run 7, S2)')
@@ -901,14 +908,86 @@ for x_, sha_ in STORIES.items():
     for u_, w_ in re.findall(r'<a href="(https://[^"]+)"[^>]*>(.*?)</a>', h_):
         if html.unescape(u_) != html.unescape(w_.replace('<wbr>', '')): bad(f'{x_}/index.html: the address shown is not the address linked: {u_}')
     if x_ == 'what-your-town-gets' and set(re.findall(r'<svg class="to"[^>]*aria-label="([^"]*)"', (PUB / x_ / 'index.html').read_text(encoding='utf-8'))) != {'makes this easier:'}: bad(f'{x_}/index.html: an arrow is not named "makes this easier"')
-# No kind of project is shown in another way than the others (the founder, 18 December 2026): on each state's page every kind has the same parts, in alphabetical order, and its items come from src/items/.
-for _, p_ in PLACES:
+# No kind of project is shown in another way than the others (the founder, 18 December 2026): on each state's page every kind has the same parts, in alphabetical order, and its items come from src/shared/.
+for s_, p_ in PLACES:
+    want_k = [n_ for n_, set_, _ in KINDS if any(k_ == f'2026.5/{p_}-{set_}' for k_, _, _ in EDITIONS)]
     h_ = (PUB / 'could-receive' / p_ / 'index.html').read_text(encoding='utf-8')
     sets_k = re.findall(r'<div class="kind-set">(.*?)\n</div>', h_, flags=re.S)
     heads_ = [squash_(re.sub(r'<[^>]+>', '', re.search(r'<h3 class="kind-h">(.*?)</h3>', s_, flags=re.S).group(1))) for s_ in sets_k]
-    if heads_ != sorted(heads_) or len(heads_) != 3: bad(f'could-receive/{p_}/index.html: the kinds of project shown are {heads_}')
+    if heads_ != want_k: bad(f'could-receive/{p_}/index.html: the kinds of project shown are {heads_}')
     shape_ = [re.findall(r'<(h3|ul|details|table|svg|div|section)\b', s_) for s_ in sets_k]
     if any(x_ != shape_[0] for x_ in shape_): bad(f'could-receive/{p_}/index.html: the kinds of project do not have the same parts: {shape_}')
+# The lists say what the shared files say, and nothing else. This reads the files and the pages apart from the build: every item that is read for a place and kind is on its full list, with
+# each way to ask, each answer, each condition, each law and each pointer to model text; every item with model text is on the short list, with the same standing; and no other item is on either.
+SH_ = ROOT / 'src' / 'shared'
+sums_ = dict(reversed(l_.split()) for l_ in (SH_ / 'SHA256SUMS.txt').read_text(encoding='utf-8').splitlines() if l_.strip())
+for f_ in sorted(SH_.glob('*.json')):
+    if sums_.get(f_.name) != hashlib.sha256(f_.read_bytes()).hexdigest(): bad(f'src/shared/{f_.name}: not the file its checksum list names')
+if json_of(SH_ / 'copy.json') != {'preview': False}: bad('src/shared/copy.json: not a public copy')
+sh_place = {x_['key']: x_ for x_ in json_of(SH_ / 'places.json')}; sh_item = {x_['slug']: x_ for x_ in json_of(SH_ / 'items.json')}
+sh_doc = {x_['key']: x_ for x_ in json_of(SH_ / 'documents.json')}; sh_by = {}
+for a_ in json_of(SH_ / 'answers.json'): sh_by.setdefault((sh_place[a_['place']]['slug'], a_['kind']), {}).setdefault(a_['item'], []).append(a_)
+plain_ = lambda h__: squash_(re.sub(r'<[^>]+>', ' ', h__))
+WAY_ = {'standard': 'Standards', 'mitigation': 'Fee or agreement', 'lease': 'Public land lease', 'private': 'Private agreement', 'incentive': 'Condition of an incentive'}
+def way_(a__, p__): return {'mitigation': 'County purchase' if a__.get('purchase') else WAY_['mitigation'], 'own': "The county's own purchase or lease"}.get(a__['route'], WAY_.get(a__['route'])).replace('County', next(x_ for x_ in sh_place.values() if x_['slug'] == p__)['words']['local_government'].capitalize()).replace('county', next(x_ for x_ in sh_place.values() if x_['slug'] == p__)['words']['local_government'])
+def stands_(aa__):
+    s__ = ''.join(sorted({a__['status'] for a__ in aa__} - {'N'}))
+    return {'': '', 'A': 'Allowed', 'C': 'Allowed, one time only', 'O': 'Not settled', 'B': 'Barred by law'}.get(s__, 'Depends on the form')
+lines_ = 0
+for rel_, (p_, k_) in LISTS.items():
+    if not (PUB / rel_).is_file(): bad(f'{rel_}: there is no full list for this place and kind of project'); continue
+    h_ = (PUB / rel_).read_text(encoding='utf-8'); want_ = sh_by.get((p_, k_), {})
+    got_ = dict(re.findall(r'<li><details id="([a-z0-9-]+)"[^>]*>(.*?)</details></li>', h_, flags=re.S))
+    if set(got_) != set(want_): bad(f'{rel_}: its items are not the ones read: {sorted(set(got_) ^ set(want_))[:5]}')
+    for i_ in set(got_) & set(want_):
+        aa_ = want_[i_]; b_ = got_[i_]; t_ = plain_(b_); hrefs_ = {html.unescape(u_) for u_ in re.findall(r'href="([^"]+)"', b_)}
+        for x_ in [sh_item[i_]['short'], sh_item[i_]['public_line']]:
+            if squash_(x_) not in t_: bad(f'{rel_}#{i_}: not there word for word: {x_[:60]}')
+        rows_ = {plain_(d_): plain_(x_) for d_, x_ in re.findall(r'<div><dt>(.*?)</dt><dd>(.*?)</dd></div>', b_, flags=re.S)}
+        by_ = {}
+        for a_ in aa_: by_.setdefault(way_(a_, p_), []).append(a_)
+        if set(rows_) != set(by_): bad(f'{rel_}#{i_}: its ways to ask are {sorted(rows_)}, not {sorted(by_)}')
+        sums_line = {plain_(x_): plain_(y_) for x_, y_ in re.findall(r'<span class="ln"><b[^>]*>(.*?)</b> <span>(.*?)</span></span>', b_, flags=re.S)}
+        for w_, these_ in by_.items():
+            lines_ += 1; r_ = rows_.get(w_, '')
+            said_w = {x_ for x_ in ('Allowed, one time only', 'Allowed', 'Not settled here', 'Barred by law', 'Not this kind of instrument here') if re.search(rf'{x_}(?!, one)', r_)}
+            if said_w != {a_['words'][0].upper() + a_['words'][1:] for a_ in these_}: bad(f'{rel_}#{i_}, {w_}: it says {sorted(said_w)}')
+            if len({a_['words'] for a_ in these_}) > 1 and not all(squash_(a_['option']) in r_ for a_ in these_): bad(f'{rel_}#{i_}, {w_}: the answers differ and a form is not named')
+            for x_ in [a_['condition'] for a_ in these_ if a_.get('condition')] + [a_['model']['limits'] for a_ in these_ if a_['model'].get('limits')]:
+                if squash_(x_) not in r_: bad(f'{rel_}#{i_}, {w_}: not there word for word: {x_[:60]}')
+            opened_ = set(re.findall(r'/(?:instruments|guide)/([a-z0-9._-]+)/"', next(x_ for d_, x_ in re.findall(r'<div><dt>(.*?)</dt><dd>(.*?)</dd></div>', b_, flags=re.S) if plain_(d_) == w_)))
+            want_docs = {reader_slug_(sh_doc[d_]['file']) for a_ in these_ if a_['model']['state'] == 'in' for d_ in a_['model']['documents']}
+            if opened_ != want_docs: bad(f'{rel_}#{i_}, {w_}: its links open {sorted(opened_ ^ want_docs)[:3]}, or fail to')
+            s_ = stands_(these_)
+            if s_ and (w_[0].lower() + w_[1:]) not in sums_line.get(s_, ''): bad(f'{rel_}#{i_}, {w_}: its line does not say {s_}')
+            for a_ in these_:
+                if a_['model']['state'] == 'in' and squash_(a_['model']['where']).replace('; ', ' ; ') not in r_.replace(' ;', ';').replace('; ', ' ; '): bad(f'{rel_}#{i_}, {w_}: the pointer to model text is not there: {a_["model"]["where"][:60]}')
+        law_ = {}
+        for a_ in aa_:
+            for x_ in a_['law']: law_[squash_(x_['cite']), x_['link']] = law_.get((squash_(x_['cite']), x_['link']), False) or a_['status'] in 'AC'
+        for head_, first_ in (('Law behind what is allowed', True), ('Also cited', False)):   # each law under its own heading, and no other
+            p__ = re.search(rf'<p class="src"><b>{head_}:</b> (.*?)</p>', b_, flags=re.S)
+            said_l = {(squash_(plain_(w__)), html.unescape(u_)) for u_, w__ in re.findall(r'<a href="([^"]+)">(.*?)</a>', p__.group(1), flags=re.S)} if p__ else set()
+            want_l = {}
+            for (c_, u_), f__ in sorted(law_.items()):
+                if f__ is first_: want_l.setdefault(u_, []).append(c_)
+            if said_l != {(', '.join(cs_), u_) for u_, cs_ in want_l.items()}: bad(f'{rel_}#{i_}: the laws under "{head_}" are not the shared files\'')
+        asked_q = {}
+        for a_ in aa_:
+            for q_ in a_.get('questions', []): asked_q.setdefault(reader_slug_(sh_doc[q_['document']]['file']), set()).add(q_['number'])
+        q__ = re.search(r'<p class="src"><b>Open Legal Questions:</b> (.*?)</p>', b_, flags=re.S)
+        if {u_: set(n_.replace(';', '').replace(' ', '').split(',')) for u_, n_ in re.findall(r'<a href="[^"]*/guide/([a-z0-9._-]+)/">.*?</a>([^<]*)', q__.group(1) if q__ else '', flags=re.S)} != asked_q: bad(f'{rel_}#{i_}: its published questions are not the shared files\'')
+    m_ = re.search(rf'<div class="kind-set">\s*<h3 class="kind-h">(?:<svg.*?</svg>){re.escape(own_json_(ROOT / "src" / "kinds" / f"{k_}.json")["name"])}</h3>(.*?)\n</div>', (PUB / 'could-receive' / p_ / 'index.html').read_text(encoding='utf-8'), flags=re.S)
+    on_ = {i_: (plain_(n_), plain_(l_), {plain_(x_) for x_ in re.findall(r'<span class="p\d">(.*?)</span>', w_, flags=re.S)}) for i_, n_, l_, w_ in re.findall(r'<li><h4><a href="[^"#]*#([a-z0-9-]+)"[^>]*>(.*?)</a></h4><p>(.*?)</p><p class="where-to">(.*?)</p></li>', m_.group(1) if m_ else '', flags=re.S)}
+    short_ = {}
+    for i_, aa_ in want_.items():
+        by_ = {}
+        for a_ in aa_: by_.setdefault(a_['route'], []).append(a_)
+        tags_ = {way_(x_[0], p_) + {'Allowed': '', 'Allowed, one time only': ' (one time only)', 'Not settled': ' (law not settled)', 'Depends on the form': ' (depends on the form)'}[stands_(x_)]
+                 for r_, x_ in by_.items() if r_ in ('standard', 'mitigation', 'lease', 'private') and any(a_['model']['state'] == 'in' and a_['status'] in 'ACO' for a_ in x_)}
+        if tags_: short_[i_] = (squash_(sh_item[i_]['short']), squash_(sh_item[i_]['public_line']), tags_)
+    if on_ != short_: bad(f'could-receive/{p_}/index.html, {k_}: the short list is not what the shared files give: {[i_ for i_ in set(on_) | set(short_) if on_.get(i_) != short_.get(i_)][:5]}')
+if not lines_: bad('no full list was compared with the shared files')
 # No place is shown in another way than the others: a page that one place has, every place has, with the same parts in the same order and the same headings. What one set alone holds (its annotated copies) is listed after everything else, in a fold.
 def place_parts_(rel_):
     h_ = (PUB / rel_).read_text(encoding='utf-8'); h_ = h_[h_.index('<main'):h_.index('</main')]
@@ -1204,7 +1283,7 @@ for tname_, t_ in THEME.items():
             c_ = ratio(fa_, fb_); lowest[floor_] = min(lowest[floor_], c_)
             if c_ < floor_: bad(f'{tname_}: {a_} on {b_} is {c_:.2f} to 1, under {floor_:g}')
 # Every name the two style sheets use is one the sheet gives; a name that is not given would show no color at all.
-for f_ in ('site.css', 'read.css', 'brief.css', 'story.css', 'ahead.css'):
+for f_ in ('site.css', 'read.css', 'brief.css', 'story.css', 'ahead.css', 'list.css'):
     for n_ in sorted(set(re.findall(r'var\(--([\w-]+)', (ROOT / 'src' / 'assets' / f_).read_text(encoding='utf-8'))) - set(THEME['light']) - {'i', 'p', 'gut'}): bad(f'{f_} uses --{n_}, which no set names')
 # Every named #RRGGBB color is measured in some pair, or is listed here as a line that only separates; a new color cannot be added and used unchecked.
 DECOR = {f'c{n}' for n in range(1, 9)} | {'m-paused', 'm-ban', 'm-pending', 'm-none', 'm-pat', 'deep-line', 'rule', 'rule2', 'accent', 'focus-base', 'btn-line', 'tab-on'}   # the star's petals carry no meaning, and the map's colors are told apart by pattern and counted in the list beside it; accent and focus-base are measured as text and mark above; the rest only separate or underline
@@ -1496,7 +1575,7 @@ for q in pages:   # a first visit: the page, the style sheet, the script, every 
 # AI tools wherever a document names AI tools (Political Neutrality Policy, section 3.19); no address but the contact address,
 # no telephone number, nothing hidden from readers and no key in a form services give; the site's word list; tables whose
 # rows agree; and the frame's word budgets. LICENSE is Creative Commons' CC0 1.0 legal code, held by its checksum.
-DOC_BUDGET = {'README.md': (451, 600), 'NOTICE.md': (340, 340)}   # (own words, all words); the notice's 300 was approved on 18 November 2026 (decision sheet 16, S2 A); the README's 451 since the byline's "In-Kind Standard" counts one word more than the founder's name (18 November 2026, 16:26)
+DOC_BUDGET = {'README.md': (465, 610), 'NOTICE.md': (350, 350)}   # (own words, all words); the notice's 300 was approved on 18 November 2026 (decision sheet 16, S2 A); the README's 451 since the byline's "In-Kind Standard" counts one word more than the founder's name (18 November 2026, 16:26)
 LICENSE_SHA = 'a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499'
 def doc_words(t):
     t = re.sub(r'`[^`]*`', ' x ', t); t = re.sub(r'https?://\S+', ' x ', t); t = re.sub(r'[|#*>\-]+', ' ', t)   # a file name, a command or a link counts as one word

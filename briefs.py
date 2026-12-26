@@ -209,6 +209,11 @@ MAKE = {'residents': residents, 'officials': officials, 'staff': staff, 'communi
 NAMES = {'residents': 'Residents', 'officials': 'Council and commission members', 'staff': 'County and city staff', 'community-groups': 'Community groups'}
 
 
+def ready(name, place, kind):
+    """Whether every reader's words are written for a place and a kind of project. The site check names a published one that has none."""
+    return all(place in d['places'] and kind in d['kinds'] for d in DATA.values())
+
+
 def path_of(who, place, kind): return f'briefings/{who}/{place}/{kind}/'
 
 
@@ -217,6 +222,7 @@ def pages(release, places, rel):
     for who in MAKE:
         for name, place in places:
             for kind in KIND:
+                if not ready(name, place, kind): continue
                 title, parts = MAKE[who](Set(release, place, kind, rel), place, kind)
                 what = KIND[kind][0]
                 yield {'title': title, 'tab': f'{NAMES[who]}: {what} in {name}', 'path': path_of(who, place, kind), 'updated': UPDATED_STAFF if who == 'staff' or (who != 'community-groups' and place == 'florida') else UPDATED, 'budget': '0',
@@ -230,6 +236,6 @@ def picker(places):
     line = f"I'm {word('who', who, WHO[who][0])} in {word('place', place, state[place])}, and {word('kind', kind, KIND[kind][0])} is being proposed."
     sets = []
     for w in MAKE:
-        rows = ''.join(f'<li data-place="{k}" data-kind="{q}" data-place-word="{n}" data-kind-word="{KIND[q][0]}"><a class="btn gold" href="{path_of(w, k, q)}{{{{index}}}}">Get my briefing<span class="which">: {KIND[q][0]} in {n}</span></a></li>' for n, k in places for q in KIND)
+        rows = ''.join(f'<li data-place="{k}" data-kind="{q}" data-place-word="{n}" data-kind-word="{KIND[q][0]}"><a class="btn gold" href="{path_of(w, k, q)}{{{{index}}}}">Get my briefing<span class="which">: {KIND[q][0]} in {n}</span></a></li>' for n, k in places for q in KIND if ready(n, k, q))
         sets.append(f'<div class="brief-set" data-who="{w}" data-who-word="{WHO[w][0]}">\n<p class="promise"><b class="which">{NAMES[w]}. </b>{e(WHO[w][1])}</p>\n<ul>{rows}</ul>\n</div>')
     return f'<h1 class="pick-line">{line}</h1>\n<div class="briefs">\n' + '\n'.join(sets) + '\n</div>'

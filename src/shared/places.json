@@ -1,0 +1,56 @@
+[
+ {
+  "key": "us-fl",
+  "slug": "florida",
+  "name": "Florida",
+  "type": "state",
+  "words": {
+   "local_government": "county",
+   "local_government_plural": "counties",
+   "governing_body": "Board of County Commissioners",
+   "governing_body_short": "Board",
+   "statutes": "Florida Statutes",
+   "session_laws": "Laws of Florida",
+   "municipality": "city",
+   "municipality_plural": "cities"
+  },
+  "lawyer_reviewed": false,
+  "oldest_reading": "2026-11-04"
+ },
+ {
+  "key": "us-ga",
+  "slug": "georgia",
+  "name": "Georgia",
+  "type": "state",
+  "words": {
+   "local_government": "county",
+   "local_government_plural": "counties",
+   "governing_body": "Board of Commissioners",
+   "governing_body_short": "Board",
+   "statutes": "Official Code of Georgia Annotated",
+   "session_laws": "Georgia Laws",
+   "municipality": "city",
+   "municipality_plural": "cities"
+  },
+  "lawyer_reviewed": false,
+  "oldest_reading": "2026-11-19"
+ },
+ {
+  "key": "us-sc",
+  "slug": "south-carolina",
+  "name": "South Carolina",
+  "type": "state",
+  "words": {
+   "local_government": "county",
+   "local_government_plural": "counties",
+   "governing_body": "County Council",
+   "governing_body_short": "Council",
+   "statutes": "South Carolina Code of Laws",
+   "session_laws": "South Carolina Acts and Joint Resolutions",
+   "municipality": "city",
+   "municipality_plural": "cities"
+  },
+  "lawyer_reviewed": false,
+  "oldest_reading": "2026-11-18"
+ }
+]

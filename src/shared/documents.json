@@ -1,0 +1,673 @@
+[
+ {
+  "key": "us-fl.data-centers.standards",
+  "place": "us-fl",
+  "title": "Model Data Center Standards Ordinance",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.24809940",
+  "file": "Model_Data_Center_Standards_Ordinance_v3_16_clean.txt",
+  "city_file": "Model_Data_Center_Standards_Ordinance_City_v3_16_clean.txt"
+ },
+ {
+  "key": "us-fl.data-centers.impact-fee",
+  "place": "us-fl",
+  "title": "Model Data Center Public Safety Impact Fee Ordinance",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.24809940",
+  "file": "Model_Data_Center_Public_Safety_Impact_Fee_Ordinance_v0_11_clean.md",
+  "city_file": "Model_Data_Center_Public_Safety_Impact_Fee_Ordinance_City_v0_11_clean.md"
+ },
+ {
+  "key": "us-fl.data-centers.development-agreement",
+  "place": "us-fl",
+  "title": "Model Host Community Development Agreement",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.24809940",
+  "file": "Model_HCDA_v2_26_clean.txt",
+  "city_file": "Model_HCDA_City_v2_26_clean.txt"
+ },
+ {
+  "key": "us-fl.data-centers.ground-lease",
+  "place": "us-fl",
+  "title": "Model Ground Lease",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.24809940",
+  "file": "Model_Ground_Lease_v1_22_clean.txt",
+  "city_file": "Model_Ground_Lease_City_v1_22_clean.txt"
+ },
+ {
+  "key": "us-fl.data-centers.lease-exhibit-s",
+  "place": "us-fl",
+  "title": "Exhibit S, Supplemental Operating Covenants",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.24809940",
+  "file": "Supplemental_Operating_Covenants_Schedule_v1_12_clean.txt",
+  "city_file": "Supplemental_Operating_Covenants_Schedule_City_v1_12_clean.txt"
+ },
+ {
+  "key": "us-fl.data-centers.module-m2",
+  "place": "us-fl",
+  "title": "Module M2, Emergency Power",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.24809940",
+  "file": "Module_M2_Emergency_Power_for_County_Facilities_v1_7_clean.txt",
+  "city_file": "Module_M2_Emergency_Power_for_City_Facilities_v1_7_clean.txt"
+ },
+ {
+  "key": "us-fl.data-centers.module-m3",
+  "place": "us-fl",
+  "title": "Module M3, Civic Compute Allocation",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.24809940",
+  "file": "Module_M3_Civic_Compute_Allocation_v1_17_clean.md",
+  "city_file": "Module_M3_Civic_Compute_Allocation_City_v1_17_clean.md"
+ },
+ {
+  "key": "us-fl.data-centers.module-m3-options",
+  "place": "us-fl",
+  "title": "Module M3 Options",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.24809940",
+  "file": "Module_M3_Options_v1_6_clean.md",
+  "city_file": "Module_M3_Options_City_v1_6_clean.md"
+ },
+ {
+  "key": "us-fl.data-centers.private-agreement",
+  "place": "us-fl",
+  "title": "Model Community Benefits Agreement",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.24809940",
+  "file": "Model_Community_Benefits_Agreement_v0_31_clean.md"
+ },
+ {
+  "key": "us-fl.data-centers.clause-bank",
+  "place": "us-fl",
+  "title": "CBA Clause Bank",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.24809940",
+  "file": "CBA_Clause_Bank_v1_12_clean.md"
+ },
+ {
+  "key": "us-fl.data-centers.legal-questions",
+  "place": "us-fl",
+  "title": "Open Legal Questions, data centers",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.24809979",
+  "file": "Open_Legal_Questions_Release_2026_5.md"
+ },
+ {
+  "key": "us-fl.logistics.standards",
+  "place": "us-fl",
+  "title": "Model Logistics Facility Standards Ordinance",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.24345379",
+  "file": "Model_Logistics_Facility_Standards_Ordinance_v0_12.md",
+  "city_file": "Model_Logistics_Facility_Standards_Ordinance_City_v0_11.md"
+ },
+ {
+  "key": "us-fl.logistics-and-automated-manufacturing.module-l1",
+  "place": "us-fl",
+  "title": "Module L-1, Logistics Share",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.24345379",
+  "file": "Module_L-1_Logistics_Share_v0_23.md"
+ },
+ {
+  "key": "us-fl.logistics-and-automated-manufacturing.incentive-agreement",
+  "place": "us-fl",
+  "title": "Model Incentive Conditions Agreement",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.24345379",
+  "file": "Model_Incentive_Conditions_Agreement_v0_15.md",
+  "city_file": "Model_Incentive_Conditions_Agreement_City_v0_15.md"
+ },
+ {
+  "key": "us-fl.logistics.development-agreement",
+  "place": "us-fl",
+  "title": "Model Host Community Development Agreement, Logistics Edition",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.24345379",
+  "file": "Model_HCDA_Logistics_Edition_v0_12.md",
+  "city_file": "Model_HCDA_Logistics_Edition_City_v0_12.md"
+ },
+ {
+  "key": "us-fl.logistics.ground-lease",
+  "place": "us-fl",
+  "title": "Model Ground Lease, Logistics Edition",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.24345379",
+  "file": "Model_Ground_Lease_Logistics_Edition_v0_22.md",
+  "city_file": "Model_Ground_Lease_Logistics_Edition_City_v0_22.md"
+ },
+ {
+  "key": "us-fl.logistics.lease-exhibit-s",
+  "place": "us-fl",
+  "title": "Exhibit S to the lease, Logistics Edition",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.24345379",
+  "file": "Logistics_Lease_Exhibit_S_v0_10.md",
+  "city_file": "Logistics_Lease_Exhibit_S_City_v0_10.md"
+ },
+ {
+  "key": "us-fl.logistics.private-agreement",
+  "place": "us-fl",
+  "title": "Model Community Benefits Agreement, Logistics Edition",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.24345379",
+  "file": "Model_Community_Benefits_Agreement_Logistics_Edition_v0_14.md"
+ },
+ {
+  "key": "us-fl.logistics.clause-set",
+  "place": "us-fl",
+  "title": "Logistics Clause Set for the private agreement",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.24345379",
+  "file": "Logistics_Clause_Set_Private_Agreement_v0_9.md"
+ },
+ {
+  "key": "us-fl.logistics.legal-questions",
+  "place": "us-fl",
+  "title": "Open Legal Questions, logistics",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.24345427",
+  "file": "Open_Legal_Questions_Logistics_v0_30.md"
+ },
+ {
+  "key": "us-fl.automated-manufacturing.development-agreement",
+  "place": "us-fl",
+  "title": "Model Host Community Development Agreement, Manufacturing Edition",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.24345379",
+  "file": "Model_HCDA_Manufacturing_Edition_v0_10.md",
+  "city_file": "Model_HCDA_Manufacturing_Edition_City_v0_10.md"
+ },
+ {
+  "key": "us-fl.automated-manufacturing.ground-lease",
+  "place": "us-fl",
+  "title": "Model Ground Lease, Manufacturing Edition",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.24345379",
+  "file": "Model_Ground_Lease_Manufacturing_Edition_v0_17.md",
+  "city_file": "Model_Ground_Lease_Manufacturing_Edition_City_v0_17.md"
+ },
+ {
+  "key": "us-fl.automated-manufacturing.lease-exhibit-s",
+  "place": "us-fl",
+  "title": "Exhibit S to the lease, Manufacturing Edition",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.24345379",
+  "file": "Manufacturing_Lease_Exhibit_S_v0_8.md",
+  "city_file": "Manufacturing_Lease_Exhibit_S_City_v0_8.md"
+ },
+ {
+  "key": "us-fl.automated-manufacturing.private-agreement",
+  "place": "us-fl",
+  "title": "Model Community Benefits Agreement, Manufacturing Edition",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.24345379",
+  "file": "Model_Community_Benefits_Agreement_Manufacturing_Edition_v0_11.md"
+ },
+ {
+  "key": "us-fl.automated-manufacturing.clause-set",
+  "place": "us-fl",
+  "title": "Manufacturing Clause Set for the private agreement",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.24345379",
+  "file": "Manufacturing_Clause_Set_Private_Agreement_v0_8.md"
+ },
+ {
+  "key": "us-fl.automated-manufacturing.legal-questions",
+  "place": "us-fl",
+  "title": "Open Legal Questions, manufacturing",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.24345427",
+  "file": "Open_Legal_Questions_Manufacturing_v0_22.md"
+ },
+ {
+  "key": "us-ga.data-centers.standards",
+  "place": "us-ga",
+  "title": "Model Data Center Standards Ordinance",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.24810317",
+  "file": "Model_Data_Center_Standards_Ordinance_Georgia_v0_5.txt",
+  "city_file": "Model_Data_Center_Standards_Ordinance_Georgia_City_v0_5.txt"
+ },
+ {
+  "key": "us-ga.data-centers.impact-fee",
+  "place": "us-ga",
+  "title": "Model Data Center Public Safety Impact Fee Ordinance",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.24810317",
+  "file": "Model_Data_Center_Public_Safety_Impact_Fee_Ordinance_Georgia_v0_3.md",
+  "city_file": "Model_Data_Center_Public_Safety_Impact_Fee_Ordinance_Georgia_City_v0_3.md"
+ },
+ {
+  "key": "us-ga.data-centers.development-agreement",
+  "place": "us-ga",
+  "title": "Model Host Community Development Agreement",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.24810317",
+  "file": "Model_HCDA_Georgia_v0_8.txt",
+  "city_file": "Model_HCDA_Georgia_City_v0_8.txt"
+ },
+ {
+  "key": "us-ga.data-centers.ground-lease",
+  "place": "us-ga",
+  "title": "Model Ground Lease",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.24810317",
+  "file": "Model_Ground_Lease_Georgia_v0_5.txt",
+  "city_file": "Model_Ground_Lease_Georgia_City_v0_5.txt"
+ },
+ {
+  "key": "us-ga.data-centers.lease-exhibit-s",
+  "place": "us-ga",
+  "title": "Exhibit S, Supplemental Operating Covenants",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.24810317",
+  "file": "Supplemental_Operating_Covenants_Schedule_Georgia_v0_6.txt",
+  "city_file": "Supplemental_Operating_Covenants_Schedule_Georgia_City_v0_6.txt"
+ },
+ {
+  "key": "us-ga.data-centers.module-m2",
+  "place": "us-ga",
+  "title": "Module M2, Emergency Power",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.24810317",
+  "file": "Module_M2_Emergency_Power_for_County_Facilities_Georgia_v0_5.txt",
+  "city_file": "Module_M2_Emergency_Power_for_City_Facilities_Georgia_v0_5.txt"
+ },
+ {
+  "key": "us-ga.data-centers.module-m3",
+  "place": "us-ga",
+  "title": "Module M3, Civic Compute Allocation",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.24810317",
+  "file": "Module_M3_Civic_Compute_Allocation_Georgia_v0_8.md",
+  "city_file": "Module_M3_Civic_Compute_Allocation_Georgia_City_v0_8.md"
+ },
+ {
+  "key": "us-ga.data-centers.module-m3-options",
+  "place": "us-ga",
+  "title": "Module M3 Options",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.24810317",
+  "file": "Module_M3_Options_Georgia_v0_2.md",
+  "city_file": "Module_M3_Options_Georgia_City_v0_2.md"
+ },
+ {
+  "key": "us-ga.data-centers.private-agreement",
+  "place": "us-ga",
+  "title": "Model Community Benefits Agreement",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.24810317",
+  "file": "Model_Community_Benefits_Agreement_Georgia_v0_13.md"
+ },
+ {
+  "key": "us-ga.data-centers.clause-bank",
+  "place": "us-ga",
+  "title": "CBA Clause Bank",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.24810317",
+  "file": "CBA_Clause_Bank_Georgia_v0_4.md"
+ },
+ {
+  "key": "us-ga.data-centers.legal-questions",
+  "place": "us-ga",
+  "title": "Open Legal Questions, data centers",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.24810331",
+  "file": "Open_Legal_Questions_Georgia_Release_2026_5.md"
+ },
+ {
+  "key": "us-ga.logistics.standards",
+  "place": "us-ga",
+  "title": "Model Logistics Facility Standards Ordinance",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.25330489",
+  "file": "Model_Logistics_Facility_Standards_Ordinance_Georgia_v0_9.md",
+  "city_file": "Model_Logistics_Facility_Standards_Ordinance_Georgia_City_v0_9.md"
+ },
+ {
+  "key": "us-ga.logistics-and-automated-manufacturing.module-l1",
+  "place": "us-ga",
+  "title": "Module L-1, Logistics Share",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.25330489",
+  "file": "Module_L-1_Logistics_Share_Georgia_v0_21.md"
+ },
+ {
+  "key": "us-ga.logistics-and-automated-manufacturing.incentive-agreement",
+  "place": "us-ga",
+  "title": "Model Incentive Conditions Agreement",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.25330489",
+  "file": "Model_Incentive_Conditions_Agreement_Georgia_v0_7.md"
+ },
+ {
+  "key": "us-ga.logistics.development-agreement",
+  "place": "us-ga",
+  "title": "Model Host Community Development Agreement, Logistics Edition",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.25330489",
+  "file": "Model_HCDA_Logistics_Edition_Georgia_v0_12.md",
+  "city_file": "Model_HCDA_Logistics_Edition_Georgia_City_v0_12.md"
+ },
+ {
+  "key": "us-ga.logistics.ground-lease",
+  "place": "us-ga",
+  "title": "Model Ground Lease, Logistics Edition",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.25330489",
+  "file": "Model_Ground_Lease_Logistics_Edition_Georgia_v0_16.md",
+  "city_file": "Model_Ground_Lease_Logistics_Edition_Georgia_City_v0_15.md"
+ },
+ {
+  "key": "us-ga.logistics.lease-exhibit-s",
+  "place": "us-ga",
+  "title": "Exhibit S to the lease, Logistics Edition",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.25330489",
+  "file": "Logistics_Lease_Exhibit_S_Georgia_v0_12.md",
+  "city_file": "Logistics_Lease_Exhibit_S_Georgia_City_v0_12.md"
+ },
+ {
+  "key": "us-ga.logistics.private-agreement",
+  "place": "us-ga",
+  "title": "Model Community Benefits Agreement, Logistics Edition",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.25330489",
+  "file": "Model_Community_Benefits_Agreement_Logistics_Edition_Georgia_v0_10.md"
+ },
+ {
+  "key": "us-ga.logistics.clause-set",
+  "place": "us-ga",
+  "title": "Logistics Clause Set for the private agreement",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.25330489",
+  "file": "Logistics_Clause_Set_Private_Agreement_Georgia_v0_12.md"
+ },
+ {
+  "key": "us-ga.logistics.legal-questions",
+  "place": "us-ga",
+  "title": "Open Legal Questions, logistics",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.25330499",
+  "file": "Open_Legal_Questions_Logistics_Georgia_v0_26.md"
+ },
+ {
+  "key": "us-ga.automated-manufacturing.development-agreement",
+  "place": "us-ga",
+  "title": "Model Host Community Development Agreement, Manufacturing Edition",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.25330489",
+  "file": "Model_HCDA_Manufacturing_Edition_Georgia_v0_15.md",
+  "city_file": "Model_HCDA_Manufacturing_Edition_Georgia_City_v0_15.md"
+ },
+ {
+  "key": "us-ga.automated-manufacturing.ground-lease",
+  "place": "us-ga",
+  "title": "Model Ground Lease, Manufacturing Edition",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.25330489",
+  "file": "Model_Ground_Lease_Manufacturing_Edition_Georgia_v0_17.md",
+  "city_file": "Model_Ground_Lease_Manufacturing_Edition_Georgia_City_v0_16.md"
+ },
+ {
+  "key": "us-ga.automated-manufacturing.lease-exhibit-s",
+  "place": "us-ga",
+  "title": "Exhibit S to the lease, Manufacturing Edition",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.25330489",
+  "file": "Manufacturing_Lease_Exhibit_S_Georgia_v0_15.md",
+  "city_file": "Manufacturing_Lease_Exhibit_S_Georgia_City_v0_15.md"
+ },
+ {
+  "key": "us-ga.automated-manufacturing.private-agreement",
+  "place": "us-ga",
+  "title": "Model Community Benefits Agreement, Manufacturing Edition",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.25330489",
+  "file": "Model_Community_Benefits_Agreement_Manufacturing_Edition_Georgia_v0_10.md"
+ },
+ {
+  "key": "us-ga.automated-manufacturing.clause-set",
+  "place": "us-ga",
+  "title": "Manufacturing Clause Set for the private agreement",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.25330489",
+  "file": "Manufacturing_Clause_Set_Private_Agreement_Georgia_v0_13.md"
+ },
+ {
+  "key": "us-ga.automated-manufacturing.legal-questions",
+  "place": "us-ga",
+  "title": "Open Legal Questions, manufacturing",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.25330499",
+  "file": "Open_Legal_Questions_Manufacturing_Georgia_v0_17.md"
+ },
+ {
+  "key": "us-sc.data-centers.standards",
+  "place": "us-sc",
+  "title": "Model Data Center Standards Ordinance",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.24810260",
+  "file": "Model_Data_Center_Standards_Ordinance_South_Carolina_v0_4.txt",
+  "city_file": "Model_Data_Center_Standards_Ordinance_South_Carolina_City_v0_4.txt"
+ },
+ {
+  "key": "us-sc.data-centers.impact-fee",
+  "place": "us-sc",
+  "title": "Model Data Center Public Safety Impact Fee Ordinance",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.24810260",
+  "file": "Model_Data_Center_Public_Safety_Impact_Fee_Ordinance_South_Carolina_v0_2.md",
+  "city_file": "Model_Data_Center_Public_Safety_Impact_Fee_Ordinance_South_Carolina_City_v0_2.md"
+ },
+ {
+  "key": "us-sc.data-centers.development-agreement",
+  "place": "us-sc",
+  "title": "Model Host Community Development Agreement",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.24810260",
+  "file": "Model_HCDA_South_Carolina_v0_8.txt",
+  "city_file": "Model_HCDA_South_Carolina_City_v0_8.txt"
+ },
+ {
+  "key": "us-sc.data-centers.ground-lease",
+  "place": "us-sc",
+  "title": "Model Ground Lease",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.24810260",
+  "file": "Model_Ground_Lease_South_Carolina_v0_6.txt",
+  "city_file": "Model_Ground_Lease_South_Carolina_City_v0_6.txt"
+ },
+ {
+  "key": "us-sc.data-centers.lease-exhibit-s",
+  "place": "us-sc",
+  "title": "Exhibit S, Supplemental Operating Covenants",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.24810260",
+  "file": "Supplemental_Operating_Covenants_Schedule_South_Carolina_v0_6.txt",
+  "city_file": "Supplemental_Operating_Covenants_Schedule_South_Carolina_City_v0_6.txt"
+ },
+ {
+  "key": "us-sc.data-centers.module-m2",
+  "place": "us-sc",
+  "title": "Module M2, Emergency Power",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.24810260",
+  "file": "Module_M2_Emergency_Power_for_County_Facilities_South_Carolina_v0_5.txt",
+  "city_file": "Module_M2_Emergency_Power_for_City_Facilities_South_Carolina_v0_5.txt"
+ },
+ {
+  "key": "us-sc.data-centers.module-m3",
+  "place": "us-sc",
+  "title": "Module M3, Civic Compute Allocation",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.24810260",
+  "file": "Module_M3_Civic_Compute_Allocation_South_Carolina_v0_8.md",
+  "city_file": "Module_M3_Civic_Compute_Allocation_South_Carolina_City_v0_8.md"
+ },
+ {
+  "key": "us-sc.data-centers.module-m3-options",
+  "place": "us-sc",
+  "title": "Module M3 Options",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.24810260",
+  "file": "Module_M3_Options_South_Carolina_v0_2.md",
+  "city_file": "Module_M3_Options_South_Carolina_City_v0_2.md"
+ },
+ {
+  "key": "us-sc.data-centers.private-agreement",
+  "place": "us-sc",
+  "title": "Model Community Benefits Agreement",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.24810260",
+  "file": "Model_Community_Benefits_Agreement_South_Carolina_v0_14.md"
+ },
+ {
+  "key": "us-sc.data-centers.clause-bank",
+  "place": "us-sc",
+  "title": "CBA Clause Bank",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.24810260",
+  "file": "CBA_Clause_Bank_South_Carolina_v0_4.md"
+ },
+ {
+  "key": "us-sc.data-centers.legal-questions",
+  "place": "us-sc",
+  "title": "Open Legal Questions, data centers",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.24810283",
+  "file": "Open_Legal_Questions_South_Carolina_Release_2026_5.md"
+ },
+ {
+  "key": "us-sc.logistics.standards",
+  "place": "us-sc",
+  "title": "Model Logistics Facility Standards Ordinance",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.25330507",
+  "file": "Model_Logistics_Facility_Standards_Ordinance_South_Carolina_v0_9.md",
+  "city_file": "Model_Logistics_Facility_Standards_Ordinance_South_Carolina_City_v0_9.md"
+ },
+ {
+  "key": "us-sc.logistics-and-automated-manufacturing.module-l1",
+  "place": "us-sc",
+  "title": "Module L-1, Logistics Share",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.25330507",
+  "file": "Module_L-1_Logistics_Share_South_Carolina_v0_23.md"
+ },
+ {
+  "key": "us-sc.logistics-and-automated-manufacturing.incentive-agreement",
+  "place": "us-sc",
+  "title": "Model Incentive Conditions Agreement",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.25330507",
+  "file": "Model_Incentive_Conditions_Agreement_South_Carolina_v0_4.md",
+  "city_file": "Model_Incentive_Conditions_Agreement_South_Carolina_City_v0_5.md"
+ },
+ {
+  "key": "us-sc.logistics.development-agreement",
+  "place": "us-sc",
+  "title": "Model Host Community Development Agreement, Logistics Edition",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.25330507",
+  "file": "Model_HCDA_Logistics_Edition_South_Carolina_v0_13.md",
+  "city_file": "Model_HCDA_Logistics_Edition_South_Carolina_City_v0_13.md"
+ },
+ {
+  "key": "us-sc.logistics.ground-lease",
+  "place": "us-sc",
+  "title": "Model Ground Lease, Logistics Edition",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.25330507",
+  "file": "Model_Ground_Lease_Logistics_Edition_South_Carolina_v0_18.md",
+  "city_file": "Model_Ground_Lease_Logistics_Edition_South_Carolina_City_v0_18.md"
+ },
+ {
+  "key": "us-sc.logistics.lease-exhibit-s",
+  "place": "us-sc",
+  "title": "Exhibit S to the lease, Logistics Edition",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.25330507",
+  "file": "Logistics_Lease_Exhibit_S_South_Carolina_v0_12.md",
+  "city_file": "Logistics_Lease_Exhibit_S_South_Carolina_City_v0_12.md"
+ },
+ {
+  "key": "us-sc.logistics.private-agreement",
+  "place": "us-sc",
+  "title": "Model Community Benefits Agreement, Logistics Edition",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.25330507",
+  "file": "Model_Community_Benefits_Agreement_Logistics_Edition_South_Carolina_v0_13.md"
+ },
+ {
+  "key": "us-sc.logistics.clause-set",
+  "place": "us-sc",
+  "title": "Logistics Clause Set for the private agreement",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.25330507",
+  "file": "Logistics_Clause_Set_Private_Agreement_South_Carolina_v0_10.md"
+ },
+ {
+  "key": "us-sc.logistics.legal-questions",
+  "place": "us-sc",
+  "title": "Open Legal Questions, logistics",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.25330512",
+  "file": "Open_Legal_Questions_Logistics_South_Carolina_v0_24.md"
+ },
+ {
+  "key": "us-sc.automated-manufacturing.development-agreement",
+  "place": "us-sc",
+  "title": "Model Host Community Development Agreement, Manufacturing Edition",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.25330507",
+  "file": "Model_HCDA_Manufacturing_Edition_South_Carolina_v0_14.md",
+  "city_file": "Model_HCDA_Manufacturing_Edition_South_Carolina_City_v0_14.md"
+ },
+ {
+  "key": "us-sc.automated-manufacturing.ground-lease",
+  "place": "us-sc",
+  "title": "Model Ground Lease, Manufacturing Edition",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.25330507",
+  "file": "Model_Ground_Lease_Manufacturing_Edition_South_Carolina_v0_17.md",
+  "city_file": "Model_Ground_Lease_Manufacturing_Edition_South_Carolina_City_v0_17.md"
+ },
+ {
+  "key": "us-sc.automated-manufacturing.lease-exhibit-s",
+  "place": "us-sc",
+  "title": "Exhibit S to the lease, Manufacturing Edition",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.25330507",
+  "file": "Manufacturing_Lease_Exhibit_S_South_Carolina_v0_13.md",
+  "city_file": "Manufacturing_Lease_Exhibit_S_South_Carolina_City_v0_13.md"
+ },
+ {
+  "key": "us-sc.automated-manufacturing.private-agreement",
+  "place": "us-sc",
+  "title": "Model Community Benefits Agreement, Manufacturing Edition",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.25330507",
+  "file": "Model_Community_Benefits_Agreement_Manufacturing_Edition_South_Carolina_v0_13.md"
+ },
+ {
+  "key": "us-sc.automated-manufacturing.clause-set",
+  "place": "us-sc",
+  "title": "Manufacturing Clause Set for the private agreement",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.25330507",
+  "file": "Manufacturing_Clause_Set_Private_Agreement_South_Carolina_v0_13.md"
+ },
+ {
+  "key": "us-sc.automated-manufacturing.legal-questions",
+  "place": "us-sc",
+  "title": "Open Legal Questions, manufacturing",
+  "release": "2026.5",
+  "record": "https://doi.org/10.5281/zenodo.25330512",
+  "file": "Open_Legal_Questions_Manufacturing_South_Carolina_v0_16.md"
+ }
+]
