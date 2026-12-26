@@ -283,7 +283,6 @@ main :is(p,dd,td,blockquote),main .steps>li>div,main :is(ul,ol):not(.stepper,.st
 .copies li{margin:0}
 .meta{color:var(--ink2)}
 .tocite{font-size:1rem}
-.guides-h{margin-top:2.5rem}.guides{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr));gap:1rem;margin:1rem 0 0;padding:0;list-style:none}.guides .btn{width:100%;justify-content:center;text-align:center}
 .foot .fh{margin:0 0 .7rem;font-size:1.0625rem;font-weight:800}
 .foot p{margin:0 0 .6rem}
 /* Who is party to what: SVG, hidden from a screen reader, which has the four lines under it */
