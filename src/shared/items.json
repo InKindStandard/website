@@ -1,0 +1,1250 @@
+[
+ {
+  "slug": "emergency-staging-lot",
+  "name": "Emergency staging and distribution lot",
+  "public_line": "A marked part of county land leased to the company that the county could use to hand out supplies in a declared emergency.",
+  "kinds": [
+   "automated-manufacturing",
+   "logistics"
+  ],
+  "short": "Emergency staging lot",
+  "themes": [
+   "resil"
+  ]
+ },
+ {
+  "slug": "cold-storage-for-a-food-bank",
+  "name": "Food bank cold storage",
+  "public_line": "Refrigerated space at the site, all year, for an existing food bank.",
+  "kinds": [
+   "automated-manufacturing",
+   "logistics"
+  ],
+  "short": "Cold storage for a food bank",
+  "themes": [
+   "food"
+  ]
+ },
+ {
+  "slug": "storm-yard-for-removed-vehicles",
+  "name": "Storage for vehicles the county removes after a storm",
+  "public_line": "Yard space where the county could store vehicles and boats it clears from roads after a storm.",
+  "kinds": [
+   "logistics"
+  ],
+  "short": "Storm yard for removed vehicles",
+  "themes": [
+   "resil"
+  ]
+ },
+ {
+  "slug": "site-generators-for-signals-sewage-pumps",
+  "name": "Generator and pump priority for the lift stations and signals serving the site",
+  "public_line": "In an outage, first use of the site's generators and pumps for the traffic signals and sewage pumps that serve the site.",
+  "kinds": [
+   "logistics"
+  ],
+  "short": "Site generators for signals, sewage pumps",
+  "themes": [
+   "resil"
+  ]
+ },
+ {
+  "slug": "new-public-access-to-the-water",
+  "name": "Replacement public water access when a yard closes existing access",
+  "public_line": "A new boat ramp, pier or path to the water, where the plant closes a public one.",
+  "kinds": [
+   "automated-manufacturing"
+  ],
+  "short": "New public access to the water",
+  "themes": [
+   "place"
+  ]
+ },
+ {
+  "slug": "shoreline-repair-beside-the-plant",
+  "name": "Living shoreline or seawall on adjacent public land",
+  "public_line": "A natural shoreline or a seawall on public land beside the plant, where its docks or dredging cause erosion.",
+  "kinds": [
+   "automated-manufacturing"
+  ],
+  "short": "Shoreline repair beside the plant",
+  "themes": [
+   "nature"
+  ]
+ },
+ {
+  "slug": "dock-time-for-relief-ships",
+  "name": "Relief-vessel berth window at a private cargo terminal",
+  "public_line": "In a declared emergency, priority at the plant's cargo dock for relief ships the county hires.",
+  "kinds": [
+   "automated-manufacturing"
+  ],
+  "short": "Dock time for relief ships",
+  "themes": [
+   "resil"
+  ]
+ },
+ {
+  "slug": "emergency-landing-on-an-island",
+  "name": "Island-side emergency landing easement",
+  "public_line": "A place on the project's land where rescue boats, and as an option helicopters, could land on an island with one bridge.",
+  "kinds": [
+   "automated-manufacturing"
+  ],
+  "short": "Emergency landing on an island",
+  "themes": [
+   "resil"
+  ]
+ },
+ {
+  "slug": "keeping-a-working-waterfront",
+  "name": "Working-waterfront covenant on part of a converted marine-industrial site",
+  "public_line": "Part of a former boatyard or marine site kept for boats, fishing or marine trades after a plant takes over the rest.",
+  "kinds": [
+   "automated-manufacturing"
+  ],
+  "short": "Keeping a working waterfront",
+  "themes": [
+   "place"
+  ]
+ },
+ {
+  "slug": "repair-materials-after-a-storm",
+  "name": "Post-storm materials supply priority",
+  "public_line": "In a declared emergency, first chance for the county to buy building and repair materials the plant makes.",
+  "kinds": [
+   "automated-manufacturing"
+  ],
+  "short": "Repair materials after a storm",
+  "themes": [
+   "resil"
+  ]
+ },
+ {
+  "slug": "storm-debris-as-boiler-fuel",
+  "name": "Storm debris as boiler fuel at a power plant or mill",
+  "public_line": "In a declared emergency, priority for the county to bring clean wood debris to a plant that burns wood in its boilers.",
+  "kinds": [
+   "automated-manufacturing"
+  ],
+  "short": "Storm debris as boiler fuel",
+  "themes": [
+   "resil"
+  ]
+ },
+ {
+  "slug": "tarps-and-shelter-supplies",
+  "name": "Shelter textile, tarp and sheeting supply priority",
+  "public_line": "In a declared emergency, first chance for the county to buy tarps, plastic sheeting and shelter fabric the plant makes.",
+  "kinds": [
+   "automated-manufacturing"
+  ],
+  "short": "Tarps and shelter supplies",
+  "themes": [
+   "resil"
+  ]
+ },
+ {
+  "slug": "burial-grounds-on-the-site",
+  "name": "Burial-ground survey, protection and descendant access",
+  "public_line": "A search for graves before work begins, protection of any that are found, and visits for descendants.",
+  "kinds": [
+   "automated-manufacturing",
+   "data-centers",
+   "logistics"
+  ],
+  "short": "Burial grounds on the site",
+  "themes": [
+   "place"
+  ]
+ },
+ {
+  "slug": "a-historic-place-on-the-site",
+  "name": "Recording, hardening and public access for a historic resource on the site",
+  "public_line": "A historic building or place on the project's land, documented and, if the agreement includes it, looked after and opened to visitors.",
+  "kinds": [
+   "automated-manufacturing",
+   "data-centers",
+   "logistics"
+  ],
+  "short": "A historic place on the site",
+  "themes": [
+   "place"
+  ]
+ },
+ {
+  "slug": "boats-for-reef-and-seagrass-repair",
+  "name": "Boat and dive days for permitted reef and seagrass restoration",
+  "public_line": "Free days of a boat and crew, and as an option divers, for a nonprofit that restores reefs or seagrass.",
+  "kinds": [
+   "automated-manufacturing"
+  ],
+  "short": "Boats for reef and seagrass repair",
+  "themes": [
+   "nature"
+  ]
+ },
+ {
+  "slug": "habitat-on-the-projects-land",
+  "name": "Habitat restoration on project land beyond required mitigation",
+  "public_line": "Habitat on the project's own site, restored beyond what permits call for and kept by an easement.",
+  "kinds": [
+   "automated-manufacturing",
+   "logistics"
+  ],
+  "short": "Habitat on the project's land",
+  "themes": [
+   "nature"
+  ]
+ },
+ {
+  "slug": "fire-break-beside-a-preserve",
+  "name": "Fire break and burn-crew access along an adjoining preserve",
+  "public_line": "A cleared strip on the project's land beside a public nature preserve, and a way in for its burn crews.",
+  "kinds": [
+   "automated-manufacturing",
+   "data-centers",
+   "logistics"
+  ],
+  "short": "Fire break beside a preserve",
+  "themes": [
+   "resil"
+  ],
+  "facility_types": {
+   "data-centers": [
+    "hyper"
+   ]
+  }
+ },
+ {
+  "slug": "fire-crews-ready-for-new-hazards",
+  "name": "Hazmat and cryogenic response capacity",
+  "public_line": "Money for the equipment and training the fire service needs for hazards the project brings.",
+  "kinds": [
+   "automated-manufacturing",
+   "data-centers",
+   "logistics"
+  ],
+  "short": "Fire crews ready for new hazards",
+  "themes": [
+   "resil"
+  ]
+ },
+ {
+  "slug": "invasive-plant-control-nearby",
+  "name": "Invasive plant control on adjoining public conservation land",
+  "public_line": "Yearly money, or as an option yearly work, to control invasive plants on public conservation land near the project.",
+  "kinds": [
+   "automated-manufacturing",
+   "data-centers",
+   "logistics"
+  ],
+  "short": "Invasive plant control nearby",
+  "themes": [
+   "place"
+  ],
+  "facility_types": {
+   "data-centers": [
+    "hyper"
+   ]
+  }
+ },
+ {
+  "slug": "extra-shade-trees-on-the-site",
+  "name": "Shade trees beyond the tree code",
+  "public_line": "More or larger shade trees on the project's own land than the local tree code calls for.",
+  "kinds": [
+   "logistics"
+  ],
+  "short": "Extra shade trees on the site",
+  "themes": [
+   "nature"
+  ]
+ },
+ {
+  "slug": "water-flow-for-a-neighboring-preserve",
+  "name": "Restored water flow to an adjoining preserve",
+  "public_line": "Work on the project's land that restores water flow to the nature preserve next door, beyond what permits call for.",
+  "kinds": [
+   "logistics"
+  ],
+  "short": "Water flow for a neighboring preserve",
+  "themes": [
+   "nature",
+   "water"
+  ]
+ },
+ {
+  "slug": "pond-water-for-irrigation",
+  "name": "Harvested stormwater for public irrigation",
+  "public_line": "Water from the project's stormwater pond, filtered and piped free to a neighboring field or other grounds.",
+  "kinds": [
+   "automated-manufacturing",
+   "data-centers",
+   "logistics"
+  ],
+  "short": "Pond water for irrigation",
+  "themes": [
+   "resil"
+  ],
+  "facility_types": {
+   "data-centers": [
+    "hyper"
+   ]
+  }
+ },
+ {
+  "slug": "site-for-air-and-water-sensors",
+  "name": "Site, power and data line for public sensors",
+  "public_line": "Free space, power and a data line at the plant, for a set number of years, for instruments measuring air, water or weather.",
+  "kinds": [
+   "automated-manufacturing"
+  ],
+  "short": "Site for air and water sensors",
+  "themes": [
+   "resil"
+  ]
+ },
+ {
+  "slug": "priority-for-water-treatment-chemicals",
+  "name": "Priority water-treatment chemical supply",
+  "public_line": "In a declared emergency, first chance for the public water or sewer utility to buy treatment chemicals the company makes or stores.",
+  "kinds": [
+   "automated-manufacturing",
+   "logistics"
+  ],
+  "short": "Priority for water-treatment chemicals",
+  "themes": [
+   "resil",
+   "water"
+  ]
+ },
+ {
+  "slug": "truck-parking-off-the-roads",
+  "name": "Public truck parking",
+  "public_line": "More parking spaces for heavy trucks, where the project's trucks would otherwise wait on public roads.",
+  "kinds": [
+   "automated-manufacturing",
+   "logistics"
+  ],
+  "short": "Truck parking off the roads",
+  "themes": [
+   "place"
+  ]
+ },
+ {
+  "slug": "recycled-water-for-the-plant",
+  "name": "Reclaimed water offtake and oversized reuse main",
+  "public_line": "Treated wastewater used by the plant in place of other water and, separately, a pipe larger than it needs.",
+  "kinds": [
+   "automated-manufacturing"
+  ],
+  "short": "Recycled water for the plant",
+  "themes": [
+   "water"
+  ]
+ },
+ {
+  "slug": "automation-lab-at-a-college",
+  "name": "Automation training lab at the state college, refreshed on a fixed cycle",
+  "public_line": "An automation lab at a public college, with its equipment replaced on a set schedule.",
+  "kinds": [
+   "automated-manufacturing"
+  ],
+  "short": "Automation lab at a college",
+  "themes": [
+   "work"
+  ]
+ },
+ {
+  "slug": "apprenticeships-open-to-all-applicants",
+  "name": "Apprenticeship open to outside and displaced workers",
+  "public_line": "Paid apprentice jobs at the plant, open to people who never worked there and to people whose jobs were automated.",
+  "kinds": [
+   "automated-manufacturing"
+  ],
+  "short": "Apprenticeships open to all applicants",
+  "themes": [
+   "work"
+  ]
+ },
+ {
+  "slug": "storage-for-emergency-supplies",
+  "name": "Year-round storage for county emergency supplies",
+  "public_line": "Floor space in the building, held all year for the county's emergency supplies.",
+  "kinds": [
+   "logistics"
+  ],
+  "short": "Storage for emergency supplies",
+  "themes": [
+   "resil"
+  ]
+ },
+ {
+  "slug": "child-care-with-community-places",
+  "name": "Child care center with community slots",
+  "public_line": "Places in licensed child care for local children, which the company helps pay for or provides in a center.",
+  "kinds": [
+   "automated-manufacturing",
+   "logistics"
+  ],
+  "short": "Child care with community places",
+  "themes": [
+   "work"
+  ]
+ },
+ {
+  "slug": "storm-debris-site",
+  "name": "Storm debris site",
+  "public_line": "Yard space on county land where the county could pile and break down storm debris.",
+  "kinds": [
+   "automated-manufacturing"
+  ],
+  "short": "Storm debris site",
+  "themes": [
+   "resil"
+  ]
+ },
+ {
+  "slug": "land-protected-from-building",
+  "name": "Conservation easement beyond required buffers",
+  "public_line": "A recorded limit on building, on land at or near the site, beyond the open space codes and permits call for.",
+  "kinds": [
+   "automated-manufacturing",
+   "data-centers",
+   "logistics"
+  ],
+  "short": "Land protected from building",
+  "themes": [
+   "nature"
+  ]
+ },
+ {
+  "slug": "berths-for-rescue-boats",
+  "name": "Berths and pre-storm haul-out for rescue boats",
+  "public_line": "Dock space in a declared emergency, and as an option dry storage above flood level, for the county's rescue boats.",
+  "kinds": [
+   "automated-manufacturing"
+  ],
+  "short": "Berths for rescue boats",
+  "themes": [
+   "resil"
+  ]
+ },
+ {
+  "slug": "storm-debris-equipment-and-operators",
+  "name": "Debris equipment with a crew",
+  "public_line": "In a declared emergency, first chance for the county to hire the site's loaders, cranes or trucks, with their operators, to clear storm debris.",
+  "kinds": [
+   "automated-manufacturing",
+   "logistics"
+  ],
+  "short": "Storm debris equipment and operators",
+  "themes": [
+   "resil"
+  ]
+ },
+ {
+  "slug": "public-walkway-along-the-water",
+  "name": "Waterfront public walkway segment",
+  "public_line": "A stretch of walkway along the water's edge at the plant's site, open to the public.",
+  "kinds": [
+   "automated-manufacturing"
+  ],
+  "short": "Public walkway along the water",
+  "themes": [
+   "place"
+  ]
+ },
+ {
+  "slug": "help-from-the-sites-fire-brigade",
+  "name": "Industrial fire brigade help for the public fire service",
+  "public_line": "In a declared emergency, the company's own fire brigade answering a fire or chemical leak elsewhere, at the public fire service's request.",
+  "kinds": [
+   "automated-manufacturing",
+   "logistics"
+  ],
+  "short": "Help from the site's fire brigade",
+  "themes": [
+   "resil"
+  ]
+ },
+ {
+  "slug": "emergency-fuel-priority",
+  "name": "Emergency fuel priority",
+  "public_line": "In a declared emergency, first chance for the county to buy fuel the site stores.",
+  "kinds": [
+   "logistics"
+  ],
+  "short": "Emergency fuel priority",
+  "themes": [
+   "resil"
+  ]
+ },
+ {
+  "slug": "air-filters-and-sound-insulation",
+  "name": "Air filters and sound insulation",
+  "public_line": "Air filters, and sound insulation if agreed, offered free to homes and schools near the site or its truck route.",
+  "kinds": [
+   "automated-manufacturing",
+   "logistics"
+  ],
+  "short": "Air filters and sound insulation",
+  "themes": [
+   "health"
+  ]
+ },
+ {
+  "slug": "fiber-for-schools-and-clinics",
+  "name": "Dark fiber to schools, colleges and clinics",
+  "public_line": "Unused fiber-optic lines offered to a school, college, library or nonprofit clinic near where the company digs.",
+  "kinds": [
+   "automated-manufacturing",
+   "logistics"
+  ],
+  "short": "Fiber for schools and clinics",
+  "themes": [
+   "connect"
+  ]
+ },
+ {
+  "slug": "health-coverage-for-workers",
+  "name": "Health insurance for the facility's workers",
+  "public_line": "Health insurance, or a set amount spent on health care, for the company's own employees at the site.",
+  "kinds": [
+   "data-centers"
+  ],
+  "short": "Health coverage for workers",
+  "themes": [
+   "work"
+  ]
+ },
+ {
+  "slug": "construction-jobs-for-hard-hit-neighborhoods",
+  "name": "Hiring from high-unemployment areas on construction, public or private",
+  "public_line": "Construction jobs on the project offered first to people from neighborhoods with high unemployment or low incomes.",
+  "kinds": [
+   "data-centers"
+  ],
+  "short": "Construction jobs for high-unemployment areas",
+  "themes": [
+   "work"
+  ]
+ },
+ {
+  "slug": "paid-sick-and-family-leave",
+  "name": "Paid sick and family leave",
+  "public_line": "Paid time off for the company's own employees at the site, when they are ill or a family member needs care.",
+  "kinds": [
+   "data-centers"
+  ],
+  "short": "Paid sick and family leave",
+  "themes": [
+   "work"
+  ]
+ },
+ {
+  "slug": "community-space-at-low-rent",
+  "name": "Community space, and below-market rent for child care, nonprofits and makers",
+  "public_line": "Space for child care, nonprofits or small makers, given outright or rented below the market price.",
+  "kinds": [
+   "data-centers"
+  ],
+  "short": "Community space at low rent",
+  "themes": [
+   "place",
+   "work"
+  ]
+ },
+ {
+  "slug": "retirement-contributions",
+  "name": "Retirement contributions",
+  "public_line": "Money the company adds to a retirement plan for its own employees at the site, or pays them in its place.",
+  "kinds": [
+   "data-centers"
+  ],
+  "short": "Retirement contributions",
+  "themes": [
+   "work"
+  ]
+ },
+ {
+  "slug": "retraining-when-jobs-are-automated",
+  "name": "Paid retraining and a first right to new roles",
+  "public_line": "Paid training, and first offers of open jobs at the site, for workers whose jobs there are automated.",
+  "kinds": [
+   "automated-manufacturing",
+   "data-centers",
+   "logistics"
+  ],
+  "short": "Retraining when jobs are automated",
+  "themes": [
+   "work"
+  ]
+ },
+ {
+  "slug": "severance-when-jobs-are-automated",
+  "name": "Severance for workers whose jobs are automated",
+  "public_line": "Pay for workers who lose full-time jobs at the site to automation and are not placed in another job there.",
+  "kinds": [
+   "automated-manufacturing",
+   "data-centers",
+   "logistics"
+  ],
+  "short": "Severance when jobs are automated",
+  "themes": [
+   "work"
+  ]
+ },
+ {
+  "slug": "wage-floor",
+  "name": "A wage floor for the facility's workers",
+  "public_line": "A lowest wage for the company's own employees at the site.",
+  "kinds": [
+   "automated-manufacturing",
+   "data-centers",
+   "logistics"
+  ],
+  "short": "Wage floor",
+  "themes": [
+   "work"
+  ]
+ },
+ {
+  "slug": "vehicles-and-equipment-for-local-programs",
+  "name": "Vehicles and equipment for local programs",
+  "public_line": "Vehicles or equipment given to local nonprofit programs, public schools or colleges.",
+  "kinds": [
+   "automated-manufacturing",
+   "logistics"
+  ],
+  "short": "Vehicles and equipment for local programs",
+  "themes": [
+   "place"
+  ]
+ },
+ {
+  "slug": "cleaner-trucks-and-yard-equipment",
+  "name": "Cleaner trucks and yard equipment",
+  "public_line": "Zero-emission trucks and yard equipment, chargers for them, and plug-in power for refrigerated trailers at the site.",
+  "kinds": [
+   "automated-manufacturing",
+   "logistics"
+  ],
+  "short": "Cleaner trucks and yard equipment",
+  "themes": [
+   "health"
+  ]
+ },
+ {
+  "slug": "server-space-for-a-local-institution",
+  "name": "Preferred colocation and a cabinet reservation, at a set price",
+  "public_line": "Space, power and cooling in the data center for a college's own servers, at a set price.",
+  "kinds": [
+   "data-centers"
+  ],
+  "short": "Server space for a local institution",
+  "themes": [
+   "compute"
+  ],
+  "works_with": [
+   "computing-for-the-community",
+   "fiber-for-schools-and-clinics-data-centers",
+   "first-chance-at-retired-computers"
+  ],
+  "facility_types": {
+   "data-centers": [
+    "coloc"
+   ]
+  }
+ },
+ {
+  "slug": "backup-power-for-community-buildings",
+  "name": "Backup power at community facilities",
+  "public_line": "Equipment that keeps the power on at a school, a cooling center or another community building when the grid fails.",
+  "kinds": [
+   "automated-manufacturing",
+   "logistics"
+  ],
+  "short": "Backup power for community buildings",
+  "themes": [
+   "resil"
+  ]
+ },
+ {
+  "slug": "stronger-community-buildings",
+  "name": "Stronger school and community buildings",
+  "public_line": "Stronger roofs, protected windows, and lower energy and water use at schools, colleges and nonprofit buildings.",
+  "kinds": [
+   "automated-manufacturing",
+   "data-centers",
+   "logistics"
+  ],
+  "short": "Stronger community buildings",
+  "themes": [
+   "resil"
+  ]
+ },
+ {
+  "slug": "yearly-community-payment",
+  "name": "A yearly community payment",
+  "public_line": "Money the company pays each year for purposes written in the agreement.",
+  "kinds": [
+   "automated-manufacturing",
+   "logistics"
+  ],
+  "short": "Yearly community payment",
+  "themes": [
+   "place"
+  ]
+ },
+ {
+  "slug": "computing-for-the-community",
+  "name": "The Civic Compute Allocation: a share of a facility's computing for a host institution that already runs computing, or money in its place",
+  "public_line": "A yearly share of the facility's computing for a college or similar institution, or money in its place.",
+  "kinds": [
+   "data-centers"
+  ],
+  "short": "Computing for the community",
+  "themes": [
+   "compute"
+  ],
+  "works_with": [
+   "server-space-for-a-local-institution",
+   "fiber-for-schools-and-clinics-data-centers"
+  ],
+  "reach": "shared"
+ },
+ {
+  "slug": "spare-conduit",
+  "name": "Spare conduit the county buys at incremental cost when the developer trenches",
+  "public_line": "Empty pipe for future cable, which the county buys at the added cost while the developer's trench is open.",
+  "kinds": [
+   "automated-manufacturing",
+   "data-centers",
+   "logistics"
+  ],
+  "short": "Spare conduit",
+  "themes": [
+   "connect"
+  ]
+ },
+ {
+  "slug": "limits-on-cooling-water",
+  "name": "Limits on water for cooling",
+  "public_line": "No groundwater for cooling and, as an option, only recycled water.",
+  "kinds": [
+   "data-centers"
+  ],
+  "short": "Limits on cooling water",
+  "themes": [
+   "water"
+  ]
+ },
+ {
+  "slug": "computing-for-county-government",
+  "name": "The county's own share of a facility's computing, as rent in kind on county land",
+  "public_line": "A share of the data center's computing for the county's own work, as rent on top of cash rent.",
+  "kinds": [
+   "data-centers"
+  ],
+  "short": "Computing for county government",
+  "themes": [
+   "compute"
+  ]
+ },
+ {
+  "slug": "chargers-for-local-fleets",
+  "name": "Chargers for a nonprofit or school fleet",
+  "public_line": "Charging ports at the depot of a nonprofit, a school district or another public body, for its own vehicles.",
+  "kinds": [
+   "automated-manufacturing",
+   "logistics"
+  ],
+  "short": "Chargers for local fleets",
+  "themes": [
+   "move"
+  ]
+ },
+ {
+  "slug": "restrooms-and-rest-for-truck-drivers",
+  "name": "Amenities for drivers",
+  "public_line": "A restroom, drinking water and a shaded place to wait, free to every driver of a heavy truck at the site.",
+  "kinds": [
+   "automated-manufacturing",
+   "logistics"
+  ],
+  "short": "Restrooms and rest for truck drivers",
+  "themes": [
+   "work"
+  ]
+ },
+ {
+  "slug": "emergency-storage-for-food-banks",
+  "name": "Emergency storage for food banks",
+  "public_line": "Storage space and loading bays that a food bank or relief group could use in a declared emergency.",
+  "kinds": [
+   "automated-manufacturing",
+   "logistics"
+  ],
+  "short": "Emergency storage for food banks",
+  "themes": [
+   "food"
+  ]
+ },
+ {
+  "slug": "fiber-for-schools-and-clinics-data-centers",
+  "name": "Dark fiber or conduit from the developer to a public body, school, college, library or clinic",
+  "public_line": "Unused fiber-optic lines, or pipe for them, offered to a school, college, library or nonprofit clinic near where the company digs.",
+  "kinds": [
+   "data-centers"
+  ],
+  "short": "Fiber for schools and clinics",
+  "themes": [
+   "connect"
+  ],
+  "works_with": [
+   "server-space-for-a-local-institution",
+   "computing-for-the-community"
+  ],
+  "reach": "route",
+  "site_question": true
+ },
+ {
+  "slug": "priority-for-generators-and-pumps",
+  "name": "Priority to buy or rent generators and pumps",
+  "public_line": "In a declared emergency, first chance for the county to buy, or as an option rent, generators and pumps the site stocks.",
+  "kinds": [
+   "logistics"
+  ],
+  "short": "Priority for generators and pumps",
+  "themes": [
+   "resil"
+  ]
+ },
+ {
+  "slug": "room-for-starting-seedlings",
+  "name": "A germination or propagation room",
+  "public_line": "A warm, lit room where seedlings for gardens and school farms are started.",
+  "kinds": [
+   "data-centers"
+  ],
+  "short": "Room for starting seedlings",
+  "themes": [
+   "food"
+  ],
+  "works_with": [
+   "greenhouse-warmed-by-the-facility",
+   "recovered-heat"
+  ]
+ },
+ {
+  "slug": "greenhouse-warmed-by-the-facility",
+  "name": "Waste heat for a community greenhouse",
+  "public_line": "A community greenhouse that runs on heat the facility would otherwise release.",
+  "kinds": [
+   "data-centers"
+  ],
+  "short": "Greenhouse warmed by the facility",
+  "themes": [
+   "food"
+  ],
+  "same_benefit": [
+   "recovered-heat"
+  ],
+  "works_with": [
+   "room-for-starting-seedlings",
+   "recovered-heat"
+  ],
+  "site_question": true
+ },
+ {
+  "slug": "habitat-on-conserved-land",
+  "name": "Habitat restored on conserved land",
+  "public_line": "Wetland or other habitat restored, beyond what permits call for, on land a conservation group owns or protects.",
+  "kinds": [
+   "automated-manufacturing",
+   "data-centers",
+   "logistics"
+  ],
+  "short": "Habitat on conserved land",
+  "themes": [
+   "nature"
+  ]
+ },
+ {
+  "slug": "recovered-heat",
+  "name": "Recovered heat: a connection, and the right to take the heat",
+  "public_line": "The first offer, at no charge, of heat the facility gives off, through any connection the facility has.",
+  "kinds": [
+   "data-centers"
+  ],
+  "short": "Recovered heat",
+  "themes": [
+   "food"
+  ],
+  "same_benefit": [
+   "greenhouse-warmed-by-the-facility"
+  ],
+  "works_with": [
+   "room-for-starting-seedlings",
+   "greenhouse-warmed-by-the-facility"
+  ],
+  "site_question": true
+ },
+ {
+  "slug": "protection-from-heat-at-work",
+  "name": "Protection from heat at work",
+  "public_line": "Water, cool or shaded places to rest, limits on indoor heat and a safety plan for people who work at the site.",
+  "kinds": [
+   "automated-manufacturing",
+   "logistics"
+  ],
+  "short": "Protection from heat at work",
+  "themes": [
+   "work"
+  ]
+ },
+ {
+  "slug": "affordable-homes",
+  "name": "Affordable housing units in kind",
+  "public_line": "Homes to rent or buy at prices within reach of people with modest incomes, built or bought by the data center's developer.",
+  "kinds": [
+   "data-centers"
+  ],
+  "short": "Affordable homes",
+  "themes": [
+   "place"
+  ]
+ },
+ {
+  "slug": "money-to-teach-with-the-computing",
+  "name": "A yearly payment to a public postsecondary institution for instruction that uses the computing",
+  "public_line": "A yearly payment to a public college for classes that use the computing the project provides or pays for.",
+  "kinds": [
+   "data-centers"
+  ],
+  "short": "Money to teach with the computing",
+  "themes": [
+   "work"
+  ]
+ },
+ {
+  "slug": "local-hiring-and-apprenticeships",
+  "name": "Local hiring and apprenticeships",
+  "public_line": "Job openings listed with a workforce board or job bank before the wider search, and building contractors that take part in registered apprenticeships.",
+  "kinds": [
+   "automated-manufacturing",
+   "data-centers",
+   "logistics"
+  ],
+  "short": "Local hiring and apprenticeships",
+  "themes": [
+   "work"
+  ]
+ },
+ {
+  "slug": "power-for-public-buildings",
+  "name": "A recurring share of power for public buildings or a public utility",
+  "public_line": "A share of electricity, every year, from the project's own supply for public buildings or a public utility.",
+  "kinds": [
+   "data-centers"
+  ],
+  "short": "Power for public buildings",
+  "themes": [
+   "resil"
+  ],
+  "works_with": [
+   "backup-emergency-power"
+  ]
+ },
+ {
+  "slug": "contribution-from-a-communications-company",
+  "name": "An in-kind contribution from a communications provider",
+  "public_line": "Lines, equipment or service given by a phone, cable or internet company, not by the data center's developer.",
+  "kinds": [
+   "data-centers"
+  ],
+  "short": "Contribution from a communications company",
+  "themes": [
+   "connect"
+  ]
+ },
+ {
+  "slug": "a-public-building-as-rent",
+  "name": "A building or other public works the tenant builds for a public body as rent",
+  "public_line": "A building or other public works the company builds for a public body, as part of the rent for county land.",
+  "kinds": [
+   "data-centers"
+  ],
+  "short": "A public building as rent",
+  "themes": [
+   "place"
+  ]
+ },
+ {
+  "slug": "first-chance-at-retired-computers",
+  "name": "A first right to buy retired computing equipment",
+  "public_line": "The first chance for a named institution to buy, or be given, computing equipment the facility retires.",
+  "kinds": [
+   "data-centers"
+  ],
+  "short": "First chance at retired computers",
+  "themes": [
+   "compute"
+  ],
+  "works_with": [
+   "server-space-for-a-local-institution"
+  ]
+ },
+ {
+  "slug": "fire-facilities-in-place-of-fees",
+  "name": "Fire apparatus and other capital facilities delivered in kind in a fee category",
+  "public_line": "A fire station, fire truck or other fire, rescue or backup power facility, in place of an impact fee.",
+  "kinds": [
+   "data-centers"
+  ],
+  "short": "Fire facilities in place of fees",
+  "themes": [
+   "resil"
+  ]
+ },
+ {
+  "slug": "used-equipment-for-local-institutions",
+  "name": "Retired equipment",
+  "public_line": "Used equipment from the site, such as forklifts, racks and conveyors, offered free to a college, school or nonprofit.",
+  "kinds": [
+   "automated-manufacturing",
+   "logistics"
+  ],
+  "short": "Used equipment for local institutions",
+  "themes": [
+   "work"
+  ]
+ },
+ {
+  "slug": "cold-storage-for-a-seed-bank",
+  "name": "Seed bank cold storage inside the facility",
+  "public_line": "A cold, dry room in the data center where a nonprofit seed bank keeps its seeds.",
+  "kinds": [
+   "data-centers"
+  ],
+  "short": "Cold storage for a seed bank",
+  "themes": [
+   "food"
+  ]
+ },
+ {
+  "slug": "community-seed-library",
+  "name": "A community seed library",
+  "public_line": "Free seeds to take home from a library or nonprofit, which the company helps to start or keep stocked.",
+  "kinds": [
+   "data-centers"
+  ],
+  "short": "Community seed library",
+  "themes": [
+   "food"
+  ]
+ },
+ {
+  "slug": "site-for-weather-and-air-sensors",
+  "name": "Site for public environmental sensors",
+  "public_line": "A place on the site for a public agency's own rain, flood, weather, air or groundwater instruments.",
+  "kinds": [
+   "data-centers",
+   "logistics"
+  ],
+  "short": "Site for weather and air sensors",
+  "themes": [
+   "resil"
+  ]
+ },
+ {
+  "slug": "shade-trees-near-the-project",
+  "name": "Shade trees on nearby public and nonprofit land",
+  "public_line": "Shade trees planted and cared for on nearby land, such as a school's or a nonprofit's, whose owner wants them.",
+  "kinds": [
+   "automated-manufacturing",
+   "data-centers",
+   "logistics"
+  ],
+  "short": "Shade trees near the project",
+  "themes": [
+   "nature"
+  ]
+ },
+ {
+  "slug": "a-share-of-the-plants-capacity",
+  "name": "A share of the plant's capacity",
+  "public_line": "A yearly share of the plant's storage, handling or fabrication, as the agreement states, for nonprofits and some public bodies.",
+  "kinds": [
+   "automated-manufacturing"
+  ],
+  "short": "A share of the plant's capacity",
+  "themes": [
+   "food"
+  ]
+ },
+ {
+  "slug": "free-deliveries-of-essential-goods",
+  "name": "Delivery runs and loads",
+  "public_line": "A set number of truck trips and loads each year, for groups that hand out food and other essentials.",
+  "kinds": [
+   "logistics"
+  ],
+  "short": "Free deliveries of essential goods",
+  "themes": [
+   "food"
+  ]
+ },
+ {
+  "slug": "free-storage-for-essential-goods",
+  "name": "A share of the storage space",
+  "public_line": "A set number of pallet spaces each year, dry, cool or frozen, for groups that hand out food and other essentials.",
+  "kinds": [
+   "logistics"
+  ],
+  "short": "Free storage for essential goods",
+  "themes": [
+   "food"
+  ]
+ },
+ {
+  "slug": "power-for-signals-and-sewage-pumps",
+  "name": "Emergency power for signals and lift stations",
+  "public_line": "A generator, or a hookup for a portable one, at county traffic signals and sewage pump stations the project affects.",
+  "kinds": [
+   "automated-manufacturing",
+   "logistics"
+  ],
+  "short": "Power for signals and sewage pumps",
+  "themes": [
+   "resil"
+  ]
+ },
+ {
+  "slug": "first-offer-of-an-abandoned-site",
+  "name": "A first offer of the site, if the facility is abandoned, to the host institution or another institution the private agreement names",
+  "public_line": "The first chance for a named local institution to buy the site if the company abandons it.",
+  "kinds": [
+   "automated-manufacturing",
+   "data-centers",
+   "logistics"
+  ],
+  "short": "First offer of an abandoned site",
+  "themes": [
+   "place"
+  ]
+ },
+ {
+  "slug": "backup-emergency-power",
+  "name": "Emergency power capability at county emergency facilities, or backup power at community facilities",
+  "public_line": "Equipment that keeps the power on at emergency facilities or community buildings when the grid fails.",
+  "kinds": [
+   "data-centers"
+  ],
+  "short": "Backup emergency power",
+  "themes": [
+   "resil"
+  ],
+  "works_with": [
+   "power-for-public-buildings"
+  ],
+  "reach": "site"
+ },
+ {
+  "slug": "training-equipment-for-a-college",
+  "name": "Training equipment and curriculum materials delivered to a public college",
+  "public_line": "Equipment and teaching materials for a public college, for the trades and technologies used at the project.",
+  "kinds": [
+   "automated-manufacturing",
+   "data-centers",
+   "logistics"
+  ],
+  "short": "Training equipment for a college",
+  "themes": [
+   "work"
+  ]
+ },
+ {
+  "slug": "college-places-when-jobs-change",
+  "name": "College seats after an automation change",
+  "public_line": "Money for added places in college courses when automation ends a set number of jobs at the plant.",
+  "kinds": [
+   "automated-manufacturing"
+  ],
+  "short": "College places when jobs change",
+  "themes": [
+   "work"
+  ]
+ },
+ {
+  "slug": "truck-routes-idling-and-waiting",
+  "name": "Truck routes, idling and waiting",
+  "public_line": "A set truck route, an idling limit, and waiting on site.",
+  "kinds": [
+   "automated-manufacturing",
+   "logistics"
+  ],
+  "short": "Truck routes, idling and waiting",
+  "themes": [
+   "place"
+  ]
+ },
+ {
+  "slug": "room-in-public-water-systems",
+  "name": "Capacity in a public plant, or reclaimed-water mains",
+  "public_line": "Room at a public water or sewage treatment facility, or pipes for recycled water, that the company pays for or builds.",
+  "kinds": [
+   "data-centers"
+  ],
+  "short": "Room in public water systems",
+  "themes": [
+   "water"
+  ]
+ },
+ {
+  "slug": "space-for-a-nonprofit-internet-exchange",
+  "name": "Space and connections for a nonprofit internet exchange",
+  "public_line": "Room and connections in the data center where local internet networks link to each other directly, run by a nonprofit.",
+  "kinds": [
+   "data-centers"
+  ],
+  "short": "Space for a nonprofit internet exchange",
+  "themes": [
+   "connect"
+  ],
+  "facility_types": {
+   "data-centers": [
+    "coloc"
+   ]
+  }
+ },
+ {
+  "slug": "less-power-use-in-grid-emergencies",
+  "name": "Demand flexibility: less load when the grid is strained",
+  "public_line": "The data center cuts its power use when the electric utility calls for it.",
+  "kinds": [
+   "data-centers"
+  ],
+  "short": "Less power use in grid emergencies",
+  "themes": [
+   "resil"
+  ]
+ },
+ {
+  "slug": "site-for-county-emergency-radio",
+  "name": "A site for the county's emergency services radio",
+  "public_line": "Space on the project's roof or land for the county's own radio equipment for emergency crews.",
+  "kinds": [
+   "automated-manufacturing",
+   "data-centers",
+   "logistics"
+  ],
+  "short": "Site for county emergency radio",
+  "themes": [
+   "resil"
+  ]
+ }
+]

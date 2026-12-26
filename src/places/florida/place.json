@@ -22,9 +22,10 @@
   },
   {
    "answer": "No, with a narrow exception:",
-   "why": "as a condition of a direct tax abatement or subsidy (s. 218.077(3)(a)2.). It may not do so through its contracting. A private agreement may carry such terms.",
+   "why": "as a condition of a direct tax abatement or subsidy (s. 218.077(3)(a)2.). It may not do so through its contracting. A private agreement may carry a wage floor or paid leave. Whether it may carry health coverage or retirement contributions is not settled.",
    "questions": [
-    "lm:L6"
+    "lm:L6",
+    "dc:53"
    ]
   },
   {

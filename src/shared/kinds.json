@@ -1,0 +1,33 @@
+[
+ {
+  "key": "automated-manufacturing",
+  "name": "Automated manufacturing",
+  "in_a_sentence": "a manufacturing plant, automated or not",
+  "documents": "logistics-and-automated-manufacturing"
+ },
+ {
+  "key": "data-centers",
+  "name": "Data centers",
+  "in_a_sentence": "a large data center",
+  "documents": "data-centers",
+  "facility_types": [
+   {
+    "key": "coloc",
+    "name": "Colocation and wholesale facilities"
+   },
+   {
+    "key": "hyper",
+    "name": "Hyperscale and single-tenant campuses"
+   }
+  ],
+  "county_words": [
+   "data center"
+  ]
+ },
+ {
+  "key": "logistics",
+  "name": "Logistics",
+  "in_a_sentence": "a large warehouse or distribution center",
+  "documents": "logistics-and-automated-manufacturing"
+ }
+]

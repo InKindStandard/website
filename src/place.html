@@ -4,7 +4,7 @@ tab: What communities could receive in {{p:name}}
 path: could-receive/{{p:key}}/
 description: {{p:description}}
 updated: 25 December 2026
-budget: 2700
+budget: 4600
 ceiling: 4600
 ---
 <section class="band cream first one-state">
@@ -26,18 +26,10 @@ ceiling: 4600
 <section class="band tray" id="items">
 <h2>What a community could receive</h2>
 <p class="lead">Each item below has model text in Release 2026.5, for the kind of project it is listed under. None is promised, and no lawyer has reviewed it.</p>
-<p class="read"><b>Law not settled</b> marks an item when {{p:name}}'s law, or federal law, leaves open whether it can be received in full that way. No mark means our reading found no law that rules it out. It does not make the item lawful in every case.</p>
+<p class="read"><b>Law not settled</b> marks an item when {{p:name}}'s law, or federal law, leaves open whether it can be received in full that way. No mark means our reading found no law that rules it out. It does not make the item lawful in every case. <b>Depends on the form</b> marks an item with more than one form, when the answer is not the same for each. <b>One time only</b> marks an item allowed as a single contribution. Some items have conditions: open an item to read them. Where a description says county, it holds for a city too, though the law for a city can differ.</p>
 {{make:places}}
 <p class="read">A county or city does not need any agreement to protect residents. Standards do that. Nothing in a private agreement goes to the county or city itself.</p>
-<div class="kind-set">
-{{place:items-mfg:{{p:key}}}}
-</div>
-<div class="kind-set">
-{{place:items-dc:{{p:key}}}}
-</div>
-<div class="kind-set">
-{{place:items-log:{{p:key}}}}
-</div>
+{{place:items:{{p:key}}}}
 <p class="read">The reasons are in {{p:name}}'s Open Legal Questions, {{set-links}}. {{see-also}}</p>
 </section>
 

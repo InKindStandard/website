@@ -489,7 +489,7 @@ main .rels dd{max-width:none}
 .where-to i{font-weight:400;font-style:normal}#items .lead+.read{margin-top:1rem}main .could .where-to{display:flex;flex-wrap:wrap;gap:.25rem 1.1rem;font-size:1.0625rem;font-weight:700;margin:0;max-width:none}
 .where-to span{display:flex;align-items:center;gap:.5rem}
 .where-to span::before{content:"";width:.95rem;height:.95rem;background:var(--a4)}
-.where-to .p2::before{background:var(--a2)}.where-to .p3::before{background:var(--a3)}
+.where-to .p1::before{background:var(--a1)}.where-to .p2::before{background:var(--a2)}.where-to .p3::before{background:var(--a3)}
 .with-map{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,45rem);gap:4rem;align-items:center}
 .legend{list-style:none;margin:1.5rem 0;padding:0}
 .legend li{display:flex;align-items:center;gap:.75rem;padding:.3rem 0}
@@ -506,6 +506,7 @@ main .rels dd{max-width:none}
 .full[open]>summary::after{transform:rotate(-135deg);margin-bottom:-.3rem}
 .full>summary:hover{background:var(--ink);color:var(--bg)}
 .full>:not(summary){margin-top:1.8rem}
+.could h4 a{color:inherit}
 /* A section that opens and closes under its own heading */
 .fold{border-top:2px solid var(--rule)}
 .fold:last-of-type{border-bottom:2px solid var(--rule)}
