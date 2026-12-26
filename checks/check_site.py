@@ -932,7 +932,7 @@ for base_ in (PUB / 'could-receive', PUB / 'materials' / EDITIONS[0][0].split('/
 # with the Screen's own name for it, "the In-Kind test" (S6 A). A change of these words needs his answer.
 # No state and no kind of project is the default (the founder, 17 December 2026): on a shared page each is named as often as the others, within one, document names and the Public records line left out.
 EVEN = ('index.html', 'about/index.html', 'funders/index.html', 'could-receive/index.html', 'records/index.html', 'materials/index.html', 'sponsors/index.html', 'plans/index.html', 'how-it-works/index.html')
-EVEN_OUT = (screen['title'], 'Published: data centers in Florida.')   # what exists so far for one state and one kind
+EVEN_OUT = (screen['title'], "County records are in Florida's guide so far, for data centers only.")   # what exists so far for one state and one kind
 PLAIN_ = {'automated manufacturing': ('a factory', 'factories', 'manufacturing plant'), 'logistics': ('a warehouse', 'warehouses')}   # the plain names the home page, the briefings and the funders' page use, and the words for what the documents cover, "manufacturing plants, automated or not"
 for rel_ in EVEN:
     m_ = re.search(r'<main\b.*?</main>', (PUB / rel_).read_text(encoding='utf-8'), flags=re.S)

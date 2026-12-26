@@ -435,8 +435,11 @@ def state_doors(root, index, word):
 
 
 def state_guides(root, index):
-    """A link to each state's own page on the Screen, all alike, in alphabetical order."""
-    return '<ul class="guides">' + ''.join(f'<li><a class="btn" href="{screen_words()["address"]}{slug}/">{state}</a></li>' for state, slug in STATES) + '</ul>'
+    """Every place at one size, as on the other pages, each opening its own page on the Screen."""
+    cards = state_doors(root, index, 'Open the guide')
+    for _, slug in STATES: cards = cards.replace(f'href="{root}could-receive/{slug}/{index}"', f'href="{screen_words()["address"]}{slug}/"')
+    assert 'could-receive/' not in cards
+    return cards
 
 
 def plan_cards(root, index):
@@ -685,7 +688,7 @@ def not_here(root, index):
     return f'<p class="not-here">Your {place_word()[:-1]} or kind of project isn\'t here yet? <a href="{root}plans/{index}">See what comes next</a>.</p>'
 
 MAKERS = {'state-guides': state_guides, 'to-go': to_go, 'not-here': not_here, 'picker': lambda r, i: briefs.picker(STATES), 'star': lambda r, i: star('petals'), 'star8': lambda r, i: star('petals', colored=True), 'state-cards': state_cards, 'state-lists': lambda r, i: state_doors(r, i, 'See the list'),
-          'state-pages': lambda r, i: state_doors(r, i, 'Open the page'), 'share-cards': share_cards, 'cost-cards': cost_cards, 'plan-cards': plan_cards, 'places': places, 'samples': samples, 'pick-table': pick_table, 'set-table': set_table,
+          'share-cards': share_cards, 'cost-cards': cost_cards, 'plan-cards': plan_cards, 'places': places, 'samples': samples, 'pick-table': pick_table, 'set-table': set_table,
           'releases-list': releases_list, 'big-numbers': big_numbers, 'kind-rows': kind_rows, 'next': next_in_line, 'guide-kinds': guide_kinds, 'explainers': explainers, 'guide-states': guide_states,
           'editions-records': editions_records, 'releases': releases_table,
           'releases-heading': releases_heading}
