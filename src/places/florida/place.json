@@ -4,12 +4,12 @@
  "words": {
   "governments": "counties and cities"
  },
- "updated": "18 December 2026",
+ "updated": "25 December 2026",
  "description": "What a large project in Florida could provide to communities, item by item, for each kind of project.",
  "guide_answers": [
   "The county, under state law, both for conditions and for impact fees",
   "A development agreement under state law",
-  "Yes, where the rule is more restrictive or burdensome. Until 1 October 2027 in every county and city, since the federal declarations for Hurricanes Debby, Helene and Milton together list all 67 counties (Ch. 2025-190, s. 28). Also for one year after a later hurricane, in each county listed in a federal disaster declaration and at least partly within 100 miles of its track while it was a hurricane, and its cities (s. 252.422)",
+  "Yes, where the rule is more restrictive or burdensome. Until 1 October 2027 in every county and city, since the federal declarations for Hurricanes Debby, Helene and Milton together list all 67 counties (Ch. 2025-190, s. 28). Also for one year after a later hurricane, in each county listed in a federal disaster declaration and at least partly within 100 miles of its track while it was a hurricane, and its cities (s. 252.422). State law also bars counties and cities from proposing or adopting a moratorium (a temporary stop) on building or rebuilding: until 1 October 2027, on property that Hurricanes Debby, Helene or Milton damaged; and, for a year after a later hurricane, on any property in the counties near its track that a federal disaster declaration lists, and in their cities.",
   "Only in narrow cases, chiefly as a condition of a direct tax abatement or subsidy"
  ],
  "limits": [
@@ -57,7 +57,7 @@
   },
   {
    "answer": "Yes.",
-   "why": "Until 1 October 2027, no county or city may propose or adopt land development rules or review procedures that are more restrictive or burdensome (Chapter 2025-190, section 28). An approval that a landowner applies for on its own land most likely is not barred. A later hurricane can extend the wait in the counties it affects (s. 252.422).",
+   "why": "Until 1 October 2027, no county or city may propose or adopt land development rules or review procedures that are more restrictive or burdensome (Chapter 2025-190, section 28). An approval that a landowner applies for on its own land most likely is not barred. A later hurricane can extend the wait in the counties it affects (s. 252.422). State law also bars counties and cities from proposing or adopting a moratorium (a temporary stop) on building or rebuilding: until 1 October 2027, on property that Hurricanes Debby, Helene or Milton damaged; and, for a year after a later hurricane, on any property in the counties near its track that a federal disaster declaration lists, and in their cities.",
    "questions": [
     "dc:3",
     "lm:L1"
