@@ -64,24 +64,25 @@ def college(): return r(348, 156, 56, 34, W) + poly('343,156 376,134 409,156', V
 def factory(): return poly('424,158 424,138 444,158 444,138 464,158 464,138 484,158 502,158 502,190 424,190', O) + r(489, 116, 9, 44, N) + r(432, 170, 60, 7, N) + ''.join(r(434 + i * 12, 171.5, 8, 4, Y) for i in range(5))
 def shop(): return r(512, 164, 40, 26, C) + r(509, 159, 46, 6, N) + r(516, 172, 9, 18, N) + r(531, 171, 14, 8, Y)
 def data_center(): return r(566, 146, 118, 44, V) + ''.join(r(574 + i * 14, 154, 7, 26, T if i % 2 else W) for i in range(8)) + ''.join(r(576 + i * 27, 138, 18, 8, N) for i in range(4))
-def rain(): return ''.join(f'<path d="M{20+i*37%710} {12+(i*29)%92}l-9 20" stroke="{T}" stroke-width="2"/>' for i in range(34)) + f'<path d="M470 0l-16 34h13l-11 30 30-40h-14l12-24z" fill="{Y}"/>'
+def rain(): return ''.join(f'<path d="M{20+i*37%540} {(i*29)%104-18}l-9 20" stroke="{T}" stroke-width="2"/>' for i in range(34)) + f'<path d="M450 0l-16 34h13l-11 30 30-40h-14l12-24z" fill="{Y}"/>'
 def link(a, b, h): return f'<path d="M{a} {h+24} Q{(a+b)/2:g} {h-22} {b} {h+24}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-dasharray="1 6" stroke-linecap="round"/>'
 DRAW = {'wall': wall, 'warehouse': warehouse, 'truck': truck, 'closed': lambda: warehouse(True), 'food': food_bank, 'college': college, 'factory': factory, 'shop': shop, 'dc': data_center, 'rain': rain}
 CLOUDS = ('<g fill="#FFFFFF" opacity=".75"><path d="M70 62h74a13 13 0 0 0-4-25 22 22 0 0 0-42-4 15 15 0 0 0-28 29zM318 34h58a10 10 0 0 0-3-20 17 17 0 0 0-33-3 12 12 0 0 0-22 23z'
           'M590 78h74a13 13 0 0 0-4-25 22 22 0 0 0-42-4 15 15 0 0 0-28 29z"/></g>')
 def town(on, label, links=(), view='0 0 720 220'):
-    s = '' if 'rain' in on else CLOUDS
-    s += r(-10, 190, 740, 30, N) + ''.join(r(14 + i * 48, 203, 24, 3, Y) for i in range(15)) + house(14, W) + house(56, CR, 1.1) + tree(694, .7)
+    whole = view.split()[2] == '720'   # a narrower scene leaves out what stands past its edge, so that nothing is cut
+    s = '' if 'rain' in on else CLOUDS if whole else CLOUDS.split('M590')[0] + '"/></g>'
+    s += r(-4000, 190, 9000, 30, N) + f'<path d="M-3970 204.5H5000" stroke="{Y}" stroke-width="3" stroke-dasharray="24"/>' + house(14, W) + house(56, CR, 1.1) + (tree(694, .7) if whole else '')   # the road runs on past the scene, to both edges of the page
     return (f'<svg class="town" viewBox="{view}" preserveAspectRatio="xMidYMax meet" role="img" aria-label="{html.escape(label)}">' + s + ''.join(DRAW[k]() for k in on) + ''.join(link(*l) for l in links) + '</svg>')
 FOOD, LEARN, HIRE, REPAIR, COMPUTE, STUDY = (230, 312, 118), (222, 376, 88), (384, 456, 92), (470, 530, 120), (532, 620, 112), (380, 626, 60)
 ONE = ['wall', 'warehouse', 'truck', 'food']
 YEARS = [('cream', 'Houses, a food bank and a college, before any facility has come.', ['food', 'college'], (), '0 -20 430 240'),
          ('teal', 'A warehouse behind a wall and evergreens, with the food bank beside it.', ONE + ['college'], [FOOD], '0 -40 430 260'),
-         ('violet', 'Lines link the warehouse to the food bank and the college.', ONE + ['college'], [FOOD, LEARN], '100 -20 330 240'),
-         ('gold', 'A factory stands beside the college.', ONE + ['college', 'factory'], [FOOD, LEARN, HIRE], '200 -20 360 240'),
-         ('green', 'A repair shop has grown, with links to the warehouse and the factory.', ONE + ['college', 'factory', 'shop'], [FOOD, HIRE, REPAIR, (215, 528, 62)], '270 -20 360 240'),
-         ('storm', 'Heavy rain and lightning over the town. The warehouse and the food bank are linked.', ONE + ['college', 'factory', 'shop', 'rain'], [FOOD], '90 -10 430 230'),
-         ('coral', 'A data center joins the town.', ONE + ['college', 'factory', 'shop', 'dc'], [FOOD, HIRE, REPAIR, COMPUTE, STUDY], '330 -20 390 240'),
+         ('violet', 'Lines link the warehouse to the food bank and the college.', ONE + ['college'], [FOOD, LEARN], '0 -20 430 240'),
+         ('gold', 'A factory stands beside the college.', ONE + ['college', 'factory'], [FOOD, LEARN, HIRE], '0 -40 520 260'),
+         ('green', 'A repair shop has grown, with links to the warehouse and the factory.', ONE + ['college', 'factory', 'shop'], [FOOD, HIRE, REPAIR, (215, 528, 62)], '0 -40 570 260'),
+         ('storm', 'Heavy rain and lightning over the town. The warehouse and the food bank are linked.', ONE + ['college', 'factory', 'shop', 'rain'], [FOOD], '0 -40 570 260'),
+         ('coral', 'A data center joins the town.', ONE + ['college', 'factory', 'shop', 'dc'], [FOOD, HIRE, REPAIR, COMPUTE, STUDY], '0 -40 720 260'),
          ('sand', 'The warehouse is empty. The other buildings still stand. Lines join the college, the factory, the repair shop and the data center.', ['wall', 'closed', 'food', 'college', 'factory', 'shop', 'dc'], [HIRE, REPAIR, COMPUTE, STUDY], '0 -40 720 260')]
 ICON = {'A factory': '<path d="M3 21V9l5 4V9l5 4V9l5 4h3v8zM18 13V3h2v10M7 17h2M12 17h2M17 17h1"/>',
         'A data center': '<path d="M4 3h16v5H4zM4 10h16v5H4zM4 17h16v4H4zM7 5.5h.01M7 12.5h.01M7 19h.01M11 5.5h6M11 12.5h6"/>',
@@ -133,7 +134,7 @@ def town_page():
     for x, (color, label, on, links, view) in zip(years, YEARS):
         h, b = x.split('\n', 1); m = re.match(r'(Year \d+): (.+)', h)
         h = f'<span>{m.group(1)}</span> {inline(m.group(2)[0].upper() + m.group(2)[1:])}' if m else inline(h)
-        rows.append(f'<li class="yr"><div class="pic pic-{color}">{town(on, label, links, view)}</div>\n<div class="say"><h3>{h}</h3>\n{body_of(blocks(b))}</div></li>')
+        rows.append(f'<li class="yr pic-{color}"><div class="pic">{town(on, label, links, view)}</div>\n<div class="say"><h3>{h}</h3>\n{body_of(blocks(b))}</div></li>')
     o.append('<ol class="years">\n' + '\n'.join(rows) + '\n</ol>')
     bs = blocks(feed); t = only(bs, 'table')[0]; assert t[0] == ['This', 'makes this easier']
     arrow = '<svg class="to" viewBox="0 0 80 16" role="img" aria-label="makes this easier:"><path d="M0 8h66M62 1l14 7-14 7z"/></svg>'
