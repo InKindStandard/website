@@ -96,4 +96,5 @@ main .bf .desk>li,main .bf .rowsb>li,main .bf .opts>li,main .bf .cards>li,main .
 .trio>div,.pair .bf{padding-left:var(--gut);padding-right:var(--gut)}
 .bf{padding-top:3rem;padding-bottom:3rem}
 }
+@media (min-width:90rem){.trio{grid-template-columns:calc(var(--gut) + 82rem/3) minmax(0,1fr) calc(var(--gut) + 82rem/3)}}
 @media print{.hero>svg{display:none}.bf .opts>li,.bf .cards>li,.bf .desk>li{break-inside:avoid}}
