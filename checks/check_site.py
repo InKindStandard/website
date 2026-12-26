@@ -5,6 +5,7 @@ Standard library only; Python 3.10 or later.   python3 checks/check_site.py [fol
 What it cannot see: how a browser lays a page out (checks/look_check.py does part of that), whether the
 HTML validates, and whether a link to another site still answers. "Zenodo's checksums" means the list
 saved in src/releases/ on the date it names; this script never asks Zenodo."""
+import zipfile
 import hashlib, html, json, os, pathlib, re, shutil, subprocess, sys, tempfile, urllib.parse
 from html.parser import HTMLParser
 def _stopped(kind, value, tb, _here=str(pathlib.Path(__file__).resolve())):   # the file's path, kept: Python 3.13 removes __file__ before the hook runs
@@ -166,16 +167,19 @@ PLACE_BUDGET = {f'could-receive/{p_}/index.html': (4600, 4600) for _, p_ in PLAC
 # The full lists (25 December 2026): a page for each place and each kind of project it has a set for. Their words are the shared files' (src/shared/), and each is held to them further down.
 LISTS = {f'could-receive/{p_}/{f_.stem}/index.html': (p_, f_.stem) for s_, p_ in PLACES for f_ in sorted((ROOT / 'src' / 'kinds').glob('*.json')) if f_.name != 'documents.json' and f'2026.5/{p_}-{own_json_(f_)["set"]}' in {k_ for k_, _, _ in EDITIONS}}
 PLACE_BUDGET.update({x_: (9700, 9700) for x_ in LISTS})
+# One lasting address for each model private agreement: a page that opens the newest text at once.
+LASTING = {x_.replace('could-receive/', 'private-agreement/', 1): v_ for x_, v_ in LISTS.items()}
+PLACE_BUDGET.update({x_: (30, 30) for x_ in LASTING})
 for k_, (b_, c_) in PLACE_BUDGET.items(): BUDGET[k_], CEILING[k_] = b_, c_
 EDITION = {k_: (s_, n_) for k_, s_, n_ in EDITIONS}
 HOSTED_ = ['2026.4'] + [k_ for k_, _, _ in EDITIONS]
 NOTICES = json.loads((ROOT / 'src' / 'notices.json').read_text(encoding='utf-8'))
-for k_ in EDITION: BUDGET[f'materials/{k_}/index.html'], RELEASE_OF[f'materials/{k_}/index.html'] = 320, k_
+for k_ in EDITION: BUDGET[f'materials/{k_}/index.html'], RELEASE_OF[f'materials/{k_}/index.html'] = 340, k_
 # Reader pages (the founder's request of 24 November 2026: "nothing should send the visitor to an unformatted Markdown page"): each hosted .md or .txt file of a
 # release has a page at read/<release>/<record>/<name>/ that shows the file's text. The text is the release's, so it is held to the file word for word (reader_text_)
 # and then set aside, like another project's released pages, before the page's own words are checked. READER_PAGE is the budget and ceiling of each one's own words,
 # measured when they were made: 42 to 46 own words and at most 62 in all, so 46 and 70 (approved with them on merge).
-READER_PAGE = (60, 76)   # 54 and 70 until 25 December 2026, when the line that says no personal name is shown added 6 words; 46 until 24 November 2026, when the line on the byline added 8 words (approved with it on merge)
+READER_PAGE = (66, 82)   # 54 and 70 until 25 December 2026, when the line that says no personal name is shown added 6 words; 46 until 24 November 2026, when the line on the byline added 8 words (approved with it on merge)
 def reader_slug_(name_): return pathlib.PurePosixPath(name_).stem.lower().replace('_', '-')
 READER_OF = {}   # each reader page, by its address: the hosted file it shows. A file in both records has one page, under the record the release's data names for it.
 SHARED_IN_ = {}  # (release, file name): that record
@@ -229,7 +233,7 @@ for q_ in PUB.rglob('*.html'):
 if len(AHEAD_SAID) != 1 or not all(x_ in next(iter(AHEAD_SAID)) for x_ in NEXT_['places'] + [s_ for s_, _ in PLACES] + [k_['name'].lower() for k_ in NEXT_['kinds']] + [f'{len(PLACES)} states down. {50 - len(PLACES)} to go.', f'{len(KINDS)} kinds of project down. {NEXT_["all_kinds"] - len(KINDS)} to go.']): bad(f'the band on what comes next is not in one form, naming today\'s places and what is next: {AHEAD_SAID}')
 def reader_budget_(r_):   # a few of the release's document names are longer; a correction's words, with "Correction" and its date
     more_ = sum(len(fix_words_(c_).split()) + 4 for c_ in READER_FIX.get(r_, []))
-    return (READER_PAGE[0] + more_, (81 if r_.startswith('read/2026.5/') else READER_PAGE[1]) + more_)
+    return (READER_PAGE[0] + more_, (87 if r_.startswith('read/2026.5/') else READER_PAGE[1]) + more_)
 for r_ in READER_OF: BUDGET[r_], CEILING[r_] = reader_budget_(r_)
 def reader_text_(rel_, t_):
     """A reader page with the release's text set aside, once that text is shown to be its file's, word for word: the same words and figures in the same
@@ -279,7 +283,7 @@ APPROVED = {'index.html': (640, 700), 'about/index.html': (1000, 1600), 'funders
             'policies/records-and-privacy-policy/index.html': (35, None),
             'could-receive/index.html': (420, 480),
             'how-it-works/index.html': (1030, 1450), 'governance/index.html': (565, 590), 'plans/index.html': (930, 1080), 'sponsors/index.html': (1150, 1250),
-            'records/index.html': (260, 300), 'press/index.html': (260, 300), 'updates/index.html': (2690, 2690), 'guide/index.html': (1160, 1160),
+            'records/index.html': (260, 300), 'press/index.html': (260, 300), 'updates/index.html': (2730, 2730), 'guide/index.html': (1160, 1160),
             'working-toward/index.html': (840, 850), 'complaints/index.html': (60, 110)}
 APPROVED.update(PLACE_BUDGET)
 # The briefings (18 December 2026): one page for each reader, state and kind of project, all made from src/briefs/ by briefs.py, with one budget.
@@ -337,7 +341,7 @@ FOOT = [('The work', [('materials/', 'Model documents'), ('could-receive/', 'Wha
         ('Why we do this', [('what-your-town-gets/', 'When the machines do the work'), ('after-20-years/', 'What is left after 20 years?')]),
         ('The project', [('how-it-works/', 'How we work'), ('governance/', 'Governance'), ('plans/', 'What comes next'), ('funding/', 'Who pays for the work'), ('updates/', 'Updates and corrections')]),
         ('This site', [('funders/', 'For funders'), ('press/', 'Press and citation'), ('contact/', 'Contact'), ('privacy/', 'Privacy statement'), ('accessibility/', 'Accessibility statement')])]
-RELEASE_PAGE = 320   # every release page's budget (320 since every set links to its guides' section 2, 18 December 2026; before that decision sheet 2, E4 A gave 220; the page's own words are 268 since run 19, N4, so 270, approved on decision sheet 16, S2 A, 18 November 2026)
+RELEASE_PAGE = 340   # every release page's budget (320 since every set links to its guides' section 2, 18 December 2026; before that decision sheet 2, E4 A gave 220; the page's own words are 268 since run 19, N4, so 270, approved on decision sheet 16, S2 A, 18 November 2026)
 # The logo's mark, the browser icon and the two full-colour files, held as approved (logo kit v2.3; decision sheet 15, X6 A, 17 November 2026). A new mark, icon or file
 # also needs its checksum here, with the founder's approval (the runbook, section 6). The mark is src/logo.inc after its note, as the build takes it.
 # The two full-colour files and the icon recolored to the founder's palette B on 24 November 2026 ("B. I think I'd rather it be true to the spectrum"), approved on merge.
@@ -346,7 +350,7 @@ ICON_SHA = 'fe3d018754c7d158cf1093b294276f3abe275be206e772f3fbb61202cfa85b99'
 LOGO_FILES = {'assets/logo.svg': '47bf522435e93b54bad8cda09f89203e22540ea1aa20b6d31c50f9ad1a44171c',            # the mark on navy
               'assets/logo-on-cream.svg': 'e8f66e53aedc4f53c16376efbcbd9828726e2df8763189c1b05639c7beccaf93'}   # and on cream: the only image files on the site
 # The edition pages share one text, so their own ceilings are held here, not in its heading block. A new edition has the longest of them until its own is measured and approved.
-RELEASE_CEILING = {'2026.4': 1750, '2026.5/florida-data-centers': 2080, '2026.5/florida-logistics-manufacturing': 2600, '2026.5/georgia-data-centers': 1620, '2026.5/georgia-logistics-manufacturing': 2370, '2026.5/south-carolina-data-centers': 1620, '2026.5/south-carolina-logistics-manufacturing': 2390}
+RELEASE_CEILING = {'2026.4': 1750, '2026.5/florida-data-centers': 2720, '2026.5/florida-logistics-manufacturing': 3110, '2026.5/georgia-data-centers': 1970, '2026.5/georgia-logistics-manufacturing': 2870, '2026.5/south-carolina-data-centers': 1970, '2026.5/south-carolina-logistics-manufacturing': 2890}
 for k_ in EDITION: CEILING[f'materials/{k_}/index.html'] = RELEASE_CEILING.setdefault(k_, 2600)
 VOID = {'meta', 'link', 'img', 'br', 'hr', 'input', 'source', 'path', 'wbr'}
 # The 41 elements whose start tag ends an open paragraph (the HTML standard's parsing rules), so none may sit inside one.
@@ -505,7 +509,7 @@ if (PUB / 'CNAME').is_file() and (PUB / 'CNAME').read_bytes() not in (b'inkindst
 build_text_ = (ROOT / 'build.py').read_text(encoding='utf-8')
 if PUB == ROOT / 'docs' and (len(re.findall(r'^\s*KEPT\s*(?:[-+|&^]?=)', build_text_, flags=re.M)) != 1 or re.search(r'\bKEPT\s*\.\s*(?:add|discard|remove|clear|pop|update|difference_update|intersection_update|symmetric_difference_update)\b', build_text_)):
     bad('build.py: KEPT is set more than once, or changed after it is set (run 7, N2)')
-if PUB == ROOT / 'docs' and "KEPT = {'files', 'CNAME'}" not in build_text_: bad("build.py: KEPT must be {'files', 'CNAME'}, so that a build never deletes the hosted files or GitHub's CNAME file")
+if PUB == ROOT / 'docs' and "KEPT = {'files', 'word', 'CNAME'}" not in build_text_: bad("build.py: KEPT must be {'files', 'word', 'CNAME'}, so that a build never deletes the hosted files or GitHub's CNAME file")
 # What the build keeps, tried (run 8, the build check, Note 2): a build in a scratch copy of build.py and src/, with a CNAME file
 # and a hosted file in its docs/, keeps both and removes a stray file.
 if PUB == ROOT / 'docs':
@@ -513,7 +517,7 @@ if PUB == ROOT / 'docs':
         s_ = pathlib.Path(tmp_) / 'site'; (s_ / 'docs').mkdir(parents=True)
         shutil.copytree(ROOT / 'docs' / 'files', s_ / 'docs' / 'files')   # the build reads the hosted Plain Language Guide (the eight steps on Materials), so a clean copy needs the hosted files
         shutil.copy2(ROOT / 'build.py', s_ / 'build.py'); shutil.copy2(ROOT / 'briefs.py', s_ / 'briefs.py'); shutil.copy2(ROOT / 'stories.py', s_ / 'stories.py'); shutil.copy2(ROOT / 'lists.py', s_ / 'lists.py'); shutil.copytree(ROOT / 'src', s_ / 'src', ignore=shutil.ignore_patterns('desktop.ini'))
-        (s_ / 'docs' / 'CNAME').write_text('inkindstandard.org\n', encoding='utf-8'); (s_ / 'docs' / 'files' / 'kept.txt').write_text('a hosted file\n', encoding='utf-8')
+        shutil.copytree(ROOT / 'docs' / 'word', s_ / 'docs' / 'word'); (s_ / 'docs' / 'CNAME').write_text('inkindstandard.org\n', encoding='utf-8'); (s_ / 'docs' / 'files' / 'kept.txt').write_text('a hosted file\n', encoding='utf-8')
         (s_ / 'docs' / 'stray.txt').write_text('not part of the site\n', encoding='utf-8')
         r_ = subprocess.run([sys.executable, '-B', str(s_ / 'build.py')], capture_output=True, text=True)
         if r_.returncode or not (s_ / 'docs' / 'CNAME').is_file() or not (s_ / 'docs' / 'files' / 'kept.txt').is_file() or (s_ / 'docs' / 'stray.txt').exists():
@@ -684,7 +688,7 @@ for p in pages:
         if a_.get('data-url') != want_: bad(f'{rel}: the link {href_!r} carries data-url {a_.get("data-url")!r}; on paper it must show {want_!r}' if want_ else f'{rel}: the link {href_!r} carries data-url {a_.get("data-url")!r}, which only a link to another page of the site, in the page\'s own words, carries')
     for tag, a in pg.tags:
         if 'style' in a or any(k.startswith('on') for k in a): bad(f'{rel}: inline style or script on <{tag}>')
-        if 'srcset' in a or 'ping' in a or (a.get('http-equiv') or '').lower() == 'refresh': bad(f'{rel}: srcset, ping or refresh on <{tag}>')
+        if 'srcset' in a or 'ping' in a or ((a.get('http-equiv') or '').lower() == 'refresh' and rel not in LASTING): bad(f'{rel}: srcset, ping or refresh on <{tag}>')
         if 'hidden' in a: bad(f'{rel}: the hidden attribute on <{tag}>: words the check reads but a reader does not see (N7)')
         for k, v in a.items():
             if v and re.search(r'[a-z][a-z0-9+.-]*://|^//', v) and not (tag == 'a' and k in ('href', 'data-url')): bad(f'{rel}: an address in {k} of <{tag}>: {v[:60]}')
@@ -1079,7 +1083,30 @@ hosted = 0; expected = {'.nojekyll', 'favicon.ico', 'CNAME'} | set(BUDGET)
 found_assets_ = {f.relative_to(ROOT / 'src' / 'assets').as_posix() for f in (ROOT / 'src' / 'assets').rglob('*') if f.is_file() and f.name != 'desktop.ini'}
 for x_ in sorted(found_assets_ - ASSETS): bad(f'src/assets/{x_}: not one of the site\'s asset files; everything in src/assets/ is published')
 for x_ in sorted(ASSETS - found_assets_): bad(f'src/assets/{x_} is missing')
-expected |= {'assets/' + x_ for x_ in ASSETS}
+expected |= {'assets/' + x_ for x_ in ASSETS} | {'sitemap.xml', 'robots.txt'}
+# Each Word copy has a text file of its name, the same words as that file (without a personal name, as on the reading pages), and a link on that file's page and on its set's page; no other file is there.
+sys.path.insert(0, str(ROOT / 'tools'))
+import word_copies
+for x_ in word_copies.faults(): bad(x_)
+for q_ in sorted((PUB / 'word').rglob('*')):
+    if not q_.is_file() or q_.name == 'desktop.ini': continue
+    r_ = q_.relative_to(PUB).as_posix(); expected.add(r_)
+    with zipfile.ZipFile(q_) as z_:
+        if any(NAME.encode() in z_.read(n_) for n_ in z_.namelist()): bad(f'{r_}: a personal name')
+        if any(b'TargetMode="External"' in z_.read(n_) and re.search(rb'Target="(?!https://|mailto:contact@inkindstandard\.org)[^"]*" TargetMode="External"', z_.read(n_)) for n_ in z_.namelist() if n_.endswith('.rels')): bad(f'{r_}: loads or links something outside')
+    m_ = re.match(r'word/(\d{4}\.\d+/[a-z-]+)/(\w+)/(.+)\.docx$', r_)
+    text_ = word_copies.text_of(q_)
+    if not m_ or text_ is None: continue
+    if f'{r_}"' not in (PUB / 'materials' / m_.group(1) / 'index.html').read_text(encoding='utf-8') and text_.name not in {f_['file'] for d_ in json_of(ROOT / 'src' / 'releases' / f'{m_.group(1)}.json')['shared'] for f_ in d_['files']}: bad(f'{r_}: no link on its set\'s page')
+# The list of pages for search engines names every page but the not-found page and the lasting addresses, and nothing else.
+want_ = sorted('https://inkindstandard.org/' + x_.removesuffix('index.html') for x_ in BUDGET if x_ != '404.html' and x_ not in LASTING)
+if sorted(re.findall(r'<loc>([^<]+)</loc>', (PUB / 'sitemap.xml').read_text(encoding='utf-8'))) != want_: bad('sitemap.xml: not the site\'s pages')
+# A lasting address opens the current release's model private agreement for its own place and kind of project, by itself and by its button.
+for rel_, (p_, k_) in LASTING.items():
+    if not (PUB / rel_).is_file(): bad(f'{rel_}: no lasting address'); continue
+    h_ = (PUB / rel_).read_text(encoding='utf-8'); go_ = re.findall(r'http-equiv="refresh" content="0; url=([^"]+)"', h_); btn_ = re.findall(r'<a class="btn" href="([^"]+)"', h_)
+    set_ = own_json_(ROOT / 'src' / 'kinds' / f'{k_}.json')['set']
+    if go_ != btn_ or len(go_) != 1 or not re.fullmatch(rf'(?:\.\./){{3}}read/2026\.5/{p_}-{set_}/instruments/model-community-benefits-agreement-[a-z0-9.-]+/', go_[0]) or 'annotated' in go_[0] or not (PUB / go_[0].replace('../', '') / 'index.html').is_file() or (set_ != k_ and ('manufacturing' if 'manufacturing' in k_ else k_) not in go_[0].rsplit('/', 2)[1]): bad(f'{rel_}: opens {go_}')
 for rel_id, z in zlists.items():
     md5 = {}
     for key, r in z['records'].items():
@@ -1483,7 +1510,7 @@ for q in pages:
         if target != q and target.suffix == '.html' and (PUB in target.parents): linked_pages.add(target.relative_to(PUB).as_posix())
 for q in pages:
     rel_ = q.relative_to(PUB).as_posix()
-    if rel_ not in ('index.html', '404.html') and rel_ not in linked_pages: bad(f'{rel_}: no other page links to it')
+    if rel_ not in ('index.html', '404.html') and rel_ not in linked_pages and rel_ not in LASTING: bad(f'{rel_}: no other page links to it')
 
 # 8. The script, the sizes and the addresses (frame v0.6, section 7, "Speed" and "Motion"; decision sheet 15, X1 A). The site's one script is its own file: no network, no cookie, no library,
 # no timer and no address. It keeps one choice, the color theme, in the browser's own storage under one name; the count-up runs 1.2 seconds; every other number in it is a fraction or a step.
@@ -1575,7 +1602,7 @@ for q in pages:   # a first visit: the page, the style sheet, the script, every 
 # AI tools wherever a document names AI tools (Political Neutrality Policy, section 3.19); no address but the contact address,
 # no telephone number, nothing hidden from readers and no key in a form services give; the site's word list; tables whose
 # rows agree; and the frame's word budgets. LICENSE is Creative Commons' CC0 1.0 legal code, held by its checksum.
-DOC_BUDGET = {'README.md': (465, 610), 'NOTICE.md': (350, 350)}   # (own words, all words); the notice's 300 was approved on 18 November 2026 (decision sheet 16, S2 A); the README's 451 since the byline's "In-Kind Standard" counts one word more than the founder's name (18 November 2026, 16:26)
+DOC_BUDGET = {'README.md': (465, 610), 'NOTICE.md': (365, 365)}   # (own words, all words); the notice's 300 was approved on 18 November 2026 (decision sheet 16, S2 A); the README's 451 since the byline's "In-Kind Standard" counts one word more than the founder's name (18 November 2026, 16:26)
 LICENSE_SHA = 'a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499'
 def doc_words(t):
     t = re.sub(r'`[^`]*`', ' x ', t); t = re.sub(r'https?://\S+', ' x ', t); t = re.sub(r'[|#*>\-]+', ' ', t)   # a file name, a command or a link counts as one word

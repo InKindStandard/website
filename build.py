@@ -101,7 +101,7 @@ FOOT = {'The work': [('materials/', 'Model documents'), ('could-receive/', 'What
         'The project': [('how-it-works/', 'How we work'), ('governance/', 'Governance'), ('plans/', 'What comes next'), ('funding/', 'Who pays for the work'), ('updates/', 'Updates and corrections')],
         'This site': [('funders/', 'For funders'), ('press/', 'Press and citation'), ('contact/', 'Contact'), ('privacy/', 'Privacy statement'), ('accessibility/', 'Accessibility statement')]}
 KEYS = {'title', 'tab', 'path', 'description', 'updated', 'budget', 'ceiling', 'release', 'nav', 'theirs'}
-KEPT = {'files', 'CNAME'}
+KEPT = {'files', 'word', 'CNAME'}
 # The byline appears once on the site: the first line of the home page's section "Who prepares this work", placed there
 # with {{byline}} (decision sheet 2, E2 B, 12 November 2026). Every page's footer carries the status line.
 BYLINE = 'Prepared by In-Kind Standard · Citizen-prepared working draft · Not legal advice'   # the project's name in place of the founder's (the Core's sheet CO-6, decision 2, 17 November 2026), brought forward at his word of 18 November 2026, 16:26
@@ -715,7 +715,7 @@ def release_blocks(rel, root):
         fmt = FORMATS[pathlib.PurePosixPath(name).suffix]
         kb = max(1, round(size[(record, name)] / 1000))
         return (f'<a href="{root}files/{rel}/{record}/{e(name)}">{e(text)}<span class="vh">: {e(doc)}</span></a> '
-                f'<span class="meta">({fmt}, {kb} KB)</span>')
+                f'<span class="meta">({fmt}, {kb} KB)</span>' + (f' · <a href="{root}{e(word)}">Word copy<span class="vh">: {e(doc)}, {e(text[0].lower() + text[1:])}</span></a>' if (word := word_copy(rel, record, name)) else ''))
 
     items_of = data['instruments'] + data['guide']; noted = []
 
@@ -783,6 +783,12 @@ PLAIN_FILES = ('002_MANIFEST.txt',)   # set out in columns with spaces, so shown
 HEAD_WORDS = re.compile(r'(?:ARTICLE|PART|CHAPTER|EXHIBIT|SCHEDULE|APPENDIX|ATTACHMENT|ANNEX)\b')
 
 
+def word_copy(rel, record, name):
+    """The Word copy of a hosted text file, as an address under the site's root, or nothing where there is none (docs/word/; tools/word_copies.py)."""
+    at = f'word/{rel}/{record}/{pathlib.PurePosixPath(name).stem}.docx'
+    return at if (PUB / at).is_file() else None
+
+
 def reader_slug(name):
     return pathlib.PurePosixPath(name).stem.lower().replace('_', '-')
 
@@ -828,8 +834,15 @@ def doc_render(text, plain=False):
         return f'<pre class="plain">{html.escape(text.strip(chr(10)), quote=False)}</pre>', []
     out, heads, used = [], [], set()
     lines = text.split('\n')
+    # The page's own title is the first-level heading, so a file's top parts are second-level, whatever level the file gives them,
+    # and no heading is more than one level below the one before it (WB-88: 41 files begin at the file's second level).
+    marks = [len(m.group(1)) + 1 for m in (re.match(r'(#{1,6})\s+(.*?)\s*#*\s*$', x.strip()) for x in lines) if m]
+    marks += [2 for x in lines if (b := re.fullmatch(r'\*\*([^*].*?)\*\*', x.strip())) and len(x.strip()) < 160 and HEAD_WORDS.match(b.group(1))]   # a part's title in bold is second-level
+    shift = max(0, min(marks) - 2) if marks else 0
+    last = [1]
 
     def heading(level, inner):
+        level = min(6, level, last[0] + 1); last[0] = level
         words = doc_text(inner).strip()
         base = re.sub(r'[^a-z0-9]+', '-', words.lower()).strip('-')[:60] or 'part'
         hid, n = base, 2
@@ -843,7 +856,7 @@ def doc_render(text, plain=False):
         if not s: i += 1; continue
         m = re.match(r'(#{1,6})\s+(.*?)\s*#*\s*$', s)
         if m:
-            heading(min(6, len(m.group(1)) + 1), doc_inline(m.group(2))); i += 1; continue
+            heading(min(6, len(m.group(1)) + 1 - shift), doc_inline(m.group(2))); i += 1; continue
         if re.fullmatch(r'(?:-{3,}|\*{3,}|_{3,})', s):
             out.append('<hr>'); i += 1; continue
         if s.startswith('|'):
@@ -968,7 +981,8 @@ def reader_pages(rel, local):
                     f'<p class="muted read">The text below is the release\'s file, set out for reading{", with no personal name in it" if named else ""}. Not legal advice.</p>\n'
                     + correction_boxes(fix) +
                     f'<div class="actions"><a class="btn" download href="{root}files/{rel}/{record}/{e(name)}"><span>Download the file <span class="nb">({fmt}, {kb} KB)</span></span></a>'
-                    f'<a class="btn btn-2" href="{root}materials/{rel}/{index}">Every document in {'Release ' + rel if rel not in EDITION else 'this edition'}</a></div>\n'
+                    f'<a class="btn btn-2" href="{root}materials/{rel}/{index}">Every document in {'Release ' + rel if rel not in EDITION else 'this edition'}</a>'
+                    + (f'<a class="btn btn-2" href="{root}{e(word)}">Word copy <span class="nb">({max(1, round((PUB / word).stat().st_size / 1000))} KB)</span></a>' if (word := word_copy(rel, record, name)) else '') + '</div>\n'
                     f'</div>\n</section>\n'
                     f'<section class="sec">\n<div class="wrap">\n'
                     f'<article class="doc theirs{" has-toc" if len([h for h in heads if h[0] <= top + 1]) >= 2 else ""}" data-source="files/{rel}/{record}/{e(name)}">\n'
@@ -1166,6 +1180,9 @@ def render(meta, body, layout, local):
     out = layout
     for k in ('body', 'mark', 'title_tag', 'description', 'footline', 'readers', 'nav', 'navphone', 'foot_lists', 'updated', 'gaps_line', 'printed', 'home', 'root', 'index'):
         out = out.replace('{{' + k + '}}', fill[k])
+    if 'opens' in meta:   # an address that leads on: the page opens the text at once, with no script, and its button does the same
+        to = re.search(r'<a class="btn" href="([^"]*)">Open the newest text', out).group(1)
+        out = out.replace('<link rel="stylesheet"', f'<meta http-equiv="refresh" content="0; url={to}">\n<meta name="robots" content="noindex">\n<link rel="stylesheet"', 1)
     if path.startswith('read/'):   # the reader pages' own style sheet, after the site's
         out = out.replace('assets/site.css">', 'assets/site.css">\n<link rel="stylesheet" href="' + root + 'assets/read.css">', 1)
     out = print_addresses(out, path)
@@ -1219,6 +1236,20 @@ def place_pages():
         yield meta, body
 
 
+AGREEMENT = 'private-agreement'
+
+
+def agreement_pages():
+    """One lasting address for each model private agreement, without a release number: it opens the current release's text, and so the next one's after it. For every place and kind alike."""
+    for state, slug in STATES:
+        for k in kinds_in(state):
+            text = briefs.Set(release_json, slug, k['key'], CURRENT).find('Model Community Benefits Agreement')
+            yield {'title': f'Model private agreement: {state}, {lower(k["name"])}', 'path': f'{AGREEMENT}/{slug}/{k["key"]}/', 'updated': '25 December 2026', 'budget': '0', 'opens': text,
+                   'description': f'The newest text of the model private agreement for {k["many"]} in {state}, at an address that does not change.'}, (
+                f'<section class="band cream first">\n<h1>Model private agreement: {state}, {lower(k["name"])}</h1>\n'
+                f'<p class="lead">This address always opens the newest text of the Model Community Benefits Agreement.</p>\n<p class="actions"><a class="btn" href="{text}">Open the newest text</a></p>\n</section>')
+
+
 def see_also(slug):
     others = [(s, k) for s, k in STATES if k != slug]
     if len(STATES) > CARDS: return 'See also <a href="../{{index}}">every other place</a>.'
@@ -1226,7 +1257,7 @@ def see_also(slug):
 
 
 def build(dest, local=False):
-    layout = (SRC / 'layout.html').read_text(encoding='utf-8')
+    layout = (SRC / 'layout.html').read_text(encoding='utf-8'); listed_ = []
     dest.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=dest.parent) as t:
         new = pathlib.Path(t) / 'new'
@@ -1246,7 +1277,7 @@ def build(dest, local=False):
             target = new / path if path.endswith('.html') else new / path / 'index.html'
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(render(meta, body, layout, local), encoding='utf-8', newline='\n')
-        for made_pages in [briefs.pages(release_json, STATES, CURRENT), stories.pages(), place_pages(), lists.pages(STATES, lambda s: [k['key'] for k in kinds_in(s)], PUB_FILES), edition_pages()] + [reader_pages(rel, local) for rel in HOSTED]:
+        for made_pages in [briefs.pages(release_json, STATES, CURRENT), stories.pages(), place_pages(), agreement_pages(), lists.pages(STATES, lambda s: [k['key'] for k in kinds_in(s)], PUB_FILES), edition_pages()] + [reader_pages(rel, local) for rel in HOSTED]:
             for meta, body in made_pages:
                 path = meta['path']
                 assert path not in seen, f'two pages at {path!r}'
@@ -1256,6 +1287,10 @@ def build(dest, local=False):
                 target.write_text(render(meta, body, layout, local), encoding='utf-8', newline='\n')
         for target, _ in NAV + READERS + [x for v in FOOT.values() for x in v]:
             assert target.startswith('@') or target in seen, f'menu item {target!r} has no page'
+        # The list of the site's pages, for search engines: every page but the not-found page and the addresses that only lead on.
+        at = [p for p in sorted(seen) if p != '404.html' and not p.startswith(f'{AGREEMENT}/')]
+        (new / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{SITE}{html.escape(p)}</loc></url>\n' for p in at) + '</urlset>\n', encoding='utf-8', newline='\n')
+        (new / 'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n', encoding='utf-8', newline='\n')
         # Every page was made: put the new files in place of the old ones.
         dest.mkdir(exist_ok=True)
         for child in dest.iterdir():

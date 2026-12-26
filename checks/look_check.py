@@ -203,7 +203,7 @@ TEXTBOX = """() => {
       if (up.hasAttribute && up.hasAttribute('hidden')) shut = true;
       if (up.tagName === 'DETAILS' && !up.open) { const s = el.closest('summary'); if (!s || s.parentElement !== up) shut = true; }
     }
-    for (let up = el; up; up = up.parentElement) if (up.matches && up.matches('.mnav, .mast-nav, .util, .ledger thead') && getComputedStyle(up).display === 'none') shut = true;   // the menu and the table head the design puts away at this width
+    for (let up = el; up; up = up.parentElement) if (up.matches && up.matches('.mnav, header .nav, .util, .ledger thead') && getComputedStyle(up).display === 'none') shut = true;   // the menu and the table head the design puts away at this width
     if (shut) continue;
     let hidden = false, clipped = false;
     for (let up = el; up; up = up.parentElement) {
@@ -290,7 +290,7 @@ STILL = """() => {
 ANIMATIONS = """() => document.getAnimations().map(a => { const t = a.effect && a.effect.getComputedTiming ? a.effect.getComputedTiming() : null; return [a.animationName || a.transitionProperty || 'an animation', t ? t.endTime : 0, t ? t.iterations : 1]; })"""
 COUNTS = """() => [...document.querySelectorAll('[data-count]')].map(f => { const n = f.querySelector('.fig-n'); return [f.getAttribute('data-count'), n ? n.textContent.trim() : null]; })"""
 WAITING = """() => [...document.querySelectorAll('.fx-wait, .dg-wait')].map(e => e.tagName.toLowerCase() + '.' + e.className.slice(0, 30))"""
-NAV_STATE = "() => ['.mast-nav nav', 'details.mnav'].map(s => { const e = document.querySelector(s); return !!e && e.getBoundingClientRect().width > 0 && getComputedStyle(e).display !== 'none'; })"
+NAV_STATE = "() => ['header .nav', 'details.mnav'].map(s => { const e = document.querySelector(s); return !!e && e.getBoundingClientRect().width > 0 && getComputedStyle(e).display !== 'none'; })"
 BG = "() => getComputedStyle(document.body).backgroundColor"
 STORAGE_LINES = """(allowed) => {   // what the browser's storage holds besides the keys the site may keep; session storage holds nothing
   const out = [];
@@ -327,7 +327,7 @@ WATCH = """() => {
 }"""
 CHANGES = "() => window.__changes"
 WEIGHT_LIMIT = 350000          # frame v0.6, section 7, "Speed": no page over 350 KB on a first visit, fonts included, hosted documents apart
-BRAND_NAME = 'In-Kind Standard Model documents and public records home page'
+BRAND_NAME = 'In-Kind Standard home page'
 TAB_WIDTHS = (320, 390, 1280)
 JS_OFF_WIDTHS = (320, 390, 1280)
 MOTION_LIMIT = 5000            # no motion longer than five seconds (frame v0.6, section 7); the effects themselves are held by the site check

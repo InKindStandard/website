@@ -507,6 +507,7 @@ main .rels dd{max-width:none}
 .full>summary:hover{background:var(--ink);color:var(--bg)}
 .full>:not(summary){margin-top:1.8rem}
 .could h4 a{color:inherit}
+main .copies>li{max-width:34em}
 /* A section that opens and closes under its own heading */
 .fold{border-top:2px solid var(--rule)}
 .fold:last-of-type{border-bottom:2px solid var(--rule)}
