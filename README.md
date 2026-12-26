@@ -35,3 +35,4 @@ To report a mistake or an accessibility barrier, write to contact@inkindstandard
 The site's code is under CC0 1.0 (`LICENSE`). The site's own text is under CC BY 4.0. The hosted model documents and guide keep the licenses their release gives them. The name In-Kind Standard and its logo are not licensed. `NOTICE.md` says which license covers which files.
 
 Updated 25 December 2026.
+
