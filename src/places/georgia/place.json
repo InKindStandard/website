@@ -22,10 +22,11 @@
   },
   {
    "answer": "No.",
-   "why": "It may not in its own rules, agreements or leases, and most likely not in incentives (O.C.G.A. § 34-4-3.1). A private agreement most likely may carry such terms.",
+   "why": "It may not in its own rules, agreements or leases, and most likely not in incentives (O.C.G.A. § 34-4-3.1). A private agreement most likely may carry a wage floor or paid leave. Whether it may carry health coverage or retirement contributions is not settled.",
    "questions": [
     "lm:GL-7",
-    "dc:2"
+    "dc:2",
+    "dc:55"
    ]
   },
   {

@@ -22,10 +22,11 @@
   },
   {
    "answer": "No.",
-   "why": "It may not require a wage above the federal minimum, or any employee benefit (S.C. Code §§ 6-1-130(B), 41-1-25(B)). A lease of public land most likely may set wage rates, and a private agreement most likely may carry both.",
+   "why": "It may not require a wage above the federal minimum, or any employee benefit (S.C. Code §§ 6-1-130(B), 41-1-25(B)). A lease of public land most likely may set wage rates, and a private agreement most likely may carry a wage floor or paid leave. Whether it may carry health coverage or retirement contributions is not settled.",
    "questions": [
     "dc:4",
-    "dc:1"
+    "dc:1",
+    "dc:54"
    ]
   },
   {
